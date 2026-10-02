@@ -19,11 +19,11 @@ interface AppState {
   // Model Settings State
   activeGender: Gender
   visibleSystems: VisibleSystems
-  targetCentroid: [number, number, number] | null
-
-  // Layout State
+  targetBounds: { center: [number, number, number], radius: number } | null
+  
   leftSidebarTabs: string[]
   rightSidebarTabs: string[]
+  hiddenTabs: string[]
   activeLeftTab: string | null
   activeRightTab: string | null
   showLeftActivityBar: boolean
@@ -37,9 +37,10 @@ interface AppState {
   setHoveredNodeId: (id: string | null) => void
   setActiveGender: (gender: Gender) => void
   toggleSystem: (system: keyof VisibleSystems) => void
-  setTargetCentroid: (centroid: [number, number, number] | null) => void
+  setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
   setLeftSidebarTabs: (tabs: string[]) => void
   setRightSidebarTabs: (tabs: string[]) => void
+  setHiddenTabs: (tabs: string[]) => void
   setActiveLeftTab: (tab: string | null) => void
   setActiveRightTab: (tab: string | null) => void
   setShowLeftActivityBar: (show: boolean) => void
@@ -63,10 +64,11 @@ export const useStore = create<AppState>((set) => ({
     cardiovascular: false,
     lymphoid: false,
   },
-  targetCentroid: null,
+  targetBounds: null,
   
-  leftSidebarTabs: ['explorer', 'settings', 'engines'],
+  leftSidebarTabs: ['explorer', 'engines'],
   rightSidebarTabs: ['inspector', 'agent'],
+  hiddenTabs: [],
   activeLeftTab: 'explorer',
   activeRightTab: 'inspector',
   showLeftActivityBar: true,
@@ -85,9 +87,10 @@ export const useStore = create<AppState>((set) => ({
       [system]: !state.visibleSystems[system]
     }
   })),
-  setTargetCentroid: (centroid) => set({ targetCentroid: centroid }),
+  setTargetBounds: (bounds) => set({ targetBounds: bounds }),
   setLeftSidebarTabs: (tabs) => set({ leftSidebarTabs: tabs }),
   setRightSidebarTabs: (tabs) => set({ rightSidebarTabs: tabs }),
+  setHiddenTabs: (tabs) => set({ hiddenTabs: tabs }),
   setActiveLeftTab: (tab) => set({ activeLeftTab: tab }),
   setActiveRightTab: (tab) => set({ activeRightTab: tab }),
   setShowLeftActivityBar: (show) => set({ showLeftActivityBar: show }),

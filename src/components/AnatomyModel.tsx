@@ -1,42 +1,24 @@
 import { useGLTF } from '@react-three/drei'
 import { useStore } from '../store/useStore'
-import { useEffect } from 'react'
 import * as THREE from 'three'
 
 export function AnatomyModel({ url, visible }: { url: string; visible: boolean }) {
   const { scene } = useGLTF(url)
-  const { setTargetCentroid } = useStore()
-
-  // Update materials to receive light and SSAO perfectly without destroying original colors
-  useEffect(() => {
-    scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh
-        mesh.castShadow = true
-        mesh.receiveShadow = true
-        
-        if (mesh.material) {
-          // GLTFLoader typically creates MeshStandardMaterial
-          const mat = mesh.material as THREE.MeshStandardMaterial
-          mat.roughness = 0.8 // High roughness looks good for anatomy
-          mat.side = THREE.DoubleSide
-          mat.needsUpdate = true
-        }
-      }
-    })
-  }, [scene])
+  const { setTargetBounds } = useStore()
   
   if (!visible) return null
   
   const handleClick = (e: any) => {
     e.stopPropagation()
     const box = new THREE.Box3().setFromObject(e.object)
-    const center = new THREE.Vector3()
-    box.getCenter(center)
-    setTargetCentroid([center.x, center.y, center.z])
+    const sphere = box.getBoundingSphere(new THREE.Sphere())
+    setTargetBounds({
+      center: [sphere.center.x, sphere.center.y, sphere.center.z],
+      radius: sphere.radius
+    })
   }
   
-  return <primitive object={scene} onClick={handleClick} onPointerMissed={() => setTargetCentroid(null)} />
+  return <primitive object={scene} onClick={handleClick} onPointerMissed={() => setTargetBounds(null)} />
 }
 
 // Preload the models so they don't stutter when toggled

@@ -3,7 +3,7 @@ import { OrbitControls } from '@react-three/drei'
 import { EffectComposer, N8AO } from '@react-three/postprocessing'
 import React, { useRef, useState, useEffect } from 'react'
 import * as THREE from 'three'
-import { Activity, Bone, Heart, Dumbbell, Files, BookOpen, SquareTerminal as TerminalSquare, Settings, Bot, Layout, PanelLeft, PanelBottom, PanelRight, Eye, EyeOff } from 'lucide-react'
+import { Activity, Bone, Heart, Dumbbell, Files, BookOpen, SquareTerminal as TerminalSquare, Settings, Bot, Layout, PanelLeft, PanelBottom, PanelRight, Eye, EyeOff, Check } from 'lucide-react'
 import { Panel, Group as PanelGroup, Separator as PanelResizeHandle } from 'react-resizable-panels'
 import { useStore } from './store/useStore'
 import { Suspense } from 'react'
@@ -11,6 +11,7 @@ import { AnatomyModel } from './components/AnatomyModel'
 import { AgentPanel } from './components/panels/AgentPanel'
 import { EnginesPanel } from './components/panels/EnginesPanel'
 import { useEngineStore } from './store/engineStore'
+import { useDataPipelineStore } from './engines/data-pipeline/store'
 import { Cpu } from 'lucide-react'
 import { Modal } from './components/Modal'
 
@@ -113,34 +114,48 @@ const PANELS: Record<string, { icon: any, label: string, component: React.FC }> 
 
 // --- CAMERA CONTROLLER ---
 function CameraController() {
-  const { targetCentroid } = useStore()
-  const { controls } = useThree()
-  
-  const [animatingTo, setAnimatingTo] = useState<THREE.Vector3 | null>(null)
+  const { targetBounds } = useStore()
+  const { camera, controls } = useThree()
 
   useEffect(() => {
-    setAnimatingTo(targetCentroid ? new THREE.Vector3(...targetCentroid) : new THREE.Vector3(0, 1.0, 0))
-  }, [targetCentroid])
-  
-  useFrame((state, delta) => {
-    if (controls && animatingTo) {
-      // @ts-expect-error controls is loosely typed in useThree
-      controls.target.lerp(animatingTo, delta * 5)
-      // @ts-expect-error controls is loosely typed
-      controls.update()
+    if (targetBounds && controls) {
+      const center = new THREE.Vector3(...targetBounds.center)
+
+      // Calculate distance needed to fit radius in 2/3 of the view
+      const effectiveRadius = targetBounds.radius * 1.5
       
+      // @ts-expect-error fov exists on PerspectiveCamera
+      const fov = camera.fov * (Math.PI / 180)
+      let distance = Math.abs(effectiveRadius / Math.sin(fov / 2))
+      
+      // Ensure we don't zoom in TOO close
+      distance = Math.max(distance, targetBounds.radius + 0.1)
+
+      // Move camera back along the vector from the center to its current position
+      const direction = camera.position.clone().sub(center).normalize()
+      if (direction.lengthSq() < 0.001) direction.set(0, 0, 1)
+
+      // Instantly move the camera and target, then let go
+      camera.position.copy(center.clone().add(direction.multiplyScalar(distance)))
+      // @ts-expect-error controls is loosely typed
+      controls.target.copy(center)
       // @ts-expect-error
-      if (controls.target.distanceTo(animatingTo) < 0.05) {
-        setAnimatingTo(null)
-      }
+      controls.update()
     }
-  })
+  }, [targetBounds, camera, controls])
   
   return null
 }
 
 export default function App() {
   const [isLayoutModalOpen, setIsLayoutModalOpen] = useState(false)
+  const [contextMenu, setContextMenu] = useState<{ x: number, y: number, side: 'left' | 'right' } | null>(null)
+
+  useEffect(() => {
+    const handleClickOutside = () => setContextMenu(null)
+    window.addEventListener('click', handleClickOutside)
+    return () => window.removeEventListener('click', handleClickOutside)
+  }, [])
 
   // Global Zustand State for dynamic tab placement and layout visibility
   const { 
@@ -151,6 +166,10 @@ export default function App() {
     activeRightTab,
     setActiveLeftTab,
     setActiveRightTab,
+    setLeftSidebarTabs,
+    setRightSidebarTabs,
+    hiddenTabs,
+    setHiddenTabs,
     showLeftActivityBar,
     showRightActivityBar,
     showLeftSidebar,
@@ -173,21 +192,41 @@ export default function App() {
 
   // Dynamically build the available panels by combining default ones with the active engines' panels
   const availablePanels = { ...PANELS }
-  const dynamicLeftTabs = [...leftSidebarTabs]
-  const dynamicRightTabs = [...rightSidebarTabs]
+  const dynamicLeftTabs = leftSidebarTabs.filter(id => !hiddenTabs.includes(id))
+  const dynamicRightTabs = rightSidebarTabs.filter(id => !hiddenTabs.includes(id))
 
   activeEngines.forEach(engine => {
     if (engine.sidebarPanels) {
       engine.sidebarPanels.forEach(panel => {
         availablePanels[panel.id] = { icon: panel.icon, label: panel.label, component: panel.component }
-        if (panel.defaultPosition === 'left' && !dynamicLeftTabs.includes(panel.id)) {
-          dynamicLeftTabs.push(panel.id)
-        } else if (panel.defaultPosition === 'right' && !dynamicRightTabs.includes(panel.id)) {
-          dynamicRightTabs.push(panel.id)
+        if (!hiddenTabs.includes(panel.id) && !dynamicLeftTabs.includes(panel.id) && !dynamicRightTabs.includes(panel.id)) {
+          if (panel.defaultPosition === 'left') {
+            dynamicLeftTabs.push(panel.id)
+          } else if (panel.defaultPosition === 'right') {
+            dynamicRightTabs.push(panel.id)
+          }
         }
       })
     }
   })
+
+  // Enforce a fixed, predictable sort order for the activity bars
+  const defaultOrder = Object.keys(PANELS)
+  const sortTabs = (a: string, b: string) => {
+    const indexA = defaultOrder.indexOf(a)
+    const indexB = defaultOrder.indexOf(b)
+    
+    // If both are built-in, maintain the hardcoded order
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB
+    // Built-in tabs always come before dynamic engine tabs
+    if (indexA !== -1) return -1
+    if (indexB !== -1) return 1
+    // Sort dynamic engine tabs alphabetically by ID for consistency
+    return a.localeCompare(b)
+  }
+
+  dynamicLeftTabs.sort(sortTabs)
+  dynamicRightTabs.sort(sortTabs)
 
   const handleDrag = (isDragging: boolean) => {
     const canvas = document.getElementById('canvas');
@@ -196,13 +235,20 @@ export default function App() {
     }
   }
 
+  const handleContextMenu = (e: React.MouseEvent, side: 'left' | 'right') => {
+    e.preventDefault()
+    e.stopPropagation()
+    setContextMenu({ x: e.clientX, y: e.clientY, side })
+  }
+
   // Helpers to render the dynamic activity bar buttons
   const renderActivityButtons = (
     tabs: string[], 
     activeTab: string | null, 
     setActiveTab: (tab: string) => void, 
     isSidebarVisible: boolean, 
-    setSidebarVisible: (v: boolean) => void
+    setSidebarVisible: (v: boolean) => void,
+    side: 'left' | 'right'
   ) => {
     return tabs.map(tabId => {
       const panel = availablePanels[tabId]
@@ -216,6 +262,7 @@ export default function App() {
             if (isSidebarVisible && activeTab === tabId) setSidebarVisible(false)
             else { setSidebarVisible(true); setActiveTab(tabId); }
           }}
+          onContextMenuCapture={(e) => handleContextMenu(e, side)}
           title={panel.label}
         >
           <Icon size={24} />
@@ -258,15 +305,90 @@ export default function App() {
       </Modal>
 
       <div className="main-body">
+        {contextMenu && (
+          <div 
+            style={{ 
+              position: 'fixed', 
+              top: contextMenu.y, 
+              ...(contextMenu.side === 'left' ? { left: contextMenu.x } : { right: window.innerWidth - contextMenu.x }),
+              zIndex: 1000, 
+              backgroundColor: '#252526', border: '1px solid #454545', borderRadius: '4px', padding: '4px 0', minWidth: '160px',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {Object.keys(availablePanels).filter(id => id !== 'settings').map(panelId => {
+              const panel = availablePanels[panelId]
+              const isActive = contextMenu.side === 'left' ? dynamicLeftTabs.includes(panelId) : dynamicRightTabs.includes(panelId)
+              return (
+                <div 
+                  key={panelId}
+                  className="context-menu-item"
+                  style={{ padding: '6px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#ccc' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#04395e'; e.currentTarget.style.color = '#fff'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#ccc'; }}
+                  onClick={() => {
+                    if (contextMenu.side === 'left') {
+                      if (isActive) {
+                        setHiddenTabs([...hiddenTabs, panelId])
+                        setLeftSidebarTabs(leftSidebarTabs.filter(id => id !== panelId))
+                        if (activeLeftTab === panelId) setActiveLeftTab(dynamicLeftTabs.find(id => id !== panelId) || null)
+                      } else {
+                        setHiddenTabs(hiddenTabs.filter(id => id !== panelId))
+                        if (!leftSidebarTabs.includes(panelId)) setLeftSidebarTabs([...leftSidebarTabs, panelId])
+                        setRightSidebarTabs(rightSidebarTabs.filter(id => id !== panelId))
+                        if (activeRightTab === panelId) setActiveRightTab(dynamicRightTabs.find(id => id !== panelId) || null)
+                      }
+                    } else {
+                      if (isActive) {
+                        setHiddenTabs([...hiddenTabs, panelId])
+                        setRightSidebarTabs(rightSidebarTabs.filter(id => id !== panelId))
+                        if (activeRightTab === panelId) setActiveRightTab(dynamicRightTabs.find(id => id !== panelId) || null)
+                      } else {
+                        setHiddenTabs(hiddenTabs.filter(id => id !== panelId))
+                        if (!rightSidebarTabs.includes(panelId)) setRightSidebarTabs([...rightSidebarTabs, panelId])
+                        setLeftSidebarTabs(leftSidebarTabs.filter(id => id !== panelId))
+                        if (activeLeftTab === panelId) setActiveLeftTab(dynamicLeftTabs.find(id => id !== panelId) || null)
+                      }
+                    }
+                    setContextMenu(null)
+                  }}
+                >
+                  <div style={{ width: '16px', display: 'flex', justifyContent: 'center' }}>
+                    {isActive && <Check size={14} />}
+                  </div>
+                  {panel.label}
+                </div>
+              )
+            })}
+          </div>
+        )}
+
         {/* Left Activity Bar */}
         {showLeftActivityBar && (
-          <div className="activity-bar">
+          <div className="activity-bar" onContextMenuCapture={(e) => handleContextMenu(e, 'left')}>
             <div className="activity-group">
-              {renderActivityButtons(dynamicLeftTabs, activeLeftTab, setActiveLeftTab, showLeftSidebar, setShowLeftSidebar)}
+              {renderActivityButtons(dynamicLeftTabs, activeLeftTab, setActiveLeftTab, showLeftSidebar, setShowLeftSidebar, 'left')}
             </div>
             <div className="activity-group">
-              <button className={`icon-btn ${showBottomPanel ? 'active' : ''}`} onClick={() => setShowBottomPanel(!showBottomPanel)} title="Toggle Bottom Panel">
+              <button 
+                className={`icon-btn ${showBottomPanel ? 'active' : ''}`} 
+                onClick={() => setShowBottomPanel(!showBottomPanel)} 
+                onContextMenuCapture={(e) => handleContextMenu(e, 'left')}
+                title="Toggle Bottom Panel"
+              >
                 <TerminalSquare size={24} />
+              </button>
+              <button 
+                className={`icon-btn ${showLeftSidebar && activeLeftTab === 'settings' ? 'active' : ''}`} 
+                onClick={() => {
+                  if (showLeftSidebar && activeLeftTab === 'settings') setShowLeftSidebar(false)
+                  else { setShowLeftSidebar(true); setActiveLeftTab('settings'); }
+                }}
+                onContextMenuCapture={(e) => handleContextMenu(e, 'left')}
+                title="Settings"
+              >
+                <Settings size={24} />
               </button>
             </div>
           </div>
@@ -303,13 +425,15 @@ export default function App() {
                   </EffectComposer>
 
                   <Suspense fallback={null}>
-                    {/* Main Anatomy Base - Visibility toggled via Settings panel */}
-                    <AnatomyModel url="/models/nervous_system.glb" visible={visibleSystems.nervous} />
-                    <AnatomyModel url="/models/skeletal_system.glb" visible={visibleSystems.skeletal} />
-                    <AnatomyModel url="/models/muscular_system.glb" visible={visibleSystems.muscular} />
-                    <AnatomyModel url="/models/internal_organs.glb" visible={visibleSystems.internal_organs} />
-                    <AnatomyModel url="/models/cardiovascular_system.glb" visible={visibleSystems.cardiovascular} />
-                    <AnatomyModel url="/models/lymphoid_organs.glb" visible={visibleSystems.lymphoid} />
+                    {/* Main Anatomy Base - Visibility toggled via Settings panel and Pipeline Preview Mode */}
+                    <group visible={!useDataPipelineStore.getState().previewActive}>
+                      <AnatomyModel url="/models/nervous_system.glb" visible={visibleSystems.nervous} />
+                      <AnatomyModel url="/models/skeletal_system.glb" visible={visibleSystems.skeletal} />
+                      <AnatomyModel url="/models/muscular_system.glb" visible={visibleSystems.muscular} />
+                      <AnatomyModel url="/models/internal_organs.glb" visible={visibleSystems.internal_organs} />
+                      <AnatomyModel url="/models/cardiovascular_system.glb" visible={visibleSystems.cardiovascular} />
+                      <AnatomyModel url="/models/lymphoid_organs.glb" visible={visibleSystems.lymphoid} />
+                    </group>
                     
                     {/* Active Engines 3D Scenes */}
                     {activeEngines.map(engine => {
@@ -366,9 +490,9 @@ export default function App() {
 
         {/* Right Activity Bar */}
         {showRightActivityBar && (
-          <div className="activity-bar">
+          <div className="activity-bar" onContextMenuCapture={(e) => handleContextMenu(e, 'right')}>
             <div className="activity-group">
-              {renderActivityButtons(dynamicRightTabs, activeRightTab, setActiveRightTab, showRightSidebar, setShowRightSidebar)}
+              {renderActivityButtons(dynamicRightTabs, activeRightTab, setActiveRightTab, showRightSidebar, setShowRightSidebar, 'right')}
             </div>
           </div>
         )}

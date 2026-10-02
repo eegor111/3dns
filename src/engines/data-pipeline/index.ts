@@ -1,7 +1,8 @@
-import { Database, SlidersHorizontal } from 'lucide-react';
+import { Database, SlidersHorizontal, ListTree, BookOpen } from 'lucide-react';
 import type { AppEngine } from '../../types/engine';
-import { FileUploaderPanel } from './FileUploaderPanel';
-import { MetadataPanel } from './MetadataPanel';
+import { BlendExplorerPanel } from './BlendExplorerPanel';
+import { InspectorOverridePanel } from './InspectorOverridePanel';
+import { ControlsPanel } from './ControlsPanel';
 import { DataPipelineScene } from './DataPipelineScene';
 import { DataPipelineBottomPanel } from './BottomPanel';
 import { useDataPipelineStore } from './store';
@@ -14,17 +15,24 @@ export const DataPipelineEngine: AppEngine = {
   
   sidebarPanels: [
     {
-      id: 'dp-upload',
-      icon: Database,
-      label: 'Model Uploader',
-      component: FileUploaderPanel,
+      id: 'dp-explorer',
+      icon: ListTree,
+      label: 'Blender Explorer',
+      component: BlendExplorerPanel,
       defaultPosition: 'left'
     },
     {
-      id: 'dp-inspector',
+      id: 'inspector', // This ID explicitly overwrites the base App Inspector panel
+      icon: BookOpen,
+      label: 'Inspector',
+      component: InspectorOverridePanel,
+      defaultPosition: 'right'
+    },
+    {
+      id: 'dp-controls',
       icon: SlidersHorizontal,
-      label: 'Model Metadata',
-      component: MetadataPanel,
+      label: 'Controls',
+      component: ControlsPanel,
       defaultPosition: 'right'
     }
   ],
