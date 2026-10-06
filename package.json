@@ -8,9 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview-app": "vite preview",
-    "inspect": "blender -b --python data_pipeline/inspect.py",
-    "preview": "blender -b --python data_pipeline/preview.py",
-    "render": "blender -b --python data_pipeline/render.py"
+    "import": "blender -b --python data_pipeline/import_anatomical_models.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

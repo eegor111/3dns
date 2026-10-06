@@ -19,14 +19,14 @@ const engineDataPlugin = () => ({
             // Save preview request
             if (data.previewQueue) {
               const previewData = { objects: data.previewQueue }
-              const previewPath = path.join(__dirname, '.engine-data', 'data', 'preview_request.json')
+              const previewPath = path.join(import.meta.dirname, '.engine-data', 'data', 'preview_request.json')
               fs.writeFileSync(previewPath, JSON.stringify(previewData, null, 2))
             }
             
             // Save render request
             if (data.renderQueue) {
               const renderData = { objects: data.renderQueue }
-              const renderPath = path.join(__dirname, '.engine-data', 'data', 'render_request.json')
+              const renderPath = path.join(import.meta.dirname, '.engine-data', 'data', 'render_request.json')
               fs.writeFileSync(renderPath, JSON.stringify(renderData, null, 2))
             }
             
@@ -43,7 +43,7 @@ const engineDataPlugin = () => ({
       // Serve files from .engine-data
       if (req.url.startsWith('/engine-data')) {
         const urlPath = decodeURIComponent(req.url.split('?')[0].replace('/engine-data', ''))
-        const filePath = path.join(__dirname, '.engine-data', urlPath)
+        const filePath = path.join(import.meta.dirname, '.engine-data', urlPath)
         
         if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
           res.setHeader('Access-Control-Allow-Origin', '*')

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export interface EngineSidebarPanel {
+export interface ModuleSidebarPanel {
   id: string;
   icon: React.ElementType;
   label: string;
@@ -8,16 +8,16 @@ export interface EngineSidebarPanel {
   defaultPosition: 'left' | 'right';
 }
 
-export interface AppEngine {
+export interface AppModule {
   id: string;
   name: string;
   description: string;
   icon: React.ElementType;
   
-  // Custom panels this engine injects into the activity bars
-  sidebarPanels?: EngineSidebarPanel[];
+  // Custom panels this module injects into the activity bars
+  sidebarPanels?: ModuleSidebarPanel[];
   
-  // Custom bottom panel specifically for this engine
+  // Custom bottom panel specifically for this module
   bottomPanel?: React.FC;
   
   // Custom floating menus (overlay)

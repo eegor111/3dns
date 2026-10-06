@@ -1,0 +1,1304 @@
+{
+  "id": "6: Lymphoid organs",
+  "name": "Lymphoid organs",
+  "type": "collection",
+  "children": [
+    {
+      "id": "Lymphoid organs.g",
+      "name": "Lymphoid organs",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Primary lymphoid organs.g",
+          "name": "Primary lymphoid organs",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Thymus.g",
+              "name": "Thymus",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Left lobe of thymus",
+                  "name": "Left lobe of thymus",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Right lobe of thymus",
+                  "name": "Right lobe of thymus",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Secondary lymphoid organs.g",
+          "name": "Secondary lymphoid organs",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Lymph nodes.g",
+              "name": "Lymph nodes",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Abdominal lymph nodes.g",
+                  "name": "Abdominal lymph nodes",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Parietal abdominal lymph nodes.g",
+                      "name": "Parietal abdominal lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Inferior diaphragmatic nodes",
+                          "name": "Inferior diaphragmatic nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Inferior epigastric nodes.l",
+                          "name": "Inferior epigastric nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Inferior epigastric nodes.r",
+                          "name": "Inferior epigastric nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Left lumbar nodes.g",
+                          "name": "Left lumbar nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Lateral aortic nodes",
+                              "name": "Lateral aortic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Pre-aortic nodes",
+                              "name": "Pre-aortic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Retro-aortic nodes",
+                              "name": "Retro-aortic nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Right lumbar nodes.g",
+                          "name": "Right lumbar nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Lateral caval nodes",
+                              "name": "Lateral caval nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Precaval nodes",
+                              "name": "Precaval nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Retrocaval nodes",
+                              "name": "Retrocaval nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Visceral abdominal lymph nodes.g",
+                      "name": "Visceral abdominal lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Coeliac nodes",
+                          "name": "Coeliac nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Hepatic nodes.g",
+                          "name": "Hepatic nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Cystic node",
+                              "name": "Cystic node",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Inferior mesenteric nodes.g",
+                          "name": "Inferior mesenteric nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Left colic nodes",
+                              "name": "Left colic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Sigmoid nodes",
+                              "name": "Sigmoid nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Intermediate lumbar nodes",
+                          "name": "Intermediate lumbar nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Pancreatic nodes.g",
+                          "name": "Pancreatic nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Inferior pancreatic nodes",
+                              "name": "Inferior pancreatic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superior pancreatic nodes",
+                              "name": "Superior pancreatic nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Pancreaticoduodenal nodes.g",
+                          "name": "Pancreaticoduodenal nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Superior pancreaticoduodenal nodes",
+                              "name": "Superior pancreaticoduodenal nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Pyloric nodes.g",
+                          "name": "Pyloric nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "(Retropyloric nodes)",
+                              "name": "(Retropyloric nodes)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Subpyloric nodes)",
+                              "name": "(Subpyloric nodes)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Suprapyloric node)",
+                              "name": "(Suprapyloric node)",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Right gastric nodes",
+                          "name": "Right gastric nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Right gastro-omental nodes",
+                          "name": "Right gastro-omental nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Splenic nodes",
+                          "name": "Splenic nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superior mesenteric nodes.g",
+                          "name": "Superior mesenteric nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Appendicular nodes",
+                              "name": "Appendicular nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Central superior mesenteric nodes",
+                              "name": "Central superior mesenteric nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Ileocolic nodes",
+                              "name": "Ileocolic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Juxta-intestinal mesenteric nodes",
+                              "name": "Juxta-intestinal mesenteric nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Middle colic nodes",
+                              "name": "Middle colic nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Paracolic superior mesenteric nodes",
+                              "name": "Paracolic superior mesenteric nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Precaecal nodes",
+                              "name": "Precaecal nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Retrocaecal nodes",
+                              "name": "Retrocaecal nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Right colic nodes",
+                              "name": "Right colic nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Lymph nodes of head.g",
+                  "name": "Lymph nodes of head",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Deep parotid nodes.g",
+                      "name": "Deep parotid nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Infra-auricular nodes.l",
+                          "name": "Infra-auricular nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Infra-auricular nodes.r",
+                          "name": "Infra-auricular nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Intraglandular parotid nodes.l",
+                          "name": "Intraglandular parotid nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Intraglandular parotid nodes.r",
+                          "name": "Intraglandular parotid nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Pre-auricular nodes.l",
+                          "name": "Pre-auricular nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Pre-auricular nodes.r",
+                          "name": "Pre-auricular nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Facial nodes.g",
+                      "name": "Facial nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Bucinator node.l",
+                          "name": "Bucinator node.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Bucinator node.r",
+                          "name": "Bucinator node.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Mandibular node.l",
+                          "name": "Mandibular node.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Mandibular node.r",
+                          "name": "Mandibular node.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Nasolabial node.l",
+                          "name": "Nasolabial node.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Nasolabial node.r",
+                          "name": "Nasolabial node.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Mastoid nodes.l",
+                      "name": "Mastoid nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Mastoid nodes.r",
+                      "name": "Mastoid nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Occipital nodes.l",
+                      "name": "Occipital nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Occipital nodes.r",
+                      "name": "Occipital nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Superficial parotid nodes.l",
+                      "name": "Superficial parotid nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Superficial parotid nodes.r",
+                      "name": "Superficial parotid nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "Lymph nodes of lower limb.g",
+                  "name": "Lymph nodes of lower limb",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "(Anterior tibial node).l",
+                      "name": "(Anterior tibial node).l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "(Anterior tibial node).r",
+                      "name": "(Anterior tibial node).r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "(Fibular node).l",
+                      "name": "(Fibular node).l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "(Fibular node).r",
+                      "name": "(Fibular node).r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "(Posterior tibial node).l",
+                      "name": "(Posterior tibial node).l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "(Posterior tibial node).r",
+                      "name": "(Posterior tibial node).r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Inguinal nodes.g",
+                      "name": "Inguinal nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Deep inguinal nodes.g",
+                          "name": "Deep inguinal nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "(Intermediate deep inguinal node).l",
+                              "name": "(Intermediate deep inguinal node).l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Intermediate deep inguinal node).r",
+                              "name": "(Intermediate deep inguinal node).r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Proximal deep inguinal node).l",
+                              "name": "(Proximal deep inguinal node).l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Proximal deep inguinal node).r",
+                              "name": "(Proximal deep inguinal node).r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Superficial inguinal nodes.g",
+                          "name": "Superficial inguinal nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Inferior superficial inguinal nodes.l",
+                              "name": "Inferior superficial inguinal nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Inferior superficial inguinal nodes.r",
+                              "name": "Inferior superficial inguinal nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superolateral superficial inguinal nodes.l",
+                              "name": "Superolateral superficial inguinal nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superolateral superficial inguinal nodes.r",
+                              "name": "Superolateral superficial inguinal nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superomedial superficial inguinal nodes.l",
+                              "name": "Superomedial superficial inguinal nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superomedial superficial inguinal nodes.r",
+                              "name": "Superomedial superficial inguinal nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Popliteal nodes.g",
+                      "name": "Popliteal nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Deep popliteal nodes.l",
+                          "name": "Deep popliteal nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Deep popliteal nodes.r",
+                          "name": "Deep popliteal nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superficial popliteal nodes.l",
+                          "name": "Superficial popliteal nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superficial popliteal nodes.r",
+                          "name": "Superficial popliteal nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Lymph nodes of neck.g",
+                  "name": "Lymph nodes of neck",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Anterior cervical nodes.g",
+                      "name": "Anterior cervical nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Deep anterior cervical nodes.g",
+                          "name": "Deep anterior cervical nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Paratracheal cervical nodes",
+                              "name": "Paratracheal cervical nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Pretracheal nodes.l",
+                              "name": "Pretracheal nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Pretracheal nodes.r",
+                              "name": "Pretracheal nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Thyroid nodes.l",
+                              "name": "Thyroid nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Thyroid nodes.r",
+                              "name": "Thyroid nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Superficial anterior cervical nodes",
+                          "name": "Superficial anterior cervical nodes",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Lateral cervical nodes.g",
+                      "name": "Lateral cervical nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Inferior deep lateral cervical nodes.g",
+                          "name": "Inferior deep lateral cervical nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Inferior deep lateral cervical nodes.l",
+                              "name": "Inferior deep lateral cervical nodes.l",
+                              "type": "mesh",
+                              "children": [
+                                {
+                                  "id": "Anterior inferior jugular nodes.l",
+                                  "name": "Anterior inferior jugular nodes.l",
+                                  "type": "mesh",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Inferior deep lateral cervical nodes.r",
+                              "name": "Inferior deep lateral cervical nodes.r",
+                              "type": "mesh",
+                              "children": [
+                                {
+                                  "id": "Anterior inferior jugular nodes.r",
+                                  "name": "Anterior inferior jugular nodes.r",
+                                  "type": "mesh",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Superficial lateral cervical nodes.l",
+                          "name": "Superficial lateral cervical nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superficial lateral cervical nodes.r",
+                          "name": "Superficial lateral cervical nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superior deep lateral nodes.g",
+                          "name": "Superior deep lateral nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Jugulodigastric node.l",
+                              "name": "Jugulodigastric node.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Jugulodigastric node.r",
+                              "name": "Jugulodigastric node.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral superior jugular node.l",
+                              "name": "Lateral superior jugular node.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral superior jugular node.r",
+                              "name": "Lateral superior jugular node.r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Retropharyngeal nodes.l",
+                      "name": "Retropharyngeal nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Retropharyngeal nodes.r",
+                      "name": "Retropharyngeal nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Submandibular nodes.l",
+                      "name": "Submandibular nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Submandibular nodes.r",
+                      "name": "Submandibular nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Submental nodes.l",
+                      "name": "Submental nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Submental nodes.r",
+                      "name": "Submental nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Supraclavicular nodes.l",
+                      "name": "Supraclavicular nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Supraclavicular nodes.r",
+                      "name": "Supraclavicular nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "Lymph nodes of upper limb.g",
+                  "name": "Lymph nodes of upper limb",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Axillary nodes.g",
+                      "name": "Axillary nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Anterior axillary nodes.l",
+                          "name": "Anterior axillary nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Anterior axillary nodes.r",
+                          "name": "Anterior axillary nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Apical axillary nodes.l",
+                          "name": "Apical axillary nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Apical axillary nodes.r",
+                          "name": "Apical axillary nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Central axillary nodes.l",
+                          "name": "Central axillary nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Central axillary nodes.r",
+                          "name": "Central axillary nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Lateral axillary nodes.l",
+                          "name": "Lateral axillary nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Lateral axillary nodes.r",
+                          "name": "Lateral axillary nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Posterior axillary nodes.l",
+                          "name": "Posterior axillary nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Posterior axillary nodes.r",
+                          "name": "Posterior axillary nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Brachial nodes.l",
+                      "name": "Brachial nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Brachial nodes.r",
+                      "name": "Brachial nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Cubital nodes.l",
+                      "name": "Cubital nodes.l",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Supratrochlear nodes.l",
+                          "name": "Supratrochlear nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Cubital nodes.r",
+                      "name": "Cubital nodes.r",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Supratrochlear nodes.r",
+                          "name": "Supratrochlear nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Infraclavicular nodes.l",
+                      "name": "Infraclavicular nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Infraclavicular nodes.r",
+                      "name": "Infraclavicular nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Interpectoral nodes.l",
+                      "name": "Interpectoral nodes.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Interpectoral nodes.r",
+                      "name": "Interpectoral nodes.r",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "Pelvic lymph nodes.g",
+                  "name": "Pelvic lymph nodes",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Parietal pelvic lymph nodes.g",
+                      "name": "Parietal pelvic lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Common iliac nodes.g",
+                          "name": "Common iliac nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Intermediate common iliac nodes",
+                              "name": "Intermediate common iliac nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral common iliac nodes",
+                              "name": "Lateral common iliac nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Medial common iliac nodes",
+                              "name": "Medial common iliac nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Median sacral nodes",
+                              "name": "Median sacral nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Subaortic nodes",
+                              "name": "Subaortic nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "External iliac nodes.g",
+                          "name": "External iliac nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "(Intermediate lacunar node).l",
+                              "name": "(Intermediate lacunar node).l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Intermediate lacunar node).r",
+                              "name": "(Intermediate lacunar node).r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Lateral lacunar node).l",
+                              "name": "(Lateral lacunar node).l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Lateral lacunar node).r",
+                              "name": "(Lateral lacunar node).r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Medial lacunar node).l",
+                              "name": "(Medial lacunar node).l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "(Medial lacunar node).r",
+                              "name": "(Medial lacunar node).r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Intermediate external iliac nodes.l",
+                              "name": "Intermediate external iliac nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Intermediate external iliac nodes.r",
+                              "name": "Intermediate external iliac nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Medial external iliac nodes.l",
+                              "name": "Medial external iliac nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Medial external iliac nodes.r",
+                              "name": "Medial external iliac nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Obturator nodes.l",
+                              "name": "Obturator nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Obturator nodes.r",
+                              "name": "Obturator nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Internal iliac nodes.g",
+                          "name": "Internal iliac nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Gluteal nodes.g",
+                              "name": "Gluteal nodes",
+                              "type": "folder",
+                              "children": [
+                                {
+                                  "id": "Inferior gluteal nodes.l",
+                                  "name": "Inferior gluteal nodes.l",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Inferior gluteal nodes.r",
+                                  "name": "Inferior gluteal nodes.r",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Superior gluteal nodes.l",
+                                  "name": "Superior gluteal nodes.l",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Superior gluteal nodes.r",
+                                  "name": "Superior gluteal nodes.r",
+                                  "type": "mesh",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Lateral sacral nodes.l",
+                              "name": "Lateral sacral nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral sacral nodes.r",
+                              "name": "Lateral sacral nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Visceral pelvic lymph nodes.g",
+                      "name": "Visceral pelvic lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Pararectal nodes",
+                          "name": "Pararectal nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Paravesical nodes.g",
+                          "name": "Paravesical nodes",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Lateral vesical nodes.l",
+                              "name": "Lateral vesical nodes.l",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral vesical nodes.r",
+                              "name": "Lateral vesical nodes.r",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Postvesical nodes",
+                              "name": "Postvesical nodes",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Prevesical nodes",
+                              "name": "Prevesical nodes",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Thoracic lymph nodes.g",
+                  "name": "Thoracic lymph nodes",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Mediastinal lymph nodes.g",
+                      "name": "Mediastinal lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Brachiocephalic nodes",
+                          "name": "Brachiocephalic nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Inferior tracheobronchial nodes",
+                          "name": "Inferior tracheobronchial nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Juxta-oesophageal nodes",
+                          "name": "Juxta-oesophageal nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Lateral pericardial nodes",
+                          "name": "Lateral pericardial nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Node of arch of azygos vein",
+                          "name": "Node of arch of azygos vein",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Node of ligamentum arteriosum",
+                          "name": "Node of ligamentum arteriosum",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Paratracheal thoracic nodes",
+                          "name": "Paratracheal thoracic nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Prepericardial nodes",
+                          "name": "Prepericardial nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superior tracheobronchial nodes",
+                          "name": "Superior tracheobronchial nodes",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Parietal thoracic lymph nodes.g",
+                      "name": "Parietal thoracic lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Intercostal nodes.l",
+                          "name": "Intercostal nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Intercostal nodes.r",
+                          "name": "Intercostal nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parasternal nodes.l",
+                          "name": "Parasternal nodes.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parasternal nodes.r",
+                          "name": "Parasternal nodes.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Prevertebral nodes",
+                          "name": "Prevertebral nodes",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Superior diaphragmatic nodes",
+                          "name": "Superior diaphragmatic nodes",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Pulmonary lymph nodes.g",
+                      "name": "Pulmonary lymph nodes",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Intrapulmonary nodes",
+                          "name": "Intrapulmonary nodes",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Pharyngeal lymphoid ring.g",
+              "name": "Pharyngeal lymphoid ring",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Palatine tonsil.l",
+                  "name": "Palatine tonsil.l",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Palatine tonsil.r",
+                  "name": "Palatine tonsil.r",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Spleen",
+              "name": "Spleen",
+              "type": "mesh",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

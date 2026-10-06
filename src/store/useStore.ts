@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import { hierarchyData } from './entityRegistry'
 
 export type Gender = 'unisex' | 'male' | 'female'
 
@@ -18,7 +20,7 @@ interface AppState {
   
   // Model Settings State
   activeGender: Gender
-  visibleSystems: VisibleSystems
+  visibleSystems: Record<string, boolean>
   targetBounds: { center: [number, number, number], radius: number } | null
   
   leftSidebarTabs: string[]
@@ -31,12 +33,14 @@ interface AppState {
   showLeftSidebar: boolean
   showRightSidebar: boolean
   showBottomPanel: boolean
+  
+  hiddenNodeIds: string[]
 
   // Actions
   setSelectedNodeId: (id: string | null) => void
   setHoveredNodeId: (id: string | null) => void
   setActiveGender: (gender: Gender) => void
-  toggleSystem: (system: keyof VisibleSystems) => void
+  toggleSystem: (systemId: string, forceValue?: boolean) => void
   setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
   setLeftSidebarTabs: (tabs: string[]) => void
   setRightSidebarTabs: (tabs: string[]) => void
@@ -48,22 +52,20 @@ interface AppState {
   setShowLeftSidebar: (show: boolean) => void
   setShowRightSidebar: (show: boolean) => void
   setShowBottomPanel: (show: boolean) => void
+  
+  toggleNodeVisibility: (id: string) => void
+  setHiddenNodeIds: (ids: string[]) => void
 }
 
-export const useStore = create<AppState>((set) => ({
-  // Initial State
+export const useStore = create<AppState>()(
+  persist(
+    (set) => ({
+      // Initial State
   selectedNodeId: null,
   hoveredNodeId: null,
   
   activeGender: 'male', // Default to male as discussed for full rigor
-  visibleSystems: {
-    nervous: true,      // Eagerly loaded
-    skeletal: false,
-    muscular: false,
-    internal_organs: false,
-    cardiovascular: false,
-    lymphoid: false,
-  },
+  visibleSystems: {}, // Dynamically populated based on loaded systems. Undefined means 'visible' by default!
   targetBounds: null,
   
   leftSidebarTabs: ['explorer', 'engines'],
@@ -76,15 +78,29 @@ export const useStore = create<AppState>((set) => ({
   showLeftSidebar: true,
   showRightSidebar: true,
   showBottomPanel: false,
+  
+  hiddenNodeIds: (() => {
+    const initialHidden: string[] = [];
+    const gather = (n: any) => { initialHidden.push(n.id); n.children?.forEach(gather); };
+    
+    // Hide everything that is NOT the Nervous System by default
+    hierarchyData.children.forEach((systemRoot: any) => {
+      if (!systemRoot.name.toLowerCase().includes('nervous')) {
+        gather(systemRoot);
+      }
+    });
+    
+    return initialHidden;
+  })(),
 
   // Actions
   setSelectedNodeId: (id) => set({ selectedNodeId: id }),
   setHoveredNodeId: (id) => set({ hoveredNodeId: id }),
   setActiveGender: (gender) => set({ activeGender: gender }),
-  toggleSystem: (system) => set((state) => ({
+  toggleSystem: (system, forceValue?: boolean) => set((state) => ({
     visibleSystems: {
       ...state.visibleSystems,
-      [system]: !state.visibleSystems[system]
+      [system]: forceValue !== undefined ? forceValue : !state.visibleSystems[system]
     }
   })),
   setTargetBounds: (bounds) => set({ targetBounds: bounds }),
@@ -97,5 +113,19 @@ export const useStore = create<AppState>((set) => ({
   setShowRightActivityBar: (show) => set({ showRightActivityBar: show }),
   setShowLeftSidebar: (show) => set({ showLeftSidebar: show }),
   setShowRightSidebar: (show) => set({ showRightSidebar: show }),
-  setShowBottomPanel: (show) => set({ showBottomPanel: show })
+  setShowBottomPanel: (show) => set({ showBottomPanel: show }),
+  
+  toggleNodeVisibility: (id) => set((state) => {
+    const newSet = new Set(state.hiddenNodeIds)
+    if (newSet.has(id)) newSet.delete(id)
+    else newSet.add(id)
+    return { hiddenNodeIds: Array.from(newSet) }
+  }),
+  setHiddenNodeIds: (ids) => set({ hiddenNodeIds: ids })
+}), {
+  name: '3dns-settings',
+  partialize: (state) => ({ 
+    visibleSystems: state.visibleSystems,
+    hiddenNodeIds: state.hiddenNodeIds 
+  })
 }))

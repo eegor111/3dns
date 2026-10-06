@@ -2,16 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
-import { useEngineStore } from './store/engineStore.ts'
+import { useModuleStore } from './store/moduleStore.ts'
+import { ExplorerModule } from './modules/explorer/index.ts'
+import { InspectorModule } from './modules/inspector/index.ts'
+import { AgentModule } from './modules/agent/index.ts'
 
-// Only include developer engines if we are in development mode!
-// The production Vite build will completely dead-code-eliminate this entire block,
-// meaning the final online app will have ZERO overhead from the Data Pipeline Engine.
-if (import.meta.env.DEV) {
-  import('./engines/data-pipeline/index.ts').then(module => {
-    useEngineStore.getState().registerEngine(module.DataPipelineEngine)
-  })
-}
+// Auto-register core modules on boot
+useModuleStore.getState().registerModule(ExplorerModule)
+useModuleStore.getState().registerModule(InspectorModule)
+useModuleStore.getState().registerModule(AgentModule)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
