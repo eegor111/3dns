@@ -11,7 +11,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { GlobalLoader } from './components/GlobalLoader'
 import { CameraController } from './components/CameraController'
 import { SettingsPanel } from './components/panels/SettingsPanel'
-import { EntityRenderer } from './components/DynamicAnatomy'
+import { EntityRenderer } from './components/EntityRenderer'
 
 import { ModulesPanel } from './components/panels/ModulesPanel'
 import { useModuleStore } from './store/moduleStore'

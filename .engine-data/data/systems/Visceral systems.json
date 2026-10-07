@@ -1,0 +1,957 @@
+{
+  "id": "8: Visceral systems",
+  "name": "Visceral systems",
+  "type": "collection",
+  "children": [
+    {
+      "id": "Visceral systems.g",
+      "name": "Visceral systems",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Abdominopelvic cavity.g",
+          "name": "Abdominopelvic cavity",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Peritoneal structures.g",
+              "name": "Peritoneal structures",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Greater omentum",
+                  "name": "Greater omentum",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Lesser omentum",
+                  "name": "Lesser omentum",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Mesocolon",
+                  "name": "Mesocolon",
+                  "type": "mesh",
+                  "children": [
+                    {
+                      "id": "Meso-appendix",
+                      "name": "Meso-appendix",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Digestive system.g",
+          "name": "Digestive system",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Digestive canal.g",
+              "name": "Digestive canal",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Large intestine.g",
+                  "name": "Large intestine",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Colon.g",
+                      "name": "Colon",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Ascending colon",
+                          "name": "Ascending colon",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Descending colon",
+                          "name": "Descending colon",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Sigmoid colon",
+                          "name": "Sigmoid colon",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Taeniae coli.g",
+                          "name": "Taeniae coli",
+                          "type": "folder",
+                          "children": [
+                            {
+                              "id": "Free taenia",
+                              "name": "Free taenia",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Mesocolic taenia",
+                              "name": "Mesocolic taenia",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Omental taenia",
+                              "name": "Omental taenia",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Transverse colon",
+                          "name": "Transverse colon",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Vermiform appendix",
+                          "name": "Vermiform appendix",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Oesophagus",
+                  "name": "Oesophagus",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Small intestine.g",
+                  "name": "Small intestine",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Duodenum",
+                      "name": "Duodenum",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Jejunum",
+                      "name": "Jejunum",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "Stomach",
+                  "name": "Stomach",
+                  "type": "mesh",
+                  "children": [
+                    {
+                      "id": "Mucosa of stomach",
+                      "name": "Mucosa of stomach",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Extrahepatic bile ducts.g",
+              "name": "Extrahepatic bile ducts",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Bile duct",
+                  "name": "Bile duct",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Gallbladder",
+              "name": "Gallbladder",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Liver",
+              "name": "Liver",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Anterior lateral segment of liver (VI)",
+                  "name": "Anterior lateral segment of liver (VI)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Anterior medial segment of liver (V)",
+                  "name": "Anterior medial segment of liver (V)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Left anterior lateral segment of liver (III)",
+                  "name": "Left anterior lateral segment of liver (III)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Left medial segment of liver (IV)",
+                  "name": "Left medial segment of liver (IV)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Left posterior lateral segment of liver (II)",
+                  "name": "Left posterior lateral segment of liver (II)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Posterior lateral segment of liver (VII)",
+                  "name": "Posterior lateral segment of liver (VII)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Posterior medial segment of liver (VIII)",
+                  "name": "Posterior medial segment of liver (VIII)",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Posterior segment of liver (I)",
+                  "name": "Posterior segment of liver (I)",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Pharynx.g",
+              "name": "Pharynx",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Laryngopharynx",
+                  "name": "Laryngopharynx",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Nasopharynx",
+                  "name": "Nasopharynx",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Oropharynx",
+                  "name": "Oropharynx",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Mouth.g",
+              "name": "Mouth",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Gingiva",
+                  "name": "Gingiva",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Salivary glands.g",
+                  "name": "Salivary glands",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Major salivary glands.g",
+                      "name": "Major salivary glands",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "(Accessory parotid gland).l",
+                          "name": "(Accessory parotid gland).l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "(Accessory parotid gland).r",
+                          "name": "(Accessory parotid gland).r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parotid duct.l",
+                          "name": "Parotid duct.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parotid duct.r",
+                          "name": "Parotid duct.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parotid gland.l",
+                          "name": "Parotid gland.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Parotid gland.r",
+                          "name": "Parotid gland.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Sublingual gland.l",
+                          "name": "Sublingual gland.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Sublingual gland.r",
+                          "name": "Sublingual gland.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Submandibular duct.l",
+                          "name": "Submandibular duct.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Submandibular duct.r",
+                          "name": "Submandibular duct.r",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Submandibular gland.l",
+                          "name": "Submandibular gland.l",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Submandibular gland.r",
+                          "name": "Submandibular gland.r",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Soft palate",
+                  "name": "Soft palate",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Tongue",
+                  "name": "Tongue",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Uvula of palate",
+                  "name": "Uvula of palate",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Pancreas",
+              "name": "Pancreas",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Accessory pancreatic duct",
+                  "name": "Accessory pancreatic duct",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Pancreatic duct",
+                  "name": "Pancreatic duct",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Endocrine glands.g",
+          "name": "Endocrine glands",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Hypophysis.g",
+              "name": "Hypophysis",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Adenohypophysis",
+                  "name": "Adenohypophysis",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Neurohypophysis",
+                  "name": "Neurohypophysis",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Parathyroid glands.g",
+              "name": "Parathyroid glands",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Inferior parathyroid gland.l",
+                  "name": "Inferior parathyroid gland.l",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Inferior parathyroid gland.r",
+                  "name": "Inferior parathyroid gland.r",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Superior parathyroid gland.l",
+                  "name": "Superior parathyroid gland.l",
+                  "type": "mesh",
+                  "children": []
+                },
+                {
+                  "id": "Superior parathyroid gland.r",
+                  "name": "Superior parathyroid gland.r",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Pineal gland",
+              "name": "Pineal gland",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Suprarenal gland.l",
+              "name": "Suprarenal gland.l",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Suprarenal gland.r",
+              "name": "Suprarenal gland.r",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Thyroid gland",
+              "name": "Thyroid gland",
+              "type": "mesh",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "Genital systems.g",
+          "name": "Genital systems",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Male genital system.g",
+              "name": "Male genital system",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Male external genitalia.g",
+                  "name": "Male external genitalia",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Penis.g",
+                      "name": "Penis",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Corpus cavernosum of penis",
+                          "name": "Corpus cavernosum of penis",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Corpus spongiosum of penis",
+                          "name": "Corpus spongiosum of penis",
+                          "type": "mesh",
+                          "children": []
+                        },
+                        {
+                          "id": "Glans penis",
+                          "name": "Glans penis",
+                          "type": "mesh",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Male internal genitalia.g",
+                  "name": "Male internal genitalia",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Ductus deferens.l",
+                      "name": "Ductus deferens.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Ductus deferens.r",
+                      "name": "Ductus deferens.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Ejaculatory duct.l",
+                      "name": "Ejaculatory duct.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Ejaculatory duct.r",
+                      "name": "Ejaculatory duct.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Epididymis.l",
+                      "name": "Epididymis.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Epididymis.r",
+                      "name": "Epididymis.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Prostate",
+                      "name": "Prostate",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Seminal gland.l",
+                      "name": "Seminal gland.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Seminal gland.r",
+                      "name": "Seminal gland.r",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Testis.l",
+                      "name": "Testis.l",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Testis.r",
+                      "name": "Testis.r",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Respiratory system.g",
+          "name": "Respiratory system",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Larynx.g",
+              "name": "Larynx",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Epiglottis",
+                  "name": "Epiglottis",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Lungs.g",
+              "name": "Lungs",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Left lung.g",
+                  "name": "Left lung",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Inferior lobe of left lung",
+                      "name": "Inferior lobe of left lung",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Superior lobe of left lung",
+                      "name": "Superior lobe of left lung",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "Right lung.g",
+                  "name": "Right lung",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Inferior lobe of right lung",
+                      "name": "Inferior lobe of right lung",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Middle lobe of right lung",
+                      "name": "Middle lobe of right lung",
+                      "type": "mesh",
+                      "children": []
+                    },
+                    {
+                      "id": "Superior lobe of right lung",
+                      "name": "Superior lobe of right lung",
+                      "type": "mesh",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Nose.g",
+              "name": "Nose",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Mucosa of nasal cavity",
+                  "name": "Mucosa of nasal cavity",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "Tracheobronchial tree.g",
+              "name": "Tracheobronchial tree",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Bronchi.g",
+                  "name": "Bronchi",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Left main bronchus",
+                      "name": "Left main bronchus",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Left inferior lobar bronchus",
+                          "name": "Left inferior lobar bronchus",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "(Anteromedial basal segmental bronchus of left lung)",
+                              "name": "(Anteromedial basal segmental bronchus of left lung)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Anterior basal segmental bronchus of left lung (BVIII)",
+                              "name": "Anterior basal segmental bronchus of left lung (BVIII)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Lateral basal segmental bronchus of left lung (BIX)",
+                              "name": "Lateral basal segmental bronchus of left lung (BIX)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Medial basal segmental bronchus of left lung (BVII)",
+                              "name": "Medial basal segmental bronchus of left lung (BVII)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Posterior basal segmental bronchus of left lung (BX)",
+                              "name": "Posterior basal segmental bronchus of left lung (BX)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superior segmental bronchus of left lung (BVI)",
+                              "name": "Superior segmental bronchus of left lung (BVI)",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Left superior lobar bronchus",
+                          "name": "Left superior lobar bronchus",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "Anterior segmental bronchus of left lung (BIII)",
+                              "name": "Anterior segmental bronchus of left lung (BIII)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+                              "name": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Inferior lingular segmental bronchus of left lung (BV)",
+                              "name": "Inferior lingular segmental bronchus of left lung (BV)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Superior lingular segmental bronchus of left lung (BIV)",
+                              "name": "Superior lingular segmental bronchus of left lung (BIV)",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "Right main bronchus",
+                      "name": "Right main bronchus",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Intermediate bronchus.r",
+                          "name": "Intermediate bronchus.r",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "Middle lobar bronchus.r",
+                              "name": "Middle lobar bronchus.r",
+                              "type": "mesh",
+                              "children": [
+                                {
+                                  "id": "Lateral segmental bronchus of right lung (BIV)",
+                                  "name": "Lateral segmental bronchus of right lung (BIV)",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Medial segmental bronchus of right lung (BV)",
+                                  "name": "Medial segmental bronchus of right lung (BV)",
+                                  "type": "mesh",
+                                  "children": []
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Right inferior lobar bronchus",
+                              "name": "Right inferior lobar bronchus",
+                              "type": "mesh",
+                              "children": [
+                                {
+                                  "id": "Anterior basal segmental bronchus of right lung (BVIII)",
+                                  "name": "Anterior basal segmental bronchus of right lung (BVIII)",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Lateral basal segmental bronchus of right lung (BIX)",
+                                  "name": "Lateral basal segmental bronchus of right lung (BIX)",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Medial basal segmental bronchus of right lung (BVII)",
+                                  "name": "Medial basal segmental bronchus of right lung (BVII)",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Posterior basal segmental bronchus of right lung (BX)",
+                                  "name": "Posterior basal segmental bronchus of right lung (BX)",
+                                  "type": "mesh",
+                                  "children": []
+                                },
+                                {
+                                  "id": "Superior segmental bronchus of right lung (BVI)",
+                                  "name": "Superior segmental bronchus of right lung (BVI)",
+                                  "type": "mesh",
+                                  "children": []
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Right superior lobar bronchus",
+                          "name": "Right superior lobar bronchus",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "Anterior segmental bronchus of right lung (BIII)",
+                              "name": "Anterior segmental bronchus of right lung (BIII)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Apical segmental bronchus of right lung (BI)",
+                              "name": "Apical segmental bronchus of right lung (BI)",
+                              "type": "mesh",
+                              "children": []
+                            },
+                            {
+                              "id": "Posterior segmental bronchus of right lung (BII)",
+                              "name": "Posterior segmental bronchus of right lung (BII)",
+                              "type": "mesh",
+                              "children": []
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Trachea",
+                  "name": "Trachea",
+                  "type": "mesh",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Thoracic cavity.g",
+          "name": "Thoracic cavity",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Pleura",
+              "name": "Pleura",
+              "type": "mesh",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "Urinary system.g",
+          "name": "Urinary system",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Kidney.l",
+              "name": "Kidney.l",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Kidney.r",
+              "name": "Kidney.r",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Renal pelvis.l",
+              "name": "Renal pelvis.l",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Renal pelvis.r",
+              "name": "Renal pelvis.r",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Ureter.l",
+              "name": "Ureter.l",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Ureter.r",
+              "name": "Ureter.r",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Urethra",
+              "name": "Urethra",
+              "type": "mesh",
+              "children": []
+            },
+            {
+              "id": "Urinary bladder",
+              "name": "Urinary bladder",
+              "type": "mesh",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

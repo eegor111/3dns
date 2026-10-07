@@ -8,6 +8,8 @@ import * as THREE from 'three'
 const MonolithicSystem = ({ url, hiddenIds }: { url: string, hiddenIds: string[] }) => {
   const { scene } = useGLTF(url)
   const setTargetBounds = useStore(state => state.setTargetBounds)
+  const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
+  const setHoveredNodeId = useStore(state => state.setHoveredNodeId)
   
   // 64 is a safe, guaranteed integer index for a soft, neutral clay MatCap in the repository
   const [matcap] = useMatcapTexture(64, 1024)
@@ -49,6 +51,9 @@ const MonolithicSystem = ({ url, hiddenIds }: { url: string, hiddenIds: string[]
 
   const handleClick = (e: any) => {
     e.stopPropagation()
+    const objectName = e.object.userData.name || e.object.name
+    setSelectedNodeId(objectName)
+
     const box = new THREE.Box3().setFromObject(e.object)
     const sphere = box.getBoundingSphere(new THREE.Sphere())
     setTargetBounds({
@@ -57,11 +62,27 @@ const MonolithicSystem = ({ url, hiddenIds }: { url: string, hiddenIds: string[]
     })
   }
 
+  const handlePointerOver = (e: any) => {
+    e.stopPropagation()
+    const objectName = e.object.userData.name || e.object.name
+    setHoveredNodeId(objectName)
+  }
+
+  const handlePointerOut = (e: any) => {
+    e.stopPropagation()
+    setHoveredNodeId(null)
+  }
+
   return (
     <primitive 
       object={scene} 
       onClick={handleClick} 
-      onPointerMissed={() => setTargetBounds(null)} 
+      onPointerOver={handlePointerOver}
+      onPointerOut={handlePointerOut}
+      onPointerMissed={() => {
+        setTargetBounds(null)
+        setSelectedNodeId(null)
+      }} 
     />
   )
 }
