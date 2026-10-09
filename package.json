@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview-app": "vite preview",
-    "import": "blender -b --python data_pipeline/import_anatomical_models.py"
+    "import": "cd zanatomy_import && .venv\\Scripts\\python.exe main.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

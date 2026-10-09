@@ -1,0 +1,20 @@
+{
+  "root_objects_count": 1,
+  "sample_root": "Skeletal system.g",
+  "sample_root_children": [
+    "Appendicular skeleton.g",
+    "Auditory ossicles.g",
+    "Axial skeleton.g",
+    "Bones of lower limb.g",
+    "Bones of upper limb.g",
+    "Bony pelvis.g",
+    "Cartilages of ear.g",
+    "Cranium.g",
+    "Extracranial bones of head.g",
+    "Laryngeal cartilages.g",
+    "Nasal cartilages.g",
+    "Teeth.g",
+    "Thoracic skeleton.g",
+    "Vertebral column.g"
+  ]
+}
