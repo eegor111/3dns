@@ -8,18 +8,18 @@ export const GlobalLoader = () => {
   return (
     <div style={{
       position: 'absolute', bottom: 20, right: 20, zIndex: 9999,
-      background: 'rgba(20, 20, 20, 0.95)', padding: '15px', borderRadius: '8px',
-      border: '1px solid #333', color: '#fff', width: '350px',
-      fontFamily: 'monospace', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
+      background: 'var(--bg-secondary)', padding: '15px', borderRadius: '8px',
+      border: '1px solid var(--ui-border)', color: 'var(--text-primary)', width: '350px',
+      fontFamily: 'var(--font-ui)', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
     }}>
-      <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', color: '#4EC9B0' }}>
+      <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', color: 'var(--accent-active)' }}>
         <strong>RENDERING ENGINE</strong>
         <span>{Math.round(progress)}% ({loaded}/{total})</span>
       </div>
-      <div style={{ width: '100%', height: '4px', background: '#333', borderRadius: '2px', overflow: 'hidden' }}>
-        <div style={{ width: `${progress}%`, height: '100%', background: '#4EC9B0', transition: 'width 0.1s' }} />
+      <div style={{ width: '100%', height: '4px', background: 'var(--ui-border)', borderRadius: '2px', overflow: 'hidden' }}>
+        <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent-active)', transition: 'width 0.1s' }} />
       </div>
-      <div style={{ marginTop: '8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#888' }} title={item}>
+      <div style={{ marginTop: '8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: 'var(--text-secondary)' }} title={item}>
         {item ? `Parsing: ${item.split('/').pop()}` : 'Preparing geometry...'}
       </div>
     </div>

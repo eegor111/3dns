@@ -70,19 +70,20 @@ def process_object_hierarchy(obj, prev_tree=None):
         clean_name = clean_name[:-2]
     clean_name = clean_name.replace("&", "and")
         
-    chunk_val = "core"
-    if prev_tree:
-        old_node = find_node_in_tree(prev_tree, obj.name)
-        if old_node and "chunk" in old_node:
-            chunk_val = old_node["chunk"]
-        
     node = {
         "id": obj.name,
         "name": clean_name,
         "type": "folder" if is_folder else "mesh",
-        "chunk": chunk_val,
         "children": []
     }
+    
+    if not is_folder:
+        chunk_val = "core"
+        if prev_tree:
+            old_node = find_node_in_tree(prev_tree, obj.name)
+            if old_node and "chunk" in old_node:
+                chunk_val = old_node["chunk"]
+        node["chunk"] = chunk_val
     
     my_spheres = []
     
@@ -129,17 +130,10 @@ def build_graph(collection, prev_tree=None):
     clean_coll_name = collection.name.split(":", 1)[-1].strip() if ":" in collection.name else collection.name
     clean_coll_name = clean_coll_name.replace("&", "and")
     
-    chunk_val = "core"
-    if prev_tree:
-        old_node = find_node_in_tree(prev_tree, collection.name)
-        if old_node and "chunk" in old_node:
-            chunk_val = old_node["chunk"]
-            
     node = {
         "id": collection.name,
         "name": clean_coll_name,
         "type": "collection",
-        "chunk": chunk_val,
         "children": []
     }
     

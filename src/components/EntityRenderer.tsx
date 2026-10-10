@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, Component } from 'react'
 import { useGLTF, useMatcapTexture } from '@react-three/drei'
 import { useStore } from '../store/useStore'
-import { hierarchyData } from '../store/entityRegistry'
+import { hierarchyData, systemUrls } from '../store/entityRegistry'
 import * as THREE from 'three'
 
 class ModelErrorBoundary extends Component<{children: React.ReactNode}, {hasError: boolean}> {
@@ -123,8 +123,13 @@ export function EntityRenderer({ visible = true }: { visible?: boolean }) {
         // Construct the chunked URL based on the pipeline's sanitization:
         // Lowercase, & replaced with 'and', non-alphanumeric replaced with underscores, ending in _core.glb
         const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
-        const url = encodeURI(`/models/anatomy/${safeName}_core.glb`)
         
+        // Grab the core URL from our dynamic registry (which handles @threshold suffixes)
+        const sysUrls = systemUrls[safeName]
+        const url = sysUrls?.core
+        
+        if (!url) return null; // Fallback if no core chunk is generated yet
+
         return (
           <ModelErrorBoundary key={sys.id}>
             <Suspense fallback={null}>

@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "3DNS Theme Schema",
+  "description": "Validation schema for custom 3DNS themes",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The human-readable name of the theme."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["dark", "light"],
+      "description": "Base type of the theme (dark or light mode)."
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": "object",
+          "properties": {
+            "bg-primary": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-secondary": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-hover": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" }
+          },
+          "required": ["bg-primary", "bg-secondary", "bg-hover"]
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "text-primary": { "type": "string" },
+            "text-secondary": { "type": "string" },
+            "text-interactive": { "type": "string" }
+          },
+          "required": ["text-primary", "text-secondary", "text-interactive"]
+        },
+        "accent": {
+          "type": "object",
+          "properties": {
+            "accent-active": { "type": "string" },
+            "accent-alert": { "type": "string" }
+          },
+          "required": ["accent-active", "accent-alert"]
+        },
+        "ui": {
+          "type": "object",
+          "properties": {
+            "ui-border": { "type": "string" },
+            "ui-guide": { "type": "string" }
+          },
+          "required": ["ui-border", "ui-guide"]
+        }
+      },
+      "required": ["background", "text", "accent", "ui"]
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "font-ui": { "type": "string" },
+            "font-reading": { "type": "string" },
+            "font-heading": { "type": "string" }
+          },
+          "required": ["font-ui", "font-reading", "font-heading"]
+        }
+      },
+      "required": ["fonts"]
+    }
+  },
+  "required": ["name", "type", "colors", "typography"]
+}

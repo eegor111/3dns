@@ -32,7 +32,7 @@ const VSToggleIcon = ({ active, type }: { active: boolean, type: 'left' | 'botto
 const ToggleRow = ({ label, checked, onChange }: { label: string, checked: boolean, onChange: (c: boolean) => void }) => (
   <label className="toggle-row">
     <span>{label}</span>
-    {checked ? <Eye size={18} color="#cccccc" /> : <EyeOff size={18} color="#666666" />}
+    {checked ? <Eye size={18} color="var(--text-primary)" /> : <EyeOff size={18} color="var(--text-secondary)" />}
     <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} style={{ display: 'none' }} />
   </label>
 )
@@ -200,8 +200,8 @@ export default function App() {
           <button
             style={{
               background: 'transparent',
-              border: '1px solid #555',
-              color: '#ccc',
+              border: '1px solid var(--ui-border)',
+              color: 'var(--text-primary)',
               borderRadius: '3px',
               width: '20px',
               height: '20px',
@@ -229,7 +229,7 @@ export default function App() {
             <VSToggleIcon active={showRightSidebar} type="right" />
           </button>
 
-          <div style={{ width: '1px', height: '14px', backgroundColor: '#555', margin: '0 4px' }} />
+          <div style={{ width: '1px', height: '14px', backgroundColor: 'var(--ui-border)', margin: '0 4px' }} />
 
           <button className="topbar-btn" onClick={() => setIsLayoutModalOpen(true)} title="Layout Controls">
             <Layout size={16} />
@@ -255,7 +255,7 @@ export default function App() {
               top: contextMenu.y,
               ...(contextMenu.side === 'left' ? { left: contextMenu.x } : { right: window.innerWidth - contextMenu.x }),
               zIndex: 1000,
-              backgroundColor: '#252526', border: '1px solid #454545', borderRadius: '4px', padding: '4px 0', minWidth: '160px',
+              backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--ui-border)', borderRadius: '4px', padding: '4px 0', minWidth: '160px',
               boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -267,9 +267,9 @@ export default function App() {
                 <div
                   key={panelId}
                   className="context-menu-item"
-                  style={{ padding: '6px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#ccc' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#04395e'; e.currentTarget.style.color = '#fff'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#ccc'; }}
+                  style={{ padding: '6px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-primary)' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-hover)'; e.currentTarget.style.color = 'var(--text-interactive)'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--text-primary)'; }}
                   onClick={() => {
                     if (contextMenu.side === 'left') {
                       if (isActive) {
@@ -405,7 +405,7 @@ export default function App() {
                       activeModules.map(module => {
                         if (!module.bottomPanel) return null;
                         return (
-                          <div key={module.id} style={{ minWidth: '300px', borderRight: '1px solid #333' }}>
+                          <div key={module.id} style={{ minWidth: '300px', borderRight: '1px solid var(--ui-border)' }}>
                             <module.bottomPanel />
                           </div>
                         )
@@ -413,7 +413,7 @@ export default function App() {
                     ) : (
                       <div style={{ padding: '15px' }}>
                         <h3>Bottom Panel</h3>
-                        <p style={{ fontSize: '12px', color: '#888' }}>Default main explorer controls.</p>
+                        <p style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Default main explorer controls.</p>
                       </div>
                     )}
                   </div>

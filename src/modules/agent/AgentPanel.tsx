@@ -31,25 +31,26 @@ export function AgentPanel() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: '10px' }}>
-      <h3>Agent Assistant</h3>
-      <div style={{ flex: 1, backgroundColor: '#1e1e1e', borderRadius: '4px', padding: '10px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <h3 style={{ color: 'var(--text-primary)' }}>Agent Assistant</h3>
+      <div style={{ flex: 1, backgroundColor: 'var(--bg-primary)', borderRadius: '4px', padding: '10px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '8px', border: '1px solid var(--ui-border)' }}>
         {messages.map((msg, idx) => (
           <div 
             key={idx} 
             style={{ 
-              backgroundColor: msg.role === 'agent' ? '#2a2d3e' : '#094771', 
+              backgroundColor: msg.role === 'agent' ? 'var(--bg-secondary)' : 'var(--bg-hover)', 
+              border: msg.role === 'user' ? '1px solid var(--ui-border)' : 'none',
               padding: '8px 12px', 
               borderRadius: '8px', 
               alignSelf: msg.role === 'agent' ? 'flex-start' : 'flex-end', 
               maxWidth: '85%' 
             }}
           >
-            <p style={{ margin: 0, fontSize: '13px' }}>{msg.text}</p>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-primary)' }}>{msg.text}</p>
           </div>
         ))}
         {isLoading && (
           <div style={{ alignSelf: 'flex-start', padding: '8px 12px' }}>
-            <p style={{ margin: 0, fontSize: '13px', color: '#888' }}>Thinking...</p>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>Thinking...</p>
           </div>
         )}
       </div>
@@ -60,13 +61,13 @@ export function AgentPanel() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask something..." 
-          style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #333', backgroundColor: '#1e1e1e', color: '#fff' }}
+          style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
           disabled={isLoading}
         />
         <button 
           onClick={handleSend}
           disabled={isLoading}
-          style={{ padding: '8px 16px', borderRadius: '4px', border: 'none', backgroundColor: isLoading ? '#333' : '#094771', color: '#fff', cursor: isLoading ? 'not-allowed' : 'pointer' }}
+          style={{ padding: '8px 16px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: isLoading ? 'var(--bg-primary)' : 'var(--bg-hover)', color: 'var(--text-primary)', cursor: isLoading ? 'not-allowed' : 'pointer' }}
         >
           Send
         </button>
@@ -76,7 +77,7 @@ export function AgentPanel() {
           value={model} 
           onChange={(e) => setModel(e.target.value)}
           disabled={isLoading}
-          style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid #333', backgroundColor: '#1e1e1e', color: '#ccc', fontSize: '11px', outline: 'none' }}
+          style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: '11px', outline: 'none' }}
         >
           <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
           <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>

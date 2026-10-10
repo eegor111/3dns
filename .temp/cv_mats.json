@@ -1,0 +1,38 @@
+{
+  "Ascending aorta": {
+    "has_vcol": false,
+    "mat": "Artery",
+    "mat_use_nodes": true,
+    "mat_base_color": [
+      0.7844234108924866,
+      0.15764504671096802,
+      0.15813487768173218,
+      1.0
+    ],
+    "node_type": "BSDF_PRINCIPLED"
+  },
+  "Cavernous sinus.l": {
+    "has_vcol": false,
+    "mat": "Vein",
+    "mat_use_nodes": true,
+    "mat_base_color": [
+      0.18875399231910706,
+      0.17217272520065308,
+      0.7845137715339661,
+      1.0
+    ],
+    "node_type": "BSDF_PRINCIPLED"
+  },
+  "Pulmonary trunk": {
+    "has_vcol": false,
+    "mat": "Pulmonary artery",
+    "mat_use_nodes": true,
+    "mat_base_color": [
+      0.3882324695587158,
+      0.2281462699174881,
+      0.7845137715339661,
+      1.0
+    ],
+    "node_type": "BSDF_PRINCIPLED"
+  }
+}

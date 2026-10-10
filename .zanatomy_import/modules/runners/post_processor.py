@@ -57,10 +57,12 @@ def run_post_processing(raw_dir, input_dir, output_dir, selected_systems):
         
         for sys_name in selected_systems:
             safe_name = sanitize_filename(sys_name)
+            sys_threshold = thresholds.get(sys_name, default_threshold)
+            
             for chunk in ["core", "detail"]:
                 raw_file = os.path.join(raw_dir, f"Raw_{safe_name}_{chunk}.glb")
                 input_file = os.path.join(input_dir, f"Optimized_{safe_name}_{chunk}.glb")
-                output_file = os.path.join(output_dir, f"{safe_name}_{chunk}.glb")
+                output_file = os.path.join(output_dir, f"{safe_name}_{chunk}@{sys_threshold}.glb")
                 
                 if not os.path.exists(input_file):
                     continue

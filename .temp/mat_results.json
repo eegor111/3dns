@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {
+      "name": "Muscle-Shader",
+      "type": "GROUP",
+      "inputs": [
+        "Color2"
+      ],
+      "outputs": []
+    },
+    {
+      "name": "Gamma",
+      "type": "GAMMA",
+      "inputs": [
+        "Color",
+        "Gamma"
+      ],
+      "outputs": [
+        "Color"
+      ]
+    }
+  ]
+}

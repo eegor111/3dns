@@ -5,22 +5,41 @@
 // @ts-ignore - Vite specific meta glob import
 const jsonModules = import.meta.glob('../../public/data/anatomy/*.json', { eager: true, import: 'default' });
 // @ts-ignore
-const glbModules = import.meta.glob('../../public/models/anatomy/*_core.glb', { query: '?url', eager: true });
+const glbModules = import.meta.glob('../../public/models/anatomy/*.glb', { query: '?url', eager: true });
+
+export const systemUrls: Record<string, { core?: string, detail?: string }> = {};
 
 // Determine which GLB files actually exist in the models directory
 const availableGlbs = new Set(
   Object.keys(glbModules).map(path => {
-    // Extract 'nervous_system_sense_organs' from '../../public/models/anatomy/nervous_system_sense_organs_core.glb'
-    const match = path.match(/\/([^/]+)_core\.glb$/);
-    return match ? match[1] : null;
-  })
+    // Extract 'nervous_system' and 'core'/'detail' from '../../public/models/anatomy/nervous_system_core@0.02.glb'
+    // This allows zanatomy_import to append metadata suffixes to the file names.
+    const match = path.match(/\/([^/]+)_(core|detail)(?:@[^.]+)?\.glb$/);
+    if (match) {
+      const safeName = match[1];
+      const chunk = match[2] as 'core' | 'detail';
+      if (!systemUrls[safeName]) {
+        systemUrls[safeName] = {};
+      }
+      systemUrls[safeName][chunk] = (glbModules as any)[path].default || (glbModules as any)[path];
+      
+      // We consider the system "valid" if it has at least a core chunk
+      if (chunk === 'core') return safeName;
+    }
+    return null;
+  }).filter(Boolean)
 );
 
-// Filter JSON systems to ONLY those that have a compiled 3D model
-const validSystems = Object.values(jsonModules).filter((sys: any) => {
+// Filter JSON systems to ONLY those that have a compiled 3D model, and attach original filename
+const validSystems = Object.entries(jsonModules).map(([path, sys]: [string, any]) => {
   const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  return availableGlbs.has(safeName);
-});
+  if (!availableGlbs.has(safeName)) return null;
+  
+  // Clone to avoid mutating Vite's frozen module object
+  const sysClone = JSON.parse(JSON.stringify(sys));
+  sysClone._filename = path.split('/').pop();
+  return sysClone;
+}).filter(Boolean);
 
 export const hierarchyData = {
   id: "root",

@@ -1,11 +1,12 @@
 {
+  "$schema": "./theme.schema.json",
   "name": "3DNS Sci-Fi Medical",
   "type": "dark",
   "colors": {
     "background": {
       "bg-primary": "#121212",
       "bg-secondary": "#1A1A1A",
-      "bg-hover": "rgba(255, 170, 0, 0.05)"
+      "bg-hover": "rgba(255, 255, 255, 0.08)"
     },
     "text": {
       "text-primary": "#D4D4D4",
@@ -14,7 +15,9 @@
     },
     "accent": {
       "accent-active": "#00FFFF",
-      "accent-alert": "#FFEA00"
+      "accent-alert": "#FFEA00",
+      "accent-success": "#39FF14",
+      "accent-danger": "#FF1111"
     },
     "ui": {
       "ui-border": "#2A2A2A",

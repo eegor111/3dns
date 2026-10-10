@@ -64,6 +64,12 @@ def main():
             if selected_count > 0:
                 print(f"PIPELINE_LOG: Baking missing colors and Exporting Raw_{safe_name}_{chunk_name}.glb")
                 
+                # Convert all selected objects (e.g. Curves) to Meshes first so their colors can be baked
+                # Need to make sure context is correct for the operator
+                for obj in bpy.context.selected_objects:
+                    bpy.context.view_layer.objects.active = obj
+                bpy.ops.object.convert(target='MESH')
+                
                 # --- NEW: Color Baking Logic ---
                 # To perfectly fulfill the "One Material" rule, we must ensure EVERY mesh has Vertex Colors.
                 # If a mesh (like nerves) relies on a solid Material color instead, we bake that color 
@@ -79,13 +85,20 @@ def main():
                             
                             # Extract the raw color from the material node tree
                             if mat.use_nodes:
-                                for node in mat.node_tree.nodes:
-                                    if node.type == 'BSDF_PRINCIPLED':
-                                        base_color = node.inputs['Base Color'].default_value
-                                        break
-                                    elif node.type == 'RGB':
-                                        base_color = node.outputs['Color'].default_value
-                                        break
+                                def get_color(tree):
+                                    for node in tree.nodes:
+                                        if node.type == 'BSDF_PRINCIPLED':
+                                            return list(node.inputs['Base Color'].default_value)
+                                        elif node.type == 'RGB':
+                                            return list(node.outputs['Color'].default_value)
+                                        elif node.type == 'GROUP' and node.node_tree:
+                                            c = get_color(node.node_tree)
+                                            if c: return c
+                                    return None
+                                
+                                extracted_color = get_color(mat.node_tree)
+                                if extracted_color:
+                                    base_color = extracted_color
                             else:
                                 base_color = list(mat.diffuse_color)
                                 if len(base_color) == 3: base_color.append(1.0)

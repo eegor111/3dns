@@ -39,6 +39,28 @@ const engineDataPlugin = () => ({
         })
         return
       }
+
+      // Handle saving anatomy JSON files
+      if (req.url === '/api/save-anatomy-json' && req.method === 'POST') {
+        let body = ''
+        req.on('data', (chunk: any) => { body += chunk })
+        req.on('end', () => {
+          try {
+            const { filename, data } = JSON.parse(body)
+            if (!/^[a-zA-Z0-9_]+\.json$/.test(filename)) {
+              throw new Error("Invalid filename")
+            }
+            const filePath = path.join(import.meta.dirname, 'public', 'data', 'anatomy', filename)
+            fs.writeFileSync(filePath, JSON.stringify(data, null, 2))
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ success: true }))
+          } catch (e) {
+            res.statusCode = 500
+            res.end(JSON.stringify({ error: String(e) }))
+          }
+        })
+        return
+      }
       
       // Serve files from .engine-data
       if (req.url.startsWith('/engine-data')) {

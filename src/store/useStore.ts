@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { hierarchyData } from './entityRegistry'
+import { findNodeAndPath } from '../utils/treeUtils'
 
 export type Gender = 'unisex' | 'male' | 'female'
 
@@ -16,6 +17,7 @@ export interface VisibleSystems {
 interface AppState {
   // Knowledge Graph / Selection State
   selectedNodeId: string | null
+  selectedNodePath: string[]
   hoveredNodeId: string | null
   
   // Model Settings State
@@ -62,6 +64,7 @@ export const useStore = create<AppState>()(
     (set) => ({
       // Initial State
   selectedNodeId: null,
+  selectedNodePath: [],
   hoveredNodeId: null,
   
   activeGender: 'male', // Default to male as discussed for full rigor
@@ -94,7 +97,14 @@ export const useStore = create<AppState>()(
   })(),
 
   // Actions
-  setSelectedNodeId: (id) => set({ selectedNodeId: id }),
+  setSelectedNodeId: (id) => set(() => {
+    if (!id) return { selectedNodeId: null, selectedNodePath: [] };
+    const result = findNodeAndPath(hierarchyData, id);
+    return { 
+      selectedNodeId: id, 
+      selectedNodePath: result ? result.path.map((n: any) => n.id) : [] 
+    };
+  }),
   setHoveredNodeId: (id) => set({ hoveredNodeId: id }),
   setActiveGender: (gender) => set({ activeGender: gender }),
   toggleSystem: (system, forceValue?: boolean) => set((state) => ({
