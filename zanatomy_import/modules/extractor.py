@@ -6,6 +6,11 @@ import sys
 OUTPUT_JSON_DIR = os.getenv("PIPELINE_OUTPUT_JSON_DIR")
 os.makedirs(OUTPUT_JSON_DIR, exist_ok=True)
 
+# Clean out old JSON files so skipped collections don't persist
+for f in os.listdir(OUTPUT_JSON_DIR):
+    if f.endswith(".json"):
+        os.remove(os.path.join(OUTPUT_JSON_DIR, f))
+
 def sanitize_filename(name):
     return "".join(c if c.isalnum() or c in " _-" else "_" for c in name).strip()
 
@@ -82,6 +87,10 @@ def main():
     for coll in bpy.data.collections:
         if coll.name[0].isdigit() and ":" in coll.name:
             if "2:" in coll.name and "insertions" in coll.name.lower():
+                print(f"PIPELINE_LOG: Skipping {coll.name}")
+                continue
+                
+            if "regions of human body" in coll.name.lower():
                 print(f"PIPELINE_LOG: Skipping {coll.name}")
                 continue
                 
