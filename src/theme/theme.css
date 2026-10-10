@@ -1,0 +1,51 @@
+/* 
+  3DNS Global Theme Variables 
+  Generated from src/theme/schema.json
+*/
+
+:root {
+  /* Backgrounds */
+  --bg-primary: #121212;
+  --bg-secondary: #1A1A1A;
+  --bg-hover: rgba(255, 170, 0, 0.05);
+
+  /* Typography Colors */
+  --text-primary: #D4D4D4;
+  --text-secondary: #888888;
+  --text-interactive: #FFAA00;
+
+  /* Accents */
+  --accent-active: #00FFFF;
+  --accent-alert: #FFEA00;
+
+  /* UI Chrome */
+  --ui-border: #2A2A2A;
+  --ui-guide: rgba(255, 170, 0, 0.35);
+
+  /* Font Families */
+  /* Ensure you import these fonts in your index.html or via CSS @import */
+  --font-ui: "JetBrains Mono", "Fira Code", monospace;
+  --font-reading: "Inter", "Space Grotesk", sans-serif;
+  --font-heading: var(--font-ui);
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-xxl: 1.5rem;
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+}

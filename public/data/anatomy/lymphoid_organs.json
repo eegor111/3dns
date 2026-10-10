@@ -1,0 +1,3079 @@
+{
+  "id": "6: Lymphoid organs",
+  "name": "Lymphoid organs",
+  "type": "collection",
+  "chunk": "core",
+  "children": [
+    {
+      "id": "Primary lymphoid organs.g",
+      "name": "Primary lymphoid organs",
+      "type": "folder",
+      "chunk": "core",
+      "children": [
+        {
+          "id": "Thymus.g",
+          "name": "Thymus",
+          "type": "folder",
+          "chunk": "core",
+          "children": [
+            {
+              "id": "Left lobe of thymus",
+              "name": "Left lobe of thymus",
+              "type": "mesh",
+              "chunk": "core",
+              "children": [],
+              "poly_count": 9188,
+              "vert_count": 4596,
+              "center": [
+                0.0239,
+                -0.04871,
+                1.34446
+              ],
+              "radius": 0.06336
+            },
+            {
+              "id": "Right lobe of thymus",
+              "name": "Right lobe of thymus",
+              "type": "mesh",
+              "chunk": "core",
+              "children": [],
+              "poly_count": 6452,
+              "vert_count": 3228,
+              "center": [
+                0.0048,
+                -0.05559,
+                1.33626
+              ],
+              "radius": 0.05336
+            }
+          ],
+          "center": [
+            0.01935,
+            -0.04871,
+            1.34446
+          ],
+          "radius": 0.11243
+        }
+      ],
+      "center": [
+        0.01935,
+        -0.04871,
+        1.34446
+      ],
+      "radius": 0.19473
+    },
+    {
+      "id": "Secondary lymphoid organs.g",
+      "name": "Secondary lymphoid organs",
+      "type": "folder",
+      "chunk": "core",
+      "children": [
+        {
+          "id": "Lymph nodes.g",
+          "name": "Lymph nodes",
+          "type": "folder",
+          "chunk": "core",
+          "children": [
+            {
+              "id": "Abdominal lymph nodes.g",
+              "name": "Abdominal lymph nodes",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Parietal abdominal lymph nodes.g",
+                  "name": "Parietal abdominal lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Inferior diaphragmatic nodes",
+                      "name": "Inferior diaphragmatic nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -0.00452,
+                        -0.01478,
+                        1.23815
+                      ],
+                      "radius": 0.0571
+                    },
+                    {
+                      "id": "Inferior epigastric nodes.l",
+                      "name": "Inferior epigastric nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.04551,
+                        -0.05721,
+                        0.87497
+                      ],
+                      "radius": 0.01393
+                    },
+                    {
+                      "id": "Inferior epigastric nodes.r",
+                      "name": "Inferior epigastric nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.04551,
+                        -0.05721,
+                        0.87497
+                      ],
+                      "radius": 0.01393
+                    },
+                    {
+                      "id": "Left lumbar nodes.g",
+                      "name": "Left lumbar nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Lateral aortic nodes",
+                          "name": "Lateral aortic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            -0.01162,
+                            -0.0284,
+                            1.1123
+                          ],
+                          "radius": 0.10551
+                        },
+                        {
+                          "id": "Pre-aortic nodes",
+                          "name": "Pre-aortic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.00803,
+                            -0.0257,
+                            1.11493
+                          ],
+                          "radius": 0.1029
+                        },
+                        {
+                          "id": "Retro-aortic nodes",
+                          "name": "Retro-aortic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            0.00907,
+                            -0.00715,
+                            1.1051
+                          ],
+                          "radius": 0.10096
+                        }
+                      ],
+                      "center": [
+                        -0.00355,
+                        -0.02005,
+                        1.11099
+                      ],
+                      "radius": 0.19308
+                    },
+                    {
+                      "id": "Right lumbar nodes.g",
+                      "name": "Right lumbar nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Lateral caval nodes",
+                          "name": "Lateral caval nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.00684,
+                            -0.02904,
+                            1.11488
+                          ],
+                          "radius": 0.10983
+                        },
+                        {
+                          "id": "Precaval nodes",
+                          "name": "Precaval nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.0067,
+                            -0.0302,
+                            1.11068
+                          ],
+                          "radius": 0.10953
+                        },
+                        {
+                          "id": "Retrocaval nodes",
+                          "name": "Retrocaval nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.0067,
+                            -0.01135,
+                            1.1051
+                          ],
+                          "radius": 0.09997
+                        }
+                      ],
+                      "center": [
+                        -0.00684,
+                        -0.02556,
+                        1.11293
+                      ],
+                      "radius": 0.19389
+                    }
+                  ],
+                  "center": [
+                    -0.0056,
+                    -0.02321,
+                    1.08393
+                  ],
+                  "radius": 0.35534
+                },
+                {
+                  "id": "Visceral abdominal lymph nodes.g",
+                  "name": "Visceral abdominal lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Coeliac nodes",
+                      "name": "Coeliac nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 384,
+                      "vert_count": 344,
+                      "center": [
+                        0.00993,
+                        -0.02418,
+                        1.14555
+                      ],
+                      "radius": 0.01636
+                    },
+                    {
+                      "id": "Hepatic nodes.g",
+                      "name": "Hepatic nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Cystic node",
+                          "name": "Cystic node",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.02297,
+                            -0.03855,
+                            1.15899
+                          ],
+                          "radius": 0.0039
+                        }
+                      ],
+                      "center": [
+                        -0.02297,
+                        -0.03855,
+                        1.15899
+                      ],
+                      "radius": 0.00676
+                    },
+                    {
+                      "id": "Inferior mesenteric nodes.g",
+                      "name": "Inferior mesenteric nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Left colic nodes",
+                          "name": "Left colic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            0.04432,
+                            -0.02359,
+                            1.07474
+                          ],
+                          "radius": 0.03186
+                        },
+                        {
+                          "id": "Sigmoid nodes",
+                          "name": "Sigmoid nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            0.03887,
+                            -0.01717,
+                            0.99304
+                          ],
+                          "radius": 0.07554
+                        }
+                      ],
+                      "center": [
+                        0.03887,
+                        -0.01717,
+                        1.01205
+                      ],
+                      "radius": 0.14266
+                    },
+                    {
+                      "id": "Intermediate lumbar nodes",
+                      "name": "Intermediate lumbar nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 480,
+                      "vert_count": 430,
+                      "center": [
+                        -9e-05,
+                        -0.0228,
+                        1.11422
+                      ],
+                      "radius": 0.10935
+                    },
+                    {
+                      "id": "Pancreatic nodes.g",
+                      "name": "Pancreatic nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Inferior pancreatic nodes",
+                          "name": "Inferior pancreatic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            0.02516,
+                            -0.02149,
+                            1.1188
+                          ],
+                          "radius": 0.07411
+                        },
+                        {
+                          "id": "Superior pancreatic nodes",
+                          "name": "Superior pancreatic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            0.01441,
+                            -0.02414,
+                            1.14454
+                          ],
+                          "radius": 0.04942
+                        }
+                      ],
+                      "center": [
+                        0.02516,
+                        -0.02149,
+                        1.11932
+                      ],
+                      "radius": 0.12867
+                    },
+                    {
+                      "id": "Pancreaticoduodenal nodes.g",
+                      "name": "Pancreaticoduodenal nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Superior pancreaticoduodenal nodes",
+                          "name": "Superior pancreaticoduodenal nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.03744,
+                            -0.03268,
+                            1.11655
+                          ],
+                          "radius": 0.01972
+                        }
+                      ],
+                      "center": [
+                        -0.03744,
+                        -0.03268,
+                        1.11655
+                      ],
+                      "radius": 0.03416
+                    },
+                    {
+                      "id": "Pyloric nodes.g",
+                      "name": "Pyloric nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "(Retropyloric nodes)",
+                          "name": "(Retropyloric nodes)",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.01094,
+                            -0.05764,
+                            1.14123
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Subpyloric nodes)",
+                          "name": "(Subpyloric nodes)",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 192,
+                          "vert_count": 172,
+                          "center": [
+                            -0.01819,
+                            -0.05921,
+                            1.12062
+                          ],
+                          "radius": 0.00724
+                        },
+                        {
+                          "id": "(Suprapyloric node)",
+                          "name": "(Suprapyloric node)",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.01247,
+                            -0.06002,
+                            1.14266
+                          ],
+                          "radius": 0.0039
+                        }
+                      ],
+                      "center": [
+                        -0.01623,
+                        -0.05921,
+                        1.12997
+                      ],
+                      "radius": 0.0203
+                    },
+                    {
+                      "id": "Right gastric nodes",
+                      "name": "Right gastric nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 480,
+                      "vert_count": 430,
+                      "center": [
+                        -0.01558,
+                        -0.062,
+                        1.16322
+                      ],
+                      "radius": 0.04146
+                    },
+                    {
+                      "id": "Right gastro-omental nodes",
+                      "name": "Right gastro-omental nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 672,
+                      "vert_count": 602,
+                      "center": [
+                        -0.02796,
+                        -0.06845,
+                        1.18324
+                      ],
+                      "radius": 0.09376
+                    },
+                    {
+                      "id": "Splenic nodes",
+                      "name": "Splenic nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        0.08653,
+                        -0.00249,
+                        1.16197
+                      ],
+                      "radius": 0.02092
+                    },
+                    {
+                      "id": "Superior mesenteric nodes.g",
+                      "name": "Superior mesenteric nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Appendicular nodes",
+                          "name": "Appendicular nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.04825,
+                            -0.01335,
+                            0.96708
+                          ],
+                          "radius": 0.02662
+                        },
+                        {
+                          "id": "Central superior mesenteric nodes",
+                          "name": "Central superior mesenteric nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.00772,
+                            -0.05007,
+                            1.07322
+                          ],
+                          "radius": 0.04417
+                        },
+                        {
+                          "id": "Ileocolic nodes",
+                          "name": "Ileocolic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 192,
+                          "vert_count": 172,
+                          "center": [
+                            -0.00517,
+                            -0.02534,
+                            1.11298
+                          ],
+                          "radius": 0.01777
+                        },
+                        {
+                          "id": "Juxta-intestinal mesenteric nodes",
+                          "name": "Juxta-intestinal mesenteric nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 1440,
+                          "vert_count": 1290,
+                          "center": [
+                            0.00254,
+                            -0.04391,
+                            0.99234
+                          ],
+                          "radius": 0.1885
+                        },
+                        {
+                          "id": "Middle colic nodes",
+                          "name": "Middle colic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.04066,
+                            -0.03546,
+                            1.10655
+                          ],
+                          "radius": 0.0427
+                        },
+                        {
+                          "id": "Paracolic superior mesenteric nodes",
+                          "name": "Paracolic superior mesenteric nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 1632,
+                          "vert_count": 1462,
+                          "center": [
+                            0.0109,
+                            -0.03889,
+                            1.02516
+                          ],
+                          "radius": 0.21816
+                        },
+                        {
+                          "id": "Precaecal nodes",
+                          "name": "Precaecal nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 192,
+                          "vert_count": 172,
+                          "center": [
+                            -0.07955,
+                            -0.04073,
+                            0.96313
+                          ],
+                          "radius": 0.01023
+                        },
+                        {
+                          "id": "Retrocaecal nodes",
+                          "name": "Retrocaecal nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.05857,
+                            -0.00248,
+                            0.95357
+                          ],
+                          "radius": 0.01395
+                        },
+                        {
+                          "id": "Right colic nodes",
+                          "name": "Right colic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.03727,
+                            -0.03986,
+                            1.10534
+                          ],
+                          "radius": 0.0368
+                        }
+                      ],
+                      "center": [
+                        0.0109,
+                        -0.03889,
+                        1.02358
+                      ],
+                      "radius": 0.37878
+                    }
+                  ],
+                  "center": [
+                    0.0109,
+                    -0.03889,
+                    1.02358
+                  ],
+                  "radius": 0.65607
+                }
+              ],
+              "center": [
+                0.0109,
+                -0.03889,
+                1.02358
+              ],
+              "radius": 1.13635
+            },
+            {
+              "id": "Lymph nodes of head.g",
+              "name": "Lymph nodes of head",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Deep parotid nodes.g",
+                  "name": "Deep parotid nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Infra-auricular nodes.l",
+                      "name": "Infra-auricular nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.05809,
+                        -0.00659,
+                        1.56361
+                      ],
+                      "radius": 0.0093
+                    },
+                    {
+                      "id": "Infra-auricular nodes.r",
+                      "name": "Infra-auricular nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.05809,
+                        -0.00659,
+                        1.56361
+                      ],
+                      "radius": 0.0093
+                    },
+                    {
+                      "id": "Intraglandular parotid nodes.l",
+                      "name": "Intraglandular parotid nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        0.0564,
+                        -0.02751,
+                        1.54798
+                      ],
+                      "radius": 0.01824
+                    },
+                    {
+                      "id": "Intraglandular parotid nodes.r",
+                      "name": "Intraglandular parotid nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        -0.0564,
+                        -0.02751,
+                        1.54798
+                      ],
+                      "radius": 0.01824
+                    },
+                    {
+                      "id": "Pre-auricular nodes.l",
+                      "name": "Pre-auricular nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        0.06312,
+                        -0.0162,
+                        1.58858
+                      ],
+                      "radius": 0.00984
+                    },
+                    {
+                      "id": "Pre-auricular nodes.r",
+                      "name": "Pre-auricular nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        -0.06312,
+                        -0.0162,
+                        1.58858
+                      ],
+                      "radius": 0.00984
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.02152,
+                    1.56408
+                  ],
+                  "radius": 0.08566
+                },
+                {
+                  "id": "Facial nodes.g",
+                  "name": "Facial nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Bucinator node.l",
+                      "name": "Bucinator node.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        0.02802,
+                        -0.07251,
+                        1.54581
+                      ],
+                      "radius": 0.01086
+                    },
+                    {
+                      "id": "Bucinator node.r",
+                      "name": "Bucinator node.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        -0.02802,
+                        -0.07251,
+                        1.54581
+                      ],
+                      "radius": 0.01086
+                    },
+                    {
+                      "id": "Mandibular node.l",
+                      "name": "Mandibular node.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        0.0208,
+                        -0.07484,
+                        1.51326
+                      ],
+                      "radius": 0.02644
+                    },
+                    {
+                      "id": "Mandibular node.r",
+                      "name": "Mandibular node.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        -0.0208,
+                        -0.07484,
+                        1.51326
+                      ],
+                      "radius": 0.02644
+                    },
+                    {
+                      "id": "Nasolabial node.l",
+                      "name": "Nasolabial node.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 96,
+                      "vert_count": 86,
+                      "center": [
+                        0.02079,
+                        -0.07997,
+                        1.56496
+                      ],
+                      "radius": 0.0039
+                    },
+                    {
+                      "id": "Nasolabial node.r",
+                      "name": "Nasolabial node.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 96,
+                      "vert_count": 86,
+                      "center": [
+                        -0.02079,
+                        -0.07997,
+                        1.56496
+                      ],
+                      "radius": 0.0039
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.07484,
+                    1.52784
+                  ],
+                  "radius": 0.06792
+                },
+                {
+                  "id": "Mastoid nodes.l",
+                  "name": "Mastoid nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    0.05637,
+                    0.01482,
+                    1.5585
+                  ],
+                  "radius": 0.02091
+                },
+                {
+                  "id": "Mastoid nodes.r",
+                  "name": "Mastoid nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    -0.05637,
+                    0.01482,
+                    1.5585
+                  ],
+                  "radius": 0.02091
+                },
+                {
+                  "id": "Occipital nodes.l",
+                  "name": "Occipital nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 192,
+                  "vert_count": 172,
+                  "center": [
+                    0.03267,
+                    0.08859,
+                    1.58946
+                  ],
+                  "radius": 0.01056
+                },
+                {
+                  "id": "Occipital nodes.r",
+                  "name": "Occipital nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 192,
+                  "vert_count": 172,
+                  "center": [
+                    -0.03267,
+                    0.08859,
+                    1.58946
+                  ],
+                  "radius": 0.01056
+                },
+                {
+                  "id": "Superficial parotid nodes.l",
+                  "name": "Superficial parotid nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 288,
+                  "vert_count": 258,
+                  "center": [
+                    0.05161,
+                    -0.0118,
+                    1.54978
+                  ],
+                  "radius": 0.01463
+                },
+                {
+                  "id": "Superficial parotid nodes.r",
+                  "name": "Superficial parotid nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 288,
+                  "vert_count": 258,
+                  "center": [
+                    -0.05161,
+                    -0.0118,
+                    1.54978
+                  ],
+                  "radius": 0.01463
+                }
+              ],
+              "center": [
+                0.0,
+                -0.02181,
+                1.55483
+              ],
+              "radius": 0.176
+            },
+            {
+              "id": "Lymph nodes of lower limb.g",
+              "name": "Lymph nodes of lower limb",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "(Anterior tibial node).l",
+                  "name": "(Anterior tibial node).l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    0.10956,
+                    0.0142,
+                    0.34513
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "(Anterior tibial node).r",
+                  "name": "(Anterior tibial node).r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    -0.10956,
+                    0.0142,
+                    0.34513
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "(Fibular node).l",
+                  "name": "(Fibular node).l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    0.1132,
+                    0.05385,
+                    0.33421
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "(Fibular node).r",
+                  "name": "(Fibular node).r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    -0.1132,
+                    0.05385,
+                    0.33421
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "(Posterior tibial node).l",
+                  "name": "(Posterior tibial node).l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    0.0786,
+                    0.04624,
+                    0.31864
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "(Posterior tibial node).r",
+                  "name": "(Posterior tibial node).r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 96,
+                  "vert_count": 86,
+                  "center": [
+                    -0.0786,
+                    0.04624,
+                    0.31864
+                  ],
+                  "radius": 0.0039
+                },
+                {
+                  "id": "Inguinal nodes.g",
+                  "name": "Inguinal nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Deep inguinal nodes.g",
+                      "name": "Deep inguinal nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "(Intermediate deep inguinal node).l",
+                          "name": "(Intermediate deep inguinal node).l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            0.04307,
+                            -0.05359,
+                            0.84033
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Intermediate deep inguinal node).r",
+                          "name": "(Intermediate deep inguinal node).r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.04307,
+                            -0.05359,
+                            0.84033
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Proximal deep inguinal node).l",
+                          "name": "(Proximal deep inguinal node).l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            0.04281,
+                            -0.04902,
+                            0.85071
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Proximal deep inguinal node).r",
+                          "name": "(Proximal deep inguinal node).r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.04281,
+                            -0.04902,
+                            0.85071
+                          ],
+                          "radius": 0.0039
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.0513,
+                        0.84552
+                      ],
+                      "radius": 0.04824
+                    },
+                    {
+                      "id": "Superficial inguinal nodes.g",
+                      "name": "Superficial inguinal nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Inferior superficial inguinal nodes.l",
+                          "name": "Inferior superficial inguinal nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            0.06152,
+                            -0.0472,
+                            0.81525
+                          ],
+                          "radius": 0.04079
+                        },
+                        {
+                          "id": "Inferior superficial inguinal nodes.r",
+                          "name": "Inferior superficial inguinal nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            -0.06152,
+                            -0.0472,
+                            0.81525
+                          ],
+                          "radius": 0.04079
+                        },
+                        {
+                          "id": "Superolateral superficial inguinal nodes.l",
+                          "name": "Superolateral superficial inguinal nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            0.05949,
+                            -0.05514,
+                            0.86567
+                          ],
+                          "radius": 0.01663
+                        },
+                        {
+                          "id": "Superolateral superficial inguinal nodes.r",
+                          "name": "Superolateral superficial inguinal nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.05949,
+                            -0.05514,
+                            0.86567
+                          ],
+                          "radius": 0.01663
+                        },
+                        {
+                          "id": "Superomedial superficial inguinal nodes.l",
+                          "name": "Superomedial superficial inguinal nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            0.02198,
+                            -0.05762,
+                            0.84291
+                          ],
+                          "radius": 0.01327
+                        },
+                        {
+                          "id": "Superomedial superficial inguinal nodes.r",
+                          "name": "Superomedial superficial inguinal nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.02198,
+                            -0.05762,
+                            0.84291
+                          ],
+                          "radius": 0.01327
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.0472,
+                        0.82838
+                      ],
+                      "radius": 0.12263
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.0472,
+                    0.82838
+                  ],
+                  "radius": 0.2124
+                },
+                {
+                  "id": "Popliteal nodes.g",
+                  "name": "Popliteal nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Deep popliteal nodes.l",
+                      "name": "Deep popliteal nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.07532,
+                        0.0378,
+                        0.49427
+                      ],
+                      "radius": 0.01033
+                    },
+                    {
+                      "id": "Deep popliteal nodes.r",
+                      "name": "Deep popliteal nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.07532,
+                        0.0378,
+                        0.49427
+                      ],
+                      "radius": 0.01033
+                    },
+                    {
+                      "id": "Superficial popliteal nodes.l",
+                      "name": "Superficial popliteal nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.07617,
+                        0.05049,
+                        0.48994
+                      ],
+                      "radius": 0.01365
+                    },
+                    {
+                      "id": "Superficial popliteal nodes.r",
+                      "name": "Superficial popliteal nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.07617,
+                        0.05049,
+                        0.48994
+                      ],
+                      "radius": 0.01365
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    0.0458,
+                    0.49044
+                  ],
+                  "radius": 0.09276
+                }
+              ],
+              "center": [
+                0.0,
+                -0.0472,
+                0.67776
+              ],
+              "radius": 0.47118
+            },
+            {
+              "id": "Lymph nodes of neck.g",
+              "name": "Lymph nodes of neck",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Anterior cervical nodes.g",
+                  "name": "Anterior cervical nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Deep anterior cervical nodes.g",
+                      "name": "Deep anterior cervical nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Paratracheal cervical nodes",
+                          "name": "Paratracheal cervical nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            0.0,
+                            -0.00674,
+                            1.43939
+                          ],
+                          "radius": 0.043
+                        },
+                        {
+                          "id": "Pretracheal nodes.l",
+                          "name": "Pretracheal nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            0.00939,
+                            -0.02541,
+                            1.44837
+                          ],
+                          "radius": 0.02039
+                        },
+                        {
+                          "id": "Pretracheal nodes.r",
+                          "name": "Pretracheal nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.00939,
+                            -0.02541,
+                            1.44837
+                          ],
+                          "radius": 0.02039
+                        },
+                        {
+                          "id": "Thyroid nodes.l",
+                          "name": "Thyroid nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 192,
+                          "vert_count": 172,
+                          "center": [
+                            0.01185,
+                            -0.01919,
+                            1.47598
+                          ],
+                          "radius": 0.0118
+                        },
+                        {
+                          "id": "Thyroid nodes.r",
+                          "name": "Thyroid nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 192,
+                          "vert_count": 172,
+                          "center": [
+                            -0.01185,
+                            -0.01919,
+                            1.47598
+                          ],
+                          "radius": 0.0118
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.00674,
+                        1.44209
+                      ],
+                      "radius": 0.07607
+                    },
+                    {
+                      "id": "Superficial anterior cervical nodes",
+                      "name": "Superficial anterior cervical nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -4e-05,
+                        -0.04314,
+                        1.42915
+                      ],
+                      "radius": 0.03994
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.00688,
+                    1.44209
+                  ],
+                  "radius": 0.13184
+                },
+                {
+                  "id": "Lateral cervical nodes.g",
+                  "name": "Lateral cervical nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Inferior deep lateral cervical nodes.g",
+                      "name": "Inferior deep lateral cervical nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Inferior deep lateral cervical nodes.l",
+                          "name": "Inferior deep lateral cervical nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [
+                            {
+                              "id": "Anterior inferior jugular nodes.l",
+                              "name": "Anterior inferior jugular nodes.l",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 576,
+                              "vert_count": 516,
+                              "center": [
+                                0.02962,
+                                -0.01925,
+                                1.44858
+                              ],
+                              "radius": 0.03976
+                            }
+                          ],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            0.02962,
+                            -0.01925,
+                            1.44858
+                          ],
+                          "radius": 0.06887
+                        },
+                        {
+                          "id": "Inferior deep lateral cervical nodes.r",
+                          "name": "Inferior deep lateral cervical nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [
+                            {
+                              "id": "Anterior inferior jugular nodes.r",
+                              "name": "Anterior inferior jugular nodes.r",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 576,
+                              "vert_count": 516,
+                              "center": [
+                                -0.02962,
+                                -0.01925,
+                                1.44858
+                              ],
+                              "radius": 0.03976
+                            }
+                          ],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            -0.02962,
+                            -0.01925,
+                            1.44858
+                          ],
+                          "radius": 0.06887
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.01925,
+                        1.44858
+                      ],
+                      "radius": 0.13852
+                    },
+                    {
+                      "id": "Superficial lateral cervical nodes.l",
+                      "name": "Superficial lateral cervical nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        0.05406,
+                        0.01151,
+                        1.46622
+                      ],
+                      "radius": 0.0433
+                    },
+                    {
+                      "id": "Superficial lateral cervical nodes.r",
+                      "name": "Superficial lateral cervical nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -0.05405,
+                        0.01151,
+                        1.46622
+                      ],
+                      "radius": 0.0433
+                    },
+                    {
+                      "id": "Superior deep lateral nodes.g",
+                      "name": "Superior deep lateral nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Jugulodigastric node.l",
+                          "name": "Jugulodigastric node.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            0.03278,
+                            0.00136,
+                            1.53063
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "Jugulodigastric node.r",
+                          "name": "Jugulodigastric node.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.03278,
+                            0.00136,
+                            1.53063
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "Lateral superior jugular node.l",
+                          "name": "Lateral superior jugular node.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            0.02696,
+                            -0.00913,
+                            1.50396
+                          ],
+                          "radius": 0.03295
+                        },
+                        {
+                          "id": "Lateral superior jugular node.r",
+                          "name": "Lateral superior jugular node.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.02696,
+                            -0.00913,
+                            1.50396
+                          ],
+                          "radius": 0.03295
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.00913,
+                        1.50396
+                      ],
+                      "radius": 0.0759
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.01925,
+                    1.44858
+                  ],
+                  "radius": 0.23992
+                },
+                {
+                  "id": "Retropharyngeal nodes.l",
+                  "name": "Retropharyngeal nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 192,
+                  "vert_count": 172,
+                  "center": [
+                    0.01183,
+                    -0.01478,
+                    1.54397
+                  ],
+                  "radius": 0.0118
+                },
+                {
+                  "id": "Retropharyngeal nodes.r",
+                  "name": "Retropharyngeal nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 192,
+                  "vert_count": 172,
+                  "center": [
+                    -0.01182,
+                    -0.01478,
+                    1.54397
+                  ],
+                  "radius": 0.0118
+                },
+                {
+                  "id": "Submandibular nodes.l",
+                  "name": "Submandibular nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 288,
+                  "vert_count": 258,
+                  "center": [
+                    0.00633,
+                    -0.0537,
+                    1.4997
+                  ],
+                  "radius": 0.02039
+                },
+                {
+                  "id": "Submandibular nodes.r",
+                  "name": "Submandibular nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 288,
+                  "vert_count": 258,
+                  "center": [
+                    -0.00633,
+                    -0.0537,
+                    1.4997
+                  ],
+                  "radius": 0.02039
+                },
+                {
+                  "id": "Submental nodes.l",
+                  "name": "Submental nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 384,
+                  "vert_count": 344,
+                  "center": [
+                    0.0164,
+                    -0.06807,
+                    1.49726
+                  ],
+                  "radius": 0.02605
+                },
+                {
+                  "id": "Submental nodes.r",
+                  "name": "Submental nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 384,
+                  "vert_count": 344,
+                  "center": [
+                    -0.0164,
+                    -0.06807,
+                    1.49726
+                  ],
+                  "radius": 0.02605
+                },
+                {
+                  "id": "Supraclavicular nodes.l",
+                  "name": "Supraclavicular nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 384,
+                  "vert_count": 344,
+                  "center": [
+                    0.03246,
+                    -0.0197,
+                    1.41492
+                  ],
+                  "radius": 0.01184
+                },
+                {
+                  "id": "Supraclavicular nodes.r",
+                  "name": "Supraclavicular nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 384,
+                  "vert_count": 344,
+                  "center": [
+                    -0.03246,
+                    -0.0197,
+                    1.41492
+                  ],
+                  "radius": 0.01184
+                }
+              ],
+              "center": [
+                0.0,
+                -0.01925,
+                1.44858
+              ],
+              "radius": 0.41555
+            },
+            {
+              "id": "Lymph nodes of upper limb.g",
+              "name": "Lymph nodes of upper limb",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Axillary nodes.g",
+                  "name": "Axillary nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Anterior axillary nodes.l",
+                      "name": "Anterior axillary nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        0.1179,
+                        -0.02973,
+                        1.3253
+                      ],
+                      "radius": 0.04435
+                    },
+                    {
+                      "id": "Anterior axillary nodes.r",
+                      "name": "Anterior axillary nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -0.1179,
+                        -0.02973,
+                        1.3253
+                      ],
+                      "radius": 0.04435
+                    },
+                    {
+                      "id": "Apical axillary nodes.l",
+                      "name": "Apical axillary nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.14357,
+                        0.03576,
+                        1.32912
+                      ],
+                      "radius": 0.00909
+                    },
+                    {
+                      "id": "Apical axillary nodes.r",
+                      "name": "Apical axillary nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.14357,
+                        0.03576,
+                        1.32912
+                      ],
+                      "radius": 0.00909
+                    },
+                    {
+                      "id": "Central axillary nodes.l",
+                      "name": "Central axillary nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.14357,
+                        0.03576,
+                        1.31226
+                      ],
+                      "radius": 0.0092
+                    },
+                    {
+                      "id": "Central axillary nodes.r",
+                      "name": "Central axillary nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.14357,
+                        0.03576,
+                        1.31226
+                      ],
+                      "radius": 0.0092
+                    },
+                    {
+                      "id": "Lateral axillary nodes.l",
+                      "name": "Lateral axillary nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        0.15406,
+                        0.03576,
+                        1.31226
+                      ],
+                      "radius": 0.0093
+                    },
+                    {
+                      "id": "Lateral axillary nodes.r",
+                      "name": "Lateral axillary nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 192,
+                      "vert_count": 172,
+                      "center": [
+                        -0.15406,
+                        0.03576,
+                        1.31226
+                      ],
+                      "radius": 0.0093
+                    },
+                    {
+                      "id": "Posterior axillary nodes.l",
+                      "name": "Posterior axillary nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        0.16271,
+                        0.01151,
+                        1.35349
+                      ],
+                      "radius": 0.0433
+                    },
+                    {
+                      "id": "Posterior axillary nodes.r",
+                      "name": "Posterior axillary nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -0.16271,
+                        0.01151,
+                        1.35349
+                      ],
+                      "radius": 0.0433
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.00963,
+                    1.33887
+                  ],
+                  "radius": 0.22349
+                },
+                {
+                  "id": "Brachial nodes.l",
+                  "name": "Brachial nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    0.1537,
+                    -0.01205,
+                    1.36419
+                  ],
+                  "radius": 0.03219
+                },
+                {
+                  "id": "Brachial nodes.r",
+                  "name": "Brachial nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    -0.1537,
+                    -0.01205,
+                    1.36419
+                  ],
+                  "radius": 0.03219
+                },
+                {
+                  "id": "Cubital nodes.l",
+                  "name": "Cubital nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Supratrochlear nodes.l",
+                      "name": "Supratrochlear nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 480,
+                      "vert_count": 430,
+                      "center": [
+                        0.19316,
+                        0.031,
+                        1.12013
+                      ],
+                      "radius": 0.03023
+                    }
+                  ],
+                  "poly_count": 576,
+                  "vert_count": 516,
+                  "center": [
+                    0.20118,
+                    0.02207,
+                    1.10131
+                  ],
+                  "radius": 0.0735
+                },
+                {
+                  "id": "Cubital nodes.r",
+                  "name": "Cubital nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Supratrochlear nodes.r",
+                      "name": "Supratrochlear nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 480,
+                      "vert_count": 430,
+                      "center": [
+                        -0.19316,
+                        0.031,
+                        1.12013
+                      ],
+                      "radius": 0.03023
+                    }
+                  ],
+                  "poly_count": 576,
+                  "vert_count": 516,
+                  "center": [
+                    -0.20118,
+                    0.02207,
+                    1.10131
+                  ],
+                  "radius": 0.0735
+                },
+                {
+                  "id": "Infraclavicular nodes.l",
+                  "name": "Infraclavicular nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    0.09748,
+                    -0.00359,
+                    1.40007
+                  ],
+                  "radius": 0.03066
+                },
+                {
+                  "id": "Infraclavicular nodes.r",
+                  "name": "Infraclavicular nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    -0.09748,
+                    -0.00359,
+                    1.40007
+                  ],
+                  "radius": 0.03066
+                },
+                {
+                  "id": "Interpectoral nodes.l",
+                  "name": "Interpectoral nodes.l",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    0.11421,
+                    -0.04785,
+                    1.32988
+                  ],
+                  "radius": 0.04119
+                },
+                {
+                  "id": "Interpectoral nodes.r",
+                  "name": "Interpectoral nodes.r",
+                  "type": "mesh",
+                  "chunk": "core",
+                  "children": [],
+                  "poly_count": 480,
+                  "vert_count": 430,
+                  "center": [
+                    -0.11421,
+                    -0.04785,
+                    1.32988
+                  ],
+                  "radius": 0.04119
+                }
+              ],
+              "center": [
+                0.0,
+                -0.00963,
+                1.29508
+              ],
+              "radius": 0.44366
+            },
+            {
+              "id": "Pelvic lymph nodes.g",
+              "name": "Pelvic lymph nodes",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Parietal pelvic lymph nodes.g",
+                  "name": "Parietal pelvic lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Common iliac nodes.g",
+                      "name": "Common iliac nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Intermediate common iliac nodes",
+                          "name": "Intermediate common iliac nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            0.001,
+                            -0.02205,
+                            1.00887
+                          ],
+                          "radius": 0.01906
+                        },
+                        {
+                          "id": "Lateral common iliac nodes",
+                          "name": "Lateral common iliac nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 768,
+                          "vert_count": 688,
+                          "center": [
+                            0.00094,
+                            -0.02172,
+                            1.00824
+                          ],
+                          "radius": 0.05394
+                        },
+                        {
+                          "id": "Medial common iliac nodes",
+                          "name": "Medial common iliac nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            -0.00174,
+                            -0.01787,
+                            0.99302
+                          ],
+                          "radius": 0.0193
+                        },
+                        {
+                          "id": "Median sacral nodes",
+                          "name": "Median sacral nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 0,
+                          "vert_count": 4,
+                          "center": [
+                            -0.00014,
+                            0.00309,
+                            0.94715
+                          ],
+                          "radius": 0.0321
+                        },
+                        {
+                          "id": "Subaortic nodes",
+                          "name": "Subaortic nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            0.00458,
+                            -0.03209,
+                            1.00914
+                          ],
+                          "radius": 0.00825
+                        }
+                      ],
+                      "center": [
+                        0.00094,
+                        -0.02023,
+                        0.98862
+                      ],
+                      "radius": 0.10674
+                    },
+                    {
+                      "id": "External iliac nodes.g",
+                      "name": "External iliac nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "(Intermediate lacunar node).l",
+                          "name": "(Intermediate lacunar node).l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 0,
+                          "vert_count": 1,
+                          "center": [
+                            0.04025,
+                            -0.03973,
+                            0.85602
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Intermediate lacunar node).r",
+                          "name": "(Intermediate lacunar node).r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 0,
+                          "vert_count": 1,
+                          "center": [
+                            -0.04025,
+                            -0.03973,
+                            0.85602
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Lateral lacunar node).l",
+                          "name": "(Lateral lacunar node).l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            0.04919,
+                            -0.04003,
+                            0.85841
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Lateral lacunar node).r",
+                          "name": "(Lateral lacunar node).r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 96,
+                          "vert_count": 86,
+                          "center": [
+                            -0.04919,
+                            -0.04003,
+                            0.85841
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Medial lacunar node).l",
+                          "name": "(Medial lacunar node).l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 0,
+                          "vert_count": 1,
+                          "center": [
+                            0.03352,
+                            -0.04585,
+                            0.85056
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "(Medial lacunar node).r",
+                          "name": "(Medial lacunar node).r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 0,
+                          "vert_count": 1,
+                          "center": [
+                            -0.03352,
+                            -0.04585,
+                            0.85056
+                          ],
+                          "radius": 0.0039
+                        },
+                        {
+                          "id": "Intermediate external iliac nodes.l",
+                          "name": "Intermediate external iliac nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 672,
+                          "vert_count": 602,
+                          "center": [
+                            0.0454,
+                            -0.02037,
+                            0.92941
+                          ],
+                          "radius": 0.0681
+                        },
+                        {
+                          "id": "Intermediate external iliac nodes.r",
+                          "name": "Intermediate external iliac nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 672,
+                          "vert_count": 602,
+                          "center": [
+                            -0.04539,
+                            -0.02037,
+                            0.92941
+                          ],
+                          "radius": 0.0681
+                        },
+                        {
+                          "id": "Medial external iliac nodes.l",
+                          "name": "Medial external iliac nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 768,
+                          "vert_count": 688,
+                          "center": [
+                            0.02983,
+                            -0.0184,
+                            0.93448
+                          ],
+                          "radius": 0.07763
+                        },
+                        {
+                          "id": "Medial external iliac nodes.r",
+                          "name": "Medial external iliac nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 768,
+                          "vert_count": 688,
+                          "center": [
+                            -0.02983,
+                            -0.0184,
+                            0.93448
+                          ],
+                          "radius": 0.07763
+                        },
+                        {
+                          "id": "Obturator nodes.l",
+                          "name": "Obturator nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            0.04697,
+                            0.01789,
+                            0.87851
+                          ],
+                          "radius": 0.03717
+                        },
+                        {
+                          "id": "Obturator nodes.r",
+                          "name": "Obturator nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 384,
+                          "vert_count": 344,
+                          "center": [
+                            -0.04697,
+                            0.01789,
+                            0.87851
+                          ],
+                          "radius": 0.03717
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        -0.0184,
+                        0.92673
+                      ],
+                      "radius": 0.16186
+                    },
+                    {
+                      "id": "Internal iliac nodes.g",
+                      "name": "Internal iliac nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Gluteal nodes.g",
+                          "name": "Gluteal nodes",
+                          "type": "folder",
+                          "chunk": "core",
+                          "children": [
+                            {
+                              "id": "Inferior gluteal nodes.l",
+                              "name": "Inferior gluteal nodes.l",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 384,
+                              "vert_count": 344,
+                              "center": [
+                                0.03102,
+                                0.02426,
+                                0.91343
+                              ],
+                              "radius": 0.0233
+                            },
+                            {
+                              "id": "Inferior gluteal nodes.r",
+                              "name": "Inferior gluteal nodes.r",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 384,
+                              "vert_count": 344,
+                              "center": [
+                                -0.03102,
+                                0.02426,
+                                0.91343
+                              ],
+                              "radius": 0.0233
+                            },
+                            {
+                              "id": "Superior gluteal nodes.l",
+                              "name": "Superior gluteal nodes.l",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 384,
+                              "vert_count": 344,
+                              "center": [
+                                0.03976,
+                                0.0302,
+                                0.92535
+                              ],
+                              "radius": 0.02692
+                            },
+                            {
+                              "id": "Superior gluteal nodes.r",
+                              "name": "Superior gluteal nodes.r",
+                              "type": "mesh",
+                              "chunk": "core",
+                              "children": [],
+                              "poly_count": 384,
+                              "vert_count": 344,
+                              "center": [
+                                -0.03976,
+                                0.0302,
+                                0.92535
+                              ],
+                              "radius": 0.02692
+                            }
+                          ],
+                          "center": [
+                            0.0,
+                            0.02904,
+                            0.9212
+                          ],
+                          "radius": 0.07874
+                        },
+                        {
+                          "id": "Lateral sacral nodes.l",
+                          "name": "Lateral sacral nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            0.02256,
+                            0.05812,
+                            0.90949
+                          ],
+                          "radius": 0.06034
+                        },
+                        {
+                          "id": "Lateral sacral nodes.r",
+                          "name": "Lateral sacral nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 480,
+                          "vert_count": 430,
+                          "center": [
+                            -0.02255,
+                            0.05812,
+                            0.90949
+                          ],
+                          "radius": 0.06034
+                        }
+                      ],
+                      "center": [
+                        1e-05,
+                        0.03438,
+                        0.9212
+                      ],
+                      "radius": 0.14192
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    -0.00198,
+                    0.93011
+                  ],
+                  "radius": 0.29204
+                },
+                {
+                  "id": "Visceral pelvic lymph nodes.g",
+                  "name": "Visceral pelvic lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Pararectal nodes",
+                      "name": "Pararectal nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        0.00141,
+                        0.05244,
+                        0.81549
+                      ],
+                      "radius": 0.02663
+                    },
+                    {
+                      "id": "Paravesical nodes.g",
+                      "name": "Paravesical nodes",
+                      "type": "folder",
+                      "chunk": "core",
+                      "children": [
+                        {
+                          "id": "Lateral vesical nodes.l",
+                          "name": "Lateral vesical nodes.l",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            0.02795,
+                            0.00028,
+                            0.85185
+                          ],
+                          "radius": 0.03766
+                        },
+                        {
+                          "id": "Lateral vesical nodes.r",
+                          "name": "Lateral vesical nodes.r",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            -0.02794,
+                            0.00028,
+                            0.85185
+                          ],
+                          "radius": 0.03766
+                        },
+                        {
+                          "id": "Postvesical nodes",
+                          "name": "Postvesical nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 576,
+                          "vert_count": 516,
+                          "center": [
+                            0.00264,
+                            0.03912,
+                            0.85684
+                          ],
+                          "radius": 0.05297
+                        },
+                        {
+                          "id": "Prevesical nodes",
+                          "name": "Prevesical nodes",
+                          "type": "mesh",
+                          "chunk": "core",
+                          "children": [],
+                          "poly_count": 288,
+                          "vert_count": 258,
+                          "center": [
+                            -0.00024,
+                            -0.02786,
+                            0.84762
+                          ],
+                          "radius": 0.01667
+                        }
+                      ],
+                      "center": [
+                        0.0,
+                        0.02378,
+                        0.85684
+                      ],
+                      "radius": 0.10852
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    0.02378,
+                    0.85684
+                  ],
+                  "radius": 0.18796
+                }
+              ],
+              "center": [
+                0.0,
+                -0.00198,
+                0.93011
+              ],
+              "radius": 0.50583
+            },
+            {
+              "id": "Thoracic lymph nodes.g",
+              "name": "Thoracic lymph nodes",
+              "type": "folder",
+              "chunk": "core",
+              "children": [
+                {
+                  "id": "Mediastinal lymph nodes.g",
+                  "name": "Mediastinal lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Brachiocephalic nodes",
+                      "name": "Brachiocephalic nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 288,
+                      "vert_count": 258,
+                      "center": [
+                        -0.02104,
+                        -0.02208,
+                        1.39391
+                      ],
+                      "radius": 0.02497
+                    },
+                    {
+                      "id": "Inferior tracheobronchial nodes",
+                      "name": "Inferior tracheobronchial nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 960,
+                      "vert_count": 860,
+                      "center": [
+                        -0.00115,
+                        0.01069,
+                        1.36223
+                      ],
+                      "radius": 0.03807
+                    },
+                    {
+                      "id": "Juxta-oesophageal nodes",
+                      "name": "Juxta-oesophageal nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 960,
+                      "vert_count": 860,
+                      "center": [
+                        0.00043,
+                        0.00798,
+                        1.32259
+                      ],
+                      "radius": 0.18856
+                    },
+                    {
+                      "id": "Lateral pericardial nodes",
+                      "name": "Lateral pericardial nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 384,
+                      "vert_count": 344,
+                      "center": [
+                        -0.02846,
+                        -0.03057,
+                        1.27715
+                      ],
+                      "radius": 0.03894
+                    },
+                    {
+                      "id": "Node of arch of azygos vein",
+                      "name": "Node of arch of azygos vein",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 96,
+                      "vert_count": 86,
+                      "center": [
+                        -0.01068,
+                        0.00723,
+                        1.3561
+                      ],
+                      "radius": 0.0039
+                    },
+                    {
+                      "id": "Node of ligamentum arteriosum",
+                      "name": "Node of ligamentum arteriosum",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 96,
+                      "vert_count": 86,
+                      "center": [
+                        0.02877,
+                        -0.00422,
+                        1.3676
+                      ],
+                      "radius": 0.0039
+                    },
+                    {
+                      "id": "Paratracheal thoracic nodes",
+                      "name": "Paratracheal thoracic nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 960,
+                      "vert_count": 860,
+                      "center": [
+                        -1e-05,
+                        0.00427,
+                        1.39555
+                      ],
+                      "radius": 0.06306
+                    },
+                    {
+                      "id": "Prepericardial nodes",
+                      "name": "Prepericardial nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 384,
+                      "vert_count": 344,
+                      "center": [
+                        -0.02371,
+                        -0.03024,
+                        1.38886
+                      ],
+                      "radius": 0.03702
+                    },
+                    {
+                      "id": "Superior tracheobronchial nodes",
+                      "name": "Superior tracheobronchial nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 480,
+                      "vert_count": 430,
+                      "center": [
+                        -0.0,
+                        0.00885,
+                        1.37464
+                      ],
+                      "radius": 0.03091
+                    }
+                  ],
+                  "center": [
+                    0.00043,
+                    0.00798,
+                    1.32259
+                  ],
+                  "radius": 0.3266
+                },
+                {
+                  "id": "Parietal thoracic lymph nodes.g",
+                  "name": "Parietal thoracic lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Intercostal nodes.l",
+                      "name": "Intercostal nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 1152,
+                      "vert_count": 1032,
+                      "center": [
+                        0.02165,
+                        0.02503,
+                        1.28389
+                      ],
+                      "radius": 0.2594
+                    },
+                    {
+                      "id": "Intercostal nodes.r",
+                      "name": "Intercostal nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 1152,
+                      "vert_count": 1032,
+                      "center": [
+                        -0.02165,
+                        0.02503,
+                        1.28389
+                      ],
+                      "radius": 0.2594
+                    },
+                    {
+                      "id": "Parasternal nodes.l",
+                      "name": "Parasternal nodes.l",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 768,
+                      "vert_count": 688,
+                      "center": [
+                        0.01998,
+                        -0.08102,
+                        1.30307
+                      ],
+                      "radius": 0.11564
+                    },
+                    {
+                      "id": "Parasternal nodes.r",
+                      "name": "Parasternal nodes.r",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 768,
+                      "vert_count": 688,
+                      "center": [
+                        -0.01998,
+                        -0.08102,
+                        1.30307
+                      ],
+                      "radius": 0.11564
+                    },
+                    {
+                      "id": "Prevertebral nodes",
+                      "name": "Prevertebral nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 960,
+                      "vert_count": 860,
+                      "center": [
+                        -0.0011,
+                        0.01296,
+                        1.32259
+                      ],
+                      "radius": 0.1885
+                    },
+                    {
+                      "id": "Superior diaphragmatic nodes",
+                      "name": "Superior diaphragmatic nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 576,
+                      "vert_count": 516,
+                      "center": [
+                        -0.0083,
+                        -0.01344,
+                        1.23757
+                      ],
+                      "radius": 0.05498
+                    }
+                  ],
+                  "center": [
+                    0.0,
+                    0.02503,
+                    1.28389
+                  ],
+                  "radius": 0.46213
+                },
+                {
+                  "id": "Pulmonary lymph nodes.g",
+                  "name": "Pulmonary lymph nodes",
+                  "type": "folder",
+                  "chunk": "core",
+                  "children": [
+                    {
+                      "id": "Intrapulmonary nodes",
+                      "name": "Intrapulmonary nodes",
+                      "type": "mesh",
+                      "chunk": "core",
+                      "children": [],
+                      "poly_count": 2208,
+                      "vert_count": 1978,
+                      "center": [
+                        0.03118,
+                        0.02697,
+                        1.31281
+                      ],
+                      "radius": 0.25394
+                    }
+                  ],
+                  "center": [
+                    0.03118,
+                    0.02697,
+                    1.31281
+                  ],
+                  "radius": 0.43984
+                }
+              ],
+              "center": [
+                0.00445,
+                0.02503,
+                1.2872
+              ],
+              "radius": 0.80492
+            }
+          ],
+          "center": [
+            0.0109,
+            -0.03889,
+            1.02358
+          ],
+          "radius": 1.96822
+        },
+        {
+          "id": "Pharyngeal lymphoid ring.g",
+          "name": "Pharyngeal lymphoid ring",
+          "type": "folder",
+          "chunk": "core",
+          "children": [
+            {
+              "id": "Palatine tonsil.l",
+              "name": "Palatine tonsil.l",
+              "type": "mesh",
+              "chunk": "core",
+              "children": [],
+              "poly_count": 96,
+              "vert_count": 86,
+              "center": [
+                0.02777,
+                -0.02955,
+                1.55533
+              ],
+              "radius": 0.01353
+            },
+            {
+              "id": "Palatine tonsil.r",
+              "name": "Palatine tonsil.r",
+              "type": "mesh",
+              "chunk": "core",
+              "children": [],
+              "poly_count": 96,
+              "vert_count": 86,
+              "center": [
+                -0.02777,
+                -0.02955,
+                1.55533
+              ],
+              "radius": 0.01353
+            }
+          ],
+          "center": [
+            0.0,
+            -0.02955,
+            1.55533
+          ],
+          "radius": 0.04552
+        },
+        {
+          "id": "Spleen",
+          "name": "Spleen",
+          "type": "mesh",
+          "chunk": "core",
+          "children": [],
+          "poly_count": 1330,
+          "vert_count": 667,
+          "center": [
+            0.08475,
+            0.00442,
+            1.1615
+          ],
+          "radius": 0.11411
+        }
+      ],
+      "center": [
+        0.0109,
+        -0.03889,
+        1.02358
+      ],
+      "radius": 3.40906
+    }
+  ],
+  "center": [
+    0.0109,
+    -0.03889,
+    1.02358
+  ],
+  "radius": 10.22719
+}

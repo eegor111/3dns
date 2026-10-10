@@ -24,9 +24,9 @@ class UIConfig:
     PREFIX_FATAL = "[fatal][ ✖ FATAL ][/fatal]"
     
     # Structural elements
-    DIVIDER = "═"
-    BORDER_V = "│"
-    BORDER_H = "─"
+    DIVIDER = "="
+    BORDER_V = "|"
+    BORDER_H = "-"
     
     # Transients (Progress & Spinners)
     BAR_COMPLETE_CHAR = ">"

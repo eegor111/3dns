@@ -1,0 +1,8 @@
+{
+  "decimation_loss_thresholds": {
+    "default": 0.02,
+    "Muscular system": 0.10,
+    "Skeletal system": 0.08,
+    "Joints": 0.10
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "3DNS Sci-Fi Medical",
+  "type": "dark",
+  "colors": {
+    "background": {
+      "bg-primary": "#121212",
+      "bg-secondary": "#1A1A1A",
+      "bg-hover": "rgba(255, 170, 0, 0.05)"
+    },
+    "text": {
+      "text-primary": "#D4D4D4",
+      "text-secondary": "#888888",
+      "text-interactive": "#FFAA00"
+    },
+    "accent": {
+      "accent-active": "#00FFFF",
+      "accent-alert": "#FFEA00"
+    },
+    "ui": {
+      "ui-border": "#2A2A2A",
+      "ui-guide": "rgba(255, 170, 0, 0.35)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "font-ui": "\"JetBrains Mono\", \"Fira Code\", monospace",
+      "font-reading": "\"Inter\", \"Space Grotesk\", sans-serif",
+      "font-heading": "\"JetBrains Mono\", monospace"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700
+    },
+    "sizes": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem"
+    }
+  }
+}

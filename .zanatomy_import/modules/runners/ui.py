@@ -4,15 +4,23 @@ from rich.progress import (
     ProgressColumn,
     TextColumn,
     TaskProgressColumn,
-    TimeElapsedColumn
+    TimeElapsedColumn,
+    SpinnerColumn
 )
 from rich.text import Text
 from .theme import cyber_theme, UIConfig
 
 # Create a singleton Console instance with our Cyberpunk theme
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 # We set style="text" so all default printing uses the Happy Path color (gold3)
 console = Console(theme=cyber_theme, style="text")
 
+def clear_screen():
+    import os
+    os.system('cls' if os.name == 'nt' else 'clear')
 def print_header(title: str, width: int = 60) -> None:
     """Prints a structural header line."""
     console.print(f"[grid]= \\[[/grid][primary] {title} [/primary][grid]] =[/grid]")
@@ -25,7 +33,6 @@ def print_divider(width: int = 60) -> None:
 def print_step(message: str) -> None:
     """Prints a standard successful step (Happy Path)."""
     console.print(f"{UIConfig.PREFIX_HAPPY} {message}")
-    print_divider()
 
 def print_info(message: str, metric: str = None) -> None:
     """Prints an informational message. Highlights the metric in Cyan if provided."""
@@ -33,12 +40,10 @@ def print_info(message: str, metric: str = None) -> None:
         console.print(f"{UIConfig.PREFIX_INFO} {message} [info]{metric}[/info]")
     else:
         console.print(f"{UIConfig.PREFIX_INFO} {message}")
-    print_divider()
 
 def print_warning(message: str) -> None:
     """Prints a warning/mutation message."""
     console.print(f"{UIConfig.PREFIX_WARN} {message}")
-    print_divider()
 
 def print_fatal(message: str, details: str = None) -> None:
     """Prints an unrecoverable fatal error, padded with empty lines."""
@@ -55,7 +60,7 @@ def print_summary(title: str, data: dict, width: int = 60) -> None:
     
     for key, value in data.items():
         # Using grid color for the divider and borders, info color for the values
-        row = f"[grid]│[/grid] {key:<20} [grid]│[/grid] [info]{value}[/info]"
+        row = f"[grid]{UIConfig.BORDER_V}[/grid] {key:<20} [grid]{UIConfig.BORDER_V}[/grid] [info]{value}[/info]"
         console.print(row)
         
     console.print(f"[grid]{UIConfig.DIVIDER * width}[/grid]")
@@ -105,15 +110,34 @@ class CyberBarColumn(ProgressColumn):
         bar_text.append("]", style="grid")
         return bar_text
 
+class CyberPercentageColumn(ProgressColumn):
+    """Hides percentage if total is None"""
+    def render(self, task) -> Text:
+        if task.total is None:
+            return Text("    ") # Padding to keep alignment
+        percentage = min(100.0, max(0.0, (task.completed / task.total) * 100))
+        return Text(f"{percentage:>3.0f}%", style="info")
+
+class CyberTimeColumn(ProgressColumn):
+    """A custom time column formatted as MM:SS"""
+    def render(self, task) -> Text:
+        elapsed = task.finished_time if task.finished else task.elapsed
+        if elapsed is None:
+            return Text("00:00", style="progress.elapsed")
+        
+        minutes, seconds = divmod(int(elapsed), 60)
+        return Text(f"{minutes:02d}:{seconds:02d}", style="progress.elapsed")
+
 def get_progress() -> Progress:
     """Returns a pre-configured Progress instance for transient tasks."""
     return Progress(
+        SpinnerColumn(UIConfig.SPINNER_TYPE, style=UIConfig.SPINNER_STYLE),
+        CyberTimeColumn(),
         TextColumn("[text]{task.description}[/text]"),
+        CyberPercentageColumn(),
         CyberBarColumn(width=20),
-        TaskProgressColumn(text_format="[info]{task.percentage:>3.0f}%[/info]"),
-        TimeElapsedColumn(),
         console=console,
-        expand=True
+        expand=False
     )
 
 def get_status(message: str):

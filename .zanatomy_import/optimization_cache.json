@@ -1,0 +1,5217 @@
+{
+    "Fourth ventricle": {
+        "raw_vertices": 2914,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.009834014658355239,
+        "loss_threshold": 0.02
+    },
+    "Medulla oblongata.l": {
+        "raw_vertices": 3042,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00620547040758267,
+        "loss_threshold": 0.02
+    },
+    "Olive.l": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.013634760342048437,
+        "loss_threshold": 0.02
+    },
+    "Pyramid of medulla oblongata.l": {
+        "raw_vertices": 423,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.017026102209185115,
+        "loss_threshold": 0.02
+    },
+    "Medulla oblongata.r": {
+        "raw_vertices": 3042,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00620543932381415,
+        "loss_threshold": 0.02
+    },
+    "Olive.r": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.013633976370070654,
+        "loss_threshold": 0.02
+    },
+    "Pyramid of medulla oblongata.r": {
+        "raw_vertices": 423,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.017026100537307146,
+        "loss_threshold": 0.02
+    },
+    "Anterior cochlear nucleus.l": {
+        "raw_vertices": 98,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.018212999343932536,
+        "loss_threshold": 0.02
+    },
+    "Anterior cochlear nucleus.r": {
+        "raw_vertices": 98,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.018212999343986645,
+        "loss_threshold": 0.02
+    },
+    "Inferior salivatory nucleus.l": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01906675984921911,
+        "loss_threshold": 0.02
+    },
+    "Inferior salivatory nucleus.r": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01906675984836629,
+        "loss_threshold": 0.02
+    },
+    "Nucleus ambiguus.l": {
+        "raw_vertices": 320,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006191597050405918,
+        "loss_threshold": 0.02
+    },
+    "Nucleus ambiguus.r": {
+        "raw_vertices": 320,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006191597050405918,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of hypoglossal nerve.l": {
+        "raw_vertices": 242,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.018032592004256068,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of hypoglossal nerve.r": {
+        "raw_vertices": 242,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.018032596685305987,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of solitary tract.l": {
+        "raw_vertices": 536,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00036777034479691835,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of solitary tract.r": {
+        "raw_vertices": 536,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003676927299988399,
+        "loss_threshold": 0.02
+    },
+    "Posterior cochlear nucleus.l": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.018562779736735206,
+        "loss_threshold": 0.02
+    },
+    "Posterior cochlear nucleus.r": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.018562779736735206,
+        "loss_threshold": 0.02
+    },
+    "Posterior nucleus of vagus nerve.l": {
+        "raw_vertices": 231,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016531433911960033,
+        "loss_threshold": 0.02
+    },
+    "Posterior nucleus of vagus nerve.r": {
+        "raw_vertices": 231,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016531523478076418,
+        "loss_threshold": 0.02
+    },
+    "Aqueduct of midbrain": {
+        "raw_vertices": 209,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0019662589799444193,
+        "loss_threshold": 0.02
+    },
+    "Base of peduncle.l": {
+        "raw_vertices": 2531,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0037460743455924603,
+        "loss_threshold": 0.02
+    },
+    "Base of peduncle.r": {
+        "raw_vertices": 2531,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0037462653694157254,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of trochlear nerve.l": {
+        "raw_vertices": 386,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.0157951806174338,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of trochlear nerve.r": {
+        "raw_vertices": 386,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.0157951806174338,
+        "loss_threshold": 0.02
+    },
+    "Accessory nucleus of oculomotor nerve.l": {
+        "raw_vertices": 377,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.012162073686437336,
+        "loss_threshold": 0.02
+    },
+    "Accessory nucleus of oculomotor nerve.r": {
+        "raw_vertices": 377,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.012162078535038366,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of oculomotor nerve.l": {
+        "raw_vertices": 374,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.012959996056908304,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of oculomotor nerve.r": {
+        "raw_vertices": 374,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.012960069084803563,
+        "loss_threshold": 0.02
+    },
+    "Red nucleus.l": {
+        "raw_vertices": 354,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.013507519997287706,
+        "loss_threshold": 0.02
+    },
+    "Red nucleus.r": {
+        "raw_vertices": 354,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.013507498539626385,
+        "loss_threshold": 0.02
+    },
+    "Interpeduncular fossa.l": {
+        "raw_vertices": 31,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.015912808379543293,
+        "loss_threshold": 0.02
+    },
+    "Interpeduncular fossa.r": {
+        "raw_vertices": 31,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.015912797801079296,
+        "loss_threshold": 0.02
+    },
+    "Midbrain.l": {
+        "raw_vertices": 3049,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005434100285417867,
+        "loss_threshold": 0.02
+    },
+    "Midbrain.r": {
+        "raw_vertices": 3049,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005434113958665005,
+        "loss_threshold": 0.02
+    },
+    "Inferior colliculus.l": {
+        "raw_vertices": 236,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.016382740572168004,
+        "loss_threshold": 0.02
+    },
+    "Inferior colliculus.r": {
+        "raw_vertices": 236,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.01638271991399913,
+        "loss_threshold": 0.02
+    },
+    "Superior colliculus.l": {
+        "raw_vertices": 233,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010400522793832705,
+        "loss_threshold": 0.02
+    },
+    "Superior colliculus.r": {
+        "raw_vertices": 233,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010400557667370702,
+        "loss_threshold": 0.02
+    },
+    "Pons.l": {
+        "raw_vertices": 5086,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002964028094977459,
+        "loss_threshold": 0.02
+    },
+    "Pons.r": {
+        "raw_vertices": 5086,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002964098632535042,
+        "loss_threshold": 0.02
+    },
+    "Motor nucleus of facial nerve.l": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01903753806792344,
+        "loss_threshold": 0.02
+    },
+    "Motor nucleus of facial nerve.r": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.019037589555874482,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of abducens nerve.l": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01911315899374567,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of abducens nerve.r": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.019113158993193855,
+        "loss_threshold": 0.02
+    },
+    "Superior salivatory nucleus.l": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01906662229248596,
+        "loss_threshold": 0.02
+    },
+    "Superior salivatory nucleus.r": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01906662229223966,
+        "loss_threshold": 0.02
+    },
+    "Vestibular nuclei.l": {
+        "raw_vertices": 711,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001999004757245593,
+        "loss_threshold": 0.02
+    },
+    "Vestibular nuclei.r": {
+        "raw_vertices": 711,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001999004757245593,
+        "loss_threshold": 0.02
+    },
+    "Anterior quadrangular lobule.l": {
+        "raw_vertices": 3262,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0032848619003584796,
+        "loss_threshold": 0.02
+    },
+    "Anterior quadrangular lobule.r": {
+        "raw_vertices": 3262,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0032845623816921176,
+        "loss_threshold": 0.02
+    },
+    "Biventral lobule.l": {
+        "raw_vertices": 4458,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0031336530581914184,
+        "loss_threshold": 0.02
+    },
+    "Biventral lobule.r": {
+        "raw_vertices": 4458,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.003133389664830141,
+        "loss_threshold": 0.02
+    },
+    "Central lobule": {
+        "raw_vertices": 505,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.01223575792922904,
+        "loss_threshold": 0.02
+    },
+    "Culmen": {
+        "raw_vertices": 1193,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.012029804278908447,
+        "loss_threshold": 0.02
+    },
+    "Declive": {
+        "raw_vertices": 1067,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.01615195380220835,
+        "loss_threshold": 0.02
+    },
+    "Flocculus.l": {
+        "raw_vertices": 1832,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.014457532156939661,
+        "loss_threshold": 0.02
+    },
+    "Flocculus.r": {
+        "raw_vertices": 1832,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.014457716792202986,
+        "loss_threshold": 0.02
+    },
+    "Folium of vermis": {
+        "raw_vertices": 408,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.016811055953112143,
+        "loss_threshold": 0.02
+    },
+    "Gracile lobule.l": {
+        "raw_vertices": 3485,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0078721508639176,
+        "loss_threshold": 0.02
+    },
+    "Gracile lobule.r": {
+        "raw_vertices": 3485,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00787235764646417,
+        "loss_threshold": 0.02
+    },
+    "Inferior semilunar lobule.l": {
+        "raw_vertices": 3898,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004496843184130472,
+        "loss_threshold": 0.02
+    },
+    "Inferior semilunar lobule.r": {
+        "raw_vertices": 3898,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00449657508519336,
+        "loss_threshold": 0.02
+    },
+    "Lingula of cerebellum": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Nodule of vermis": {
+        "raw_vertices": 508,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.014390905900655126,
+        "loss_threshold": 0.02
+    },
+    "Peduncle of flocculus.l": {
+        "raw_vertices": 1186,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003291240256624087,
+        "loss_threshold": 0.02
+    },
+    "Peduncle of flocculus.r": {
+        "raw_vertices": 1186,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003291072853438712,
+        "loss_threshold": 0.02
+    },
+    "Posterior quadrangular lobule.l": {
+        "raw_vertices": 1811,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005967195863928961,
+        "loss_threshold": 0.02
+    },
+    "Posterior quadrangular lobule.r": {
+        "raw_vertices": 1811,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005967404579873672,
+        "loss_threshold": 0.02
+    },
+    "Pyramis of vermis": {
+        "raw_vertices": 593,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.01839082138369611,
+        "loss_threshold": 0.02
+    },
+    "Superior cerebellar peduncle.l": {
+        "raw_vertices": 4236,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004272345587190968,
+        "loss_threshold": 0.02
+    },
+    "Superior cerebellar peduncle.r": {
+        "raw_vertices": 4236,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004272012868870098,
+        "loss_threshold": 0.02
+    },
+    "Superior semilunar lobule.l": {
+        "raw_vertices": 4356,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0041394521222686215,
+        "loss_threshold": 0.02
+    },
+    "Superior semilunar lobule.r": {
+        "raw_vertices": 4356,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004139641661073094,
+        "loss_threshold": 0.02
+    },
+    "Tonsil of cerebellum.l": {
+        "raw_vertices": 1821,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009982750359487652,
+        "loss_threshold": 0.02
+    },
+    "Tonsil of cerebellum.r": {
+        "raw_vertices": 1821,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009983185926798815,
+        "loss_threshold": 0.02
+    },
+    "Tuber of vermis": {
+        "raw_vertices": 591,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.01685254192148373,
+        "loss_threshold": 0.02
+    },
+    "Uvula of vermis": {
+        "raw_vertices": 1087,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010371012987680844,
+        "loss_threshold": 0.02
+    },
+    "Wing of central lobule.l": {
+        "raw_vertices": 1574,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008231316063374539,
+        "loss_threshold": 0.02
+    },
+    "Wing of central lobule.r": {
+        "raw_vertices": 1574,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008231019447329244,
+        "loss_threshold": 0.02
+    },
+    "Habenula": {
+        "raw_vertices": 198,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.017665000959569622,
+        "loss_threshold": 0.02
+    },
+    "Hypothalamus": {
+        "raw_vertices": 2133,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016400538742292615,
+        "loss_threshold": 0.02
+    },
+    "Lateral geniculate body.l": {
+        "raw_vertices": 304,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.015289081369248064,
+        "loss_threshold": 0.02
+    },
+    "Lateral geniculate body.r": {
+        "raw_vertices": 304,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01529003923353775,
+        "loss_threshold": 0.02
+    },
+    "Mamillary body.l": {
+        "raw_vertices": 112,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.01607854931919811,
+        "loss_threshold": 0.02
+    },
+    "Mamillary body.r": {
+        "raw_vertices": 112,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.016077442399684127,
+        "loss_threshold": 0.02
+    },
+    "Medial geniculate body.l": {
+        "raw_vertices": 101,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.015364485882618618,
+        "loss_threshold": 0.02
+    },
+    "Medial geniculate body.r": {
+        "raw_vertices": 101,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.015364733969808881,
+        "loss_threshold": 0.02
+    },
+    "Optic chiasm.l": {
+        "raw_vertices": 447,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.01981944419592019,
+        "loss_threshold": 0.02
+    },
+    "Optic chiasm.r": {
+        "raw_vertices": 447,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.019819678615475716,
+        "loss_threshold": 0.02
+    },
+    "Optic tract.l": {
+        "raw_vertices": 1168,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0034506237425866756,
+        "loss_threshold": 0.02
+    },
+    "Optic tract.r": {
+        "raw_vertices": 1168,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0034506255373542936,
+        "loss_threshold": 0.02
+    },
+    "Thalamus.l": {
+        "raw_vertices": 381,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.016774413833132606,
+        "loss_threshold": 0.02
+    },
+    "Thalamus.r": {
+        "raw_vertices": 381,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.016774436961987535,
+        "loss_threshold": 0.02
+    },
+    "Third ventricle": {
+        "raw_vertices": 2128,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009073687803005477,
+        "loss_threshold": 0.02
+    },
+    "Posterior commissure": {
+        "raw_vertices": 421,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004316719042050296,
+        "loss_threshold": 0.02
+    },
+    "Stria medullaris thalami.l": {
+        "raw_vertices": 423,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002621316617824743,
+        "loss_threshold": 0.02
+    },
+    "Stria medullaris thalami.r": {
+        "raw_vertices": 423,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0026212023035770953,
+        "loss_threshold": 0.02
+    },
+    "Amygdaloid body.l": {
+        "raw_vertices": 194,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.019488068020403385,
+        "loss_threshold": 0.02
+    },
+    "Amygdaloid body.r": {
+        "raw_vertices": 194,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.019487754053095996,
+        "loss_threshold": 0.02
+    },
+    "Septal nuclei": {
+        "raw_vertices": 270,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.013473271104558815,
+        "loss_threshold": 0.02
+    },
+    "Caudate nucleus.l": {
+        "raw_vertices": 1287,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.014338526458253674,
+        "loss_threshold": 0.02
+    },
+    "Caudate nucleus.r": {
+        "raw_vertices": 1287,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.014337742005279173,
+        "loss_threshold": 0.02
+    },
+    "Putamen.l": {
+        "raw_vertices": 577,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.019727325739199688,
+        "loss_threshold": 0.02
+    },
+    "Putamen.r": {
+        "raw_vertices": 577,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.019727940529912984,
+        "loss_threshold": 0.02
+    },
+    "Globus pallidus.l": {
+        "raw_vertices": 2640,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00321713611758085,
+        "loss_threshold": 0.02
+    },
+    "Globus pallidus.r": {
+        "raw_vertices": 2640,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0032173999883374827,
+        "loss_threshold": 0.02
+    },
+    "Lentiform nucleus.l": {
+        "raw_vertices": 1074,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.013248739732227484,
+        "loss_threshold": 0.02
+    },
+    "Lentiform nucleus.r": {
+        "raw_vertices": 1074,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.013248760858745896,
+        "loss_threshold": 0.02
+    },
+    "Inferior frontal sulcus.l": {
+        "raw_vertices": 373,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018543986965493794,
+        "loss_threshold": 0.02
+    },
+    "Inferior frontal sulcus.r": {
+        "raw_vertices": 373,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018543851299130023,
+        "loss_threshold": 0.02
+    },
+    "Orbital part of  inferior frontal gyrus.r": {
+        "raw_vertices": 95,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.01763196397800475,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-ant-Horizont.l": {
+        "raw_vertices": 89,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01843694563531495,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-ant-Horizont.r": {
+        "raw_vertices": 89,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01843702034379387,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-ant-Vertical.l": {
+        "raw_vertices": 99,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.014269980861196904,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-ant-Vertical.r": {
+        "raw_vertices": 99,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.014270056267819112,
+        "loss_threshold": 0.02
+    },
+    "Middle frontal gyrus.l": {
+        "raw_vertices": 1141,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.019784729020400228,
+        "loss_threshold": 0.02
+    },
+    "Middle frontal gyrus.r": {
+        "raw_vertices": 1141,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.019784658527004912,
+        "loss_threshold": 0.02
+    },
+    "Olfactory sulcus.l": {
+        "raw_vertices": 275,
+        "topology": "TUBE",
+        "ratio": 0.21875,
+        "loss": 0.009742342287788613,
+        "loss_threshold": 0.02
+    },
+    "Olfactory sulcus.r": {
+        "raw_vertices": 275,
+        "topology": "TUBE",
+        "ratio": 0.21875,
+        "loss": 0.009742342074923542,
+        "loss_threshold": 0.02
+    },
+    "Opercular part of inferior frontal gyrus.l": {
+        "raw_vertices": 372,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.017674237353036738,
+        "loss_threshold": 0.02
+    },
+    "Opercular part of inferior frontal gyrus.r": {
+        "raw_vertices": 372,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01767416945682071,
+        "loss_threshold": 0.02
+    },
+    "Orbital gyri (Frontomarginal gyrus and sulcus*).l": {
+        "raw_vertices": 330,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.011741336136784962,
+        "loss_threshold": 0.02
+    },
+    "Orbital gyri (Frontomarginal gyrus and sulcus*).r": {
+        "raw_vertices": 330,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.011741364145948244,
+        "loss_threshold": 0.02
+    },
+    "Orbital gyri.l": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010693262531229163,
+        "loss_threshold": 0.02
+    },
+    "Orbital gyri.r": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010693292442829107,
+        "loss_threshold": 0.02
+    },
+    "Orbital part of  inferior frontal gyrus.l": {
+        "raw_vertices": 95,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.017633852970182787,
+        "loss_threshold": 0.02
+    },
+    "Orbital sulci (H-shaped orbital sulci*).l": {
+        "raw_vertices": 383,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01595311376383322,
+        "loss_threshold": 0.02
+    },
+    "Orbital sulci (H-shaped orbital sulci*).r": {
+        "raw_vertices": 383,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015953166490286125,
+        "loss_threshold": 0.02
+    },
+    "Orbital sulci (Lateral Orbital sulcus*).l": {
+        "raw_vertices": 102,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.013995982107533327,
+        "loss_threshold": 0.02
+    },
+    "Orbital sulci (Lateral Orbital sulcus*).r": {
+        "raw_vertices": 102,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.013996071022688333,
+        "loss_threshold": 0.02
+    },
+    "Paracentral gyrus and sulcus*.l": {
+        "raw_vertices": 377,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010776156886948265,
+        "loss_threshold": 0.02
+    },
+    "Paracentral gyrus and sulcus*.r": {
+        "raw_vertices": 377,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010776147551236565,
+        "loss_threshold": 0.02
+    },
+    "Paracentral sulcus.l": {
+        "raw_vertices": 338,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.009806215332128413,
+        "loss_threshold": 0.02
+    },
+    "Paracentral sulcus.r": {
+        "raw_vertices": 338,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.00980619246564867,
+        "loss_threshold": 0.02
+    },
+    "Precentral gyrus.l": {
+        "raw_vertices": 767,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.017915335761142206,
+        "loss_threshold": 0.02
+    },
+    "Precentral gyrus.r": {
+        "raw_vertices": 767,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.017915327360656055,
+        "loss_threshold": 0.02
+    },
+    "Precentral sulcus (inferior part)*.l": {
+        "raw_vertices": 391,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01774996669198568,
+        "loss_threshold": 0.02
+    },
+    "Precentral sulcus (inferior part)*.r": {
+        "raw_vertices": 391,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01774991388444507,
+        "loss_threshold": 0.02
+    },
+    "Precentral sulcus (Superior part)*.l": {
+        "raw_vertices": 286,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.017238890093234652,
+        "loss_threshold": 0.02
+    },
+    "Precentral sulcus (Superior part)*.r": {
+        "raw_vertices": 286,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.0172389102805901,
+        "loss_threshold": 0.02
+    },
+    "Straight gyrus (Gyrus rectus).l": {
+        "raw_vertices": 256,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018380701171188486,
+        "loss_threshold": 0.02
+    },
+    "Straight gyrus (Gyrus rectus).r": {
+        "raw_vertices": 256,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018380701982310118,
+        "loss_threshold": 0.02
+    },
+    "Superior frontal gyrus.l": {
+        "raw_vertices": 1872,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.009056159736649432,
+        "loss_threshold": 0.02
+    },
+    "Superior frontal gyrus.r": {
+        "raw_vertices": 1872,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.00905614826863188,
+        "loss_threshold": 0.02
+    },
+    "Superior frontal sulcus.l": {
+        "raw_vertices": 647,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01883594978761865,
+        "loss_threshold": 0.02
+    },
+    "Superior frontal sulcus.r": {
+        "raw_vertices": 647,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01883591465026597,
+        "loss_threshold": 0.02
+    },
+    "Transverse frontopolar gyrus and sulcus*.l": {
+        "raw_vertices": 123,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.017020354403791144,
+        "loss_threshold": 0.02
+    },
+    "Transverse frontopolar gyrus and sulcus*.r": {
+        "raw_vertices": 123,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.017020344245255472,
+        "loss_threshold": 0.02
+    },
+    "Triangular part of inferior frontal gyrus.l": {
+        "raw_vertices": 254,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.014373109567816574,
+        "loss_threshold": 0.02
+    },
+    "Triangular part of inferior frontal gyrus.r": {
+        "raw_vertices": 254,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.014373139068562253,
+        "loss_threshold": 0.02
+    },
+    "Insula (Subcentral gyrus and ant. and post. sulci*).l": {
+        "raw_vertices": 372,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.019876771701502597,
+        "loss_threshold": 0.02
+    },
+    "Insula (Subcentral gyrus and ant. and post. sulci*).r": {
+        "raw_vertices": 372,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.019876778504982404,
+        "loss_threshold": 0.02
+    },
+    " Posterior transverse collateral sulcus.l": {
+        "raw_vertices": 94,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.004831602865774903,
+        "loss_threshold": 0.02
+    },
+    " Posterior transverse collateral sulcus.r": {
+        "raw_vertices": 94,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.004831653249894251,
+        "loss_threshold": 0.02
+    },
+    "Anterior occipital sulcus*.l": {
+        "raw_vertices": 184,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01560562688929104,
+        "loss_threshold": 0.02
+    },
+    "Anterior occipital sulcus*.r": {
+        "raw_vertices": 184,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015605545035817977,
+        "loss_threshold": 0.02
+    },
+    "Central sulcus.l": {
+        "raw_vertices": 722,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01757829757352039,
+        "loss_threshold": 0.02
+    },
+    "Central sulcus.r": {
+        "raw_vertices": 722,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.017578371267617552,
+        "loss_threshold": 0.02
+    },
+    "Circular sulcus of insula.l": {
+        "raw_vertices": 401,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.01168342170847049,
+        "loss_threshold": 0.02
+    },
+    "Circular sulcus of insula.r": {
+        "raw_vertices": 401,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.011683435452338081,
+        "loss_threshold": 0.02
+    },
+    "Collateral sulcus.l": {
+        "raw_vertices": 575,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.007642967367104216,
+        "loss_threshold": 0.02
+    },
+    "Collateral sulcus.r": {
+        "raw_vertices": 575,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.007642676204310547,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-post.l": {
+        "raw_vertices": 242,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.010275867383710375,
+        "loss_threshold": 0.02
+    },
+    "Lat_Fis-post.r": {
+        "raw_vertices": 242,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.010275900929235896,
+        "loss_threshold": 0.02
+    },
+    "Parieto-occipital sulcus.l": {
+        "raw_vertices": 620,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01626506537016077,
+        "loss_threshold": 0.02
+    },
+    "Parieto-occipital sulcus.r": {
+        "raw_vertices": 620,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01626503982537988,
+        "loss_threshold": 0.02
+    },
+    "Subparietal sulcus.l": {
+        "raw_vertices": 283,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.005976254876902842,
+        "loss_threshold": 0.02
+    },
+    "Subparietal sulcus.r": {
+        "raw_vertices": 283,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.005976298930576536,
+        "loss_threshold": 0.02
+    },
+    "Sulcus interm_prim-Jensen.l": {
+        "raw_vertices": 182,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015946657486401002,
+        "loss_threshold": 0.02
+    },
+    "Sulcus interm_prim-Jensen.r": {
+        "raw_vertices": 182,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015946730542121493,
+        "loss_threshold": 0.02
+    },
+    "Lateral ventricle.l": {
+        "raw_vertices": 1451,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010448826074798238,
+        "loss_threshold": 0.02
+    },
+    "Lateral ventricle.r": {
+        "raw_vertices": 1451,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010449337632776275,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus (Posteroventral part*).l": {
+        "raw_vertices": 153,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.009595591945112697,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus (Posteroventral part*).r": {
+        "raw_vertices": 153,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.009595578759592825,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Middle anterior part).l": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.019722369575576958,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Middle anterior part).r": {
+        "raw_vertices": 370,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.0197223661637838,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Middle posterior part).l": {
+        "raw_vertices": 302,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018741707441529563,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Middle posterior part).r": {
+        "raw_vertices": 302,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.018741712224687183,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Posterior dorsal part).l": {
+        "raw_vertices": 207,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01991500097514604,
+        "loss_threshold": 0.02
+    },
+    "Cingulate gyrus and sulcus (Posterior dorsal part).r": {
+        "raw_vertices": 207,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01991498984905785,
+        "loss_threshold": 0.02
+    },
+    "Cingulate sulcus (Marginal part*).l": {
+        "raw_vertices": 274,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.0143882222690628,
+        "loss_threshold": 0.02
+    },
+    "Cingulate sulcus (Marginal part*).r": {
+        "raw_vertices": 274,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.014388241821333534,
+        "loss_threshold": 0.02
+    },
+    "Hippocampus.l": {
+        "raw_vertices": 512,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01665735410959796,
+        "loss_threshold": 0.02
+    },
+    "Hippocampus.r": {
+        "raw_vertices": 512,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.016655688898677027,
+        "loss_threshold": 0.02
+    },
+    "Calcarine sulcus.l": {
+        "raw_vertices": 437,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.011092487546593791,
+        "loss_threshold": 0.02
+    },
+    "Calcarine sulcus.r": {
+        "raw_vertices": 437,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.011092487546593791,
+        "loss_threshold": 0.02
+    },
+    "Cuneus.l": {
+        "raw_vertices": 475,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015107547223187731,
+        "loss_threshold": 0.02
+    },
+    "Cuneus.r": {
+        "raw_vertices": 475,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015107547223187731,
+        "loss_threshold": 0.02
+    },
+    "Inferior occipital gyrus and sulcus*.l": {
+        "raw_vertices": 449,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01530580260406807,
+        "loss_threshold": 0.02
+    },
+    "Inferior occipital gyrus and sulcus*.r": {
+        "raw_vertices": 449,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.01530580260406807,
+        "loss_threshold": 0.02
+    },
+    "Lateral occipital gyrus (Middle occipital gyrus*).l": {
+        "raw_vertices": 429,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.009968599083687047,
+        "loss_threshold": 0.02
+    },
+    "Lateral occipital gyrus (Middle occipital gyrus*).r": {
+        "raw_vertices": 429,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.009968599083687047,
+        "loss_threshold": 0.02
+    },
+    "Lingual gyrus.l": {
+        "raw_vertices": 816,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01709049275935972,
+        "loss_threshold": 0.02
+    },
+    "Lingual gyrus.r": {
+        "raw_vertices": 816,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01709049275935972,
+        "loss_threshold": 0.02
+    },
+    "Lunate sulcus.l": {
+        "raw_vertices": 195,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.013147276564065226,
+        "loss_threshold": 0.02
+    },
+    "Lunate sulcus.r": {
+        "raw_vertices": 195,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.013147276564065226,
+        "loss_threshold": 0.02
+    },
+    "Occipital pole.l": {
+        "raw_vertices": 479,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.01068446910550617,
+        "loss_threshold": 0.02
+    },
+    "Occipital pole.r": {
+        "raw_vertices": 479,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.01068446910550617,
+        "loss_threshold": 0.02
+    },
+    "Superior occipital gyri.l": {
+        "raw_vertices": 337,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.01370837809159343,
+        "loss_threshold": 0.02
+    },
+    "Superior occipital gyri.r": {
+        "raw_vertices": 337,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.01370837809159343,
+        "loss_threshold": 0.02
+    },
+    "Transverse occipital sulcus.l": {
+        "raw_vertices": 345,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.013702288811445525,
+        "loss_threshold": 0.02
+    },
+    "Transverse occipital sulcus.r": {
+        "raw_vertices": 345,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.013702288811445525,
+        "loss_threshold": 0.02
+    },
+    "Angular gyrus.l": {
+        "raw_vertices": 759,
+        "topology": "SOLID",
+        "ratio": 0.725,
+        "loss": 0.0032146477298045685,
+        "loss_threshold": 0.02
+    },
+    "Angular gyrus.r": {
+        "raw_vertices": 759,
+        "topology": "SOLID",
+        "ratio": 0.725,
+        "loss": 0.0032144729339120388,
+        "loss_threshold": 0.02
+    },
+    "Intraparietal sulcus.l": {
+        "raw_vertices": 427,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015965805744621652,
+        "loss_threshold": 0.02
+    },
+    "Intraparietal sulcus.r": {
+        "raw_vertices": 427,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015965857236860465,
+        "loss_threshold": 0.02
+    },
+    "Postcentral gyrus.l": {
+        "raw_vertices": 578,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010032121171881203,
+        "loss_threshold": 0.02
+    },
+    "Postcentral gyrus.r": {
+        "raw_vertices": 578,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.010032259233338989,
+        "loss_threshold": 0.02
+    },
+    "Postcentral sulcus.l": {
+        "raw_vertices": 595,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.017639479090870096,
+        "loss_threshold": 0.02
+    },
+    "Postcentral sulcus.r": {
+        "raw_vertices": 595,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.017639426647376222,
+        "loss_threshold": 0.02
+    },
+    "Precuneus.l": {
+        "raw_vertices": 651,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.014823934833860773,
+        "loss_threshold": 0.02
+    },
+    "Precuneus.r": {
+        "raw_vertices": 651,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.014823927600166709,
+        "loss_threshold": 0.02
+    },
+    "Superior parietal lobule.l": {
+        "raw_vertices": 603,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.006404534282282617,
+        "loss_threshold": 0.02
+    },
+    "Superior parietal lobule.r": {
+        "raw_vertices": 603,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.006404492058499403,
+        "loss_threshold": 0.02
+    },
+    "Supramarginal gyrus.l": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01640218641252241,
+        "loss_threshold": 0.02
+    },
+    "Supramarginal gyrus.r": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01640220907352214,
+        "loss_threshold": 0.02
+    },
+    "Inferior temporal gyrus.l": {
+        "raw_vertices": 750,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015996795462349767,
+        "loss_threshold": 0.02
+    },
+    "Inferior temporal gyrus.r": {
+        "raw_vertices": 750,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01599674470273264,
+        "loss_threshold": 0.02
+    },
+    "Inferior temporal sulcus.l": {
+        "raw_vertices": 125,
+        "topology": "TUBE",
+        "ratio": 0.5,
+        "loss": 0.012942984703142148,
+        "loss_threshold": 0.02
+    },
+    "Inferior temporal sulcus.r": {
+        "raw_vertices": 125,
+        "topology": "TUBE",
+        "ratio": 0.5,
+        "loss": 0.012943009168117005,
+        "loss_threshold": 0.02
+    },
+    "Lateral occipitotemporal gyrus.l": {
+        "raw_vertices": 435,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.016445985815389245,
+        "loss_threshold": 0.02
+    },
+    "Lateral occipitotemporal gyrus.r": {
+        "raw_vertices": 435,
+        "topology": "SOLID",
+        "ratio": 0.55625,
+        "loss": 0.01644599264271755,
+        "loss_threshold": 0.02
+    },
+    "Medial occipitotemporal gyrus (Parahippocampal*).l": {
+        "raw_vertices": 447,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.008481108392778306,
+        "loss_threshold": 0.02
+    },
+    "Medial occipitotemporal gyrus (Parahippocampal*).r": {
+        "raw_vertices": 447,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.008481165891515943,
+        "loss_threshold": 0.02
+    },
+    "Middle temporal gyrus.l": {
+        "raw_vertices": 657,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.017362806947868372,
+        "loss_threshold": 0.02
+    },
+    "Middle temporal gyrus.r": {
+        "raw_vertices": 657,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.017362752208693988,
+        "loss_threshold": 0.02
+    },
+    "Occipitotemporal sulcus (Lateral part*).l": {
+        "raw_vertices": 245,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015781597752314993,
+        "loss_threshold": 0.02
+    },
+    "Occipitotemporal sulcus (Lateral part*).r": {
+        "raw_vertices": 245,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.015781566278587993,
+        "loss_threshold": 0.02
+    },
+    "Superior temporal gyrus (Lateral part).l": {
+        "raw_vertices": 538,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.017557815198441525,
+        "loss_threshold": 0.02
+    },
+    "Superior temporal gyrus (Lateral part).r": {
+        "raw_vertices": 538,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01755775921157105,
+        "loss_threshold": 0.02
+    },
+    "Superior temporal sulcus.l": {
+        "raw_vertices": 1189,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.01737507753393449,
+        "loss_threshold": 0.02
+    },
+    "Superior temporal sulcus.r": {
+        "raw_vertices": 1189,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.017375085191575174,
+        "loss_threshold": 0.02
+    },
+    "Temporal plane.l": {
+        "raw_vertices": 280,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.013014168619861573,
+        "loss_threshold": 0.02
+    },
+    "Temporal plane.r": {
+        "raw_vertices": 280,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.013014179211717923,
+        "loss_threshold": 0.02
+    },
+    "Temporal pole.l": {
+        "raw_vertices": 274,
+        "topology": "SOLID",
+        "ratio": 0.8374999999999999,
+        "loss": 0.007306558181953831,
+        "loss_threshold": 0.02
+    },
+    "Temporal pole.r": {
+        "raw_vertices": 274,
+        "topology": "SOLID",
+        "ratio": 0.8374999999999999,
+        "loss": 0.0073065559822797655,
+        "loss_threshold": 0.02
+    },
+    "Transverse temporal gyri.l": {
+        "raw_vertices": 119,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.016291584390519618,
+        "loss_threshold": 0.02
+    },
+    "Transverse temporal gyri.r": {
+        "raw_vertices": 119,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.016291658600844826,
+        "loss_threshold": 0.02
+    },
+    "Septum pellucidum": {
+        "raw_vertices": 1168,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.00025199213642266443,
+        "loss_threshold": 0.02
+    },
+    "White matter of telencephalon.l": {
+        "raw_vertices": 67640,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001624626750460746,
+        "loss_threshold": 0.02
+    },
+    "Stria terminalis.l": {
+        "raw_vertices": 375,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Stria terminalis.r": {
+        "raw_vertices": 375,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Anterior commissure": {
+        "raw_vertices": 386,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005745228677208992,
+        "loss_threshold": 0.02
+    },
+    "Corpus callosum": {
+        "raw_vertices": 2000,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0018811800397157913,
+        "loss_threshold": 0.02
+    },
+    "Hippocampal commissure": {
+        "raw_vertices": 4510,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Fornix.l": {
+        "raw_vertices": 1081,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 8.829478228744208e-05,
+        "loss_threshold": 0.02
+    },
+    "Fornix.r": {
+        "raw_vertices": 1081,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 8.82948123824929e-05,
+        "loss_threshold": 0.02
+    },
+    "White matter of telencephalon.r": {
+        "raw_vertices": 67640,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0016246189780046057,
+        "loss_threshold": 0.02
+    },
+    "Falx cerebri": {
+        "raw_vertices": 7063,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Tentorium cerebelli.l": {
+        "raw_vertices": 2242,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Tentorium cerebelli.r": {
+        "raw_vertices": 2242,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Spinal dura": {
+        "raw_vertices": 12834,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.013673084669580948,
+        "loss_threshold": 0.02
+    },
+    "Choroid plexus.l": {
+        "raw_vertices": 1324,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Choroid plexus.r": {
+        "raw_vertices": 1324,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Central canal": {
+        "raw_vertices": 758,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.289982939136351e-05,
+        "loss_threshold": 0.02
+    },
+    "Central canal'": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.01584185156851279,
+        "loss_threshold": 0.02
+    },
+    "Anterior horn of spinal cord": {
+        "raw_vertices": 4301,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0069842431443306345,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of accessory nerve.l": {
+        "raw_vertices": 737,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00020525526491907954,
+        "loss_threshold": 0.02
+    },
+    "Nucleus of accessory nerve.r": {
+        "raw_vertices": 737,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00020524374616498776,
+        "loss_threshold": 0.02
+    },
+    "Intermediolateral nucleus": {
+        "raw_vertices": 1767,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.5374341560355416e-05,
+        "loss_threshold": 0.02
+    },
+    "Intermediomedial nucleus": {
+        "raw_vertices": 1531,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.5689023508196564e-06,
+        "loss_threshold": 0.02
+    },
+    "Lateral intermediate substance": {
+        "raw_vertices": 6390,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.165679822102649e-06,
+        "loss_threshold": 0.02
+    },
+    "Nucleus proprius": {
+        "raw_vertices": 1531,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.9845800298149224e-06,
+        "loss_threshold": 0.02
+    },
+    "Posterior horn of spinal cord": {
+        "raw_vertices": 6179,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.263081692153231e-05,
+        "loss_threshold": 0.02
+    },
+    "Spinal reticular process": {
+        "raw_vertices": 3202,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.8002032533675204e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior corticospinal tract": {
+        "raw_vertices": 3407,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.809029307437642e-06,
+        "loss_threshold": 0.02
+    },
+    "Anterior fasciculus proprius": {
+        "raw_vertices": 4046,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.012551903145870704,
+        "loss_threshold": 0.02
+    },
+    "Lateral vestibulospinal tract": {
+        "raw_vertices": 4289,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.8086510337035275e-05,
+        "loss_threshold": 0.02
+    },
+    "Medial reticulospinal tract": {
+        "raw_vertices": 3103,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.266903232890944e-05,
+        "loss_threshold": 0.02
+    },
+    "Medial vestibulospinal tract": {
+        "raw_vertices": 1416,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.6214434762518836e-05,
+        "loss_threshold": 0.02
+    },
+    "Tectospinal tract": {
+        "raw_vertices": 756,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00017002289869237608,
+        "loss_threshold": 0.02
+    },
+    "Anterior spinothalamic tract": {
+        "raw_vertices": 3093,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.292263187944953e-05,
+        "loss_threshold": 0.02
+    },
+    "Lateral spinothalamic tract": {
+        "raw_vertices": 3870,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.594341307165097e-05,
+        "loss_threshold": 0.02
+    },
+    "Spinotectal tract": {
+        "raw_vertices": 1499,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.93348299420344e-07,
+        "loss_threshold": 0.02
+    },
+    "Anterior spinocerebellar tract": {
+        "raw_vertices": 5644,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.938254089403588e-06,
+        "loss_threshold": 0.02
+    },
+    "Lateral corticospinal tract": {
+        "raw_vertices": 3696,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.002172343968254e-05,
+        "loss_threshold": 0.02
+    },
+    "Lateral fasciculus proprius": {
+        "raw_vertices": 9473,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.9228719796349225e-05,
+        "loss_threshold": 0.02
+    },
+    "Lateral reticulospinal tract": {
+        "raw_vertices": 1505,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.0225267551254964e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior spinocerebellar tract": {
+        "raw_vertices": 5600,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0022140364498164575,
+        "loss_threshold": 0.02
+    },
+    "Rubrospinal tract": {
+        "raw_vertices": 3090,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.453835353093432e-06,
+        "loss_threshold": 0.02
+    },
+    "Cuneate fasciculus": {
+        "raw_vertices": 1496,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.758562338879378e-06,
+        "loss_threshold": 0.02
+    },
+    "Gracile fasciculus": {
+        "raw_vertices": 3691,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.6895735941031746e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior fasciculus proprius": {
+        "raw_vertices": 5855,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001574744284723831,
+        "loss_threshold": 0.02
+    },
+    "Posterolateral tract": {
+        "raw_vertices": 3774,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.6927254434057414e-06,
+        "loss_threshold": 0.02
+    },
+    "White matter of spinal cord": {
+        "raw_vertices": 7379,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.317231469703527e-05,
+        "loss_threshold": 0.02
+    },
+    "Sympathetic nerves.l": {
+        "raw_vertices": 12313,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.571214044239701e-05,
+        "loss_threshold": 0.02
+    },
+    "Sympathetic nerves.r": {
+        "raw_vertices": 12313,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.539118629998868e-05,
+        "loss_threshold": 0.02
+    },
+    "Sympathetic trunk.l": {
+        "raw_vertices": 12519,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.1718884459530283e-05,
+        "loss_threshold": 0.02
+    },
+    "Ganglia of sympathetic trunk.l": {
+        "raw_vertices": 10116,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 6.982604729985042e-05,
+        "loss_threshold": 0.02
+    },
+    "Sympathetic trunk.r": {
+        "raw_vertices": 12519,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.1720519876535756e-05,
+        "loss_threshold": 0.02
+    },
+    "Ganglia of sympathetic trunk.r": {
+        "raw_vertices": 10116,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.014935148672682e-05,
+        "loss_threshold": 0.02
+    },
+    "Abducens nerve (VI).l": {
+        "raw_vertices": 2455,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006675873666818277,
+        "loss_threshold": 0.02
+    },
+    "Abducens nerve (VI).r": {
+        "raw_vertices": 2455,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006675872546888536,
+        "loss_threshold": 0.02
+    },
+    "Facial nerve (VII).l": {
+        "raw_vertices": 12709,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.015039153478750929,
+        "loss_threshold": 0.02
+    },
+    "Chorda tympani.l": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002874275524989181,
+        "loss_threshold": 0.02
+    },
+    "Facial nerve (VII).r": {
+        "raw_vertices": 12709,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.015035788903033497,
+        "loss_threshold": 0.02
+    },
+    "Chorda tympani.r": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00028745100692130493,
+        "loss_threshold": 0.02
+    },
+    "Glossopharyngeal nerve (IX).l": {
+        "raw_vertices": 6294,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001870061365501047,
+        "loss_threshold": 0.02
+    },
+    "Glossopharyngeal nerve (IX).r": {
+        "raw_vertices": 6294,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00018701502161498737,
+        "loss_threshold": 0.02
+    },
+    "Hypoglossal nerve (XII).l": {
+        "raw_vertices": 6529,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0009237647311814968,
+        "loss_threshold": 0.02
+    },
+    "Hypoglossal nerve (XII).r": {
+        "raw_vertices": 6529,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0009231066032384139,
+        "loss_threshold": 0.02
+    },
+    "Oculomotor nerve (III).l": {
+        "raw_vertices": 4325,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006702768648677789,
+        "loss_threshold": 0.02
+    },
+    "Oculomotor nerve (III).r": {
+        "raw_vertices": 4325,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006702767640562186,
+        "loss_threshold": 0.02
+    },
+    "Olfactory nerve (I).l": {
+        "raw_vertices": 11768,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010732664385888943,
+        "loss_threshold": 0.02
+    },
+    "Olfactory nerve (I).r": {
+        "raw_vertices": 11768,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010735989804427875,
+        "loss_threshold": 0.02
+    },
+    "Optic nerve (II).l": {
+        "raw_vertices": 845,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000628494189994505,
+        "loss_threshold": 0.02
+    },
+    "Optic nerve (II).r": {
+        "raw_vertices": 845,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000627853435722017,
+        "loss_threshold": 0.02
+    },
+    "Trigeminal nerve (V).l": {
+        "raw_vertices": 1176,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011102061622769426,
+        "loss_threshold": 0.02
+    },
+    "Maxillary nerve.l": {
+        "raw_vertices": 3552,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.159167804133831e-05,
+        "loss_threshold": 0.02
+    },
+    "Meningeal branch of maxillary nerve.l": {
+        "raw_vertices": 2859,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00016592695122734767,
+        "loss_threshold": 0.02
+    },
+    "Motor root of trigeminal nerve.l": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.018582799383368886,
+        "loss_threshold": 0.02
+    },
+    "Ophthalmic nerve.l": {
+        "raw_vertices": 3039,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000725882064732001,
+        "loss_threshold": 0.02
+    },
+    "Sensory root of trigeminal nerve.l": {
+        "raw_vertices": 1130,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.2165258669876845e-05,
+        "loss_threshold": 0.02
+    },
+    "Trigeminal nerve (V).r": {
+        "raw_vertices": 1176,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011101465985644133,
+        "loss_threshold": 0.02
+    },
+    "Maxillary nerve.r": {
+        "raw_vertices": 3552,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.16401093413541e-05,
+        "loss_threshold": 0.02
+    },
+    "Meningeal branch of maxillary nerve.r": {
+        "raw_vertices": 2859,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00016591328700589343,
+        "loss_threshold": 0.02
+    },
+    "Motor root of trigeminal nerve.r": {
+        "raw_vertices": 482,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.018582857222544758,
+        "loss_threshold": 0.02
+    },
+    "Ophthalmic nerve.r": {
+        "raw_vertices": 3039,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0007253830648683822,
+        "loss_threshold": 0.02
+    },
+    "Sensory root of trigeminal nerve.r": {
+        "raw_vertices": 1130,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.2170889390357154e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of mandibular nerve.l": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00042192874115563986,
+        "loss_threshold": 0.02
+    },
+    "Buccal nerve.l": {
+        "raw_vertices": 1169,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005777153680780652,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of mandibular nerve.r": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004219287829465124,
+        "loss_threshold": 0.02
+    },
+    "Buccal nerve.r": {
+        "raw_vertices": 1169,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005777153680780652,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of mandibular nerve.l": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00048247455906980005,
+        "loss_threshold": 0.02
+    },
+    "Inferior alveolar nerve.l": {
+        "raw_vertices": 4740,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004118550126722061,
+        "loss_threshold": 0.02
+    },
+    "Mental nerve.l": {
+        "raw_vertices": 543,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Nerve to mylohyoid muscle.l": {
+        "raw_vertices": 1513,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.120866602087697e-05,
+        "loss_threshold": 0.02
+    },
+    "Lingual nerve.l": {
+        "raw_vertices": 1234,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.2968008634157774e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of mandibular nerve.r": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00048247455906980005,
+        "loss_threshold": 0.02
+    },
+    "Inferior alveolar nerve.r": {
+        "raw_vertices": 4740,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004118550126722061,
+        "loss_threshold": 0.02
+    },
+    "Mental nerve.r": {
+        "raw_vertices": 543,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Nerve to mylohyoid muscle.r": {
+        "raw_vertices": 1513,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.113104780272609e-05,
+        "loss_threshold": 0.02
+    },
+    "Lingual nerve.r": {
+        "raw_vertices": 1234,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.2968008634157774e-05,
+        "loss_threshold": 0.02
+    },
+    "Trochlear nerve (IV).l": {
+        "raw_vertices": 1811,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005009850740083517,
+        "loss_threshold": 0.02
+    },
+    "Trochlear nerve (IV).r": {
+        "raw_vertices": 1811,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005010908887390501,
+        "loss_threshold": 0.02
+    },
+    "Vagus nerve (X).l": {
+        "raw_vertices": 7105,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.72299733126561e-05,
+        "loss_threshold": 0.02
+    },
+    "Vagus nerve (X).r": {
+        "raw_vertices": 22689,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.540197376453822e-05,
+        "loss_threshold": 0.02
+    },
+    "Vestibulocochlear nerve (VIII).l": {
+        "raw_vertices": 875,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001832695044145878,
+        "loss_threshold": 0.02
+    },
+    "Cochlear nerve.l": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0037046343032695575,
+        "loss_threshold": 0.02
+    },
+    "Vestibular nerve.l": {
+        "raw_vertices": 1428,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016482218585615445,
+        "loss_threshold": 0.02
+    },
+    "Vestibulocochlear nerve (VIII).r": {
+        "raw_vertices": 875,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0018344643504572245,
+        "loss_threshold": 0.02
+    },
+    "Cochlear nerve": {
+        "raw_vertices": 845,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00015851803360620906,
+        "loss_threshold": 0.02
+    },
+    "Vestibular nerve.r": {
+        "raw_vertices": 1428,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016482218835539842,
+        "loss_threshold": 0.02
+    },
+    "Spinal ganglion.l": {
+        "raw_vertices": 882,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003880194276421486,
+        "loss_threshold": 0.02
+    },
+    "Spinal ganglion.r": {
+        "raw_vertices": 882,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003882536678848857,
+        "loss_threshold": 0.02
+    },
+    "Cauda equina": {
+        "raw_vertices": 7116,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001239199958766113,
+        "loss_threshold": 0.02
+    },
+    "Anterior root of spinal nerve.l": {
+        "raw_vertices": 3562,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.0006042590419470849,
+        "loss_threshold": 0.02
+    },
+    "Anterior root of spinal nerve.r": {
+        "raw_vertices": 3562,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.0006041644831871053,
+        "loss_threshold": 0.02
+    },
+    "Lateral pectoral nerve.l": {
+        "raw_vertices": 3659,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004072472100226702,
+        "loss_threshold": 0.02
+    },
+    "Lateral pectoral nerve.r": {
+        "raw_vertices": 3659,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00040724721630134994,
+        "loss_threshold": 0.02
+    },
+    "Musculocutaneous nerve.l": {
+        "raw_vertices": 732,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00039489198597475033,
+        "loss_threshold": 0.02
+    },
+    "Lateral antebrachial cutaneous nerve.l": {
+        "raw_vertices": 856,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.7347601722041939e-06,
+        "loss_threshold": 0.02
+    },
+    "Musculocutaneous nerve.r": {
+        "raw_vertices": 732,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00039538736055531924,
+        "loss_threshold": 0.02
+    },
+    "Lateral antebrachial cutaneous nerve.r": {
+        "raw_vertices": 856,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 2.3597011622285242e-06,
+        "loss_threshold": 0.02
+    },
+    "Medial antebrachial cutaneous nerve.l": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00022687422614397395,
+        "loss_threshold": 0.02
+    },
+    "Anterior branch of medial antebrachial cutaneous nerve.l": {
+        "raw_vertices": 712,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.766636167313225e-06,
+        "loss_threshold": 0.02
+    },
+    "Posterior branch of medial antebrachial cutaneous nerve.l": {
+        "raw_vertices": 1144,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.165915816115958e-05,
+        "loss_threshold": 0.02
+    },
+    "Medial antebrachial cutaneous nerve.r": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00022633982857871024,
+        "loss_threshold": 0.02
+    },
+    "Anterior branch of medial antebrachial cutaneous nerve.r": {
+        "raw_vertices": 712,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.24084202593408e-06,
+        "loss_threshold": 0.02
+    },
+    "Posterior branch of medial antebrachial cutaneous nerve.r": {
+        "raw_vertices": 1144,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.165912361990817e-05,
+        "loss_threshold": 0.02
+    },
+    "Medial brachial cutaneous nerve.l": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003746997285430074,
+        "loss_threshold": 0.02
+    },
+    "Medial brachial cutaneous nerve.r": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00037473306429303696,
+        "loss_threshold": 0.02
+    },
+    "Medial pectoral nerve.l": {
+        "raw_vertices": 1032,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.019601482267269554,
+        "loss_threshold": 0.02
+    },
+    "Medial pectoral nerve.r": {
+        "raw_vertices": 1032,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01960493961476122,
+        "loss_threshold": 0.02
+    },
+    "Ulnar nerve.l": {
+        "raw_vertices": 1596,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.16216278612552e-05,
+        "loss_threshold": 0.02
+    },
+    "Deep branch of ulnar nerve.l": {
+        "raw_vertices": 720,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.011393763838233883,
+        "loss_threshold": 0.02
+    },
+    "Dorsal branch of ulnar nerve.l": {
+        "raw_vertices": 744,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.699733750075627e-06,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of ulnar nerve.l": {
+        "raw_vertices": 2480,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.735633986825535e-05,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of ulnar nerve.l": {
+        "raw_vertices": 272,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.017752185035361478,
+        "loss_threshold": 0.02
+    },
+    "Palmar branch of ulnar nerve.l": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0008789188701909526,
+        "loss_threshold": 0.02
+    },
+    "Superficial branch of ulnar nerve.l": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0009768496634819243,
+        "loss_threshold": 0.02
+    },
+    "Common palmar digital branches of ulnar nerve.l": {
+        "raw_vertices": 598,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010967490966402043,
+        "loss_threshold": 0.02
+    },
+    "Proper palmar digital branches of ulnar nerve.l": {
+        "raw_vertices": 2916,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006673530228886782,
+        "loss_threshold": 0.02
+    },
+    "Ulnar nerve.r": {
+        "raw_vertices": 1596,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.15750101062357e-05,
+        "loss_threshold": 0.02
+    },
+    "Deep branch of ulnar nerve.r": {
+        "raw_vertices": 720,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.011393463744276378,
+        "loss_threshold": 0.02
+    },
+    "Dorsal branch of ulnar nerve.r": {
+        "raw_vertices": 744,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.024215554460458e-05,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of ulnar nerve.r": {
+        "raw_vertices": 2480,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.790418339600304e-05,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of ulnar nerve.r": {
+        "raw_vertices": 272,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.017755592317608506,
+        "loss_threshold": 0.02
+    },
+    "Palmar branch of ulnar nerve.r": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0008789183431950015,
+        "loss_threshold": 0.02
+    },
+    "Superficial branch of ulnar nerve.r": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0009768848804233886,
+        "loss_threshold": 0.02
+    },
+    "Common palmar digital branches of ulnar nerve.r": {
+        "raw_vertices": 598,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00011049856649745256,
+        "loss_threshold": 0.02
+    },
+    "Proper palmar digital branches of ulnar nerve.r": {
+        "raw_vertices": 2916,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006670115289054229,
+        "loss_threshold": 0.02
+    },
+    "Axillary nerve.l": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011076249954873006,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of axillary nerve.l": {
+        "raw_vertices": 588,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.00041349276294821963,
+        "loss_threshold": 0.02
+    },
+    "Superior lateral brachial cutaneous nerve.l": {
+        "raw_vertices": 1020,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Axillary nerve.r": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011077271551425652,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of axillary nerve.r": {
+        "raw_vertices": 588,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.00043468434357399024,
+        "loss_threshold": 0.02
+    },
+    "Superior lateral brachial cutaneous nerve.r": {
+        "raw_vertices": 1020,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Inferior subscapular nerve.l": {
+        "raw_vertices": 1032,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004422301663109442,
+        "loss_threshold": 0.02
+    },
+    "Inferior subscapular nerve.r": {
+        "raw_vertices": 1032,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00044223010686252604,
+        "loss_threshold": 0.02
+    },
+    "Radial nerve.l": {
+        "raw_vertices": 1164,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000416945457980517,
+        "loss_threshold": 0.02
+    },
+    "Deep branch of radial nerve.l": {
+        "raw_vertices": 1000,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00034915922644309467,
+        "loss_threshold": 0.02
+    },
+    "Posterior interosseous nerve of forearm.l": {
+        "raw_vertices": 856,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.3573692729054314e-05,
+        "loss_threshold": 0.02
+    },
+    "Inferior lateral brachial cutaneous nerve.l": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0010214307295756488,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of radial nerve.l": {
+        "raw_vertices": 1249,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Posterior antebrachial cutaneous nerve.l": {
+        "raw_vertices": 1288,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.056336477695161e-05,
+        "loss_threshold": 0.02
+    },
+    "Superficial branch of radial nerve.l": {
+        "raw_vertices": 2180,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001190785594934448,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of radial nerve.l": {
+        "raw_vertices": 6823,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 2.2994852039683833e-05,
+        "loss_threshold": 0.02
+    },
+    "Radial nerve.r": {
+        "raw_vertices": 1164,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004166128240879489,
+        "loss_threshold": 0.02
+    },
+    "Deep branch of radial nerve.r": {
+        "raw_vertices": 1000,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003487074772237058,
+        "loss_threshold": 0.02
+    },
+    "Posterior interosseous nerve of forearm.r": {
+        "raw_vertices": 856,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.3235197151335245e-05,
+        "loss_threshold": 0.02
+    },
+    "Inferior lateral brachial cutaneous nerve.r": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001021414859497653,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of radial nerve.r": {
+        "raw_vertices": 1249,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Posterior antebrachial cutaneous nerve.r": {
+        "raw_vertices": 1288,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.055503433448641e-05,
+        "loss_threshold": 0.02
+    },
+    "Superficial branch of radial nerve.r": {
+        "raw_vertices": 2180,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001188477600327954,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of radial nerve.r": {
+        "raw_vertices": 6823,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 2.2994853155643412e-05,
+        "loss_threshold": 0.02
+    },
+    "Superior subscapular nerve.l": {
+        "raw_vertices": 588,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.006861192817886741,
+        "loss_threshold": 0.02
+    },
+    "Thoracodorsal nerve.l": {
+        "raw_vertices": 2334,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.061025114888302e-05,
+        "loss_threshold": 0.02
+    },
+    "Thoracodorsal nerve.r": {
+        "raw_vertices": 2334,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.061024174909732e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior cord of brachial plexus.l": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Posterior cord of brachial plexus.r": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Median nerve.l": {
+        "raw_vertices": 2604,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00020055600981919763,
+        "loss_threshold": 0.02
+    },
+    "(Communicating branch of median nerve with ulnar nerve).l": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 7.566095591096855e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior interosseous nerve of forearm.l": {
+        "raw_vertices": 713,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.4559521547559813e-05,
+        "loss_threshold": 0.02
+    },
+    "Common palmar digital branches of median nerve.l": {
+        "raw_vertices": 1178,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Proper palmar digital branches of median nerve.l": {
+        "raw_vertices": 5550,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of median nerve.l": {
+        "raw_vertices": 475,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.013226352352970096,
+        "loss_threshold": 0.02
+    },
+    "Palmar branch of median nerve.l": {
+        "raw_vertices": 568,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.169956560756064e-05,
+        "loss_threshold": 0.02
+    },
+    "Median nerve.r": {
+        "raw_vertices": 2604,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00020063606737824927,
+        "loss_threshold": 0.02
+    },
+    "(Communicating branch of median nerve with ulnar nerve).r": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 7.246638341720435e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior interosseous nerve of forearm.r": {
+        "raw_vertices": 713,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.4042252745303905e-05,
+        "loss_threshold": 0.02
+    },
+    "Common palmar digital branches of median nerve.r": {
+        "raw_vertices": 1178,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Proper palmar digital branches of median nerve.r": {
+        "raw_vertices": 5550,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of median nerve.r": {
+        "raw_vertices": 475,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.01322056538696538,
+        "loss_threshold": 0.02
+    },
+    "Palmar branch of median nerve.r": {
+        "raw_vertices": 568,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 7.1690109780024e-05,
+        "loss_threshold": 0.02
+    },
+    "Dorsal scapular nerve.l": {
+        "raw_vertices": 1308,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010929475135478751,
+        "loss_threshold": 0.02
+    },
+    "Dorsal scapular nerve.r": {
+        "raw_vertices": 1308,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010927016230072514,
+        "loss_threshold": 0.02
+    },
+    "Long thoracic nerve.l": {
+        "raw_vertices": 2040,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.196095438126719e-05,
+        "loss_threshold": 0.02
+    },
+    "Long thoracic nerve.r": {
+        "raw_vertices": 2040,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 8.22933453968046e-05,
+        "loss_threshold": 0.02
+    },
+    "Subclavian nerve.l": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0016793568867874366,
+        "loss_threshold": 0.02
+    },
+    "Subclavian nerve.r": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0016793722512105614,
+        "loss_threshold": 0.02
+    },
+    "Suprascapular nerve.l": {
+        "raw_vertices": 2471,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.460994467514497e-05,
+        "loss_threshold": 0.02
+    },
+    "Suprascapular nerve.r": {
+        "raw_vertices": 2471,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.4546668594431446e-05,
+        "loss_threshold": 0.02
+    },
+    "Inferior trunk of brachial plexus.l": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.0026587259604721795,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of inferior trunk of brachial plexus.l": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.011031086017509566,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of inferior trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01842002030654887,
+        "loss_threshold": 0.02
+    },
+    "Inferior trunk of brachial plexus.r": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.0026492873589211087,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of inferior trunk of brachial plexus.r": {
+        "raw_vertices": 300,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.011025980628012137,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of inferior trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.275,
+        "loss": 0.01841758383477789,
+        "loss_threshold": 0.02
+    },
+    "Middle trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015983949395772246,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of middle trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.00023190332599413017,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of middle trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.006403098608694029,
+        "loss_threshold": 0.02
+    },
+    "Middle trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.3875,
+        "loss": 0.015957917796369646,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of middle trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.44375,
+        "loss": 0.00023569341785395316,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of middle trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.006402971139626829,
+        "loss_threshold": 0.02
+    },
+    "Roots of brachial plexus.l": {
+        "raw_vertices": 2382,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.014237250075062914,
+        "loss_threshold": 0.02
+    },
+    "Roots of brachial plexus.r": {
+        "raw_vertices": 2382,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.01423604230883294,
+        "loss_threshold": 0.02
+    },
+    "Superior trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0014070954009947052,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of superior trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.78125,
+        "loss": 3.6075158208532046e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of superior trunk of brachial plexus.l": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0026958974215408387,
+        "loss_threshold": 0.02
+    },
+    "Superior trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0014070707903756678,
+        "loss_threshold": 0.02
+    },
+    "Anterior division of superior trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "SOLID",
+        "ratio": 0.78125,
+        "loss": 3.619118703795503e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior division of superior trunk of brachial plexus.r": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002695885496530337,
+        "loss_threshold": 0.02
+    },
+    "Accessory nerve (XI).l": {
+        "raw_vertices": 7462,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00012443414845746397,
+        "loss_threshold": 0.02
+    },
+    "Accessory nerve (XI).r": {
+        "raw_vertices": 7462,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00012512907114182846,
+        "loss_threshold": 0.02
+    },
+    "Ilio-inguinal nerve.l": {
+        "raw_vertices": 1884,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.4755511879883194e-05,
+        "loss_threshold": 0.02
+    },
+    "Ilio-inguinal nerve.r": {
+        "raw_vertices": 1884,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.476050104075244e-05,
+        "loss_threshold": 0.02
+    },
+    "Iliohypogastric nerve.l": {
+        "raw_vertices": 852,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001064602594964452,
+        "loss_threshold": 0.02
+    },
+    "Iliohypogastric nerve.r": {
+        "raw_vertices": 852,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00010645637243100711,
+        "loss_threshold": 0.02
+    },
+    "Genitofemoral nerve.l": {
+        "raw_vertices": 454,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00017068700269594122,
+        "loss_threshold": 0.02
+    },
+    "Femoral branch of genitofemoral nerve.l": {
+        "raw_vertices": 1243,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.1295623771234056e-05,
+        "loss_threshold": 0.02
+    },
+    "Genital branch of genitofemoral nerve.l": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 6.103252365511701e-05,
+        "loss_threshold": 0.02
+    },
+    "Genitofemoral nerve.r": {
+        "raw_vertices": 454,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00017068702909836295,
+        "loss_threshold": 0.02
+    },
+    "Femoral branch of genitofemoral nerve.r": {
+        "raw_vertices": 1243,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.076555601063927e-05,
+        "loss_threshold": 0.02
+    },
+    "Genital branch of genitofemoral nerve.r": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 6.103419380409037e-05,
+        "loss_threshold": 0.02
+    },
+    "Obturator nerve.l": {
+        "raw_vertices": 1758,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00037741056216822436,
+        "loss_threshold": 0.02
+    },
+    "Anterior branch of obturator nerve.l": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00024406275420228875,
+        "loss_threshold": 0.02
+    },
+    "Posterior branch of obturator nerve.l": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005624938956646564,
+        "loss_threshold": 0.02
+    },
+    "Obturator nerve.r": {
+        "raw_vertices": 1758,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00037741059666441965,
+        "loss_threshold": 0.02
+    },
+    "Anterior branch of obturator nerve.r": {
+        "raw_vertices": 876,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000244253720591171,
+        "loss_threshold": 0.02
+    },
+    "Posterior branch of obturator nerve.r": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005628562363234962,
+        "loss_threshold": 0.02
+    },
+    "Femoral nerve.l": {
+        "raw_vertices": 2050,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002185652632118166,
+        "loss_threshold": 0.02
+    },
+    "Anterior cutaneous branches of femoral nerve.l": {
+        "raw_vertices": 732,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.088610708143196e-05,
+        "loss_threshold": 0.02
+    },
+    "Saphenous nerve.l": {
+        "raw_vertices": 3358,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.2938422051920834e-05,
+        "loss_threshold": 0.02
+    },
+    "Infrapatellar branch of saphenous nerve.l": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004133460263638558,
+        "loss_threshold": 0.02
+    },
+    "Medial crural cutaneous branches of saphenous nerve.l": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001901834327504597,
+        "loss_threshold": 0.02
+    },
+    "Femoral nerve.r": {
+        "raw_vertices": 2050,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00021856826078068832,
+        "loss_threshold": 0.02
+    },
+    "Anterior cutaneous branches of femoral nerve.r": {
+        "raw_vertices": 732,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 3.122830715121868e-05,
+        "loss_threshold": 0.02
+    },
+    "Saphenous nerve.r": {
+        "raw_vertices": 3358,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 1.2988144853262443e-05,
+        "loss_threshold": 0.02
+    },
+    "Infrapatellar branch of saphenous nerve.r": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00041318814394465447,
+        "loss_threshold": 0.02
+    },
+    "Medial crural cutaneous branches of saphenous nerve.r": {
+        "raw_vertices": 300,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0019018429897764415,
+        "loss_threshold": 0.02
+    },
+    "Lateral femoral cutaneous nerve.l": {
+        "raw_vertices": 2334,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00014972960737911516,
+        "loss_threshold": 0.02
+    },
+    "Lateral femoral cutaneous nerve.r": {
+        "raw_vertices": 2334,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001499772528176927,
+        "loss_threshold": 0.02
+    },
+    "Superior subscapular nerve.r": {
+        "raw_vertices": 588,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.006864335223647724,
+        "loss_threshold": 0.02
+    },
+    "Anterior root of posterior femoral cutaneous nerve.l": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.004307245802773838,
+        "loss_threshold": 0.02
+    },
+    "Anterior root of posterior femoral cutaneous nerve.r": {
+        "raw_vertices": 756,
+        "topology": "SOLID",
+        "ratio": 0.33125000000000004,
+        "loss": 0.004308513350093629,
+        "loss_threshold": 0.02
+    },
+    "Nerve to piriformis muscle.l": {
+        "raw_vertices": 742,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0007420452276696079,
+        "loss_threshold": 0.02
+    },
+    "Nerve to piriformis muscle.r": {
+        "raw_vertices": 742,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000742578910487379,
+        "loss_threshold": 0.02
+    },
+    "Nerve to quadratus femoris muscle.l": {
+        "raw_vertices": 2208,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.9246942952492e-05,
+        "loss_threshold": 0.02
+    },
+    "Nerve to quadratus femoris muscle.r": {
+        "raw_vertices": 2208,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.978536502619668e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior femoral cutaneous nerve.l": {
+        "raw_vertices": 1332,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.592724344937382e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior femoral cutaneous nerve.r": {
+        "raw_vertices": 1332,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.612126894699717e-05,
+        "loss_threshold": 0.02
+    },
+    "Posterior root of posterior femoral cutaneous nerve.l": {
+        "raw_vertices": 2052,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005593895997274678,
+        "loss_threshold": 0.02
+    },
+    "Posterior root of posterior femoral cutaneous nerve.r": {
+        "raw_vertices": 2052,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005594091150532936,
+        "loss_threshold": 0.02
+    },
+    "Pudendal nerve.l": {
+        "raw_vertices": 1906,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00015337020856334005,
+        "loss_threshold": 0.02
+    },
+    "Pudendal nerve.r": {
+        "raw_vertices": 1906,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00015340749442311117,
+        "loss_threshold": 0.02
+    },
+    "Sciatic nerve.l": {
+        "raw_vertices": 2484,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.016991639197175404,
+        "loss_threshold": 0.02
+    },
+    "Common fibular nerve.l": {
+        "raw_vertices": 1020,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005079564493189349,
+        "loss_threshold": 0.02
+    },
+    "Deep fibular nerve.l": {
+        "raw_vertices": 2172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.93124607716998e-05,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of deep fibular nerve.l": {
+        "raw_vertices": 1608,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004371785362672981,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of deep fibular nerve.l": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00018709066710669494,
+        "loss_threshold": 0.02
+    },
+    "Superficial fibular nerve.l": {
+        "raw_vertices": 1596,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00015240405442753995,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of superficial fibular nerve.l": {
+        "raw_vertices": 4258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Intermediate dorsal cutaneous nerve of foot.l": {
+        "raw_vertices": 1318,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00030269115407040824,
+        "loss_threshold": 0.02
+    },
+    "Medial dorsal cutaneous nerve of foot.l": {
+        "raw_vertices": 2050,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001361176441006052,
+        "loss_threshold": 0.02
+    },
+    "Sural communicating branch of common fibular nerve.l": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0010581810176201686,
+        "loss_threshold": 0.02
+    },
+    "Tibial nerve.l": {
+        "raw_vertices": 1308,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00018662146608946332,
+        "loss_threshold": 0.02
+    },
+    "Lateral plantar nerve.l": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011579049267179647,
+        "loss_threshold": 0.02
+    },
+    "Common plantar digital branches of lateral plantar nerve.l": {
+        "raw_vertices": 742,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00019007216055336314,
+        "loss_threshold": 0.02
+    },
+    "Proper plantar digital branches of lateral plantar nerve.l": {
+        "raw_vertices": 3787,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Medial plantar nerve.l": {
+        "raw_vertices": 592,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006559521367488618,
+        "loss_threshold": 0.02
+    },
+    "Common plantar digital branches of medial plantar nerve.l": {
+        "raw_vertices": 894,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Proper plantar digital branches of medial plantar nerve.l": {
+        "raw_vertices": 3220,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Medial sural cutaneous nerve.l": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001019884856475077,
+        "loss_threshold": 0.02
+    },
+    "Sural nerve.l": {
+        "raw_vertices": 2040,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001355783223702169,
+        "loss_threshold": 0.02
+    },
+    "Sciatic nerve.r": {
+        "raw_vertices": 2484,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.01699126351231001,
+        "loss_threshold": 0.02
+    },
+    "Common fibular nerve.r": {
+        "raw_vertices": 1020,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005081288031619339,
+        "loss_threshold": 0.02
+    },
+    "Deep fibular nerve.r": {
+        "raw_vertices": 2172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 9.931244662017852e-05,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of deep fibular nerve.r": {
+        "raw_vertices": 1608,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004372878667308113,
+        "loss_threshold": 0.02
+    },
+    "Muscular branches of deep fibular nerve.r": {
+        "raw_vertices": 444,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001870900482029558,
+        "loss_threshold": 0.02
+    },
+    "Superficial fibular nerve.r": {
+        "raw_vertices": 1596,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00015240433460875525,
+        "loss_threshold": 0.02
+    },
+    "Dorsal digital branches of superficial fibular nerve.r": {
+        "raw_vertices": 4258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Intermediate dorsal cutaneous nerve of foot.r": {
+        "raw_vertices": 1318,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00030271058014718434,
+        "loss_threshold": 0.02
+    },
+    "Medial dorsal cutaneous nerve of foot.r": {
+        "raw_vertices": 2050,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00013607046003622292,
+        "loss_threshold": 0.02
+    },
+    "Sural communicating branch of common fibular nerve.r": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001058138834732552,
+        "loss_threshold": 0.02
+    },
+    "Tibial nerve.r": {
+        "raw_vertices": 1308,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00018662137830517727,
+        "loss_threshold": 0.02
+    },
+    "Lateral plantar nerve.r": {
+        "raw_vertices": 588,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0011579043434810194,
+        "loss_threshold": 0.02
+    },
+    "Common plantar digital branches of lateral plantar nerve.r": {
+        "raw_vertices": 742,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00019007404222369227,
+        "loss_threshold": 0.02
+    },
+    "Proper plantar digital branches of lateral plantar nerve.r": {
+        "raw_vertices": 3787,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Medial plantar nerve.r": {
+        "raw_vertices": 592,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006558924089983574,
+        "loss_threshold": 0.02
+    },
+    "Common plantar digital branches of medial plantar nerve": {
+        "raw_vertices": 894,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Proper plantar digital branches of medial plantar nerve.r": {
+        "raw_vertices": 3220,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Medial sural cutaneous nerve.r": {
+        "raw_vertices": 156,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001019647635886721,
+        "loss_threshold": 0.02
+    },
+    "Sural nerve.r": {
+        "raw_vertices": 2040,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0001355404195583152,
+        "loss_threshold": 0.02
+    },
+    "Superior gluteal nerve.l": {
+        "raw_vertices": 1761,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Superior gluteal nerve.r": {
+        "raw_vertices": 1761,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Posterior root of spinal nerve.l": {
+        "raw_vertices": 3276,
+        "topology": "SOLID",
+        "ratio": 0.78125,
+        "loss": 0.003162408768944098,
+        "loss_threshold": 0.02
+    },
+    "Posterior root of spinal nerve.r": {
+        "raw_vertices": 3276,
+        "topology": "SOLID",
+        "ratio": 0.78125,
+        "loss": 0.003162458742199783,
+        "loss_threshold": 0.02
+    },
+    "Intercostal nerves.l": {
+        "raw_vertices": 25908,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.011647370653071578,
+        "loss_threshold": 0.02
+    },
+    "Intercostal nerves.r": {
+        "raw_vertices": 25908,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.011636522329617678,
+        "loss_threshold": 0.02
+    },
+    "Tympanic membrane.l": {
+        "raw_vertices": 788,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Tympanic membrane.r": {
+        "raw_vertices": 788,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Cochlea.l": {
+        "raw_vertices": 2896,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.008253883283152647,
+        "loss_threshold": 0.02
+    },
+    "Cochlea.r": {
+        "raw_vertices": 2896,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.00825385612055647,
+        "loss_threshold": 0.02
+    },
+    "Vestibule.l": {
+        "raw_vertices": 3915,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008246095574820297,
+        "loss_threshold": 0.02
+    },
+    "Vestibule.r": {
+        "raw_vertices": 3915,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008245711718323539,
+        "loss_threshold": 0.02
+    },
+    "Auditory tube.l": {
+        "raw_vertices": 914,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001435756332389841,
+        "loss_threshold": 0.02
+    },
+    "Auditory tube.r": {
+        "raw_vertices": 914,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001435818068906729,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal canaliculus.l": {
+        "raw_vertices": 210,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Ampulla of lacrimal canaliculus.l": {
+        "raw_vertices": 124,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.016507663453600652,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal canaliculus.r": {
+        "raw_vertices": 210,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Ampulla of lacrimal canaliculus.r": {
+        "raw_vertices": 124,
+        "topology": "SOLID",
+        "ratio": 0.5,
+        "loss": 0.016507663453600652,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal gland.l": {
+        "raw_vertices": 907,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.011573922221788638,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal gland.r": {
+        "raw_vertices": 907,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.011573922221788638,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal sac.l": {
+        "raw_vertices": 194,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005177945090304042,
+        "loss_threshold": 0.02
+    },
+    "Lacrimal sac.r": {
+        "raw_vertices": 194,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005177945090304042,
+        "loss_threshold": 0.02
+    },
+    "Nasolacrimal duct.l": {
+        "raw_vertices": 224,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005751554984829009,
+        "loss_threshold": 0.02
+    },
+    "Nasolacrimal duct.r": {
+        "raw_vertices": 224,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005751554984829009,
+        "loss_threshold": 0.02
+    },
+    "Suspensory ligament of eyeball.l": {
+        "raw_vertices": 2628,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.000180750878774283,
+        "loss_threshold": 0.02
+    },
+    "Suspensory ligament of eyeball.r": {
+        "raw_vertices": 2628,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00018071398287769245,
+        "loss_threshold": 0.02
+    },
+    "Anterior segment of eyeball.l": {
+        "raw_vertices": 1536,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 1.8181990385140442e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior chamber of eyeball.l": {
+        "raw_vertices": 3968,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 5.079480385869738e-05,
+        "loss_threshold": 0.02
+    },
+    "Zonular fibres.l": {
+        "raw_vertices": 12,
+        "topology": "SOLID",
+        "ratio": 1.0,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Anterior segment of eyeball.r": {
+        "raw_vertices": 1536,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 1.8181990385140442e-05,
+        "loss_threshold": 0.02
+    },
+    "Anterior chamber of eyeball.r": {
+        "raw_vertices": 3968,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 5.079480385869738e-05,
+        "loss_threshold": 0.02
+    },
+    "Zonular fibres.r": {
+        "raw_vertices": 24931,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Cornea.l": {
+        "raw_vertices": 1218,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006328025517719924,
+        "loss_threshold": 0.02
+    },
+    "Cornea.r": {
+        "raw_vertices": 1218,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006328746183175538,
+        "loss_threshold": 0.02
+    },
+    "Iris.l": {
+        "raw_vertices": 1542,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Iris.r": {
+        "raw_vertices": 1542,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Lens.l": {
+        "raw_vertices": 801,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.016970622566921507,
+        "loss_threshold": 0.02
+    },
+    "Lens.r": {
+        "raw_vertices": 801,
+        "topology": "SOLID",
+        "ratio": 0.1625,
+        "loss": 0.0169700035829871,
+        "loss_threshold": 0.02
+    },
+    "Posterior segment of eyeball.l": {
+        "raw_vertices": 3138,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005219457310962474,
+        "loss_threshold": 0.02
+    },
+    "Vitreous body.l": {
+        "raw_vertices": 2704,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00795401739757084,
+        "loss_threshold": 0.02
+    },
+    "Posterior segment of eyeball.r": {
+        "raw_vertices": 3138,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005219457311241804,
+        "loss_threshold": 0.02
+    },
+    "Vitreous body.r": {
+        "raw_vertices": 2704,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.007954017397625392,
+        "loss_threshold": 0.02
+    },
+    "Retina.l": {
+        "raw_vertices": 3124,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009483760789218497,
+        "loss_threshold": 0.02
+    },
+    "Retina.r": {
+        "raw_vertices": 3124,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009481574313467371,
+        "loss_threshold": 0.02
+    },
+    "Sclera.l": {
+        "raw_vertices": 2059,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.0015388999776889448,
+        "loss_threshold": 0.02
+    },
+    "Sclera.r": {
+        "raw_vertices": 2059,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.001543983862394596,
+        "loss_threshold": 0.02
+    },
+    "Left lobe of thymus": {
+        "raw_vertices": 4596,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008137231033675937,
+        "loss_threshold": 0.02
+    },
+    "Right lobe of thymus": {
+        "raw_vertices": 3227,
+        "topology": "SOLID",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00791813667751619,
+        "loss_threshold": 0.02
+    },
+    "Inferior diaphragmatic nodes": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002163130034662881,
+        "loss_threshold": 0.02
+    },
+    "Inferior epigastric nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0059566946361734145,
+        "loss_threshold": 0.02
+    },
+    "Inferior epigastric nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005959124192419608,
+        "loss_threshold": 0.02
+    },
+    "Lateral aortic nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0008410959776686299,
+        "loss_threshold": 0.02
+    },
+    "Pre-aortic nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006974887525315665,
+        "loss_threshold": 0.02
+    },
+    "Retro-aortic nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0017974040140626064,
+        "loss_threshold": 0.02
+    },
+    "Lateral caval nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0007901614594447464,
+        "loss_threshold": 0.02
+    },
+    "Precaval nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00043944263220275695,
+        "loss_threshold": 0.02
+    },
+    "Retrocaval nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0015631577631987652,
+        "loss_threshold": 0.02
+    },
+    "Coeliac nodes": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Cystic node": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.015507122787765325,
+        "loss_threshold": 0.02
+    },
+    "Left colic nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0064564345701869485,
+        "loss_threshold": 0.02
+    },
+    "Sigmoid nodes": {
+        "raw_vertices": 516,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01807434828325612,
+        "loss_threshold": 0.02
+    },
+    "Intermediate lumbar nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0012221201950107466,
+        "loss_threshold": 0.02
+    },
+    "Inferior pancreatic nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0007984019196999408,
+        "loss_threshold": 0.02
+    },
+    "Superior pancreatic nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0023627288084626333,
+        "loss_threshold": 0.02
+    },
+    "Superior pancreaticoduodenal nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009744006511085505,
+        "loss_threshold": 0.02
+    },
+    "(Retropyloric nodes)": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.014880310411234741,
+        "loss_threshold": 0.02
+    },
+    "(Subpyloric nodes)": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.1625,
+        "loss": 0.0024531560013452657,
+        "loss_threshold": 0.02
+    },
+    "(Suprapyloric node)": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019399181550013925,
+        "loss_threshold": 0.02
+    },
+    "Right gastric nodes": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.003186077074824782,
+        "loss_threshold": 0.02
+    },
+    "Right gastro-omental nodes": {
+        "raw_vertices": 602,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00046622900554586913,
+        "loss_threshold": 0.02
+    },
+    "Splenic nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.005288396266632632,
+        "loss_threshold": 0.02
+    },
+    "Appendicular nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002589793003454968,
+        "loss_threshold": 0.02
+    },
+    "Central superior mesenteric nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004297098765146107,
+        "loss_threshold": 0.02
+    },
+    "Ileocolic nodes": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0026238557802013927,
+        "loss_threshold": 0.02
+    },
+    "Juxta-intestinal mesenteric nodes": {
+        "raw_vertices": 1290,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Middle colic nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006035951824906485,
+        "loss_threshold": 0.02
+    },
+    "Paracolic superior mesenteric nodes": {
+        "raw_vertices": 1462,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Precaecal nodes": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006445905495113666,
+        "loss_threshold": 0.02
+    },
+    "Retrocaecal nodes": {
+        "raw_vertices": 258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Right colic nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004918826543536008,
+        "loss_threshold": 0.02
+    },
+    "Infra-auricular nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004619356608709284,
+        "loss_threshold": 0.02
+    },
+    "Infra-auricular nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004623482236272431,
+        "loss_threshold": 0.02
+    },
+    "Intraglandular parotid nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009089909246834652,
+        "loss_threshold": 0.02
+    },
+    "Intraglandular parotid nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.009089959639287614,
+        "loss_threshold": 0.02
+    },
+    "Pre-auricular nodes.l": {
+        "raw_vertices": 258,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019121485103824394,
+        "loss_threshold": 0.02
+    },
+    "Pre-auricular nodes.r": {
+        "raw_vertices": 258,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019121116615281812,
+        "loss_threshold": 0.02
+    },
+    "Bucinator node.l": {
+        "raw_vertices": 258,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01951780306027532,
+        "loss_threshold": 0.02
+    },
+    "Bucinator node.r": {
+        "raw_vertices": 258,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01951975982264202,
+        "loss_threshold": 0.02
+    },
+    "Mandibular node.l": {
+        "raw_vertices": 258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Mandibular node.r": {
+        "raw_vertices": 258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Nasolabial node.l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01854536432910481,
+        "loss_threshold": 0.02
+    },
+    "Nasolabial node.r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01854479852292948,
+        "loss_threshold": 0.02
+    },
+    "Mastoid nodes.l": {
+        "raw_vertices": 430,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Mastoid nodes.r": {
+        "raw_vertices": 430,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Occipital nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010819896691120249,
+        "loss_threshold": 0.02
+    },
+    "Occipital nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.010819630167970072,
+        "loss_threshold": 0.02
+    },
+    "Superficial parotid nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004786222206747968,
+        "loss_threshold": 0.02
+    },
+    "Superficial parotid nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004789092494688232,
+        "loss_threshold": 0.02
+    },
+    "(Anterior tibial node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01761462489980603,
+        "loss_threshold": 0.02
+    },
+    "(Anterior tibial node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01761458433058402,
+        "loss_threshold": 0.02
+    },
+    "(Fibular node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017614466730802775,
+        "loss_threshold": 0.02
+    },
+    "(Fibular node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017614420716508386,
+        "loss_threshold": 0.02
+    },
+    "(Posterior tibial node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017616154870418104,
+        "loss_threshold": 0.02
+    },
+    "(Posterior tibial node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01761667103832806,
+        "loss_threshold": 0.02
+    },
+    "(Intermediate deep inguinal node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017606764875284012,
+        "loss_threshold": 0.02
+    },
+    "(Intermediate deep inguinal node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017606471125904525,
+        "loss_threshold": 0.02
+    },
+    "(Proximal deep inguinal node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01760695562286613,
+        "loss_threshold": 0.02
+    },
+    "(Proximal deep inguinal node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01760671472941936,
+        "loss_threshold": 0.02
+    },
+    "Inferior superficial inguinal nodes.l": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002138508990875625,
+        "loss_threshold": 0.02
+    },
+    "Inferior superficial inguinal nodes.r": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0021385207718063607,
+        "loss_threshold": 0.02
+    },
+    "Superolateral superficial inguinal nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.01163110256620993,
+        "loss_threshold": 0.02
+    },
+    "Superolateral superficial inguinal nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.01163110256620993,
+        "loss_threshold": 0.02
+    },
+    "Superomedial superficial inguinal nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0016182703533399352,
+        "loss_threshold": 0.02
+    },
+    "Superomedial superficial inguinal nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0016182701443834553,
+        "loss_threshold": 0.02
+    },
+    "Deep popliteal nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.013064473489674388,
+        "loss_threshold": 0.02
+    },
+    "Deep popliteal nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.013064476162337618,
+        "loss_threshold": 0.02
+    },
+    "Superficial popliteal nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004870518258191867,
+        "loss_threshold": 0.02
+    },
+    "Superficial popliteal nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004870992762002727,
+        "loss_threshold": 0.02
+    },
+    "Paratracheal cervical nodes": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Pretracheal nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.905659432125811e-05,
+        "loss_threshold": 0.02
+    },
+    "Pretracheal nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 5.904607557763712e-05,
+        "loss_threshold": 0.02
+    },
+    "Thyroid nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0041622020197260075,
+        "loss_threshold": 0.02
+    },
+    "Thyroid nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.004162174840859114,
+        "loss_threshold": 0.02
+    },
+    "Superficial anterior cervical nodes": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Inferior deep lateral cervical nodes.l": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Anterior inferior jugular nodes.l": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005279406797009276,
+        "loss_threshold": 0.02
+    },
+    "Inferior deep lateral cervical nodes.r": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Anterior inferior jugular nodes.r": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0005278965437031979,
+        "loss_threshold": 0.02
+    },
+    "Superficial lateral cervical nodes.l": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0029733600764355658,
+        "loss_threshold": 0.02
+    },
+    "Superficial lateral cervical nodes.r": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002973449700149671,
+        "loss_threshold": 0.02
+    },
+    "Jugulodigastric node.l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.01406537978557681,
+        "loss_threshold": 0.02
+    },
+    "Jugulodigastric node.r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.014065526514289547,
+        "loss_threshold": 0.02
+    },
+    "Lateral superior jugular node.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002843589435583491,
+        "loss_threshold": 0.02
+    },
+    "Lateral superior jugular node.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002843751454369415,
+        "loss_threshold": 0.02
+    },
+    "Retropharyngeal nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0030648734814330276,
+        "loss_threshold": 0.02
+    },
+    "Retropharyngeal nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.003064888118540382,
+        "loss_threshold": 0.02
+    },
+    "Submandibular nodes.l": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006210633639502736,
+        "loss_threshold": 0.02
+    },
+    "Submandibular nodes.r": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006210633639502736,
+        "loss_threshold": 0.02
+    },
+    "Submental nodes.l": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0018748088565923595,
+        "loss_threshold": 0.02
+    },
+    "Submental nodes.r": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0018748081883373196,
+        "loss_threshold": 0.02
+    },
+    "Supraclavicular nodes.l": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Supraclavicular nodes.r": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Anterior axillary nodes.l": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0034360641523673166,
+        "loss_threshold": 0.02
+    },
+    "Anterior axillary nodes.r": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0034358961810386623,
+        "loss_threshold": 0.02
+    },
+    "Apical axillary nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.014380336428853658,
+        "loss_threshold": 0.02
+    },
+    "Apical axillary nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.014380336428853658,
+        "loss_threshold": 0.02
+    },
+    "Central axillary nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0022318102882944945,
+        "loss_threshold": 0.02
+    },
+    "Central axillary nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002231259198719054,
+        "loss_threshold": 0.02
+    },
+    "Lateral axillary nodes.l": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003765877477712582,
+        "loss_threshold": 0.02
+    },
+    "Lateral axillary nodes.r": {
+        "raw_vertices": 172,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0003765877477712582,
+        "loss_threshold": 0.02
+    },
+    "Posterior axillary nodes.l": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.002973491758867268,
+        "loss_threshold": 0.02
+    },
+    "Posterior axillary nodes.r": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0029732500788507157,
+        "loss_threshold": 0.02
+    },
+    "Brachial nodes.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0015942021199293582,
+        "loss_threshold": 0.02
+    },
+    "Brachial nodes.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001594201985529782,
+        "loss_threshold": 0.02
+    },
+    "Cubital nodes.l": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006728341691815261,
+        "loss_threshold": 0.02
+    },
+    "Supratrochlear nodes.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0012420559148988125,
+        "loss_threshold": 0.02
+    },
+    "Cubital nodes.r": {
+        "raw_vertices": 516,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00672836994515465,
+        "loss_threshold": 0.02
+    },
+    "Supratrochlear nodes.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0012419183571792938,
+        "loss_threshold": 0.02
+    },
+    "Infraclavicular nodes.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006952288408980185,
+        "loss_threshold": 0.02
+    },
+    "Infraclavicular nodes.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006952218989656609,
+        "loss_threshold": 0.02
+    },
+    "Interpectoral nodes.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0027121361267107777,
+        "loss_threshold": 0.02
+    },
+    "Interpectoral nodes.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0027122222517214235,
+        "loss_threshold": 0.02
+    },
+    "Intermediate common iliac nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.008772082816311692,
+        "loss_threshold": 0.02
+    },
+    "Lateral common iliac nodes": {
+        "raw_vertices": 688,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0002067105365419493,
+        "loss_threshold": 0.02
+    },
+    "Medial common iliac nodes": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Median sacral nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0060656841872948905,
+        "loss_threshold": 0.02
+    },
+    "Subaortic nodes": {
+        "raw_vertices": 258,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019038151328040282,
+        "loss_threshold": 0.02
+    },
+    "(Intermediate lacunar node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017612843188635468,
+        "loss_threshold": 0.02
+    },
+    "(Intermediate lacunar node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.01761210837880096,
+        "loss_threshold": 0.02
+    },
+    "(Lateral lacunar node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017612652004756233,
+        "loss_threshold": 0.02
+    },
+    "(Lateral lacunar node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017612108378687204,
+        "loss_threshold": 0.02
+    },
+    "(Medial lacunar node).l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017612745080902027,
+        "loss_threshold": 0.02
+    },
+    "(Medial lacunar node).r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.017612296521477614,
+        "loss_threshold": 0.02
+    },
+    "Intermediate external iliac nodes.l": {
+        "raw_vertices": 602,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001482239357202049,
+        "loss_threshold": 0.02
+    },
+    "Intermediate external iliac nodes.r": {
+        "raw_vertices": 602,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0014822251750915797,
+        "loss_threshold": 0.02
+    },
+    "Medial external iliac nodes.l": {
+        "raw_vertices": 688,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0014754172254192292,
+        "loss_threshold": 0.02
+    },
+    "Medial external iliac nodes.r": {
+        "raw_vertices": 688,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.001475478451511837,
+        "loss_threshold": 0.02
+    },
+    "Obturator nodes.l": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00012210252757398305,
+        "loss_threshold": 0.02
+    },
+    "Obturator nodes.r": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00012217040473517138,
+        "loss_threshold": 0.02
+    },
+    "Inferior gluteal nodes.l": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Inferior gluteal nodes.r": {
+        "raw_vertices": 344,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Superior gluteal nodes.l": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.006945183053825357,
+        "loss_threshold": 0.02
+    },
+    "Superior gluteal nodes.r": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00694516850384456,
+        "loss_threshold": 0.02
+    },
+    "Lateral sacral nodes.l": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.497012368354571e-05,
+        "loss_threshold": 0.02
+    },
+    "Lateral sacral nodes.r": {
+        "raw_vertices": 430,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 4.53127119771978e-05,
+        "loss_threshold": 0.02
+    },
+    "Pararectal nodes": {
+        "raw_vertices": 516,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019384740033922366,
+        "loss_threshold": 0.02
+    },
+    "Lateral vesical nodes.l": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Lateral vesical nodes.r": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Postvesical nodes": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Prevesical nodes": {
+        "raw_vertices": 258,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0012118387148562003,
+        "loss_threshold": 0.02
+    },
+    "Brachiocephalic nodes": {
+        "raw_vertices": 258,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Inferior tracheobronchial nodes": {
+        "raw_vertices": 860,
+        "topology": "SOLID",
+        "ratio": 0.66875,
+        "loss": 0.01563943268660489,
+        "loss_threshold": 0.02
+    },
+    "Juxta-oesophageal nodes": {
+        "raw_vertices": 860,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0006092406505950875,
+        "loss_threshold": 0.02
+    },
+    "Lateral pericardial nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.003996242982504345,
+        "loss_threshold": 0.02
+    },
+    "Node of arch of azygos vein": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.019303757100074252,
+        "loss_threshold": 0.02
+    },
+    "Node of ligamentum arteriosum": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.018509240021355778,
+        "loss_threshold": 0.02
+    },
+    "Paratracheal thoracic nodes": {
+        "raw_vertices": 860,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Prepericardial nodes": {
+        "raw_vertices": 344,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0017136611584186658,
+        "loss_threshold": 0.02
+    },
+    "Superior tracheobronchial nodes": {
+        "raw_vertices": 430,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Intercostal nodes.l": {
+        "raw_vertices": 1032,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004306234365413314,
+        "loss_threshold": 0.02
+    },
+    "Intercostal nodes.r": {
+        "raw_vertices": 1032,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00043059251870657816,
+        "loss_threshold": 0.02
+    },
+    "Parasternal nodes.l": {
+        "raw_vertices": 688,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.00043029309183575807,
+        "loss_threshold": 0.02
+    },
+    "Parasternal nodes.r": {
+        "raw_vertices": 688,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0004302930380398585,
+        "loss_threshold": 0.02
+    },
+    "Prevertebral nodes": {
+        "raw_vertices": 860,
+        "topology": "TUBE",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0010904834021628188,
+        "loss_threshold": 0.02
+    },
+    "Superior diaphragmatic nodes": {
+        "raw_vertices": 516,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
+        "loss_threshold": 0.02
+    },
+    "Intrapulmonary nodes": {
+        "raw_vertices": 1978,
+        "topology": "SOLID",
+        "ratio": 0.6125,
+        "loss": 0.018602761662708786,
+        "loss_threshold": 0.02
+    },
+    "Palatine tonsil.l": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.725,
+        "loss": 0.014261209582612767,
+        "loss_threshold": 0.02
+    },
+    "Palatine tonsil.r": {
+        "raw_vertices": 86,
+        "topology": "SOLID",
+        "ratio": 0.725,
+        "loss": 0.01426040139443475,
+        "loss_threshold": 0.02
+    },
+    "Spleen": {
+        "raw_vertices": 667,
+        "topology": "SOLID",
+        "ratio": 0.21875,
+        "loss": 0.014731678759598717,
+        "loss_threshold": 0.02
+    }
+}

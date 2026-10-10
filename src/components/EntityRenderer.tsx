@@ -1,8 +1,25 @@
-import React, { Suspense, useEffect } from 'react'
+import React, { Suspense, useEffect, Component } from 'react'
 import { useGLTF, useMatcapTexture } from '@react-three/drei'
 import { useStore } from '../store/useStore'
 import { hierarchyData } from '../store/entityRegistry'
 import * as THREE from 'three'
+
+class ModelErrorBoundary extends Component<{children: React.ReactNode}, {hasError: boolean}> {
+  constructor(props: {children: React.ReactNode}) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError(error: any) {
+    return { hasError: true };
+  }
+  componentDidCatch(error: any, errorInfo: any) {
+    console.warn("Skipping model render (GLB likely not exported yet):", error.message);
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 // The monolithic component that loads an entire system (e.g., Visceral_systems.glb) at once
 const MonolithicSystem = ({ url, hiddenIds }: { url: string, hiddenIds: string[] }) => {
@@ -103,14 +120,17 @@ export function EntityRenderer({ visible = true }: { visible?: boolean }) {
   return (
     <group>
       {activeSystems.map((sys: any) => {
-        // Construct the monolithic URL: e.g., "Visceral systems" -> "/models/Visceral_systems.glb"
-        const safeName = sys.name.replace(/[^a-zA-Z0-9 _-]/g, '_').trim()
-        const url = encodeURI(`/models/${safeName}.glb`)
+        // Construct the chunked URL based on the pipeline's sanitization:
+        // Lowercase, & replaced with 'and', non-alphanumeric replaced with underscores, ending in _core.glb
+        const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
+        const url = encodeURI(`/models/anatomy/${safeName}_core.glb`)
         
         return (
-          <Suspense key={sys.id} fallback={null}>
-            <MonolithicSystem url={url} hiddenIds={hiddenNodeIds} />
-          </Suspense>
+          <ModelErrorBoundary key={sys.id}>
+            <Suspense fallback={null}>
+              <MonolithicSystem url={url} hiddenIds={hiddenNodeIds} />
+            </Suspense>
+          </ModelErrorBoundary>
         )
       })}
     </group>

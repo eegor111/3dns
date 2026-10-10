@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStore } from '../../store/useStore';
 import { hierarchyData } from '../../store/entityRegistry';
-import { ChevronRight, ChevronDown, Box, Folder, Eye, EyeOff } from 'lucide-react';
+import { ChevronRight, ChevronDown, Eye, EyeOff } from 'lucide-react';
 
 const TreeNode = ({ node, level = 0, path = [] }: { node: any, level?: number, path?: string[] }) => {
   const [isExpanded, setIsExpanded] = useState(level < 1);
@@ -105,8 +105,6 @@ const TreeNode = ({ node, level = 0, path = [] }: { node: any, level?: number, p
             <span style={{ width: 14 }} /> 
           )}
           
-          {isMesh ? <Box size={14} color={isHidden ? '#555' : '#4EC9B0'} /> : <Folder size={14} color={isHidden ? '#555' : '#DCDCAA'} />}
-          
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {node.name}
           </span>
@@ -179,12 +177,7 @@ export const ExplorerPanel = () => {
             ? visibleSystems[sys.id] 
             : sys.name.toLowerCase().includes('nervous');
         }).map((child: any) => {
-          // Fix duplicate wrapper folders (e.g. Collection named X with a .g folder also named X)
-          const actualNode = (child.children?.length === 1 && child.children[0].name === child.name)
-            ? child.children[0]
-            : child;
-            
-          return <TreeNode key={actualNode.id} node={actualNode} />;
+          return <TreeNode key={child.id} node={child} />;
         })}
       </div>
     </div>

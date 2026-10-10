@@ -1,0 +1,14 @@
+{
+  "name": "zanatomy-pipeline",
+  "version": "1.0.0",
+  "description": "3DNS Data Pipeline dependencies",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/cli": "^4.0.0",
+    "@gltf-transform/core": "^4.0.0",
+    "@gltf-transform/extensions": "^4.0.0",
+    "@gltf-transform/functions": "^4.0.0",
+    "meshoptimizer": "^0.21.0"
+  }
+}

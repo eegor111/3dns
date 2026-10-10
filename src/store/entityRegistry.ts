@@ -3,11 +3,28 @@
 // and Vite will instantly bundle them together into a unified root tree here.
 
 // @ts-ignore - Vite specific meta glob import
-const modules = import.meta.glob('../../.module-data/systems/*.json', { eager: true, import: 'default' });
+const jsonModules = import.meta.glob('../../public/data/anatomy/*.json', { eager: true, import: 'default' });
+// @ts-ignore
+const glbModules = import.meta.glob('../../public/models/anatomy/*_core.glb', { query: '?url', eager: true });
+
+// Determine which GLB files actually exist in the models directory
+const availableGlbs = new Set(
+  Object.keys(glbModules).map(path => {
+    // Extract 'nervous_system_sense_organs' from '../../public/models/anatomy/nervous_system_sense_organs_core.glb'
+    const match = path.match(/\/([^/]+)_core\.glb$/);
+    return match ? match[1] : null;
+  })
+);
+
+// Filter JSON systems to ONLY those that have a compiled 3D model
+const validSystems = Object.values(jsonModules).filter((sys: any) => {
+  const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  return availableGlbs.has(safeName);
+});
 
 export const hierarchyData = {
   id: "root",
   name: "Human Anatomy",
   type: "root",
-  children: Object.values(modules)
+  children: validSystems
 };

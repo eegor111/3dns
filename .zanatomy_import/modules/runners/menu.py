@@ -2,7 +2,7 @@ import os
 import json
 from rich.table import Table
 from rich.prompt import Prompt
-from modules import ui
+from modules.runners import ui
 
 def count_nodes(node):
     """

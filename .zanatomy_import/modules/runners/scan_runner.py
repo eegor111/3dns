@@ -1,14 +1,14 @@
 import os
 import sys
 import subprocess
-from modules import ui
+from modules.runners import ui
 
-def run_initial_scan(blender_path, blend_file, output_dir):
+def run_initial_scan(blender_path, blend_file, output_dir, log_dir):
     """
     Spins up a headless Blender instance to parse the repository and export the semantic graph.
     """
     # Locate the internal Blender python script
-    extractor_script = os.path.abspath(os.path.join(os.path.dirname(__file__), "extractor.py"))
+    extractor_script = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "blender", "extractor.py"))
 
     # Pass configuration to Blender via environment variables so we don't 
     # have to mess with sys.argv parsing inside the Blender environment
@@ -43,11 +43,14 @@ def run_initial_scan(blender_path, blend_file, output_dir):
             # Blender is extremely noisy. We parse stdout in real time, ignoring everything 
             # except lines explicitly prefixed with 'PIPELINE_LOG:'. This allows the Blender 
             # script to update our terminal UI progress bar seamlessly.
-            for line in process.stdout:
-                line = line.strip()
-                if "PIPELINE_LOG" in line:
-                    msg = line.split("PIPELINE_LOG:", 1)[1].strip()
-                    progress.update(task, description=msg)
+            os.makedirs(log_dir, exist_ok=True)
+            with open(os.path.join(log_dir, "blender_scan_debug.log"), "w") as logf:
+                for line in process.stdout:
+                    line = line.strip()
+                    logf.write(line + "\n")
+                    if "PIPELINE_LOG" in line:
+                        msg = line.split("PIPELINE_LOG:", 1)[1].strip()
+                        progress.update(task, description=msg)
             
             process.wait()
             
