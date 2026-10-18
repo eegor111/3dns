@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-10-13T14:27:02.961675+00:00",
+  "summary": {
+    "total_raw_bytes": 243714568,
+    "total_compressed_bytes": 16141600,
+    "total_saved_bytes": 227572968,
+    "total_saved_pct": 93.38
+  },
+  "systems": [
+    {
+      "name": "Cardiovascular system (core)",
+      "system": "Cardiovascular system",
+      "chunk": "core",
+      "file": "cardiovascular_system_core@2pct.glb",
+      "raw_bytes": 106962848,
+      "final_bytes": 7095820,
+      "saved_bytes": 99867028,
+      "raw": 106962848,
+      "final": 7095820,
+      "saved": 99867028,
+      "saved_pct": 93.36608913031186,
+      "threshold": 0.02
+    },
+    {
+      "name": "Joints (core)",
+      "system": "Joints",
+      "chunk": "core",
+      "file": "joints_core@10pct.glb",
+      "raw_bytes": 2929200,
+      "final_bytes": 241668,
+      "saved_bytes": 2687532,
+      "raw": 2929200,
+      "final": 241668,
+      "saved": 2687532,
+      "saved_pct": 91.74969274887341,
+      "threshold": 0.1
+    },
+    {
+      "name": "Lymphoid organs (core)",
+      "system": "Lymphoid organs",
+      "chunk": "core",
+      "file": "lymphoid_organs_core@2pct.glb",
+      "raw_bytes": 436584,
+      "final_bytes": 36660,
+      "saved_bytes": 399924,
+      "raw": 436584,
+      "final": 36660,
+      "saved": 399924,
+      "saved_pct": 91.60299048980265,
+      "threshold": 0.02
+    },
+    {
+      "name": "Muscular system (core)",
+      "system": "Muscular system",
+      "chunk": "core",
+      "file": "muscular_system_core@10pct.glb",
+      "raw_bytes": 45238040,
+      "final_bytes": 2174976,
+      "saved_bytes": 43063064,
+      "raw": 45238040,
+      "final": 2174976,
+      "saved": 43063064,
+      "saved_pct": 95.19215244515456,
+      "threshold": 0.1
+    },
+    {
+      "name": "Nervous system and Sense organs (core)",
+      "system": "Nervous system and Sense organs",
+      "chunk": "core",
+      "file": "nervous_system_and_sense_organs_core@2pct.glb",
+      "raw_bytes": 62184284,
+      "final_bytes": 4546184,
+      "saved_bytes": 57638100,
+      "raw": 62184284,
+      "final": 4546184,
+      "saved": 57638100,
+      "saved_pct": 92.68917529065705,
+      "threshold": 0.02
+    },
+    {
+      "name": "Skeletal system (core)",
+      "system": "Skeletal system",
+      "chunk": "core",
+      "file": "skeletal_system_core@8pct.glb",
+      "raw_bytes": 16332688,
+      "final_bytes": 879024,
+      "saved_bytes": 15453664,
+      "raw": 16332688,
+      "final": 879024,
+      "saved": 15453664,
+      "saved_pct": 94.61800776455168,
+      "threshold": 0.08
+    },
+    {
+      "name": "Visceral systems (core)",
+      "system": "Visceral systems",
+      "chunk": "core",
+      "file": "visceral_systems_core@2pct.glb",
+      "raw_bytes": 9630924,
+      "final_bytes": 1167268,
+      "saved_bytes": 8463656,
+      "raw": 9630924,
+      "final": 1167268,
+      "saved": 8463656,
+      "saved_pct": 87.87999988370794,
+      "threshold": 0.02
+    }
+  ]
+}

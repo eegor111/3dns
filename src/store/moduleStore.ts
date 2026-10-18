@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import { useMemo } from 'react'
 import type { AppModule } from '../types/module'
 
 interface ModuleState {
@@ -10,7 +12,7 @@ interface ModuleState {
   getActiveModules: () => AppModule[];
 }
 
-export const useModuleStore = create<ModuleState>((set, get) => ({
+export const useModuleStore = create<ModuleState>()(persist((set, get) => ({
   registeredModules: {},
   activeModules: {},
   
@@ -39,4 +41,19 @@ export const useModuleStore = create<ModuleState>((set, get) => ({
       .map(id => registeredModules[id])
       .filter(Boolean);
   }
+}), {
+  name: '3dns:modules',
+  // Only the on/off choices persist; module objects are registered fresh on every boot
+  partialize: (state) => ({ activeModules: state.activeModules })
 }));
+
+export const useActiveModules = () => {
+  const activeModules = useModuleStore(state => state.activeModules);
+  const registeredModules = useModuleStore(state => state.registeredModules);
+  return useMemo(() => {
+    return Object.keys(activeModules)
+      .filter(id => activeModules[id])
+      .map(id => registeredModules[id])
+      .filter(Boolean);
+  }, [activeModules, registeredModules]);
+};

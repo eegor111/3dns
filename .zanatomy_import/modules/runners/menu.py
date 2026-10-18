@@ -34,16 +34,24 @@ def prompt_system_selection(output_dir):
     # 1. Read and analyze the generated JSON files
     if os.path.exists(output_dir):
         for file in os.listdir(output_dir):
-            if file.endswith(".json"):
-                with open(os.path.join(output_dir, file), 'r') as f:
-                    data = json.load(f)
-                    sys_name = data.get("name", "Unknown")
-                    objs, verts = count_nodes(data)
-                    systems_data.append({
-                        "name": sys_name,
-                        "objects": objs,
-                        "vertices": verts
-                    })
+            if file.endswith(".json") and not file.startswith("palette."):
+                filepath = os.path.join(output_dir, file)
+                try:
+                    with open(filepath, 'r', encoding="utf-8") as f:
+                        data = json.load(f)
+                        if not isinstance(data, dict):
+                            continue
+                        sys_name = data.get("name")
+                        if not sys_name:
+                            continue
+                        objs, verts = count_nodes(data)
+                        systems_data.append({
+                            "name": sys_name,
+                            "objects": objs,
+                            "vertices": verts
+                        })
+                except Exception:
+                    pass
                     
     # Sort alphabetically by system name for consistent UI
     systems_data.sort(key=lambda x: x["name"])
@@ -129,4 +137,27 @@ def prompt_system_selection(output_dir):
         # Return only if all inputs were valid
         if not invalid and selected:
             return selected
+
+
+def prompt_chunk_selection():
+    """
+    Prompts the user to choose whether to process only the 'core' chunk
+    (for fast black/whitelist iteration) or both 'core' and 'detail' chunks.
+    """
+    ui.console.print()
+    while True:
+        choice = Prompt.ask(
+            "[info]Do you want core only, or both chunks?[/info] ([info]1[/info]=Core only, [info]2[/info]=Both chunks, or 'q' to quit)",
+            default="2",
+            console=ui.console
+        )
+        choice_clean = choice.strip().lower()
+        if choice_clean in ["q", "quit", "exit"]:
+            return []
+        if choice_clean in ["1", "c", "core", "core only"]:
+            return ["core"]
+        if choice_clean in ["2", "b", "both", "all", "both chunks"]:
+            return ["core", "detail"]
+        ui.print_warning("Invalid input. Enter '1' for Core only, '2' for Both chunks, or 'q' to quit.")
+
 

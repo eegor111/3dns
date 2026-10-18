@@ -1,6 +1,7 @@
 import { Bot } from 'lucide-react'
 import type { AppModule } from '../../types/module'
 import { AgentPanel } from './AgentPanel'
+import { agentSettings } from './agentSettings'
 
 export const AgentModule: AppModule = {
   id: 'agent',
@@ -14,5 +15,6 @@ export const AgentModule: AppModule = {
       component: AgentPanel,
       defaultPosition: 'right'
     }
-  ]
+  ],
+  settingsSection: agentSettings
 }

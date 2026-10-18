@@ -2,3078 +2,4312 @@
   "id": "6: Lymphoid organs",
   "name": "Lymphoid organs",
   "type": "collection",
-  "chunk": "core",
+  "lock": null,
+  "locked": false,
   "children": [
     {
       "id": "Primary lymphoid organs.g",
       "name": "Primary lymphoid organs",
       "type": "folder",
-      "chunk": "core",
       "children": [
         {
           "id": "Thymus.g",
           "name": "Thymus",
           "type": "folder",
-          "chunk": "core",
           "children": [
             {
               "id": "Left lobe of thymus",
               "name": "Left lobe of thymus",
               "type": "mesh",
-              "chunk": "core",
               "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "tags": [
+                46
+              ],
+              "tissues": [
+                "gland"
+              ],
               "poly_count": 9188,
               "vert_count": 4596,
               "center": [
                 0.0239,
-                -0.04871,
-                1.34446
+                1.34446,
+                0.04871
               ],
-              "radius": 0.06336
+              "radius": 0.03658
             },
             {
               "id": "Right lobe of thymus",
               "name": "Right lobe of thymus",
               "type": "mesh",
-              "chunk": "core",
               "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "tags": [
+                46
+              ],
+              "tissues": [
+                "gland"
+              ],
               "poly_count": 6452,
               "vert_count": 3228,
               "center": [
                 0.0048,
-                -0.05559,
-                1.33626
+                1.33626,
+                0.05559
               ],
-              "radius": 0.05336
+              "radius": 0.03081
             }
           ],
+          "lock": null,
+          "locked": false,
           "center": [
-            0.01935,
-            -0.04871,
-            1.34446
+            0.01792,
+            1.34133,
+            0.05092
           ],
-          "radius": 0.11243
+          "radius": 0.04305
         }
       ],
+      "lock": null,
+      "locked": false,
       "center": [
-        0.01935,
-        -0.04871,
-        1.34446
+        0.01792,
+        1.34133,
+        0.05092
       ],
-      "radius": 0.19473
+      "radius": 0.04305
     },
     {
       "id": "Secondary lymphoid organs.g",
       "name": "Secondary lymphoid organs",
       "type": "folder",
-      "chunk": "core",
       "children": [
         {
           "id": "Lymph nodes.g",
           "name": "Lymph nodes",
           "type": "folder",
-          "chunk": "core",
           "children": [
             {
               "id": "Abdominal lymph nodes.g",
               "name": "Abdominal lymph nodes",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Parietal abdominal lymph nodes.g",
                   "name": "Parietal abdominal lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Inferior diaphragmatic nodes",
                       "name": "Inferior diaphragmatic nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         -0.00452,
-                        -0.01478,
-                        1.23815
+                        1.23815,
+                        0.01478
                       ],
-                      "radius": 0.0571
+                      "radius": 0.05154
                     },
                     {
                       "id": "Inferior epigastric nodes.l",
                       "name": "Inferior epigastric nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.04551,
-                        -0.05721,
-                        0.87497
+                        0.87497,
+                        0.05721
                       ],
-                      "radius": 0.01393
+                      "radius": 0.00868
                     },
                     {
                       "id": "Inferior epigastric nodes.r",
                       "name": "Inferior epigastric nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.04551,
-                        -0.05721,
-                        0.87497
+                        0.87497,
+                        0.05721
                       ],
-                      "radius": 0.01393
+                      "radius": 0.00868
                     },
                     {
                       "id": "Left lumbar nodes.g",
                       "name": "Left lumbar nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Lateral aortic nodes",
                           "name": "Lateral aortic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            71
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             -0.01162,
-                            -0.0284,
-                            1.1123
+                            1.1123,
+                            0.0284
                           ],
-                          "radius": 0.10551
+                          "radius": 0.09724
                         },
                         {
                           "id": "Pre-aortic nodes",
                           "name": "Pre-aortic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.00803,
-                            -0.0257,
-                            1.11493
+                            1.11493,
+                            0.0257
                           ],
-                          "radius": 0.1029
+                          "radius": 0.09684
                         },
                         {
                           "id": "Retro-aortic nodes",
                           "name": "Retro-aortic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             0.00907,
-                            -0.00715,
-                            1.1051
+                            1.1051,
+                            0.00715
                           ],
-                          "radius": 0.10096
+                          "radius": 0.09492
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        -0.00355,
-                        -0.02005,
-                        1.11099
+                        -0.00088,
+                        1.11052,
+                        0.01847
                       ],
-                      "radius": 0.19308
+                      "radius": 0.11031
                     },
                     {
                       "id": "Right lumbar nodes.g",
                       "name": "Right lumbar nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Lateral caval nodes",
                           "name": "Lateral caval nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            71
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.00684,
-                            -0.02904,
-                            1.11488
+                            1.11488,
+                            0.02904
                           ],
-                          "radius": 0.10983
+                          "radius": 0.10174
                         },
                         {
                           "id": "Precaval nodes",
                           "name": "Precaval nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            74
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.0067,
-                            -0.0302,
-                            1.11068
+                            1.11068,
+                            0.0302
                           ],
-                          "radius": 0.10953
+                          "radius": 0.10137
                         },
                         {
                           "id": "Retrocaval nodes",
                           "name": "Retrocaval nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.0067,
-                            -0.01135,
-                            1.1051
+                            1.1051,
+                            0.01135
                           ],
-                          "radius": 0.09997
+                          "radius": 0.09282
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         -0.00684,
-                        -0.02556,
-                        1.11293
+                        1.11282,
+                        0.0233
                       ],
-                      "radius": 0.19389
+                      "radius": 0.107
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    -0.0056,
-                    -0.02321,
-                    1.08393
+                    -0.00088,
+                    1.06927,
+                    0.02059
                   ],
-                  "radius": 0.35534
+                  "radius": 0.22066
                 },
                 {
                   "id": "Visceral abdominal lymph nodes.g",
                   "name": "Visceral abdominal lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Coeliac nodes",
                       "name": "Coeliac nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 384,
                       "vert_count": 344,
                       "center": [
                         0.00993,
-                        -0.02418,
-                        1.14555
+                        1.14555,
+                        0.02418
                       ],
-                      "radius": 0.01636
+                      "radius": 0.01553
                     },
                     {
                       "id": "Hepatic nodes.g",
                       "name": "Hepatic nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Cystic node",
                           "name": "Cystic node",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.02297,
-                            -0.03855,
-                            1.15899
+                            1.15899,
+                            0.03855
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00372
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         -0.02297,
-                        -0.03855,
-                        1.15899
+                        1.15899,
+                        0.03855
                       ],
-                      "radius": 0.00676
+                      "radius": 0.00372
                     },
                     {
                       "id": "Inferior mesenteric nodes.g",
                       "name": "Inferior mesenteric nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Left colic nodes",
                           "name": "Left colic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             0.04432,
-                            -0.02359,
-                            1.07474
+                            1.07474,
+                            0.02359
                           ],
-                          "radius": 0.03186
+                          "radius": 0.02739
                         },
                         {
                           "id": "Sigmoid nodes",
                           "name": "Sigmoid nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
                             0.03887,
-                            -0.01717,
-                            0.99304
+                            0.99304,
+                            0.01717
                           ],
-                          "radius": 0.07554
+                          "radius": 0.06634
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         0.03887,
-                        -0.01717,
-                        1.01205
+                        1.02235,
+                        0.01717
                       ],
-                      "radius": 0.14266
+                      "radius": 0.0874
                     },
                     {
                       "id": "Intermediate lumbar nodes",
                       "name": "Intermediate lumbar nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        69
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 480,
                       "vert_count": 430,
                       "center": [
-                        -0.00009,
-                        -0.0228,
-                        1.11422
+                        -9e-05,
+                        1.11422,
+                        0.0228
                       ],
-                      "radius": 0.10935
+                      "radius": 0.09973
                     },
                     {
                       "id": "Pancreatic nodes.g",
                       "name": "Pancreatic nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Inferior pancreatic nodes",
                           "name": "Inferior pancreatic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             0.02516,
-                            -0.02149,
-                            1.1188
+                            1.1188,
+                            0.02149
                           ],
-                          "radius": 0.07411
+                          "radius": 0.05956
                         },
                         {
                           "id": "Superior pancreatic nodes",
                           "name": "Superior pancreatic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             0.01441,
-                            -0.02414,
-                            1.14454
+                            1.14454,
+                            0.02414
                           ],
-                          "radius": 0.04942
+                          "radius": 0.04111
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0.02516,
-                        -0.02149,
-                        1.11932
+                        0.02454,
+                        1.12473,
+                        0.02149
                       ],
-                      "radius": 0.12867
+                      "radius": 0.06379
                     },
                     {
                       "id": "Pancreaticoduodenal nodes.g",
                       "name": "Pancreaticoduodenal nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Superior pancreaticoduodenal nodes",
                           "name": "Superior pancreaticoduodenal nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.03744,
-                            -0.03268,
-                            1.11655
+                            1.11655,
+                            0.03268
                           ],
-                          "radius": 0.01972
+                          "radius": 0.01523
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         -0.03744,
-                        -0.03268,
-                        1.11655
+                        1.11655,
+                        0.03268
                       ],
-                      "radius": 0.03416
+                      "radius": 0.01523
                     },
                     {
                       "id": "Pyloric nodes.g",
                       "name": "Pyloric nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "(Retropyloric nodes)",
                           "name": "(Retropyloric nodes)",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            71
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.01094,
-                            -0.05764,
-                            1.14123
+                            1.14123,
+                            0.05764
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00372
                         },
                         {
                           "id": "(Subpyloric nodes)",
                           "name": "(Subpyloric nodes)",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 192,
                           "vert_count": 172,
                           "center": [
                             -0.01819,
-                            -0.05921,
-                            1.12062
+                            1.12062,
+                            0.05921
                           ],
-                          "radius": 0.00724
+                          "radius": 0.00648
                         },
                         {
                           "id": "(Suprapyloric node)",
                           "name": "(Suprapyloric node)",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.01247,
-                            -0.06002,
-                            1.14266
+                            1.14266,
+                            0.06002
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00372
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        -0.01623,
-                        -0.05921,
-                        1.12997
+                        -0.01547,
+                        1.13073,
+                        0.05898
                       ],
-                      "radius": 0.0203
+                      "radius": 0.01601
                     },
                     {
                       "id": "Right gastric nodes",
                       "name": "Right gastric nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 480,
                       "vert_count": 430,
                       "center": [
                         -0.01558,
-                        -0.062,
-                        1.16322
+                        1.16322,
+                        0.062
                       ],
-                      "radius": 0.04146
+                      "radius": 0.03541
                     },
                     {
                       "id": "Right gastro-omental nodes",
                       "name": "Right gastro-omental nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 672,
                       "vert_count": 602,
                       "center": [
                         -0.02796,
-                        -0.06845,
-                        1.18324
+                        1.18324,
+                        0.06845
                       ],
-                      "radius": 0.09376
+                      "radius": 0.08613
                     },
                     {
                       "id": "Splenic nodes",
                       "name": "Splenic nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         0.08653,
-                        -0.00249,
-                        1.16197
+                        1.16197,
+                        0.00249
                       ],
-                      "radius": 0.02092
+                      "radius": 0.01816
                     },
                     {
                       "id": "Superior mesenteric nodes.g",
                       "name": "Superior mesenteric nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Appendicular nodes",
                           "name": "Appendicular nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.04825,
-                            -0.01335,
-                            0.96708
+                            0.96708,
+                            0.01335
                           ],
-                          "radius": 0.02662
+                          "radius": 0.02252
                         },
                         {
                           "id": "Central superior mesenteric nodes",
                           "name": "Central superior mesenteric nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.00772,
-                            -0.05007,
-                            1.07322
+                            1.07322,
+                            0.05007
                           ],
-                          "radius": 0.04417
+                          "radius": 0.04142
                         },
                         {
                           "id": "Ileocolic nodes",
                           "name": "Ileocolic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            73
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 192,
                           "vert_count": 172,
                           "center": [
                             -0.00517,
-                            -0.02534,
-                            1.11298
+                            1.11298,
+                            0.02534
                           ],
-                          "radius": 0.01777
+                          "radius": 0.01601
                         },
                         {
                           "id": "Juxta-intestinal mesenteric nodes",
                           "name": "Juxta-intestinal mesenteric nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            71
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 1440,
                           "vert_count": 1290,
                           "center": [
                             0.00254,
-                            -0.04391,
-                            0.99234
+                            0.99234,
+                            0.04391
                           ],
-                          "radius": 0.1885
+                          "radius": 0.16437
                         },
                         {
                           "id": "Middle colic nodes",
                           "name": "Middle colic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.04066,
-                            -0.03546,
-                            1.10655
+                            1.10655,
+                            0.03546
                           ],
-                          "radius": 0.0427
+                          "radius": 0.03274
                         },
                         {
                           "id": "Paracolic superior mesenteric nodes",
                           "name": "Paracolic superior mesenteric nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 1632,
                           "vert_count": 1462,
                           "center": [
                             0.0109,
-                            -0.03889,
-                            1.02516
+                            1.02516,
+                            0.03889
                           ],
-                          "radius": 0.21816
+                          "radius": 0.20692
                         },
                         {
                           "id": "Precaecal nodes",
                           "name": "Precaecal nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 192,
                           "vert_count": 172,
                           "center": [
                             -0.07955,
-                            -0.04073,
-                            0.96313
+                            0.96313,
+                            0.04073
                           ],
-                          "radius": 0.01023
+                          "radius": 0.0089
                         },
                         {
                           "id": "Retrocaecal nodes",
                           "name": "Retrocaecal nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            73
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.05857,
-                            -0.00248,
-                            0.95357
+                            0.95357,
+                            0.00248
                           ],
-                          "radius": 0.01395
+                          "radius": 0.01223
                         },
                         {
                           "id": "Right colic nodes",
                           "name": "Right colic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.03727,
-                            -0.03986,
-                            1.10534
+                            1.10534,
+                            0.03986
                           ],
-                          "radius": 0.0368
+                          "radius": 0.0296
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         0.0109,
-                        -0.03889,
-                        1.02358
+                        1.02516,
+                        0.03889
                       ],
-                      "radius": 0.37878
+                      "radius": 0.20692
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
                     0.0109,
-                    -0.03889,
-                    1.02358
+                    1.06985,
+                    0.03889
                   ],
-                  "radius": 0.65607
+                  "radius": 0.23609
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
                 0.0109,
-                -0.03889,
-                1.02358
+                1.06927,
+                0.03889
               ],
-              "radius": 1.13635
+              "radius": 0.26085
             },
             {
               "id": "Lymph nodes of head.g",
               "name": "Lymph nodes of head",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Deep parotid nodes.g",
                   "name": "Deep parotid nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Infra-auricular nodes.l",
                       "name": "Infra-auricular nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.05809,
-                        -0.00659,
-                        1.56361
+                        1.56361,
+                        0.00659
                       ],
-                      "radius": 0.0093
+                      "radius": 0.00857
                     },
                     {
                       "id": "Infra-auricular nodes.r",
                       "name": "Infra-auricular nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.05809,
-                        -0.00659,
-                        1.56361
+                        1.56361,
+                        0.00659
                       ],
-                      "radius": 0.0093
+                      "radius": 0.00857
                     },
                     {
                       "id": "Intraglandular parotid nodes.l",
                       "name": "Intraglandular parotid nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         0.0564,
-                        -0.02751,
-                        1.54798
+                        1.54798,
+                        0.02751
                       ],
-                      "radius": 0.01824
+                      "radius": 0.01564
                     },
                     {
                       "id": "Intraglandular parotid nodes.r",
                       "name": "Intraglandular parotid nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         -0.0564,
-                        -0.02751,
-                        1.54798
+                        1.54798,
+                        0.02751
                       ],
-                      "radius": 0.01824
+                      "radius": 0.01564
                     },
                     {
                       "id": "Pre-auricular nodes.l",
                       "name": "Pre-auricular nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         0.06312,
-                        -0.0162,
-                        1.58858
+                        1.58858,
+                        0.0162
                       ],
-                      "radius": 0.00984
+                      "radius": 0.00851
                     },
                     {
                       "id": "Pre-auricular nodes.r",
                       "name": "Pre-auricular nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         -0.06312,
-                        -0.0162,
-                        1.58858
+                        1.58858,
+                        0.0162
                       ],
-                      "radius": 0.00984
+                      "radius": 0.00851
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.02152,
-                    1.56408
+                    0.0,
+                    1.56574,
+                    0.01859
                   ],
-                  "radius": 0.08566
+                  "radius": 0.07508
                 },
                 {
                   "id": "Facial nodes.g",
                   "name": "Facial nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Bucinator node.l",
                       "name": "Bucinator node.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         0.02802,
-                        -0.07251,
-                        1.54581
+                        1.54581,
+                        0.07251
                       ],
-                      "radius": 0.01086
+                      "radius": 0.00968
                     },
                     {
                       "id": "Bucinator node.r",
                       "name": "Bucinator node.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         -0.02802,
-                        -0.07251,
-                        1.54581
+                        1.54581,
+                        0.07251
                       ],
-                      "radius": 0.01086
+                      "radius": 0.00968
                     },
                     {
                       "id": "Mandibular node.l",
                       "name": "Mandibular node.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         0.0208,
-                        -0.07484,
-                        1.51326
+                        1.51326,
+                        0.07484
                       ],
-                      "radius": 0.02644
+                      "radius": 0.02263
                     },
                     {
                       "id": "Mandibular node.r",
                       "name": "Mandibular node.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         -0.0208,
-                        -0.07484,
-                        1.51326
+                        1.51326,
+                        0.07484
                       ],
-                      "radius": 0.02644
+                      "radius": 0.02263
                     },
                     {
                       "id": "Nasolabial node.l",
                       "name": "Nasolabial node.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        72
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 96,
                       "vert_count": 86,
                       "center": [
                         0.02079,
-                        -0.07997,
-                        1.56496
+                        1.56496,
+                        0.07997
                       ],
-                      "radius": 0.0039
+                      "radius": 0.00342
                     },
                     {
                       "id": "Nasolabial node.r",
                       "name": "Nasolabial node.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        72
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 96,
                       "vert_count": 86,
                       "center": [
                         -0.02079,
-                        -0.07997,
-                        1.56496
+                        1.56496,
+                        0.07997
                       ],
-                      "radius": 0.0039
+                      "radius": 0.00342
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.07484,
-                    1.52784
+                    0.0,
+                    1.53281,
+                    0.07484
                   ],
-                  "radius": 0.06792
+                  "radius": 0.04928
                 },
                 {
                   "id": "Mastoid nodes.l",
                   "name": "Mastoid nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     0.05637,
-                    0.01482,
-                    1.5585
+                    1.5585,
+                    -0.01482
                   ],
-                  "radius": 0.02091
+                  "radius": 0.01854
                 },
                 {
                   "id": "Mastoid nodes.r",
                   "name": "Mastoid nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     -0.05637,
-                    0.01482,
-                    1.5585
+                    1.5585,
+                    -0.01482
                   ],
-                  "radius": 0.02091
+                  "radius": 0.01854
                 },
                 {
                   "id": "Occipital nodes.l",
                   "name": "Occipital nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 192,
                   "vert_count": 172,
                   "center": [
                     0.03267,
-                    0.08859,
-                    1.58946
+                    1.58946,
+                    -0.08859
                   ],
-                  "radius": 0.01056
+                  "radius": 0.00798
                 },
                 {
                   "id": "Occipital nodes.r",
                   "name": "Occipital nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 192,
                   "vert_count": 172,
                   "center": [
                     -0.03267,
-                    0.08859,
-                    1.58946
+                    1.58946,
+                    -0.08859
                   ],
-                  "radius": 0.01056
+                  "radius": 0.00798
                 },
                 {
                   "id": "Superficial parotid nodes.l",
                   "name": "Superficial parotid nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 288,
                   "vert_count": 258,
                   "center": [
                     0.05161,
-                    -0.0118,
-                    1.54978
+                    1.54978,
+                    0.0118
                   ],
-                  "radius": 0.01463
+                  "radius": 0.0135
                 },
                 {
                   "id": "Superficial parotid nodes.r",
                   "name": "Superficial parotid nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 288,
                   "vert_count": 258,
                   "center": [
                     -0.05161,
-                    -0.0118,
-                    1.54978
+                    1.54978,
+                    0.0118
                   ],
-                  "radius": 0.01463
+                  "radius": 0.0135
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0,
-                -0.02181,
-                1.55483
+                0.0,
+                1.54702,
+                -0.00352
               ],
-              "radius": 0.176
+              "radius": 0.12251
             },
             {
               "id": "Lymph nodes of lower limb.g",
               "name": "Lymph nodes of lower limb",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "(Anterior tibial node).l",
                   "name": "(Anterior tibial node).l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    70
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     0.10956,
-                    0.0142,
-                    0.34513
+                    0.34513,
+                    -0.0142
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00254
                 },
                 {
                   "id": "(Anterior tibial node).r",
                   "name": "(Anterior tibial node).r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    70
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     -0.10956,
-                    0.0142,
-                    0.34513
+                    0.34513,
+                    -0.0142
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00254
                 },
                 {
                   "id": "(Fibular node).l",
                   "name": "(Fibular node).l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     0.1132,
-                    0.05385,
-                    0.33421
+                    0.33421,
+                    -0.05385
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00289
                 },
                 {
                   "id": "(Fibular node).r",
                   "name": "(Fibular node).r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     -0.1132,
-                    0.05385,
-                    0.33421
+                    0.33421,
+                    -0.05385
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00289
                 },
                 {
                   "id": "(Posterior tibial node).l",
                   "name": "(Posterior tibial node).l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     0.0786,
-                    0.04624,
-                    0.31864
+                    0.31864,
+                    -0.04624
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00298
                 },
                 {
                   "id": "(Posterior tibial node).r",
                   "name": "(Posterior tibial node).r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 96,
                   "vert_count": 86,
                   "center": [
                     -0.0786,
-                    0.04624,
-                    0.31864
+                    0.31864,
+                    -0.04624
                   ],
-                  "radius": 0.0039
+                  "radius": 0.00298
                 },
                 {
                   "id": "Inguinal nodes.g",
                   "name": "Inguinal nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Deep inguinal nodes.g",
                       "name": "Deep inguinal nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "(Intermediate deep inguinal node).l",
                           "name": "(Intermediate deep inguinal node).l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             0.04307,
-                            -0.05359,
-                            0.84033
+                            0.84033,
+                            0.05359
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00254
                         },
                         {
                           "id": "(Intermediate deep inguinal node).r",
                           "name": "(Intermediate deep inguinal node).r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.04307,
-                            -0.05359,
-                            0.84033
+                            0.84033,
+                            0.05359
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00254
                         },
                         {
                           "id": "(Proximal deep inguinal node).l",
                           "name": "(Proximal deep inguinal node).l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             0.04281,
-                            -0.04902,
-                            0.85071
+                            0.85071,
+                            0.04902
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00254
                         },
                         {
                           "id": "(Proximal deep inguinal node).r",
                           "name": "(Proximal deep inguinal node).r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.04281,
-                            -0.04902,
-                            0.85071
+                            0.85071,
+                            0.04902
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00254
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.0513,
-                        0.84552
+                        0.0,
+                        0.84552,
+                        0.05131
                       ],
-                      "radius": 0.04824
+                      "radius": 0.04524
                     },
                     {
                       "id": "Superficial inguinal nodes.g",
                       "name": "Superficial inguinal nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Inferior superficial inguinal nodes.l",
                           "name": "Inferior superficial inguinal nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             0.06152,
-                            -0.0472,
-                            0.81525
+                            0.81525,
+                            0.0472
                           ],
-                          "radius": 0.04079
+                          "radius": 0.02488
                         },
                         {
                           "id": "Inferior superficial inguinal nodes.r",
                           "name": "Inferior superficial inguinal nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             -0.06152,
-                            -0.0472,
-                            0.81525
+                            0.81525,
+                            0.0472
                           ],
-                          "radius": 0.04079
+                          "radius": 0.02488
                         },
                         {
                           "id": "Superolateral superficial inguinal nodes.l",
                           "name": "Superolateral superficial inguinal nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             0.05949,
-                            -0.05514,
-                            0.86567
+                            0.86567,
+                            0.05514
                           ],
-                          "radius": 0.01663
+                          "radius": 0.01295
                         },
                         {
                           "id": "Superolateral superficial inguinal nodes.r",
                           "name": "Superolateral superficial inguinal nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.05949,
-                            -0.05514,
-                            0.86567
+                            0.86567,
+                            0.05514
                           ],
-                          "radius": 0.01663
+                          "radius": 0.01295
                         },
                         {
                           "id": "Superomedial superficial inguinal nodes.l",
                           "name": "Superomedial superficial inguinal nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             0.02198,
-                            -0.05762,
-                            0.84291
+                            0.84291,
+                            0.05762
                           ],
-                          "radius": 0.01327
+                          "radius": 0.0086
                         },
                         {
                           "id": "Superomedial superficial inguinal nodes.r",
                           "name": "Superomedial superficial inguinal nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.02198,
-                            -0.05762,
-                            0.84291
+                            0.84291,
+                            0.05762
                           ],
-                          "radius": 0.01327
+                          "radius": 0.0086
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.0472,
-                        0.82838
+                        0.0,
+                        0.83205,
+                        0.05282
                       ],
-                      "radius": 0.12263
+                      "radius": 0.08052
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.0472,
-                    0.82838
+                    0.0,
+                    0.83205,
+                    0.05282
                   ],
-                  "radius": 0.2124
+                  "radius": 0.08052
                 },
                 {
                   "id": "Popliteal nodes.g",
                   "name": "Popliteal nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Deep popliteal nodes.l",
                       "name": "Deep popliteal nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.07532,
-                        0.0378,
-                        0.49427
+                        0.49427,
+                        -0.0378
                       ],
-                      "radius": 0.01033
+                      "radius": 0.00648
                     },
                     {
                       "id": "Deep popliteal nodes.r",
                       "name": "Deep popliteal nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.07532,
-                        0.0378,
-                        0.49427
+                        0.49427,
+                        -0.0378
                       ],
-                      "radius": 0.01033
+                      "radius": 0.00648
                     },
                     {
                       "id": "Superficial popliteal nodes.l",
                       "name": "Superficial popliteal nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.07617,
-                        0.05049,
-                        0.48994
+                        0.48994,
+                        -0.05049
                       ],
-                      "radius": 0.01365
+                      "radius": 0.00893
                     },
                     {
                       "id": "Superficial popliteal nodes.r",
                       "name": "Superficial popliteal nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.07617,
-                        0.05049,
-                        0.48994
+                        0.48994,
+                        -0.05049
                       ],
-                      "radius": 0.01365
+                      "radius": 0.00893
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    0.0458,
-                    0.49044
+                    0.0,
+                    0.49224,
+                    -0.04516
                   ],
-                  "radius": 0.09276
+                  "radius": 0.08282
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0,
-                -0.0472,
-                0.67776
+                0.0,
+                0.59461,
+                0.00343
               ],
-              "radius": 0.47118
+              "radius": 0.30621
             },
             {
               "id": "Lymph nodes of neck.g",
               "name": "Lymph nodes of neck",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Anterior cervical nodes.g",
                   "name": "Anterior cervical nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Deep anterior cervical nodes.g",
                       "name": "Deep anterior cervical nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Paratracheal cervical nodes",
                           "name": "Paratracheal cervical nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
-                            0,
-                            -0.00674,
-                            1.43939
+                            0.0,
+                            1.43939,
+                            0.00674
                           ],
-                          "radius": 0.043
+                          "radius": 0.04025
                         },
                         {
                           "id": "Pretracheal nodes.l",
                           "name": "Pretracheal nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             0.00939,
-                            -0.02541,
-                            1.44837
+                            1.44837,
+                            0.02541
                           ],
-                          "radius": 0.02039
+                          "radius": 0.01857
                         },
                         {
                           "id": "Pretracheal nodes.r",
                           "name": "Pretracheal nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.00939,
-                            -0.02541,
-                            1.44837
+                            1.44837,
+                            0.02541
                           ],
-                          "radius": 0.02039
+                          "radius": 0.01857
                         },
                         {
                           "id": "Thyroid nodes.l",
                           "name": "Thyroid nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 192,
                           "vert_count": 172,
                           "center": [
                             0.01185,
-                            -0.01919,
-                            1.47598
+                            1.47598,
+                            0.01919
                           ],
-                          "radius": 0.0118
+                          "radius": 0.01123
                         },
                         {
                           "id": "Thyroid nodes.r",
                           "name": "Thyroid nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 192,
                           "vert_count": 172,
                           "center": [
                             -0.01185,
-                            -0.01919,
-                            1.47598
+                            1.47598,
+                            0.01919
                           ],
-                          "radius": 0.0118
+                          "radius": 0.01123
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.00674,
-                        1.44209
+                        0.0,
+                        1.44903,
+                        0.01095
                       ],
-                      "radius": 0.07607
+                      "radius": 0.04867
                     },
                     {
                       "id": "Superficial anterior cervical nodes",
                       "name": "Superficial anterior cervical nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
-                        -0.00004,
-                        -0.04314,
-                        1.42915
+                        -4e-05,
+                        1.42915,
+                        0.04314
                       ],
-                      "radius": 0.03994
+                      "radius": 0.03431
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.00688,
-                    1.44209
+                    0.0,
+                    1.44476,
+                    0.02065
                   ],
-                  "radius": 0.13184
+                  "radius": 0.05705
                 },
                 {
                   "id": "Lateral cervical nodes.g",
                   "name": "Lateral cervical nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Inferior deep lateral cervical nodes.g",
                       "name": "Inferior deep lateral cervical nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Inferior deep lateral cervical nodes.l",
                           "name": "Inferior deep lateral cervical nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [
                             {
                               "id": "Anterior inferior jugular nodes.l",
                               "name": "Anterior inferior jugular nodes.l",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                69
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 576,
                               "vert_count": 516,
                               "center": [
                                 0.02962,
-                                -0.01925,
-                                1.44858
+                                1.44858,
+                                0.01925
                               ],
-                              "radius": 0.03976
+                              "radius": 0.0362
                             }
+                          ],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
                           ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             0.02962,
-                            -0.01925,
-                            1.44858
+                            1.44124,
+                            0.01925
                           ],
-                          "radius": 0.06887
+                          "radius": 0.04121
                         },
                         {
                           "id": "Inferior deep lateral cervical nodes.r",
                           "name": "Inferior deep lateral cervical nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [
                             {
                               "id": "Anterior inferior jugular nodes.r",
                               "name": "Anterior inferior jugular nodes.r",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                69
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 576,
                               "vert_count": 516,
                               "center": [
                                 -0.02962,
-                                -0.01925,
-                                1.44858
+                                1.44858,
+                                0.01925
                               ],
-                              "radius": 0.03976
+                              "radius": 0.0362
                             }
+                          ],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
                           ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             -0.02962,
-                            -0.01925,
-                            1.44858
+                            1.44124,
+                            0.01925
                           ],
-                          "radius": 0.06887
+                          "radius": 0.04121
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.01925,
-                        1.44858
+                        0.0,
+                        1.44124,
+                        0.01925
                       ],
-                      "radius": 0.13852
+                      "radius": 0.06159
                     },
                     {
                       "id": "Superficial lateral cervical nodes.l",
                       "name": "Superficial lateral cervical nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        74
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         0.05406,
-                        0.01151,
-                        1.46622
+                        1.46622,
+                        -0.01151
                       ],
-                      "radius": 0.0433
+                      "radius": 0.03636
                     },
                     {
                       "id": "Superficial lateral cervical nodes.r",
                       "name": "Superficial lateral cervical nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        74
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         -0.05405,
-                        0.01151,
-                        1.46622
+                        1.46622,
+                        -0.01151
                       ],
-                      "radius": 0.0433
+                      "radius": 0.03636
                     },
                     {
                       "id": "Superior deep lateral nodes.g",
                       "name": "Superior deep lateral nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Jugulodigastric node.l",
                           "name": "Jugulodigastric node.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             0.03278,
-                            0.00136,
-                            1.53063
+                            1.53063,
+                            -0.00136
                           ],
-                          "radius": 0.0039
+                          "radius": 0.0033
                         },
                         {
                           "id": "Jugulodigastric node.r",
                           "name": "Jugulodigastric node.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.03278,
-                            0.00136,
-                            1.53063
+                            1.53063,
+                            -0.00136
                           ],
-                          "radius": 0.0039
+                          "radius": 0.0033
                         },
                         {
                           "id": "Lateral superior jugular node.l",
                           "name": "Lateral superior jugular node.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             0.02696,
-                            -0.00913,
-                            1.50396
+                            1.50396,
+                            0.00913
                           ],
-                          "radius": 0.03295
+                          "radius": 0.02997
                         },
                         {
                           "id": "Lateral superior jugular node.r",
                           "name": "Lateral superior jugular node.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            72
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.02696,
-                            -0.00913,
-                            1.50396
+                            1.50396,
+                            0.00913
                           ],
-                          "radius": 0.03295
+                          "radius": 0.02997
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.00913,
-                        1.50396
+                        0.0,
+                        1.50898,
+                        0.00913
                       ],
-                      "radius": 0.0759
+                      "radius": 0.05303
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.01925,
-                    1.44858
+                    0.0,
+                    1.47191,
+                    0.00241
                   ],
-                  "radius": 0.23992
+                  "radius": 0.10176
                 },
                 {
                   "id": "Retropharyngeal nodes.l",
                   "name": "Retropharyngeal nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    68
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 192,
                   "vert_count": 172,
                   "center": [
                     0.01183,
-                    -0.01478,
-                    1.54397
+                    1.54397,
+                    0.01478
                   ],
-                  "radius": 0.0118
+                  "radius": 0.01113
                 },
                 {
                   "id": "Retropharyngeal nodes.r",
                   "name": "Retropharyngeal nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    68
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 192,
                   "vert_count": 172,
                   "center": [
                     -0.01182,
-                    -0.01478,
-                    1.54397
+                    1.54397,
+                    0.01478
                   ],
-                  "radius": 0.0118
+                  "radius": 0.01113
                 },
                 {
                   "id": "Submandibular nodes.l",
                   "name": "Submandibular nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    71
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 288,
                   "vert_count": 258,
                   "center": [
                     0.00633,
-                    -0.0537,
-                    1.4997
+                    1.4997,
+                    0.0537
                   ],
-                  "radius": 0.02039
+                  "radius": 0.01856
                 },
                 {
                   "id": "Submandibular nodes.r",
                   "name": "Submandibular nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    71
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 288,
                   "vert_count": 258,
                   "center": [
                     -0.00633,
-                    -0.0537,
-                    1.4997
+                    1.4997,
+                    0.0537
                   ],
-                  "radius": 0.02039
+                  "radius": 0.01856
                 },
                 {
                   "id": "Submental nodes.l",
                   "name": "Submental nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    69
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 384,
                   "vert_count": 344,
                   "center": [
                     0.0164,
-                    -0.06807,
-                    1.49726
+                    1.49726,
+                    0.06807
                   ],
-                  "radius": 0.02605
+                  "radius": 0.02214
                 },
                 {
                   "id": "Submental nodes.r",
                   "name": "Submental nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    69
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 384,
                   "vert_count": 344,
                   "center": [
                     -0.0164,
-                    -0.06807,
-                    1.49726
+                    1.49726,
+                    0.06807
                   ],
-                  "radius": 0.02605
+                  "radius": 0.02214
                 },
                 {
                   "id": "Supraclavicular nodes.l",
                   "name": "Supraclavicular nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    71
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 384,
                   "vert_count": 344,
                   "center": [
                     0.03246,
-                    -0.0197,
-                    1.41492
+                    1.41492,
+                    0.0197
                   ],
-                  "radius": 0.01184
+                  "radius": 0.01043
                 },
                 {
                   "id": "Supraclavicular nodes.r",
                   "name": "Supraclavicular nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    71
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 384,
                   "vert_count": 344,
                   "center": [
                     -0.03246,
-                    -0.0197,
-                    1.41492
+                    1.41492,
+                    0.0197
                   ],
-                  "radius": 0.01184
+                  "radius": 0.01043
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0,
-                -0.01925,
-                1.44858
+                0.0,
+                1.4788,
+                0.02286
               ],
-              "radius": 0.41555
+              "radius": 0.1172
             },
             {
               "id": "Lymph nodes of upper limb.g",
               "name": "Lymph nodes of upper limb",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Axillary nodes.g",
                   "name": "Axillary nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Anterior axillary nodes.l",
                       "name": "Anterior axillary nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         0.1179,
-                        -0.02973,
-                        1.3253
+                        1.3253,
+                        0.02973
                       ],
-                      "radius": 0.04435
+                      "radius": 0.03726
                     },
                     {
                       "id": "Anterior axillary nodes.r",
                       "name": "Anterior axillary nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         -0.1179,
-                        -0.02973,
-                        1.3253
+                        1.3253,
+                        0.02973
                       ],
-                      "radius": 0.04435
+                      "radius": 0.03726
                     },
                     {
                       "id": "Apical axillary nodes.l",
                       "name": "Apical axillary nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.14357,
-                        0.03576,
-                        1.32912
+                        1.32912,
+                        -0.03576
                       ],
-                      "radius": 0.00909
+                      "radius": 0.00747
                     },
                     {
                       "id": "Apical axillary nodes.r",
                       "name": "Apical axillary nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.14357,
-                        0.03576,
-                        1.32912
+                        1.32912,
+                        -0.03576
                       ],
-                      "radius": 0.00909
+                      "radius": 0.00747
                     },
                     {
                       "id": "Central axillary nodes.l",
                       "name": "Central axillary nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        72
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.14357,
-                        0.03576,
-                        1.31226
+                        1.31226,
+                        -0.03576
                       ],
-                      "radius": 0.0092
+                      "radius": 0.00782
                     },
                     {
                       "id": "Central axillary nodes.r",
                       "name": "Central axillary nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        72
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.14357,
-                        0.03576,
-                        1.31226
+                        1.31226,
+                        -0.03576
                       ],
-                      "radius": 0.0092
+                      "radius": 0.00782
                     },
                     {
                       "id": "Lateral axillary nodes.l",
                       "name": "Lateral axillary nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         0.15406,
-                        0.03576,
-                        1.31226
+                        1.31226,
+                        -0.03576
                       ],
-                      "radius": 0.0093
+                      "radius": 0.008
                     },
                     {
                       "id": "Lateral axillary nodes.r",
                       "name": "Lateral axillary nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 192,
                       "vert_count": 172,
                       "center": [
                         -0.15406,
-                        0.03576,
-                        1.31226
+                        1.31226,
+                        -0.03576
                       ],
-                      "radius": 0.0093
+                      "radius": 0.008
                     },
                     {
                       "id": "Posterior axillary nodes.l",
                       "name": "Posterior axillary nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         0.16271,
-                        0.01151,
-                        1.35349
+                        1.35349,
+                        -0.01151
                       ],
-                      "radius": 0.0433
+                      "radius": 0.03636
                     },
                     {
                       "id": "Posterior axillary nodes.r",
                       "name": "Posterior axillary nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         -0.16271,
-                        0.01151,
-                        1.35349
+                        1.35349,
+                        -0.01151
                       ],
-                      "radius": 0.0433
+                      "radius": 0.03636
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.00963,
-                    1.33887
+                    0.0,
+                    1.33877,
+                    0.00611
                   ],
-                  "radius": 0.22349
+                  "radius": 0.19132
                 },
                 {
                   "id": "Brachial nodes.l",
                   "name": "Brachial nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     0.1537,
-                    -0.01205,
-                    1.36419
+                    1.36419,
+                    0.01205
                   ],
-                  "radius": 0.03219
+                  "radius": 0.02627
                 },
                 {
                   "id": "Brachial nodes.r",
                   "name": "Brachial nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    73
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     -0.1537,
-                    -0.01205,
-                    1.36419
+                    1.36419,
+                    0.01205
                   ],
-                  "radius": 0.03219
+                  "radius": 0.02627
                 },
                 {
                   "id": "Cubital nodes.l",
                   "name": "Cubital nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [
                     {
                       "id": "Supratrochlear nodes.l",
                       "name": "Supratrochlear nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 480,
                       "vert_count": 430,
                       "center": [
                         0.19316,
-                        0.031,
-                        1.12013
+                        1.12013,
+                        -0.031
                       ],
-                      "radius": 0.03023
+                      "radius": 0.02687
                     }
+                  ],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    70
+                  ],
+                  "tissues": [
+                    "lymph"
                   ],
                   "poly_count": 576,
                   "vert_count": 516,
                   "center": [
-                    0.20118,
-                    0.02207,
-                    1.10131
+                    0.20522,
+                    1.09472,
+                    -0.0147
                   ],
-                  "radius": 0.0735
+                  "radius": 0.05847
                 },
                 {
                   "id": "Cubital nodes.r",
                   "name": "Cubital nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [
                     {
                       "id": "Supratrochlear nodes.r",
                       "name": "Supratrochlear nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 480,
                       "vert_count": 430,
                       "center": [
                         -0.19316,
-                        0.031,
-                        1.12013
+                        1.12013,
+                        -0.031
                       ],
-                      "radius": 0.03023
+                      "radius": 0.02687
                     }
+                  ],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    70
+                  ],
+                  "tissues": [
+                    "lymph"
                   ],
                   "poly_count": 576,
                   "vert_count": 516,
                   "center": [
-                    -0.20118,
-                    0.02207,
-                    1.10131
+                    -0.20522,
+                    1.09472,
+                    -0.0147
                   ],
-                  "radius": 0.0735
+                  "radius": 0.05847
                 },
                 {
                   "id": "Infraclavicular nodes.l",
                   "name": "Infraclavicular nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     0.09748,
-                    -0.00359,
-                    1.40007
+                    1.40007,
+                    0.00359
                   ],
-                  "radius": 0.03066
+                  "radius": 0.02661
                 },
                 {
                   "id": "Infraclavicular nodes.r",
                   "name": "Infraclavicular nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    67
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     -0.09748,
-                    -0.00359,
-                    1.40007
+                    1.40007,
+                    0.00359
                   ],
-                  "radius": 0.03066
+                  "radius": 0.02661
                 },
                 {
                   "id": "Interpectoral nodes.l",
                   "name": "Interpectoral nodes.l",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    69
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     0.11421,
-                    -0.04785,
-                    1.32988
+                    1.32988,
+                    0.04785
                   ],
-                  "radius": 0.04119
+                  "radius": 0.03675
                 },
                 {
                   "id": "Interpectoral nodes.r",
                   "name": "Interpectoral nodes.r",
                   "type": "mesh",
-                  "chunk": "detail",
                   "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "tags": [
+                    69
+                  ],
+                  "tissues": [
+                    "lymph"
+                  ],
                   "poly_count": 480,
                   "vert_count": 430,
                   "center": [
                     -0.11421,
-                    -0.04785,
-                    1.32988
+                    1.32988,
+                    0.04785
                   ],
-                  "radius": 0.04119
+                  "radius": 0.03675
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0,
-                -0.00963,
-                1.29508
+                0.0,
+                1.23499,
+                0.0111
               ],
-              "radius": 0.44366
+              "radius": 0.30086
             },
             {
               "id": "Pelvic lymph nodes.g",
               "name": "Pelvic lymph nodes",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Parietal pelvic lymph nodes.g",
                   "name": "Parietal pelvic lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Common iliac nodes.g",
                       "name": "Common iliac nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Intermediate common iliac nodes",
                           "name": "Intermediate common iliac nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             0.001,
-                            -0.02205,
-                            1.00887
+                            1.00887,
+                            0.02205
                           ],
-                          "radius": 0.01906
+                          "radius": 0.01604
                         },
                         {
                           "id": "Lateral common iliac nodes",
                           "name": "Lateral common iliac nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            73
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 768,
                           "vert_count": 688,
                           "center": [
                             0.00094,
-                            -0.02172,
-                            1.00824
+                            1.00824,
+                            0.02172
                           ],
-                          "radius": 0.05394
+                          "radius": 0.04318
                         },
                         {
                           "id": "Medial common iliac nodes",
                           "name": "Medial common iliac nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
                             -0.00174,
-                            -0.01787,
-                            0.99302
+                            0.99302,
+                            0.01787
                           ],
-                          "radius": 0.0193
-                        },
-                        {
-                          "id": "Median sacral nodes",
-                          "name": "Median sacral nodes",
-                          "type": "mesh",
-                          "chunk": "detail",
-                          "children": [],
-                          "poly_count": 0,
-                          "vert_count": 4,
-                          "center": [
-                            -0.00014,
-                            0.00309,
-                            0.94715
-                          ],
-                          "radius": 0.0321
+                          "radius": 0.01683
                         },
                         {
                           "id": "Subaortic nodes",
                           "name": "Subaortic nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            71
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             0.00458,
-                            -0.03209,
-                            1.00914
+                            1.00914,
+                            0.03209
                           ],
-                          "radius": 0.00825
+                          "radius": 0.0069
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
                         0.00094,
-                        -0.02023,
-                        0.98862
+                        1.00481,
+                        0.02172
                       ],
-                      "radius": 0.10674
+                      "radius": 0.04469
                     },
                     {
                       "id": "External iliac nodes.g",
                       "name": "External iliac nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
-                        {
-                          "id": "(Intermediate lacunar node).l",
-                          "name": "(Intermediate lacunar node).l",
-                          "type": "mesh",
-                          "chunk": "detail",
-                          "children": [],
-                          "poly_count": 0,
-                          "vert_count": 1,
-                          "center": [
-                            0.04025,
-                            -0.03973,
-                            0.85602
-                          ],
-                          "radius": 0.0039
-                        },
-                        {
-                          "id": "(Intermediate lacunar node).r",
-                          "name": "(Intermediate lacunar node).r",
-                          "type": "mesh",
-                          "chunk": "detail",
-                          "children": [],
-                          "poly_count": 0,
-                          "vert_count": 1,
-                          "center": [
-                            -0.04025,
-                            -0.03973,
-                            0.85602
-                          ],
-                          "radius": 0.0039
-                        },
                         {
                           "id": "(Lateral lacunar node).l",
                           "name": "(Lateral lacunar node).l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             0.04919,
-                            -0.04003,
-                            0.85841
+                            0.85841,
+                            0.04003
                           ],
-                          "radius": 0.0039
+                          "radius": 0.00243
                         },
                         {
                           "id": "(Lateral lacunar node).r",
                           "name": "(Lateral lacunar node).r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 96,
                           "vert_count": 86,
                           "center": [
                             -0.04919,
-                            -0.04003,
-                            0.85841
+                            0.85841,
+                            0.04003
                           ],
-                          "radius": 0.0039
-                        },
-                        {
-                          "id": "(Medial lacunar node).l",
-                          "name": "(Medial lacunar node).l",
-                          "type": "mesh",
-                          "chunk": "detail",
-                          "children": [],
-                          "poly_count": 0,
-                          "vert_count": 1,
-                          "center": [
-                            0.03352,
-                            -0.04585,
-                            0.85056
-                          ],
-                          "radius": 0.0039
-                        },
-                        {
-                          "id": "(Medial lacunar node).r",
-                          "name": "(Medial lacunar node).r",
-                          "type": "mesh",
-                          "chunk": "detail",
-                          "children": [],
-                          "poly_count": 0,
-                          "vert_count": 1,
-                          "center": [
-                            -0.03352,
-                            -0.04585,
-                            0.85056
-                          ],
-                          "radius": 0.0039
+                          "radius": 0.00243
                         },
                         {
                           "id": "Intermediate external iliac nodes.l",
                           "name": "Intermediate external iliac nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 672,
                           "vert_count": 602,
                           "center": [
                             0.0454,
-                            -0.02037,
-                            0.92941
+                            0.92941,
+                            0.02037
                           ],
-                          "radius": 0.0681
+                          "radius": 0.0553
                         },
                         {
                           "id": "Intermediate external iliac nodes.r",
                           "name": "Intermediate external iliac nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 672,
                           "vert_count": 602,
                           "center": [
                             -0.04539,
-                            -0.02037,
-                            0.92941
+                            0.92941,
+                            0.02037
                           ],
-                          "radius": 0.0681
+                          "radius": 0.0553
                         },
                         {
                           "id": "Medial external iliac nodes.l",
                           "name": "Medial external iliac nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            74
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 768,
                           "vert_count": 688,
                           "center": [
                             0.02983,
-                            -0.0184,
-                            0.93448
+                            0.93448,
+                            0.0184
                           ],
-                          "radius": 0.07763
+                          "radius": 0.06537
                         },
                         {
                           "id": "Medial external iliac nodes.r",
                           "name": "Medial external iliac nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            74
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 768,
                           "vert_count": 688,
                           "center": [
                             -0.02983,
-                            -0.0184,
-                            0.93448
+                            0.93448,
+                            0.0184
                           ],
-                          "radius": 0.07763
+                          "radius": 0.06537
                         },
                         {
                           "id": "Obturator nodes.l",
                           "name": "Obturator nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             0.04697,
-                            0.01789,
-                            0.87851
+                            0.87851,
+                            -0.01789
                           ],
-                          "radius": 0.03717
+                          "radius": 0.02928
                         },
                         {
                           "id": "Obturator nodes.r",
                           "name": "Obturator nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            67
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 384,
                           "vert_count": 344,
                           "center": [
                             -0.04697,
-                            0.01789,
-                            0.87851
+                            0.87851,
+                            -0.01789
                           ],
-                          "radius": 0.03717
+                          "radius": 0.02928
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        -0.0184,
-                        0.92673
+                        0.0,
+                        0.91636,
+                        0.01269
                       ],
-                      "radius": 0.16186
+                      "radius": 0.10107
                     },
                     {
                       "id": "Internal iliac nodes.g",
                       "name": "Internal iliac nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Gluteal nodes.g",
                           "name": "Gluteal nodes",
                           "type": "folder",
-                          "chunk": "core",
                           "children": [
                             {
                               "id": "Inferior gluteal nodes.l",
                               "name": "Inferior gluteal nodes.l",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                67
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 384,
                               "vert_count": 344,
                               "center": [
                                 0.03102,
-                                0.02426,
-                                0.91343
+                                0.91343,
+                                -0.02426
                               ],
-                              "radius": 0.0233
+                              "radius": 0.01945
                             },
                             {
                               "id": "Inferior gluteal nodes.r",
                               "name": "Inferior gluteal nodes.r",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                67
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 384,
                               "vert_count": 344,
                               "center": [
                                 -0.03102,
-                                0.02426,
-                                0.91343
+                                0.91343,
+                                -0.02426
                               ],
-                              "radius": 0.0233
+                              "radius": 0.01945
                             },
                             {
                               "id": "Superior gluteal nodes.l",
                               "name": "Superior gluteal nodes.l",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                70
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 384,
                               "vert_count": 344,
                               "center": [
                                 0.03976,
-                                0.0302,
-                                0.92535
+                                0.92535,
+                                -0.0302
                               ],
-                              "radius": 0.02692
+                              "radius": 0.02165
                             },
                             {
                               "id": "Superior gluteal nodes.r",
                               "name": "Superior gluteal nodes.r",
                               "type": "mesh",
-                              "chunk": "detail",
                               "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "tags": [
+                                70
+                              ],
+                              "tissues": [
+                                "lymph"
+                              ],
                               "poly_count": 384,
                               "vert_count": 344,
                               "center": [
                                 -0.03976,
-                                0.0302,
-                                0.92535
+                                0.92535,
+                                -0.0302
                               ],
-                              "radius": 0.02692
+                              "radius": 0.02165
                             }
                           ],
+                          "lock": "detail",
+                          "locked": true,
                           "center": [
-                            0,
-                            0.02904,
-                            0.9212
+                            0.0,
+                            0.91983,
+                            -0.02779
                           ],
-                          "radius": 0.07874
+                          "radius": 0.05663
                         },
                         {
                           "id": "Lateral sacral nodes.l",
                           "name": "Lateral sacral nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             0.02256,
-                            0.05812,
-                            0.90949
+                            0.90949,
+                            -0.05812
                           ],
-                          "radius": 0.06034
+                          "radius": 0.04745
                         },
                         {
                           "id": "Lateral sacral nodes.r",
                           "name": "Lateral sacral nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            69
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 480,
                           "vert_count": 430,
                           "center": [
                             -0.02255,
-                            0.05812,
-                            0.90949
+                            0.90949,
+                            -0.05812
                           ],
-                          "radius": 0.06034
+                          "radius": 0.04745
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0.00001,
-                        0.03438,
-                        0.9212
+                        0.0,
+                        0.90949,
+                        -0.05005
                       ],
-                      "radius": 0.14192
+                      "radius": 0.07052
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    -0.00198,
-                    0.93011
+                    0.0,
+                    0.94137,
+                    -0.01294
                   ],
-                  "radius": 0.29204
+                  "radius": 0.13041
                 },
                 {
                   "id": "Visceral pelvic lymph nodes.g",
                   "name": "Visceral pelvic lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Pararectal nodes",
                       "name": "Pararectal nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         0.00141,
-                        0.05244,
-                        0.81549
+                        0.81549,
+                        -0.05244
                       ],
-                      "radius": 0.02663
+                      "radius": 0.02229
                     },
                     {
                       "id": "Paravesical nodes.g",
                       "name": "Paravesical nodes",
                       "type": "folder",
-                      "chunk": "core",
                       "children": [
                         {
                           "id": "Lateral vesical nodes.l",
                           "name": "Lateral vesical nodes.l",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
                             0.02795,
-                            0.00028,
-                            0.85185
+                            0.85185,
+                            -0.00028
                           ],
-                          "radius": 0.03766
+                          "radius": 0.03192
                         },
                         {
                           "id": "Lateral vesical nodes.r",
                           "name": "Lateral vesical nodes.r",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            70
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
                             -0.02794,
-                            0.00028,
-                            0.85185
+                            0.85185,
+                            -0.00028
                           ],
-                          "radius": 0.03766
+                          "radius": 0.03192
                         },
                         {
                           "id": "Postvesical nodes",
                           "name": "Postvesical nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            73
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 576,
                           "vert_count": 516,
                           "center": [
                             0.00264,
-                            0.03912,
-                            0.85684
+                            0.85684,
+                            -0.03912
                           ],
-                          "radius": 0.05297
+                          "radius": 0.04358
                         },
                         {
                           "id": "Prevesical nodes",
                           "name": "Prevesical nodes",
                           "type": "mesh",
-                          "chunk": "detail",
                           "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "tags": [
+                            68
+                          ],
+                          "tissues": [
+                            "lymph"
+                          ],
                           "poly_count": 288,
                           "vert_count": 258,
                           "center": [
                             -0.00024,
-                            -0.02786,
-                            0.84762
+                            0.84762,
+                            0.02786
                           ],
-                          "radius": 0.01667
+                          "radius": 0.01316
                         }
                       ],
+                      "lock": "detail",
+                      "locked": true,
                       "center": [
-                        0,
-                        0.02378,
-                        0.85684
+                        0.0,
+                        0.8556,
+                        -0.01456
                       ],
-                      "radius": 0.10852
+                      "radius": 0.07156
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    0.02378,
-                    0.85684
+                    0.0,
+                    0.84079,
+                    -0.01513
                   ],
-                  "radius": 0.18796
+                  "radius": 0.07758
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0,
-                -0.00198,
-                0.93011
+                0.0,
+                0.91541,
+                -0.01294
               ],
-              "radius": 0.50583
+              "radius": 0.14854
             },
             {
               "id": "Thoracic lymph nodes.g",
               "name": "Thoracic lymph nodes",
               "type": "folder",
-              "chunk": "core",
               "children": [
                 {
                   "id": "Mediastinal lymph nodes.g",
                   "name": "Mediastinal lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Brachiocephalic nodes",
                       "name": "Brachiocephalic nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 288,
                       "vert_count": 258,
                       "center": [
                         -0.02104,
-                        -0.02208,
-                        1.39391
+                        1.39391,
+                        0.02208
                       ],
-                      "radius": 0.02497
+                      "radius": 0.02048
                     },
                     {
                       "id": "Inferior tracheobronchial nodes",
                       "name": "Inferior tracheobronchial nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        74
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 960,
                       "vert_count": 860,
                       "center": [
                         -0.00115,
-                        0.01069,
-                        1.36223
+                        1.36223,
+                        -0.01069
                       ],
-                      "radius": 0.03807
+                      "radius": 0.02957
                     },
                     {
                       "id": "Juxta-oesophageal nodes",
                       "name": "Juxta-oesophageal nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 960,
                       "vert_count": 860,
                       "center": [
                         0.00043,
-                        0.00798,
-                        1.32259
+                        1.32259,
+                        -0.00798
                       ],
-                      "radius": 0.18856
+                      "radius": 0.17779
                     },
                     {
                       "id": "Lateral pericardial nodes",
                       "name": "Lateral pericardial nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 384,
                       "vert_count": 344,
                       "center": [
                         -0.02846,
-                        -0.03057,
-                        1.27715
+                        1.27715,
+                        0.03057
                       ],
-                      "radius": 0.03894
+                      "radius": 0.03212
                     },
                     {
                       "id": "Node of arch of azygos vein",
                       "name": "Node of arch of azygos vein",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 96,
                       "vert_count": 86,
                       "center": [
                         -0.01068,
-                        0.00723,
-                        1.3561
+                        1.3561,
+                        -0.00723
                       ],
-                      "radius": 0.0039
+                      "radius": 0.00355
                     },
                     {
                       "id": "Node of ligamentum arteriosum",
                       "name": "Node of ligamentum arteriosum",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        67
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 96,
                       "vert_count": 86,
                       "center": [
                         0.02877,
-                        -0.00422,
-                        1.3676
+                        1.3676,
+                        0.00422
                       ],
-                      "radius": 0.0039
+                      "radius": 0.00357
                     },
                     {
                       "id": "Paratracheal thoracic nodes",
                       "name": "Paratracheal thoracic nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 960,
                       "vert_count": 860,
                       "center": [
-                        -0.00001,
-                        0.00427,
-                        1.39555
+                        -1e-05,
+                        1.39555,
+                        -0.00427
                       ],
-                      "radius": 0.06306
+                      "radius": 0.05906
                     },
                     {
                       "id": "Prepericardial nodes",
                       "name": "Prepericardial nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        72
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 384,
                       "vert_count": 344,
                       "center": [
                         -0.02371,
-                        -0.03024,
-                        1.38886
+                        1.38886,
+                        0.03024
                       ],
-                      "radius": 0.03702
+                      "radius": 0.03175
                     },
                     {
                       "id": "Superior tracheobronchial nodes",
                       "name": "Superior tracheobronchial nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 480,
                       "vert_count": 430,
                       "center": [
-                        0,
-                        0.00885,
-                        1.37464
+                        -0.0,
+                        1.37464,
+                        -0.00885
                       ],
-                      "radius": 0.03091
+                      "radius": 0.02466
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
                     0.00043,
-                    0.00798,
-                    1.32259
+                    1.32259,
+                    -0.00798
                   ],
-                  "radius": 0.3266
+                  "radius": 0.17779
                 },
                 {
                   "id": "Parietal thoracic lymph nodes.g",
                   "name": "Parietal thoracic lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Intercostal nodes.l",
                       "name": "Intercostal nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 1152,
                       "vert_count": 1032,
                       "center": [
                         0.02165,
-                        0.02503,
-                        1.28389
+                        1.28389,
+                        -0.02503
                       ],
-                      "radius": 0.2594
+                      "radius": 0.2454
                     },
                     {
                       "id": "Intercostal nodes.r",
                       "name": "Intercostal nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        73
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 1152,
                       "vert_count": 1032,
                       "center": [
                         -0.02165,
-                        0.02503,
-                        1.28389
+                        1.28389,
+                        -0.02503
                       ],
-                      "radius": 0.2594
+                      "radius": 0.2454
                     },
                     {
                       "id": "Parasternal nodes.l",
                       "name": "Parasternal nodes.l",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 768,
                       "vert_count": 688,
                       "center": [
                         0.01998,
-                        -0.08102,
-                        1.30307
+                        1.30307,
+                        0.08102
                       ],
-                      "radius": 0.11564
+                      "radius": 0.1057
                     },
                     {
                       "id": "Parasternal nodes.r",
                       "name": "Parasternal nodes.r",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        71
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 768,
                       "vert_count": 688,
                       "center": [
                         -0.01998,
-                        -0.08102,
-                        1.30307
+                        1.30307,
+                        0.08102
                       ],
-                      "radius": 0.11564
+                      "radius": 0.1057
                     },
                     {
                       "id": "Prevertebral nodes",
                       "name": "Prevertebral nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        68
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 960,
                       "vert_count": 860,
                       "center": [
                         -0.0011,
-                        0.01296,
-                        1.32259
+                        1.32259,
+                        -0.01296
                       ],
-                      "radius": 0.1885
+                      "radius": 0.17842
                     },
                     {
                       "id": "Superior diaphragmatic nodes",
                       "name": "Superior diaphragmatic nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        69
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 576,
                       "vert_count": 516,
                       "center": [
                         -0.0083,
-                        -0.01344,
-                        1.23757
+                        1.23757,
+                        0.01344
                       ],
-                      "radius": 0.05498
+                      "radius": 0.05044
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
-                    0,
-                    0.02503,
-                    1.28389
+                    0.0,
+                    1.28389,
+                    -0.01527
                   ],
-                  "radius": 0.46213
+                  "radius": 0.26332
                 },
                 {
                   "id": "Pulmonary lymph nodes.g",
                   "name": "Pulmonary lymph nodes",
                   "type": "folder",
-                  "chunk": "core",
                   "children": [
                     {
                       "id": "Intrapulmonary nodes",
                       "name": "Intrapulmonary nodes",
                       "type": "mesh",
-                      "chunk": "detail",
                       "children": [],
+                      "chunk": "detail",
+                      "lock": "detail",
+                      "locked": true,
+                      "tags": [
+                        70
+                      ],
+                      "tissues": [
+                        "lymph"
+                      ],
                       "poly_count": 2208,
                       "vert_count": 1978,
                       "center": [
                         0.03118,
-                        0.02697,
-                        1.31281
+                        1.31281,
+                        -0.02697
                       ],
-                      "radius": 0.25394
+                      "radius": 0.2352
                     }
                   ],
+                  "lock": "detail",
+                  "locked": true,
                   "center": [
                     0.03118,
-                    0.02697,
-                    1.31281
+                    1.31281,
+                    -0.02697
                   ],
-                  "radius": 0.43984
+                  "radius": 0.2352
                 }
               ],
+              "lock": "detail",
+              "locked": true,
               "center": [
-                0.00445,
-                0.02503,
-                1.2872
+                0.00825,
+                1.29043,
+                -0.01527
               ],
-              "radius": 0.80492
+              "radius": 0.27197
             }
           ],
+          "lock": "detail",
+          "locked": true,
           "center": [
-            0.0109,
-            -0.03889,
-            1.02358
+            0.0,
+            0.95607,
+            -0.00578
           ],
-          "radius": 1.96822
+          "radius": 0.69913
         },
         {
           "id": "Pharyngeal lymphoid ring.g",
           "name": "Pharyngeal lymphoid ring",
           "type": "folder",
-          "chunk": "core",
           "children": [
             {
               "id": "Palatine tonsil.l",
               "name": "Palatine tonsil.l",
               "type": "mesh",
-              "chunk": "core",
               "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "tags": [
+                68
+              ],
+              "tissues": [
+                "lymph"
+              ],
               "poly_count": 96,
               "vert_count": 86,
               "center": [
                 0.02777,
-                -0.02955,
-                1.55533
+                1.55533,
+                0.02955
               ],
-              "radius": 0.01353
+              "radius": 0.01247
             },
             {
               "id": "Palatine tonsil.r",
               "name": "Palatine tonsil.r",
               "type": "mesh",
-              "chunk": "core",
               "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "tags": [
+                68
+              ],
+              "tissues": [
+                "lymph"
+              ],
               "poly_count": 96,
               "vert_count": 86,
               "center": [
                 -0.02777,
-                -0.02955,
-                1.55533
+                1.55533,
+                0.02955
               ],
-              "radius": 0.01353
+              "radius": 0.01247
             }
           ],
+          "lock": null,
+          "locked": false,
           "center": [
-            0,
-            -0.02955,
-            1.55533
+            -0.0,
+            1.55533,
+            0.02955
           ],
-          "radius": 0.04552
+          "radius": 0.03654
         },
         {
           "id": "Spleen",
           "name": "Spleen",
           "type": "mesh",
-          "chunk": "core",
           "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "tags": [
+            91
+          ],
+          "tissues": [
+            "viscera"
+          ],
           "poly_count": 1330,
           "vert_count": 667,
           "center": [
             0.08475,
-            0.00442,
-            1.1615
+            1.1615,
+            -0.00442
           ],
-          "radius": 0.11411
+          "radius": 0.06588
         }
       ],
+      "lock": null,
+      "locked": false,
       "center": [
-        0.0109,
-        -0.03889,
-        1.02358
+        0.0,
+        0.95607,
+        -0.00578
       ],
-      "radius": 3.40906
+      "radius": 0.69913
     }
   ],
   "center": [
-    0.0109,
-    -0.03889,
-    1.02358
+    0.0,
+    0.95607,
+    -0.00578
   ],
-  "radius": 10.22719
+  "radius": 0.69913
 }

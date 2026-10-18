@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "title": "3DNS Canonical Neuromodulation Systems & Somatic State Regulation",
+  "description": "Standardized human subcortical neuromodulatory projection systems and autonomic dual-innervation rules based on Hansen et al. (Nature Neuroscience 2022) and Kandel Principles of Neural Science.",
+  "systems": [
+    {
+      "id": "system_noradrenaline",
+      "name": "Noradrenergic Arousal & Vigilance System",
+      "neurotransmitter": "Norepinephrine (Noradrenaline)",
+      "abbreviation": "NE",
+      "color": "#FF3366",
+      "source_nuclei": [
+        {
+          "id": "locus_coeruleus",
+          "name": "Locus Coeruleus",
+          "coordinates": [0.0035, 1.5720, -0.0240],
+          "hemisphere": "bilateral"
+        }
+      ],
+      "projection_fields": [
+        { "region": "Cerebral Cortex", "effect": "Elevated sensory gain and signal-to-noise ratio" },
+        { "region": "Amygdala", "effect": "Facilitated threat salience and autonomic triggering" },
+        { "region": "Spinal Cord Intermediolateral Horn", "effect": "Sympathetic preganglionic activation" }
+      ],
+      "somatic_state": {
+        "label": "Fight-or-Flight / Acute Vigilance",
+        "cardiovascular": "Tachycardia & peripheral vasoconstriction",
+        "respiratory": "Bronchodilation & increased ventilation rate",
+        "visceral": "Suppression of gastrointestinal motility"
+      },
+      "tuning_rules": {
+        "sympathetic_multiplier": 1.75,
+        "parasympathetic_multiplier": 0.35,
+        "sensory_gain_multiplier": 1.50
+      }
+    },
+    {
+      "id": "system_parasympathetic_acetylcholine",
+      "name": "Cholinergic Vagal Parasympathetic System",
+      "neurotransmitter": "Acetylcholine (Muscarinic M2/M3)",
+      "abbreviation": "ACh",
+      "color": "#00FFCC",
+      "source_nuclei": [
+        {
+          "id": "dorsal_motor_nucleus_vagus",
+          "name": "Dorsal Motor Nucleus of Vagus Nerve",
+          "coordinates": [0.0020, 1.5640, -0.0220],
+          "hemisphere": "bilateral"
+        },
+        {
+          "id": "nucleus_ambiguus",
+          "name": "Nucleus Ambiguus",
+          "coordinates": [0.0040, 1.5620, -0.0230],
+          "hemisphere": "bilateral"
+        }
+      ],
+      "projection_fields": [
+        { "region": "Sinoatrial & Atrioventricular Nodes (Heart)", "effect": "Negative chronotropy (reduced heart rate)" },
+        { "region": "Enteric Nervous System (Plexus of Auerbach & Meissner)", "effect": "Peristalsis and glandular secretion" },
+        { "region": "Bronchial Smooth Muscle", "effect": "Bronchoconstriction and basal airflow maintenance" }
+      ],
+      "somatic_state": {
+        "label": "Rest, Digest & Social Engagement",
+        "cardiovascular": "Bradycardia and blood pressure normalization",
+        "respiratory": "Calm, rhythmic diaphragmatic excursion",
+        "visceral": "Active digestion and nutrient absorption"
+      },
+      "tuning_rules": {
+        "sympathetic_multiplier": 0.40,
+        "parasympathetic_multiplier": 1.80,
+        "sensory_gain_multiplier": 1.00
+      }
+    },
+    {
+      "id": "system_dopamine",
+      "name": "Dopaminergic Mesostriatal & Mesolimbic System",
+      "neurotransmitter": "Dopamine (DA)",
+      "abbreviation": "DA",
+      "color": "#FFCC00",
+      "source_nuclei": [
+        {
+          "id": "substantia_nigra",
+          "name": "Substantia Nigra pars compacta (SNc)",
+          "coordinates": [0.0075, 1.5830, -0.0150],
+          "hemisphere": "bilateral"
+        },
+        {
+          "id": "ventral_tegmental_area",
+          "name": "Ventral Tegmental Area (VTA)",
+          "coordinates": [0.0020, 1.5810, -0.0165],
+          "hemisphere": "bilateral"
+        }
+      ],
+      "projection_fields": [
+        { "region": "Dorsal Striatum (Caudate & Putamen)", "effect": "Basal ganglia direct pathway disinhibition (action initiation)" },
+        { "region": "Nucleus Accumbens", "effect": "Incentive salience and reward prediction" },
+        { "region": "Prefrontal Cortex", "effect": "Working memory gating and cognitive flexibility" }
+      ],
+      "somatic_state": {
+        "label": "Action Initiation & Incentive Drive",
+        "motor": "Facilitation of voluntary movement velocity and vigor",
+        "affective": "Anticipatory reward seeking and goal orientation"
+      },
+      "tuning_rules": {
+        "motor_initiation_multiplier": 1.60,
+        "salience_multiplier": 1.40
+      }
+    },
+    {
+      "id": "system_serotonin",
+      "name": "Serotonergic Raphe Neuromodulatory System",
+      "neurotransmitter": "Serotonin (5-Hydroxytryptamine / 5-HT)",
+      "abbreviation": "5-HT",
+      "color": "#9966FF",
+      "source_nuclei": [
+        {
+          "id": "dorsal_raphe_nucleus",
+          "name": "Dorsal Raphe Nucleus",
+          "coordinates": [0.0000, 1.5800, -0.0210],
+          "hemisphere": "midline"
+        },
+        {
+          "id": "median_raphe_nucleus",
+          "name": "Median Raphe Nucleus",
+          "coordinates": [0.0000, 1.5740, -0.0225],
+          "hemisphere": "midline"
+        }
+      ],
+      "projection_fields": [
+        { "region": "Limbic Structures (Hippocampus, Amygdala)", "effect": "Affective stabilization and stress resilience" },
+        { "region": "Prefrontal Neocortex", "effect": "Impulse control and behavioral inhibition" },
+        { "region": "Spinal Cord Dorsal Horn", "effect": "Descending analgesia (endogenous pain gating)" }
+      ],
+      "somatic_state": {
+        "label": "Affective Homeostasis & Sensory Gating",
+        "sensory": "Inhibition of nociceptive spinal transmission",
+        "affective": "Patience, satiety, and affective equilibrium"
+      },
+      "tuning_rules": {
+        "pain_gating_multiplier": 0.50,
+        "homeostasis_multiplier": 1.50
+      }
+    }
+  ]
+}

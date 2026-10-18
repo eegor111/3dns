@@ -1,6 +1,6 @@
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { quantize, join } from '@gltf-transform/functions';
+import { quantize, meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 
 async function processFile(inputFile, outputFile) {
@@ -39,14 +39,24 @@ async function processFile(inputFile, outputFile) {
         }
     }
 
-    // Apply quantization to truncate precision (drastically reduces size)
-    await doc.transform(
-        quantize()
-    );
+    // Ensure canonicalId is stamped on both glTF node extras and mesh extras
+    for (const node of root.listNodes()) {
+        const mesh = node.getMesh();
+        if (!mesh) continue;
+        const nodeExtras = node.getExtras() || {};
+        const meshExtras = mesh.getExtras() || {};
+        const canonicalId = nodeExtras.canonicalId || meshExtras.canonicalId || node.getName() || mesh.getName();
+        if (canonicalId) {
+            node.setExtras({ ...nodeExtras, canonicalId });
+            mesh.setExtras({ ...meshExtras, canonicalId });
+        }
+    }
 
-    // Apply EXT_meshopt_compression extension to the document
-    doc.createExtension(ALL_EXTENSIONS.find(ext => ext.EXTENSION_NAME === 'EXT_meshopt_compression'))
-        .setRequired(true);
+    // Apply quantization to truncate precision and EXT_meshopt_compression to encode geometry
+    await doc.transform(
+        quantize(),
+        meshopt({ encoder: MeshoptEncoder, level: 'medium' })
+    );
 
     // Write output
     await io.write(outputFile, doc);

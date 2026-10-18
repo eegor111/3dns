@@ -1,12 +1,14 @@
 ---
 trigger: always_on
 ---
-
 # Project Context: 3DNS (Neuro-Visualizer)
+
+- Treat docs in repos/vault/3dns_docs as a place for dumping clumsy undecided ideas
+- Treat the repos/3dns/docs with extreme care, don't edit carelessly, but also keep in mind, i'm not a real dev, i don't know how docs are done, and none of them are set in stone, i'm just learning along the way.
 
 ## Project Vision
 
-3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system. It is designed as an educational and exploratory tool for students, academics, and individuals interested in somatic experiences. The application visualizes the nervous system as the core functional graph, while integrating muscles and internal organs to map how bodily functions and emotions are generated, processed, and felt.
+3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system. It is designed as an educational and exploratory tool for students, academics, and individuals interested in neural control loops and somatic experiences. The application visualizes the nervous system as the core functional graph, while integrating muscles and internal organs to map how bodily functions and emotions are generated, processed, and felt.
 
 ## Core Architecture
 
@@ -57,7 +59,17 @@ Any AI agent working on this repository MUST adhere to the following rules:
 * **Orchestrator Pattern:** The python data pipeline runs `main.py` outside of Blender, using `subprocess` to spin up headless Blender instances. This isolates memory, prevents crashes, and silences Blender's terminal spam to allow for a clean CLI UI.
 * **Z-Anatomy Hidden Folders:** Z-Anatomy uses hidden meshes (suffix `.g` and `.j`), not Empties, as structural folders. Extraction scripts MUST parse hidden objects as `folder` types in the JSON hierarchy. Collection `2: Muscular insertions` is ignored.
 * **Three.js Naming Sanitization:** `GLTFLoader` replaces spaces with underscores. Code must always check `child.userData.name` to match original JSON IDs.
-* **The "One Material" Rule:** Z-Anatomy relies completely on baked Vertex Colors. The data pipeline must strip all 188 native Blender materials and merge them into one single "Vertex Color Material" to drastically reduce WebGL draw calls.
+* **The "One Material" Rule & Tissue Tags:** Z-Anatomy raw files contain 188 materials and zero vertex colors. The data pipeline harvests materials into `palette.source.json`, stamps a per-corner integer `_tissue_id` attribute, and pre-bakes resting natural colors into `COLOR_0`. The frontend uses a single shared `MeshMatcapMaterial` with `vertexColors: true` to drastically reduce WebGL draw calls, while enabling instantaneous CPU color mode swapping via `_tissue_id`.
 * **Vertex Color Rendering:** For meshes with vertex colors, the Three.js material `color` must be forced to pure white (`new THREE.Color(1,1,1)`) to prevent darkening.
 * **Pre-Calculated Spatial Metadata:** The JSON hierarchy must contain pre-calculated `center: [x,y,z]` and `radius` bounding sphere variables for every object so the WebGL camera can fly to objects instantly without expensive on-the-fly math.
 * **Precision Quantization:** The pipeline must truncate Blender's 7-decimal 32-bit floats down to reasonable millimeter precision using a GLTF post-processor, saving massive file space.
+
+### 4. Module Architecture (CRITICAL FOR AI AGENTS)
+
+Do not rely on memory or on this file for the details; read the sources of truth:
+
+* **Why:** `docs/adr/` (start with 0001: microkernel modules + blackboard).
+* **Contract:** the `AppModule` interface in `src/types/engine.ts`. A module appears in the UI only by declaring contributions there; never hardcode module UI into core files.
+* **Which slots are actually rendered:** `modules.md`, section 2. Some declared slots have no host yet.
+* **Enforced:** run `npm run lint` before finishing. Core importing a module, or a module importing another module, is an error (`eslint-rules/module-boundaries.js`); raw colors in `style` props are a warning (use theme tokens).
+* **Not enforced, still required:** core files use generic names (`entityId`, `targetBounds`, `dataset`), never biological ones. Cross-module coordination goes through the blackboard fields in `src/store/useStore.ts`.

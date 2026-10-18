@@ -1,0 +1,52 @@
+{
+  "id": "clinical-dark",
+  "name": "Clinical Laboratory Dark",
+  "type": "dark",
+  "mappings": {
+    "bg-primary": "standard.gray-950",
+    "bg-secondary": "standard.gray-900",
+    "bg-shell": "standard.gray-950",
+    "bg-module": "standard.gray-950",
+    "bg-topbar": "standard.gray-900",
+    "bg-header": "standard.gray-900",
+    "bg-elevated": "standard.gray-900",
+    "bg-hover": "rgba(56, 189, 248, 0.08)",
+    "bg-red": "standard.gray-900",
+    "bg-blue": "standard.gray-950",
+    "bg-gray": "standard.gray-900",
+    "text-primary": "standard.gray-100",
+    "text-secondary": "standard.gray-400",
+    "text-interactive": "standard.blue-400",
+    "text-success": "standard.green-500",
+    "text-danger": "standard.red-500",
+    "accent-active": "standard.blue-400",
+    "accent-alert": "standard.amber-500",
+    "accent-success": "standard.green-500",
+    "accent-danger": "standard.red-500",
+    "accent-crimson": "standard.red-500",
+    "accent-magenta": "cyberpunk.neon-magenta",
+    "ui-border": "#374151",
+    "ui-guide": "rgba(56, 189, 248, 0.35)"
+  },
+  "typography": {
+    "fonts": {
+      "font-ui": "\"Inter\", -apple-system, sans-serif",
+      "font-reading": "\"Inter\", sans-serif",
+      "font-heading": "\"Inter\", sans-serif"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700
+    },
+    "sizes": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem"
+    }
+  }
+}

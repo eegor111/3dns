@@ -88,9 +88,9 @@ def binary_search_decimate(obj, mode, metric_name, initial_properties, max_attem
         new_vol, new_area, new_diag = mesh_math.get_mesh_properties(eval_obj)
         
         metric_loss = 0
-        if metric_name == 'VOLUME' and initial_volume > 0:
+        if metric_name == 'VOLUME' and initial_volume > 1e-6:
             metric_loss = abs(initial_volume - new_vol) / initial_volume
-        elif metric_name == 'DIAGONAL' and initial_diag > 0:
+        elif initial_diag > 0:
             metric_loss = abs(initial_diag - new_diag) / initial_diag
             
         if metric_loss > loss_threshold:
@@ -143,21 +143,38 @@ def process_system(system_name, chunk_name, input_dir, output_dir, loss_threshol
     
     # Import raw GLB
     bpy.ops.import_scene.gltf(filepath=input_file)
+    bpy.context.view_layer.update()
     
+    world_mats = {obj.name: obj.matrix_world.copy() for obj in bpy.context.scene.objects}
     meshes = [obj for obj in bpy.context.scene.objects if obj.type == 'MESH']
     total_meshes = len(meshes)
     
     flush_print(f"PIPELINE_LOG: SYSTEM_START: {system_name} ({chunk_name})|{total_meshes}")
     
-    # Make all mesh data single-user to avoid modifier apply errors
+    # Unparent all meshes to world space, make mesh data single-user, and preserve canonicalId
     for obj in meshes:
+        canonical_id = obj.get("canonicalId") or (obj.data.get("canonicalId") if obj.data else None) or obj.name
+        if obj.parent is not None:
+            obj.parent = None
+            obj.matrix_world = world_mats[obj.name]
         if obj.data.users > 1:
             obj.data = obj.data.copy()
+        obj.name = canonical_id
+        obj.data.name = canonical_id
+        obj["canonicalId"] = canonical_id
+        obj.data["canonicalId"] = canonical_id
+
+    # Remove any leftover non-mesh container objects so the exported scene graph is 100% flat
+    for obj in list(bpy.context.scene.objects):
+        if obj.type != 'MESH':
+            bpy.data.objects.remove(obj, do_unlink=True)
             
     cache_dirty = False
     failed_decimation_count = 0
             
     for obj in meshes:
+        canonical_id = obj.get("canonicalId") or obj.name
+
         # 1. Sanitation: Micro-Weld Modifier
         weld_mod = obj.modifiers.new(name="Sanitation_Weld", type='WELD')
         weld_mod.merge_threshold = 0.0001
@@ -169,7 +186,7 @@ def process_system(system_name, chunk_name, input_dir, output_dir, loss_threshol
         
         # Check cache
         cached_ratio = None
-        mesh_cache = cache.get(obj.name)
+        mesh_cache = cache.get(canonical_id) or cache.get(obj.name)
         if mesh_cache and mesh_cache.get("raw_vertices") == vert_count and mesh_cache.get("loss_threshold") == loss_threshold:
             cached_ratio = mesh_cache.get("ratio")
             
@@ -188,10 +205,14 @@ def process_system(system_name, chunk_name, input_dir, output_dir, loss_threshol
             
         if best_ratio == 1.0:
             failed_decimation_count += 1
+
+        # Re-ensure canonicalId on both object and mesh data after modifiers applied
+        obj["canonicalId"] = canonical_id
+        obj.data["canonicalId"] = canonical_id
             
         # Update cache if it was newly calculated
         if cached_ratio is None:
-            cache[obj.name] = {
+            cache[canonical_id] = {
                 "raw_vertices": vert_count,
                 "topology": geom_type,
                 "ratio": best_ratio,
@@ -200,12 +221,23 @@ def process_system(system_name, chunk_name, input_dir, output_dir, loss_threshol
             }
             cache_dirty = True
             
+    # Ensure active color attribute is set on every mesh before export
+    for obj in meshes:
+        if hasattr(obj.data, "color_attributes") and len(obj.data.color_attributes) > 0:
+            obj.data.color_attributes.active_color = obj.data.color_attributes[0]
+            obj.data.color_attributes.render_color_index = 0
+
     # Export optimized GLB
     bpy.ops.export_scene.gltf(
         filepath=output_file,
         export_format='GLB',
         use_selection=False,
-        export_apply=True
+        export_apply=True,
+        export_extras=True,
+        export_attributes=True,
+        export_vertex_color='ACTIVE',
+        export_materials='NONE',
+        export_yup=True
     )
     
     if cache_dirty and cache_path:
@@ -225,6 +257,7 @@ if __name__ == "__main__":
         sys.exit(1)
         
     selected_systems = json.loads(selected_systems_json)
+    selected_chunks = json.loads(os.environ.get("PIPELINE_SELECTED_CHUNKS", '["core", "detail"]'))
     
     # Load thresholds from pipeline_config.json
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -253,7 +286,7 @@ if __name__ == "__main__":
     
     for sys_name in selected_systems:
         threshold = thresholds.get(sys_name, default_threshold)
-        for chunk in ["core", "detail"]:
+        for chunk in selected_chunks:
             flush_print(f"PIPELINE_LOG: Processing {sys_name} ({chunk}) with threshold {threshold*100}%")
             process_system(sys_name, chunk, input_dir, output_dir, loss_threshold=threshold, cache=opt_cache, cache_path=cache_path)
 

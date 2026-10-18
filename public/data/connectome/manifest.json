@@ -1,0 +1,1016 @@
+{
+  "title": "3DNS Connectome Spectrum Catalog",
+  "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
+  "generated_at": "2026-10-11T23:13:01.554186+00:00",
+  "node_count": 82,
+  "matched_3d_meshes": 62,
+  "center_percentile": 68.5,
+  "optimal_percentile": 68.5,
+  "percolation_percentile": 75.8,
+  "persistence_metric": "survival_count_0_to_100",
+  "step_size": 1.0,
+  "total_variants": 100,
+  "default_file": "connectome_graph.json",
+  "variants": [
+    {
+      "offset": -68,
+      "percentile": 0.0,
+      "cutoff_weight": 0.1429,
+      "edge_count": 1190,
+      "density_pct": 35.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p0.json"
+    },
+    {
+      "offset": -67,
+      "percentile": 1.0,
+      "cutoff_weight": 1.821,
+      "edge_count": 1178,
+      "density_pct": 35.5,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p1.json"
+    },
+    {
+      "offset": -66,
+      "percentile": 2.0,
+      "cutoff_weight": 2.6556,
+      "edge_count": 1166,
+      "density_pct": 35.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p2.json"
+    },
+    {
+      "offset": -65,
+      "percentile": 3.0,
+      "cutoff_weight": 3.0276,
+      "edge_count": 1154,
+      "density_pct": 34.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p3.json"
+    },
+    {
+      "offset": -64,
+      "percentile": 4.0,
+      "cutoff_weight": 3.2524,
+      "edge_count": 1142,
+      "density_pct": 34.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p4.json"
+    },
+    {
+      "offset": -63,
+      "percentile": 5.0,
+      "cutoff_weight": 3.4117,
+      "edge_count": 1130,
+      "density_pct": 34.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p5.json"
+    },
+    {
+      "offset": -62,
+      "percentile": 6.0,
+      "cutoff_weight": 3.5606,
+      "edge_count": 1118,
+      "density_pct": 33.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p6.json"
+    },
+    {
+      "offset": -61,
+      "percentile": 7.0,
+      "cutoff_weight": 3.7588,
+      "edge_count": 1106,
+      "density_pct": 33.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p7.json"
+    },
+    {
+      "offset": -60,
+      "percentile": 8.0,
+      "cutoff_weight": 3.9243,
+      "edge_count": 1094,
+      "density_pct": 32.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p8.json"
+    },
+    {
+      "offset": -59,
+      "percentile": 9.0,
+      "cutoff_weight": 4.0599,
+      "edge_count": 1082,
+      "density_pct": 32.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p9.json"
+    },
+    {
+      "offset": -58,
+      "percentile": 10.0,
+      "cutoff_weight": 4.1353,
+      "edge_count": 1071,
+      "density_pct": 32.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p10.json"
+    },
+    {
+      "offset": -57,
+      "percentile": 11.0,
+      "cutoff_weight": 4.299,
+      "edge_count": 1059,
+      "density_pct": 31.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p11.json"
+    },
+    {
+      "offset": -56,
+      "percentile": 12.0,
+      "cutoff_weight": 4.3828,
+      "edge_count": 1047,
+      "density_pct": 31.5,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p12.json"
+    },
+    {
+      "offset": -55,
+      "percentile": 13.0,
+      "cutoff_weight": 4.501,
+      "edge_count": 1035,
+      "density_pct": 31.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p13.json"
+    },
+    {
+      "offset": -54,
+      "percentile": 14.0,
+      "cutoff_weight": 4.6341,
+      "edge_count": 1023,
+      "density_pct": 30.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p14.json"
+    },
+    {
+      "offset": -53,
+      "percentile": 15.0,
+      "cutoff_weight": 4.7449,
+      "edge_count": 1011,
+      "density_pct": 30.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p15.json"
+    },
+    {
+      "offset": -52,
+      "percentile": 16.0,
+      "cutoff_weight": 4.8467,
+      "edge_count": 999,
+      "density_pct": 30.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p16.json"
+    },
+    {
+      "offset": -51,
+      "percentile": 17.0,
+      "cutoff_weight": 4.942,
+      "edge_count": 987,
+      "density_pct": 29.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p17.json"
+    },
+    {
+      "offset": -50,
+      "percentile": 18.0,
+      "cutoff_weight": 5.0032,
+      "edge_count": 975,
+      "density_pct": 29.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p18.json"
+    },
+    {
+      "offset": -49,
+      "percentile": 19.0,
+      "cutoff_weight": 5.0718,
+      "edge_count": 964,
+      "density_pct": 29.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p19.json"
+    },
+    {
+      "offset": -48,
+      "percentile": 20.0,
+      "cutoff_weight": 5.1258,
+      "edge_count": 952,
+      "density_pct": 28.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p20.json"
+    },
+    {
+      "offset": -47,
+      "percentile": 21.0,
+      "cutoff_weight": 5.1895,
+      "edge_count": 940,
+      "density_pct": 28.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p21.json"
+    },
+    {
+      "offset": -46,
+      "percentile": 22.0,
+      "cutoff_weight": 5.2718,
+      "edge_count": 928,
+      "density_pct": 27.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p22.json"
+    },
+    {
+      "offset": -45,
+      "percentile": 23.0,
+      "cutoff_weight": 5.3544,
+      "edge_count": 916,
+      "density_pct": 27.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p23.json"
+    },
+    {
+      "offset": -44,
+      "percentile": 24.0,
+      "cutoff_weight": 5.426,
+      "edge_count": 904,
+      "density_pct": 27.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p24.json"
+    },
+    {
+      "offset": -43,
+      "percentile": 25.0,
+      "cutoff_weight": 5.5058,
+      "edge_count": 892,
+      "density_pct": 26.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p25.json"
+    },
+    {
+      "offset": -42,
+      "percentile": 26.0,
+      "cutoff_weight": 5.5818,
+      "edge_count": 880,
+      "density_pct": 26.5,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p26.json"
+    },
+    {
+      "offset": -41,
+      "percentile": 27.0,
+      "cutoff_weight": 5.6356,
+      "edge_count": 868,
+      "density_pct": 26.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p27.json"
+    },
+    {
+      "offset": -40,
+      "percentile": 28.0,
+      "cutoff_weight": 5.7062,
+      "edge_count": 857,
+      "density_pct": 25.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p28.json"
+    },
+    {
+      "offset": -39,
+      "percentile": 29.0,
+      "cutoff_weight": 5.7637,
+      "edge_count": 845,
+      "density_pct": 25.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p29.json"
+    },
+    {
+      "offset": -38,
+      "percentile": 30.0,
+      "cutoff_weight": 5.8265,
+      "edge_count": 833,
+      "density_pct": 25.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p30.json"
+    },
+    {
+      "offset": -37,
+      "percentile": 31.0,
+      "cutoff_weight": 5.8677,
+      "edge_count": 821,
+      "density_pct": 24.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p31.json"
+    },
+    {
+      "offset": -36,
+      "percentile": 32.0,
+      "cutoff_weight": 5.9333,
+      "edge_count": 809,
+      "density_pct": 24.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p32.json"
+    },
+    {
+      "offset": -35,
+      "percentile": 33.0,
+      "cutoff_weight": 6.0128,
+      "edge_count": 797,
+      "density_pct": 24.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p33.json"
+    },
+    {
+      "offset": -34,
+      "percentile": 34.0,
+      "cutoff_weight": 6.0855,
+      "edge_count": 785,
+      "density_pct": 23.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p34.json"
+    },
+    {
+      "offset": -33,
+      "percentile": 35.0,
+      "cutoff_weight": 6.1363,
+      "edge_count": 773,
+      "density_pct": 23.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p35.json"
+    },
+    {
+      "offset": -32,
+      "percentile": 36.0,
+      "cutoff_weight": 6.1826,
+      "edge_count": 761,
+      "density_pct": 22.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p36.json"
+    },
+    {
+      "offset": -31,
+      "percentile": 37.0,
+      "cutoff_weight": 6.2409,
+      "edge_count": 750,
+      "density_pct": 22.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p37.json"
+    },
+    {
+      "offset": -30,
+      "percentile": 38.0,
+      "cutoff_weight": 6.3043,
+      "edge_count": 738,
+      "density_pct": 22.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p38.json"
+    },
+    {
+      "offset": -29,
+      "percentile": 39.0,
+      "cutoff_weight": 6.3594,
+      "edge_count": 726,
+      "density_pct": 21.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p39.json"
+    },
+    {
+      "offset": -28,
+      "percentile": 40.0,
+      "cutoff_weight": 6.4538,
+      "edge_count": 714,
+      "density_pct": 21.5,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p40.json"
+    },
+    {
+      "offset": -27,
+      "percentile": 41.0,
+      "cutoff_weight": 6.5461,
+      "edge_count": 702,
+      "density_pct": 21.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p41.json"
+    },
+    {
+      "offset": -26,
+      "percentile": 42.0,
+      "cutoff_weight": 6.6093,
+      "edge_count": 690,
+      "density_pct": 20.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p42.json"
+    },
+    {
+      "offset": -25,
+      "percentile": 43.0,
+      "cutoff_weight": 6.6765,
+      "edge_count": 678,
+      "density_pct": 20.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p43.json"
+    },
+    {
+      "offset": -24,
+      "percentile": 44.0,
+      "cutoff_weight": 6.7244,
+      "edge_count": 666,
+      "density_pct": 20.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p44.json"
+    },
+    {
+      "offset": -23,
+      "percentile": 45.0,
+      "cutoff_weight": 6.7846,
+      "edge_count": 654,
+      "density_pct": 19.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p45.json"
+    },
+    {
+      "offset": -22,
+      "percentile": 46.0,
+      "cutoff_weight": 6.8281,
+      "edge_count": 643,
+      "density_pct": 19.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p46.json"
+    },
+    {
+      "offset": -21,
+      "percentile": 47.0,
+      "cutoff_weight": 6.8777,
+      "edge_count": 631,
+      "density_pct": 19.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p47.json"
+    },
+    {
+      "offset": -20,
+      "percentile": 48.0,
+      "cutoff_weight": 6.9433,
+      "edge_count": 619,
+      "density_pct": 18.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p48.json"
+    },
+    {
+      "offset": -19,
+      "percentile": 49.0,
+      "cutoff_weight": 7.0088,
+      "edge_count": 607,
+      "density_pct": 18.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p49.json"
+    },
+    {
+      "offset": -18,
+      "percentile": 50.0,
+      "cutoff_weight": 7.0491,
+      "edge_count": 595,
+      "density_pct": 17.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p50.json"
+    },
+    {
+      "offset": -17,
+      "percentile": 51.0,
+      "cutoff_weight": 7.1277,
+      "edge_count": 583,
+      "density_pct": 17.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p51.json"
+    },
+    {
+      "offset": -16,
+      "percentile": 52.0,
+      "cutoff_weight": 7.2216,
+      "edge_count": 571,
+      "density_pct": 17.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p52.json"
+    },
+    {
+      "offset": -15,
+      "percentile": 53.0,
+      "cutoff_weight": 7.2619,
+      "edge_count": 559,
+      "density_pct": 16.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p53.json"
+    },
+    {
+      "offset": -14,
+      "percentile": 54.0,
+      "cutoff_weight": 7.3262,
+      "edge_count": 547,
+      "density_pct": 16.5,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p54.json"
+    },
+    {
+      "offset": -13,
+      "percentile": 55.0,
+      "cutoff_weight": 7.3867,
+      "edge_count": 536,
+      "density_pct": 16.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p55.json"
+    },
+    {
+      "offset": -12,
+      "percentile": 56.0,
+      "cutoff_weight": 7.4962,
+      "edge_count": 524,
+      "density_pct": 15.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p56.json"
+    },
+    {
+      "offset": -11,
+      "percentile": 57.0,
+      "cutoff_weight": 7.5377,
+      "edge_count": 512,
+      "density_pct": 15.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p57.json"
+    },
+    {
+      "offset": -10,
+      "percentile": 58.0,
+      "cutoff_weight": 7.6419,
+      "edge_count": 500,
+      "density_pct": 15.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p58.json"
+    },
+    {
+      "offset": -9,
+      "percentile": 59.0,
+      "cutoff_weight": 7.7305,
+      "edge_count": 488,
+      "density_pct": 14.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p59.json"
+    },
+    {
+      "offset": -8,
+      "percentile": 60.0,
+      "cutoff_weight": 7.7912,
+      "edge_count": 476,
+      "density_pct": 14.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p60.json"
+    },
+    {
+      "offset": -7,
+      "percentile": 61.0,
+      "cutoff_weight": 7.8549,
+      "edge_count": 464,
+      "density_pct": 14.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p61.json"
+    },
+    {
+      "offset": -6,
+      "percentile": 62.0,
+      "cutoff_weight": 7.9253,
+      "edge_count": 452,
+      "density_pct": 13.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p62.json"
+    },
+    {
+      "offset": -5,
+      "percentile": 63.0,
+      "cutoff_weight": 8.0012,
+      "edge_count": 440,
+      "density_pct": 13.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p63.json"
+    },
+    {
+      "offset": -4,
+      "percentile": 64.0,
+      "cutoff_weight": 8.0333,
+      "edge_count": 429,
+      "density_pct": 12.9,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p64.json"
+    },
+    {
+      "offset": -3,
+      "percentile": 65.0,
+      "cutoff_weight": 8.0685,
+      "edge_count": 417,
+      "density_pct": 12.6,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p65.json"
+    },
+    {
+      "offset": -2,
+      "percentile": 66.0,
+      "cutoff_weight": 8.1586,
+      "edge_count": 405,
+      "density_pct": 12.2,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p66.json"
+    },
+    {
+      "offset": -1,
+      "percentile": 67.0,
+      "cutoff_weight": 8.222,
+      "edge_count": 393,
+      "density_pct": 11.8,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p67.json"
+    },
+    {
+      "offset": 0,
+      "percentile": 68.0,
+      "cutoff_weight": 8.3018,
+      "edge_count": 381,
+      "density_pct": 11.5,
+      "is_connected": true,
+      "is_optimal": true,
+      "file": "connectome_graph.json"
+    },
+    {
+      "offset": 1,
+      "percentile": 69.0,
+      "cutoff_weight": 8.3812,
+      "edge_count": 369,
+      "density_pct": 11.1,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p69.json"
+    },
+    {
+      "offset": 2,
+      "percentile": 70.0,
+      "cutoff_weight": 8.4386,
+      "edge_count": 357,
+      "density_pct": 10.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p70.json"
+    },
+    {
+      "offset": 3,
+      "percentile": 71.0,
+      "cutoff_weight": 8.4894,
+      "edge_count": 345,
+      "density_pct": 10.4,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p71.json"
+    },
+    {
+      "offset": 4,
+      "percentile": 72.0,
+      "cutoff_weight": 8.5414,
+      "edge_count": 333,
+      "density_pct": 10.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p72.json"
+    },
+    {
+      "offset": 5,
+      "percentile": 73.0,
+      "cutoff_weight": 8.6039,
+      "edge_count": 322,
+      "density_pct": 9.7,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p73.json"
+    },
+    {
+      "offset": 6,
+      "percentile": 74.0,
+      "cutoff_weight": 8.695,
+      "edge_count": 310,
+      "density_pct": 9.3,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p74.json"
+    },
+    {
+      "offset": 7,
+      "percentile": 75.0,
+      "cutoff_weight": 8.7514,
+      "edge_count": 298,
+      "density_pct": 9.0,
+      "is_connected": true,
+      "is_optimal": false,
+      "file": "variants/connectome_p75.json"
+    },
+    {
+      "offset": 8,
+      "percentile": 76.0,
+      "cutoff_weight": 8.8516,
+      "edge_count": 286,
+      "density_pct": 8.6,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p76.json"
+    },
+    {
+      "offset": 9,
+      "percentile": 77.0,
+      "cutoff_weight": 8.9373,
+      "edge_count": 274,
+      "density_pct": 8.3,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p77.json"
+    },
+    {
+      "offset": 10,
+      "percentile": 78.0,
+      "cutoff_weight": 8.9837,
+      "edge_count": 262,
+      "density_pct": 7.9,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p78.json"
+    },
+    {
+      "offset": 11,
+      "percentile": 79.0,
+      "cutoff_weight": 9.0664,
+      "edge_count": 250,
+      "density_pct": 7.5,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p79.json"
+    },
+    {
+      "offset": 12,
+      "percentile": 80.0,
+      "cutoff_weight": 9.1496,
+      "edge_count": 238,
+      "density_pct": 7.2,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p80.json"
+    },
+    {
+      "offset": 13,
+      "percentile": 81.0,
+      "cutoff_weight": 9.2005,
+      "edge_count": 226,
+      "density_pct": 6.8,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p81.json"
+    },
+    {
+      "offset": 14,
+      "percentile": 82.0,
+      "cutoff_weight": 9.2983,
+      "edge_count": 215,
+      "density_pct": 6.5,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p82.json"
+    },
+    {
+      "offset": 15,
+      "percentile": 83.0,
+      "cutoff_weight": 9.3886,
+      "edge_count": 203,
+      "density_pct": 6.1,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p83.json"
+    },
+    {
+      "offset": 16,
+      "percentile": 84.0,
+      "cutoff_weight": 9.4691,
+      "edge_count": 191,
+      "density_pct": 5.8,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p84.json"
+    },
+    {
+      "offset": 17,
+      "percentile": 85.0,
+      "cutoff_weight": 9.5542,
+      "edge_count": 179,
+      "density_pct": 5.4,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p85.json"
+    },
+    {
+      "offset": 18,
+      "percentile": 86.0,
+      "cutoff_weight": 9.6222,
+      "edge_count": 167,
+      "density_pct": 5.0,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p86.json"
+    },
+    {
+      "offset": 19,
+      "percentile": 87.0,
+      "cutoff_weight": 9.7303,
+      "edge_count": 155,
+      "density_pct": 4.7,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p87.json"
+    },
+    {
+      "offset": 20,
+      "percentile": 88.0,
+      "cutoff_weight": 9.8168,
+      "edge_count": 143,
+      "density_pct": 4.3,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p88.json"
+    },
+    {
+      "offset": 21,
+      "percentile": 89.0,
+      "cutoff_weight": 9.8857,
+      "edge_count": 131,
+      "density_pct": 3.9,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p89.json"
+    },
+    {
+      "offset": 22,
+      "percentile": 90.0,
+      "cutoff_weight": 9.9675,
+      "edge_count": 119,
+      "density_pct": 3.6,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p90.json"
+    },
+    {
+      "offset": 23,
+      "percentile": 91.0,
+      "cutoff_weight": 10.028,
+      "edge_count": 108,
+      "density_pct": 3.3,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p91.json"
+    },
+    {
+      "offset": 24,
+      "percentile": 92.0,
+      "cutoff_weight": 10.1408,
+      "edge_count": 96,
+      "density_pct": 2.9,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p92.json"
+    },
+    {
+      "offset": 25,
+      "percentile": 93.0,
+      "cutoff_weight": 10.2517,
+      "edge_count": 84,
+      "density_pct": 2.5,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p93.json"
+    },
+    {
+      "offset": 26,
+      "percentile": 94.0,
+      "cutoff_weight": 10.3403,
+      "edge_count": 72,
+      "density_pct": 2.2,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p94.json"
+    },
+    {
+      "offset": 27,
+      "percentile": 95.0,
+      "cutoff_weight": 10.411,
+      "edge_count": 60,
+      "density_pct": 1.8,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p95.json"
+    },
+    {
+      "offset": 28,
+      "percentile": 96.0,
+      "cutoff_weight": 10.4965,
+      "edge_count": 48,
+      "density_pct": 1.4,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p96.json"
+    },
+    {
+      "offset": 29,
+      "percentile": 97.0,
+      "cutoff_weight": 10.7189,
+      "edge_count": 36,
+      "density_pct": 1.1,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p97.json"
+    },
+    {
+      "offset": 30,
+      "percentile": 98.0,
+      "cutoff_weight": 10.8259,
+      "edge_count": 24,
+      "density_pct": 0.7,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p98.json"
+    },
+    {
+      "offset": 31,
+      "percentile": 99.0,
+      "cutoff_weight": 11.1577,
+      "edge_count": 12,
+      "density_pct": 0.4,
+      "is_connected": false,
+      "is_optimal": false,
+      "file": "variants/connectome_p99.json"
+    }
+  ]
+}

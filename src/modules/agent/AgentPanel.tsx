@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { askGemini } from '../../services/gemini';
+import { useAgentStore } from './agentStore';
 
 export function AgentPanel() {
   const [messages, setMessages] = useState<{role: 'user' | 'agent', text: string}[]>([
@@ -7,7 +8,8 @@ export function AgentPanel() {
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [model, setModel] = useState('gemini-1.5-flash');
+  // Chosen in Settings > AI Agent
+  const model = useAgentStore(s => s.model);
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -61,29 +63,18 @@ export function AgentPanel() {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Ask something..." 
-          style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+          style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid var(--ui-border-input)', backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)' }}
           disabled={isLoading}
         />
         <button 
           onClick={handleSend}
           disabled={isLoading}
-          style={{ padding: '8px 16px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: isLoading ? 'var(--bg-primary)' : 'var(--bg-hover)', color: 'var(--text-primary)', cursor: isLoading ? 'not-allowed' : 'pointer' }}
+          onMouseEnter={(e) => { if (!isLoading) e.currentTarget.style.backgroundColor = 'var(--bg-button-hover)' }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-button)' }}
+          style={{ padding: '8px 16px', borderRadius: '4px', border: 'none', backgroundColor: 'var(--bg-button)', color: 'var(--text-on-accent)', fontWeight: 600, opacity: isLoading ? 0.5 : 1, cursor: isLoading ? 'not-allowed' : 'pointer' }}
         >
           Send
         </button>
-      </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <select 
-          value={model} 
-          onChange={(e) => setModel(e.target.value)}
-          disabled={isLoading}
-          style={{ padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--ui-border)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: '11px', outline: 'none' }}
-        >
-          <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
-          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
-          <option value="gemini-3.0-flash">Gemini 3.0 Flash</option>
-          <option value="gemini-3.1-pro">Gemini 3.1 Pro</option>
-        </select>
       </div>
     </div>
   )

@@ -1,0 +1,64 @@
+{
+  "id": "vscode-dark-modern",
+  "name": "VS Code Dark Modern",
+  "type": "dark",
+  "mappings": {
+    "bg-primary": "vscode.editor-bg",
+    "bg-secondary": "vscode.sidebar-bg",
+    "bg-shell": "vscode.sidebar-bg",
+    "bg-module": "vscode.sidebar-bg",
+    "bg-topbar": "vscode.sidebar-bg",
+    "bg-header": "vscode.sidebar-bg",
+    "bg-elevated": "vscode.editor-bg",
+    "bg-hover": "#FFFFFF11",
+    "bg-input": "vscode.input-bg",
+    "bg-button": "vscode.blue",
+    "bg-button-hover": "vscode.blue-hover",
+    "text-primary": "vscode.foreground",
+    "text-secondary": "vscode.description",
+    "text-strong": "vscode.foreground-strong",
+    "text-on-accent": "vscode.foreground-strong",
+    "text-placeholder": "vscode.placeholder",
+    "text-interactive": "vscode.link",
+    "text-success": "vscode.green",
+    "text-danger": "vscode.red",
+    "accent-active": "vscode.blue",
+    "accent-selection": "3dns.selection-cyan",
+    "accent-alert": "vscode.yellow",
+    "accent-success": "vscode.green",
+    "accent-danger": "vscode.red",
+    "ui-border": "vscode.border",
+    "ui-border-input": "vscode.input-border",
+    "ui-guide": "vscode.indent-guide",
+    "ui-focus": "vscode.blue",
+    "ui-shadow": "#0000005C",
+    "ui-scrollbar": "#79797966",
+    "ui-scrollbar-hover": "#646464B3",
+    "ui-scrollbar-active": "#BFBFBF66",
+    "tree-icon": "3dns.cp2077-yellow",
+    "tree-icon-open": "3dns.flame-red",
+    "tree-icon-leaf": "3dns.flame-red",
+    "tree-guide-hover": "3dns.flame-red"
+  },
+  "typography": {
+    "fonts": {
+      "font-ui": "\"Inter\", -apple-system, sans-serif",
+      "font-reading": "\"Inter\", sans-serif",
+      "font-heading": "\"Inter\", sans-serif"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700
+    },
+    "sizes": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "xxl": "1.5rem"
+    }
+  }
+}

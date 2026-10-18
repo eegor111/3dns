@@ -4,16 +4,20 @@ import subprocess
 import json
 from modules.runners import ui
 
-def run_optimization(blender_path, input_dir, output_dir, selected_systems):
+def run_optimization(blender_path, input_dir, output_dir, selected_systems, selected_chunks=None):
     """
     Spins up a headless Blender instance to optimize the extracted Raw GLB files.
     """
+    if selected_chunks is None:
+        selected_chunks = ["core", "detail"]
+
     optimizer_script = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "blender", "optimizer.py"))
     
     env = os.environ.copy()
     env["PIPELINE_STAGING_GLB_DIR"] = input_dir
     env["PIPELINE_OPTIMIZED_GLB_DIR"] = output_dir
     env["PIPELINE_SELECTED_SYSTEMS"] = json.dumps(selected_systems)
+    env["PIPELINE_SELECTED_CHUNKS"] = json.dumps(selected_chunks)
     
     os.makedirs(output_dir, exist_ok=True)
     
@@ -21,8 +25,9 @@ def run_optimization(blender_path, input_dir, output_dir, selected_systems):
     from rich.console import Group
     from rich.text import Text
     
+    total_chunk_tasks = len(selected_systems) * len(selected_chunks)
     progress = ui.get_progress()
-    task = progress.add_task("Optimizing geometries...", total=len(selected_systems))
+    task = progress.add_task("Optimizing geometries...", total=total_chunk_tasks)
     
     node_log = Text("", style="text")
     divider = Text("-" * 60, style="grid")
@@ -109,7 +114,7 @@ def run_optimization(blender_path, input_dir, output_dir, selected_systems):
                 ui.print_fatal(f"Blender optimization failed with code {process.returncode}!")
                 sys.exit(1)
             else:
-                progress.update(task, description="Optimization complete!", completed=len(selected_systems))
+                progress.update(task, description="Optimization complete!", completed=total_chunk_tasks)
                 node_log.plain = ""
                 
         except Exception as e:

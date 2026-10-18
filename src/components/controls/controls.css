@@ -1,0 +1,487 @@
+/*
+ * Control primitives (see "Data Driven UI Elements" in the design docs).
+ * Colors come only from theme roles, so every theme restyles these automatically.
+ *
+ * Layout: every control is a row, [label + description ─────── control].
+ * In narrow containers (sidebars, < 420px) sliders, choices and button rows
+ * stack: label on top, control full width below.
+ *
+ * States:
+ *   resting    neutral surfaces, hairline borders
+ *   hover      control surface lightens (switch, buttons, options)
+ *   focus      1px focus outline around the control (keyboard only)
+ *   on         accent fill ([data-on="true"])
+ *   disabled   40% opacity, no pointer events ([data-disabled="true"])
+ */
+
+.ctl {
+  --ctl-accent: var(--accent-active);
+  --ctl-on-accent: var(--text-on-accent);
+  --ctl-focus: var(--ui-focus);
+  --ctl-border: var(--ui-border);
+  --ctl-field: var(--bg-input);
+  --ctl-field-border: var(--ui-border-input);
+  --ctl-text: var(--text-primary);
+  --ctl-muted: var(--text-secondary);
+  --ctl-strong: var(--text-strong);
+  --ctl-hover: var(--bg-hover);
+  --ctl-h: 26px;
+
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ctl-text);
+}
+
+.ctl[data-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ---------- Section: plain heading over divided rows ---------- */
+
+/* Spacing between sections belongs to the container (settings body, panel), not the section */
+.ctl-section {
+  container-type: inline-size;
+}
+
+.ctl-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+.ctl-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ctl-strong);
+  font-weight: var(--font-weight-medium);
+}
+.ctl-section-title svg { color: var(--ctl-muted); }
+.ctl-section-aside { font-size: 12px; color: var(--ctl-muted); }
+
+/* Sections about the selected entity carry the selection color, so they group visually across panels */
+.ctl-section[data-tone="selection"] {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-selection);
+  border-radius: 0;
+}
+.ctl-section[data-tone="selection"] .ctl-section-title,
+.ctl-section[data-tone="selection"] .ctl-section-title svg { color: var(--accent-selection); }
+
+/* ---------- Note: explanatory text inside a section ---------- */
+
+.ctl-note {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ctl-muted);
+}
+.ctl-note-title { display: block; margin-bottom: 2px; color: var(--ctl-text); }
+.ctl-note strong { color: var(--ctl-text); font-weight: var(--font-weight-medium); }
+
+/* ---------- Row anatomy ---------- */
+
+.ctl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+.ctl-row + .ctl-row,
+.ctl-row + .ctl-prop,
+.ctl-prop + .ctl-row { border-top: 1px solid var(--ctl-border); }
+
+.ctl-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.ctl-label > svg { flex-shrink: 0; color: var(--ctl-muted); }
+.ctl-label-text { display: flex; flex-direction: column; min-width: 0; }
+.ctl-label-title { color: var(--ctl-text); }
+.ctl-desc { margin-top: 2px; font-size: 12px; color: var(--ctl-muted); }
+
+.ctl-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---------- Toggle: the whole row is the click target, a switch on the right ---------- */
+
+.ctl-row--toggle { cursor: pointer; }
+.ctl-row--toggle:focus-visible { outline: none; }
+.ctl-row--toggle:focus-visible .ctl-switch { outline: 1px solid var(--ctl-focus); outline-offset: 2px; }
+
+.ctl-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--ctl-field-border);
+  transition: background-color 0.12s;
+}
+.ctl-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ctl-text);
+  transition: transform 0.14s ease-out, background-color 0.12s;
+}
+.ctl-row--toggle:hover .ctl-switch { background: color-mix(in srgb, var(--ctl-field-border) 70%, var(--ctl-text)); }
+.ctl-row--toggle[data-on="true"] .ctl-switch { background: var(--ctl-accent); }
+.ctl-row--toggle[data-on="true"]:hover .ctl-switch { background: var(--bg-button-hover); }
+.ctl-row--toggle[data-on="true"] .ctl-switch::after { transform: translateX(14px); background: var(--ctl-on-accent); }
+
+/* ---------- Slider: track and an editable value box ---------- */
+
+.ctl-row--slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px auto;
+  grid-template-areas: "label track value";
+  column-gap: 12px;
+}
+.ctl-row--slider > .ctl-label { grid-area: label; margin-right: 12px; }
+.ctl-slider-track { grid-area: track; display: flex; flex-direction: column; }
+.ctl-row--slider > .ctl-valuebox { grid-area: value; }
+
+.ctl-slider-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ctl-muted);
+}
+
+.ctl-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ctl-range:focus-visible { outline: none; }
+/* --ctl-fill (0%..100%) is set inline by the component */
+.ctl-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ctl-accent) 0 var(--ctl-fill, 0%), var(--ctl-field-border) var(--ctl-fill, 0%) 100%);
+}
+.ctl-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ctl-field-border); }
+.ctl-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ctl-accent); }
+.ctl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 50%;
+  background: var(--ctl-strong);
+  transition: transform 0.1s;
+}
+.ctl-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 50%;
+  background: var(--ctl-strong);
+}
+.ctl-range:hover::-webkit-slider-thumb { transform: scale(1.1); }
+.ctl-range:focus-visible::-webkit-slider-thumb { outline: 1px solid var(--ctl-focus); outline-offset: 2px; }
+.ctl-range:focus-visible::-moz-range-thumb { outline: 1px solid var(--ctl-focus); outline-offset: 2px; }
+
+/* ---------- Field look, shared by the value box and the dropdown ---------- */
+
+.ctl-valuebox,
+.ctl-select {
+  height: var(--ctl-h);
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 4px;
+  background: var(--ctl-field);
+  color: var(--ctl-text);
+}
+.ctl-valuebox:focus-within,
+.ctl-select:focus-visible { outline: 1px solid var(--ctl-focus); outline-offset: -1px; border-color: var(--ctl-focus); }
+
+.ctl-valuebox {
+  display: flex;
+  align-items: center;
+  min-width: 64px;
+  padding: 0 8px;
+  cursor: text;
+}
+.ctl-valuebox input {
+  /* Width is set inline in ch, to fit the number */
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+}
+.ctl-unit { color: var(--ctl-muted); white-space: pre; }
+
+/* ---------- Choice: segmented control (2-3 options) or dropdown (4+) ---------- */
+
+.ctl-segmented {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 4px;
+  background: var(--ctl-field);
+}
+.ctl-segment {
+  flex: 1 1 0;
+  padding: 2px 12px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ctl-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.ctl-segment:hover { background: var(--ctl-hover); }
+.ctl-segment:focus-visible { outline: 1px solid var(--ctl-focus); outline-offset: -1px; }
+.ctl-segment[data-on="true"] { background: var(--ctl-accent); color: var(--ctl-on-accent); }
+
+.ctl-select-wrap { position: relative; display: flex; }
+.ctl-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 200px;
+  padding: 0 28px 0 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.ctl-select:hover { border-color: color-mix(in srgb, var(--ctl-field-border) 60%, var(--ctl-text)); }
+.ctl-select option { background: var(--bg-elevated); color: var(--ctl-text); }
+.ctl-select-chevron {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ctl-muted);
+  pointer-events: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.ctl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--ctl-h);
+  padding: 0 12px;
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ctl-text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.ctl-button:hover { background: var(--ctl-hover); }
+.ctl-button:active { transform: translateY(0.5px); }
+.ctl-button:focus-visible { outline: 1px solid var(--ctl-focus); outline-offset: 1px; }
+.ctl-button[data-tone="primary"] { border-color: transparent; background: var(--bg-button); color: var(--ctl-on-accent); }
+.ctl-button[data-tone="primary"]:hover { background: var(--bg-button-hover); }
+.ctl-button[data-tone="danger"]:hover { border-color: var(--accent-danger); color: var(--accent-danger); }
+.ctl-button > svg { flex-shrink: 0; }
+
+.ctl-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* A lone action in a settings list sits left-aligned in its own row */
+.ctl-row--action { justify-content: flex-start; }
+
+/* ---------- Text field ---------- */
+
+.ctl-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: var(--ctl-h);
+  padding: 0 8px;
+  border: 1px solid var(--ctl-field-border);
+  border-radius: 4px;
+  background: var(--ctl-field);
+}
+.ctl-field:focus-within { outline: 1px solid var(--ctl-focus); outline-offset: -1px; border-color: var(--ctl-focus); }
+.ctl-field > svg { flex-shrink: 0; color: var(--ctl-muted); }
+.ctl-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ctl-text);
+  font: inherit;
+}
+/* The field draws the focus ring; beats the global input[type]:focus-visible rule in index.css */
+.ctl-field input[type]:focus-visible { outline: none; }
+
+/* ---------- List: selectable items (results, rankings, related entities) ---------- */
+
+.ctl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 4px 0;
+  overflow-y: auto;
+}
+.ctl-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ctl-text);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+.ctl-item:hover { background: var(--ctl-hover); }
+.ctl-item:focus-visible { outline: 1px solid var(--ctl-focus); outline-offset: -1px; }
+.ctl-item[data-on="true"] { background: color-mix(in srgb, var(--ctl-accent) 25%, transparent); color: var(--ctl-strong); }
+.ctl-item-leading {
+  flex-shrink: 0;
+  min-width: 16px;
+  font-size: 12px;
+  color: var(--ctl-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ctl-item-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ctl-item-title,
+.ctl-item-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctl-item-sub { font-size: 12px; color: var(--ctl-muted); }
+.ctl-item-trailing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--ctl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Icon button: toolbars ---------- */
+
+.ctl-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ctl-h);
+  height: var(--ctl-h);
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ctl-text);
+  cursor: pointer;
+  transition: background-color 0.12s;
+}
+.ctl-icon-button:hover { background: var(--ctl-hover); }
+.ctl-icon-button:focus-visible { outline: 1px solid var(--ctl-focus); outline-offset: -1px; }
+.ctl-icon-button[data-on="true"] { background: color-mix(in srgb, var(--ctl-accent) 25%, transparent); color: var(--ctl-strong); }
+
+/* ---------- Property row (read-only value) ---------- */
+
+.ctl-prop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 4px 0;
+  font-size: 12px;
+}
+.ctl-prop-label { color: var(--ctl-muted); white-space: nowrap; }
+.ctl-prop-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ctl-text);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctl-prop-value > span { overflow: hidden; text-overflow: ellipsis; }
+.ctl-status {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ctl-muted);
+}
+.ctl-status[data-status="ok"] { background: var(--accent-success); }
+.ctl-status[data-status="warn"] { background: var(--accent-alert); }
+.ctl-status[data-status="err"] { background: var(--accent-danger); }
+
+/* ---------- Narrow containers: stack label above the control ---------- */
+
+@container (max-width: 420px) {
+  .ctl-row--slider {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label value" "track track";
+    row-gap: 6px;
+  }
+  .ctl-row--choice,
+  .ctl-row--buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .ctl-row--choice .ctl-control,
+  .ctl-row--buttons .ctl-control { width: 100%; }
+  .ctl-row--choice .ctl-segmented,
+  .ctl-row--choice .ctl-select-wrap,
+  .ctl-row--choice .ctl-select { width: 100%; }
+  .ctl-row--buttons .ctl-buttons {
+    display: grid;
+    grid-template-columns: repeat(var(--ctl-cols, 2), minmax(0, 1fr));
+    width: 100%;
+  }
+}

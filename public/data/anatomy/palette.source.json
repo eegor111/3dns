@@ -1,0 +1,2940 @@
+{
+  "version": "1.0",
+  "total_materials": 122,
+  "materials": {
+    "Abductor": {
+      "id": 1,
+      "name": "Abductor",
+      "base_class": "Abductor",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.7629,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#e1ff00",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Adductor": {
+      "id": 2,
+      "name": "Adductor",
+      "base_class": "Adductor",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.1213,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#62ff00",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Artery": {
+      "id": 3,
+      "name": "Artery",
+      "base_class": "Artery",
+      "tissue_group": "artery",
+      "natural": [
+        0.7844,
+        0.1576,
+        0.1581,
+        1.0
+      ],
+      "natural_hex": "#e46e6e",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Articular capsule": {
+      "id": 4,
+      "name": "Articular capsule",
+      "base_class": "Articular capsule",
+      "tissue_group": "connective",
+      "natural": [
+        0.5615,
+        0.4629,
+        0.8,
+        1.0
+      ],
+      "natural_hex": "#c4b4e6",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Biarticular": {
+      "id": 5,
+      "name": "Biarticular",
+      "base_class": "Biarticular",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.0091,
+        0.2186,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#1e8000",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone": {
+      "id": 6,
+      "name": "Bone",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "key_hex": "#e6c196",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-1": {
+      "id": 7,
+      "name": "Bone-1",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        1.0,
+        0.0684,
+        0.9081,
+        1.0
+      ],
+      "key_hex": "#ff4bf4",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-2": {
+      "id": 8,
+      "name": "Bone-2",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        1.0,
+        0.0,
+        0.0036,
+        1.0
+      ],
+      "key_hex": "#ff0014",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-3": {
+      "id": 9,
+      "name": "Bone-3",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        1.0,
+        0.3422,
+        0.0055,
+        1.0
+      ],
+      "key_hex": "#ff9d18",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-4": {
+      "id": 10,
+      "name": "Bone-4",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.8393,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ebff00",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-5": {
+      "id": 11,
+      "name": "Bone-5",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.0,
+        1.0,
+        0.0003,
+        1.0
+      ],
+      "key_hex": "#00ff06",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-6": {
+      "id": 12,
+      "name": "Bone-6",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#00ffff",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-7": {
+      "id": 13,
+      "name": "Bone-7",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.0667,
+        0.2705,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#4a8dff",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bone-8": {
+      "id": 14,
+      "name": "Bone-8",
+      "base_class": "Bone",
+      "tissue_group": "bone",
+      "natural": [
+        0.8,
+        0.5439,
+        0.311,
+        1.0
+      ],
+      "natural_hex": "#e6c196",
+      "key": [
+        0.2447,
+        0.0158,
+        0.9463,
+        1.0
+      ],
+      "key_hex": "#8627f9",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Brain": {
+      "id": 15,
+      "name": "Brain",
+      "base_class": "Brain",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.279,
+        0.1951,
+        1.0
+      ],
+      "natural_hex": "#e68f79",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Brain-Inner": {
+      "id": 16,
+      "name": "Brain-Inner",
+      "base_class": "Brain-Inner",
+      "tissue_group": "sulcus_depth",
+      "natural": [
+        0.8978,
+        0.598,
+        0.4391,
+        1.0
+      ],
+      "natural_hex": "#f3caaf",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Bronchi": {
+      "id": 17,
+      "name": "Bronchi",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.68,
+        0.2904,
+        0.4965,
+        1.0
+      ],
+      "key_hex": "#d691b9",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-1": {
+      "id": 18,
+      "name": "Bronchi-1",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.88,
+        0.1177,
+        0.6597,
+        1.0
+      ],
+      "key_hex": "#f160d3",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-2": {
+      "id": 19,
+      "name": "Bronchi-2",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.88,
+        0.0904,
+        0.2979,
+        1.0
+      ],
+      "key_hex": "#f15693",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-3": {
+      "id": 20,
+      "name": "Bronchi-3",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.88,
+        0.2272,
+        0.2987,
+        1.0
+      ],
+      "key_hex": "#f18293",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-4": {
+      "id": 21,
+      "name": "Bronchi-4",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.8157,
+        0.4904,
+        0.2965,
+        1.0
+      ],
+      "key_hex": "#e8b893",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-5": {
+      "id": 22,
+      "name": "Bronchi-5",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.48,
+        0.4904,
+        0.2966,
+        1.0
+      ],
+      "key_hex": "#b7b893",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-6": {
+      "id": 23,
+      "name": "Bronchi-6",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.48,
+        0.4904,
+        0.6965,
+        1.0
+      ],
+      "key_hex": "#b7b8d8",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-7": {
+      "id": 24,
+      "name": "Bronchi-7",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.5067,
+        0.1986,
+        0.6965,
+        1.0
+      ],
+      "key_hex": "#bb7ad8",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bronchi-8": {
+      "id": 25,
+      "name": "Bronchi-8",
+      "base_class": "Bronchi",
+      "tissue_group": "airway",
+      "natural": [
+        0.605,
+        0.3847,
+        0.6165,
+        1.0
+      ],
+      "natural_hex": "#cba5cd",
+      "key": [
+        0.5779,
+        0.0967,
+        0.675,
+        1.0
+      ],
+      "key_hex": "#c758d5",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Bursa": {
+      "id": 26,
+      "name": "Bursa",
+      "base_class": "Bursa",
+      "tissue_group": "bursa",
+      "natural": [
+        0.017,
+        0.4936,
+        0.6137,
+        0.5194
+      ],
+      "natural_hex": "#28b9cc",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 0.825,
+      "notes": []
+    },
+    "Cartilage": {
+      "id": 27,
+      "name": "Cartilage",
+      "base_class": "Cartilage",
+      "tissue_group": "cartilage",
+      "natural": [
+        0.6959,
+        0.6146,
+        0.5685,
+        1.0
+      ],
+      "natural_hex": "#d8ccc5",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Cerebellum": {
+      "id": 28,
+      "name": "Cerebellum",
+      "base_class": "Cerebellum",
+      "tissue_group": "cerebellum",
+      "natural": [
+        0.3449,
+        0.1659,
+        0.0893,
+        1.0
+      ],
+      "natural_hex": "#9d7155",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Cornea": {
+      "id": 29,
+      "name": "Cornea",
+      "base_class": "Cornea",
+      "tissue_group": "sensory",
+      "natural": [
+        0.0408,
+        0.0408,
+        0.0408,
+        1.0
+      ],
+      "natural_hex": "#3c3c3c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Dentine": {
+      "id": 30,
+      "name": "Dentine",
+      "base_class": "Dentine",
+      "tissue_group": "tooth",
+      "natural": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "natural_hex": "#e6e6e6",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Depressor": {
+      "id": 31,
+      "name": "Depressor",
+      "base_class": "Depressor",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.07,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#4c00ff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Diaphragm": {
+      "id": 32,
+      "name": "Diaphragm",
+      "base_class": "Diaphragm",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.6483,
+        0.0453,
+        1.0
+      ],
+      "key_hex": "#ffd13e",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Ductus": {
+      "id": 33,
+      "name": "Ductus",
+      "base_class": "Ductus",
+      "tissue_group": "duct",
+      "natural": [
+        0.3386,
+        0.3016,
+        0.137,
+        1.0
+      ],
+      "natural_hex": "#9c9467",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Extension": {
+      "id": 34,
+      "name": "Extension",
+      "base_class": "Extension",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.2759,
+        0.694,
+        1.0
+      ],
+      "key_hex": "#ff8ed8",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Extension hand/foot": {
+      "id": 35,
+      "name": "Extension hand/foot",
+      "base_class": "Extension hand/foot",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.15,
+        0.4118,
+        1.0
+      ],
+      "key_hex": "#ff6caa",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Extensor extremities": {
+      "id": 36,
+      "name": "Extensor extremities",
+      "base_class": "Extensor extremities",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.1585,
+        0.7177,
+        1.0
+      ],
+      "key_hex": "#ff6edb",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "External rotation": {
+      "id": 37,
+      "name": "External rotation",
+      "base_class": "External rotation",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.0,
+        0.3886,
+        0.6795,
+        1.0
+      ],
+      "key_hex": "#00a6d6",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Eye": {
+      "id": 38,
+      "name": "Eye",
+      "base_class": "Eye",
+      "tissue_group": "sensory",
+      "natural": [
+        0.519,
+        0.519,
+        0.519,
+        1.0
+      ],
+      "natural_hex": "#bdbdbd",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Fascia": {
+      "id": 39,
+      "name": "Fascia",
+      "base_class": "Fascia",
+      "tissue_group": "fascia",
+      "natural": [
+        0.4772,
+        0.7204,
+        0.8,
+        1.0
+      ],
+      "natural_hex": "#b6dce6",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Fat": {
+      "id": 40,
+      "name": "Fat",
+      "base_class": "Fat",
+      "tissue_group": "adipose",
+      "natural": [
+        0.6481,
+        0.4128,
+        0.0996,
+        1.0
+      ],
+      "natural_hex": "#d1ab59",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Flexion": {
+      "id": 41,
+      "name": "Flexion",
+      "base_class": "Flexion",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.0784,
+        0.0842,
+        1.0
+      ],
+      "key_hex": "#ff5053",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Flexion fingers": {
+      "id": 42,
+      "name": "Flexion fingers",
+      "base_class": "Flexion fingers",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.1413,
+        0.2332,
+        1.0
+      ],
+      "key_hex": "#ff6984",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Flexion hand/foot": {
+      "id": 43,
+      "name": "Flexion hand/foot",
+      "base_class": "Flexion hand/foot",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.1002,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ff5a00",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Frontal lobe": {
+      "id": 44,
+      "name": "Frontal lobe",
+      "base_class": "Frontal lobe",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        0.0268,
+        0.825,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#31eaff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Gallbladder": {
+      "id": 45,
+      "name": "Gallbladder",
+      "base_class": "Gallbladder",
+      "tissue_group": "viscera",
+      "natural": [
+        0.1527,
+        0.3149,
+        0.0756,
+        1.0
+      ],
+      "natural_hex": "#6d974f",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Gland": {
+      "id": 46,
+      "name": "Gland",
+      "base_class": "Gland",
+      "tissue_group": "gland",
+      "natural": [
+        0.8,
+        0.2639,
+        0.1324,
+        1.0
+      ],
+      "natural_hex": "#e68b66",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Ingestion": {
+      "id": 47,
+      "name": "Ingestion",
+      "base_class": "Ingestion",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.6407,
+        0.2233,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#d081ff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Insula": {
+      "id": 48,
+      "name": "Insula",
+      "base_class": "Insula",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        1.0,
+        0.2191,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ff8000",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Interlobar sulci": {
+      "id": 49,
+      "name": "Interlobar sulci",
+      "base_class": "Interlobar sulci",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        1.0,
+        0.8882,
+        0.0015,
+        1.0
+      ],
+      "key_hex": "#fff20d",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Internal rotator": {
+      "id": 50,
+      "name": "Internal rotator",
+      "base_class": "Internal rotator",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.068,
+        0.1647,
+        0.6795,
+        1.0
+      ],
+      "key_hex": "#4b70d6",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Intestine": {
+      "id": 51,
+      "name": "Intestine",
+      "base_class": "Intestine",
+      "tissue_group": "digestive",
+      "natural": [
+        0.8,
+        0.2612,
+        0.2612,
+        1.0
+      ],
+      "natural_hex": "#e68b8b",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Iris": {
+      "id": 52,
+      "name": "Iris",
+      "base_class": "Iris",
+      "tissue_group": "sensory",
+      "natural": [
+        0.0126,
+        0.0025,
+        0.0025,
+        1.0
+      ],
+      "natural_hex": "#231111",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "LCR": {
+      "id": 53,
+      "name": "LCR",
+      "base_class": "LCR",
+      "tissue_group": "fluid",
+      "natural": [
+        0.4397,
+        0.8,
+        0.737,
+        1.0
+      ],
+      "natural_hex": "#b0e6de",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Levator": {
+      "id": 54,
+      "name": "Levator",
+      "base_class": "Levator",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.1259,
+        0.6098,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#63ccff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Ligament": {
+      "id": 55,
+      "name": "Ligament",
+      "base_class": "Ligament",
+      "tissue_group": "cartilage",
+      "natural": [
+        0.7966,
+        0.9972,
+        0.9732,
+        1.0
+      ],
+      "natural_hex": "#e6fffc",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Limbic lobe": {
+      "id": 56,
+      "name": "Limbic lobe",
+      "base_class": "Limbic lobe",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        1.0,
+        0.0305,
+        0.9838,
+        1.0
+      ],
+      "key_hex": "#ff34fd",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lung-1": {
+      "id": 57,
+      "name": "Lung-1",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-2": {
+      "id": 58,
+      "name": "Lung-2",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-3": {
+      "id": 59,
+      "name": "Lung-3",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-4": {
+      "id": 60,
+      "name": "Lung-4",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-5": {
+      "id": 61,
+      "name": "Lung-5",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-6": {
+      "id": 62,
+      "name": "Lung-6",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-7": {
+      "id": 63,
+      "name": "Lung-7",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-8": {
+      "id": 64,
+      "name": "Lung-8",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-9": {
+      "id": 65,
+      "name": "Lung-9",
+      "base_class": "Lung",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lung-base": {
+      "id": 66,
+      "name": "Lung-base",
+      "base_class": "Lung-base",
+      "tissue_group": "lung",
+      "natural": [
+        0.8,
+        0.367,
+        0.3372,
+        1.0
+      ],
+      "natural_hex": "#e6a29c",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Lymph-1": {
+      "id": 67,
+      "name": "Lymph-1",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        1.0,
+        0.0684,
+        0.9081,
+        1.0
+      ],
+      "key_hex": "#ff4bf4",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-2": {
+      "id": 68,
+      "name": "Lymph-2",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        1.0,
+        0.0,
+        0.0036,
+        1.0
+      ],
+      "key_hex": "#ff0014",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-3": {
+      "id": 69,
+      "name": "Lymph-3",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        1.0,
+        0.3422,
+        0.0055,
+        1.0
+      ],
+      "key_hex": "#ff9d18",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-4": {
+      "id": 70,
+      "name": "Lymph-4",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        0.8393,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ebff00",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-5": {
+      "id": 71,
+      "name": "Lymph-5",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        0.0,
+        1.0,
+        0.0003,
+        1.0
+      ],
+      "key_hex": "#00ff06",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-6": {
+      "id": 72,
+      "name": "Lymph-6",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#00ffff",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-7": {
+      "id": 73,
+      "name": "Lymph-7",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        0.0667,
+        0.2705,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#4a8dff",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Lymph-8": {
+      "id": 74,
+      "name": "Lymph-8",
+      "base_class": "Lymph",
+      "tissue_group": "lymph",
+      "natural": [
+        0.1219,
+        1.0,
+        0.0246,
+        1.0
+      ],
+      "natural_hex": "#62ff2f",
+      "key": [
+        0.2447,
+        0.0158,
+        0.9463,
+        1.0
+      ],
+      "key_hex": "#8627f9",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Masticator": {
+      "id": 75,
+      "name": "Masticator",
+      "base_class": "Masticator",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        0.1732,
+        0.025,
+        0.2859,
+        1.0
+      ],
+      "key_hex": "#733090",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Mucosa": {
+      "id": 76,
+      "name": "Mucosa",
+      "base_class": "Mucosa",
+      "tissue_group": "mucosa",
+      "natural": [
+        0.6391,
+        0.1915,
+        0.2506,
+        1.0
+      ],
+      "natural_hex": "#d07888",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Mucosa of stomach": {
+      "id": 77,
+      "name": "Mucosa of stomach",
+      "base_class": "Mucosa of stomach",
+      "tissue_group": "other",
+      "natural": [
+        0.6363,
+        0.1806,
+        0.2537,
+        1.0
+      ],
+      "natural_hex": "#d07589",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Nerve": {
+      "id": 78,
+      "name": "Nerve",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.966,
+        0.8376,
+        0.3435,
+        1.0
+      ],
+      "key_hex": "#fbeb9d",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-1": {
+      "id": 79,
+      "name": "Nerve-1",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.966,
+        0.0074,
+        0.6935,
+        1.0
+      ],
+      "key_hex": "#fb1bd8",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-2": {
+      "id": 80,
+      "name": "Nerve-2",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.966,
+        0.0083,
+        0.0104,
+        1.0
+      ],
+      "key_hex": "#fb1d20",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-3": {
+      "id": 81,
+      "name": "Nerve-3",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.966,
+        0.1617,
+        0.0311,
+        1.0
+      ],
+      "key_hex": "#fb6f35",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-4": {
+      "id": 82,
+      "name": "Nerve-4",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.9473,
+        0.8376,
+        0.0068,
+        1.0
+      ],
+      "key_hex": "#f9eb1a",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-5": {
+      "id": 83,
+      "name": "Nerve-5",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.1397,
+        0.8376,
+        0.0107,
+        1.0
+      ],
+      "key_hex": "#68eb20",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-6": {
+      "id": 84,
+      "name": "Nerve-6",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.1541,
+        0.0312,
+        0.8369,
+        1.0
+      ],
+      "key_hex": "#6d35eb",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nerve-8": {
+      "id": 85,
+      "name": "Nerve-8",
+      "base_class": "Nerve",
+      "tissue_group": "nerve",
+      "natural": [
+        0.966,
+        0.8376,
+        0.5464,
+        1.0
+      ],
+      "natural_hex": "#fbebc2",
+      "key": [
+        0.1532,
+        0.8376,
+        0.7375,
+        1.0
+      ],
+      "key_hex": "#6debde",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Nucleus": {
+      "id": 86,
+      "name": "Nucleus",
+      "base_class": "Nucleus",
+      "tissue_group": "nucleus",
+      "natural": [
+        0.4987,
+        0.1608,
+        0.0369,
+        1.0
+      ],
+      "natural_hex": "#ba6f39",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Nucleus (afferent fibers)": {
+      "id": 87,
+      "name": "Nucleus (afferent fibers)",
+      "base_class": "Nucleus (afferent fibers)",
+      "tissue_group": "nucleus",
+      "natural": [
+        0.1595,
+        0.3099,
+        0.4554,
+        1.0
+      ],
+      "natural_hex": "#6f96b2",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Nucleus (efferent fibers)": {
+      "id": 88,
+      "name": "Nucleus (efferent fibers)",
+      "base_class": "Nucleus (efferent fibers)",
+      "tissue_group": "nucleus",
+      "natural": [
+        0.5252,
+        0.079,
+        0.0714,
+        1.0
+      ],
+      "natural_hex": "#be504d",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Occipital lobe": {
+      "id": 89,
+      "name": "Occipital lobe",
+      "base_class": "Occipital lobe",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        0.0,
+        1.0,
+        0.006,
+        1.0
+      ],
+      "key_hex": "#00ff19",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Orbicularis/Constrictor": {
+      "id": 90,
+      "name": "Orbicularis/Constrictor",
+      "base_class": "Orbicularis/Constrictor",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.2278,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ff8200",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ": {
+      "id": 91,
+      "name": "Organ",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#582d00",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-1": {
+      "id": 92,
+      "name": "Organ-1",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.5,
+        0.0,
+        0.3902,
+        1.0
+      ],
+      "key_hex": "#ba00a6",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-2": {
+      "id": 93,
+      "name": "Organ-2",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.5,
+        0.0,
+        0.0233,
+        1.0
+      ],
+      "key_hex": "#ba002e",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-3": {
+      "id": 94,
+      "name": "Organ-3",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.5,
+        0.102,
+        0.0051,
+        1.0
+      ],
+      "key_hex": "#ba5a17",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-4": {
+      "id": 95,
+      "name": "Organ-4",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.5,
+        0.4151,
+        0.0003,
+        1.0
+      ],
+      "key_hex": "#baab06",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-5": {
+      "id": 96,
+      "name": "Organ-5",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.0401,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#3bba00",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-6": {
+      "id": 97,
+      "name": "Organ-6",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.0009,
+        0.4666,
+        0.5,
+        1.0
+      ],
+      "key_hex": "#0bb4ba",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-7": {
+      "id": 98,
+      "name": "Organ-7",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.0153,
+        0.0906,
+        0.5,
+        1.0
+      ],
+      "key_hex": "#2656ba",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Organ-8": {
+      "id": 99,
+      "name": "Organ-8",
+      "base_class": "Organ",
+      "tissue_group": "viscera",
+      "natural": [
+        0.0964,
+        0.0225,
+        0.0,
+        1.0
+      ],
+      "natural_hex": "#582d00",
+      "key": [
+        0.1083,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "key_hex": "#5d00ba",
+      "key_kind": "contrast",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Parietal lobe": {
+      "id": 100,
+      "name": "Parietal lobe",
+      "base_class": "Parietal lobe",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        0.5568,
+        0.1374,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#c367ff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Peritoneum": {
+      "id": 101,
+      "name": "Peritoneum",
+      "base_class": "Peritoneum",
+      "tissue_group": "peritoneum",
+      "natural": [
+        0.8,
+        0.3446,
+        0.0772,
+        1.0
+      ],
+      "natural_hex": "#e69d50",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Phonation": {
+      "id": 102,
+      "name": "Phonation",
+      "base_class": "Phonation",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "key_hex": "#ffffff",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Pulmonary artery": {
+      "id": 103,
+      "name": "Pulmonary artery",
+      "base_class": "Pulmonary artery",
+      "tissue_group": "artery",
+      "natural": [
+        0.3882,
+        0.2281,
+        0.7845,
+        1.0
+      ],
+      "natural_hex": "#a682e4",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Pulmonary vein": {
+      "id": 104,
+      "name": "Pulmonary vein",
+      "base_class": "Pulmonary vein",
+      "tissue_group": "vein",
+      "natural": [
+        0.7844,
+        0.2343,
+        0.3081,
+        1.0
+      ],
+      "natural_hex": "#e48495",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Superficial": {
+      "id": 105,
+      "name": "Superficial",
+      "base_class": "Superficial",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.2349,
+        0.5136,
+        1.0
+      ],
+      "key_hex": "#ff84bc",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Suture": {
+      "id": 106,
+      "name": "Suture",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-1": {
+      "id": 107,
+      "name": "Suture-1",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-2": {
+      "id": 108,
+      "name": "Suture-2",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-3": {
+      "id": 109,
+      "name": "Suture-3",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-4": {
+      "id": 110,
+      "name": "Suture-4",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-5": {
+      "id": 111,
+      "name": "Suture-5",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-6": {
+      "id": 112,
+      "name": "Suture-6",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-7": {
+      "id": 113,
+      "name": "Suture-7",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Suture-8": {
+      "id": 114,
+      "name": "Suture-8",
+      "base_class": "Suture",
+      "tissue_group": "suture",
+      "natural": [
+        0.6286,
+        0.6286,
+        0.6286,
+        1.0
+      ],
+      "natural_hex": "#cecece",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Teeth": {
+      "id": 115,
+      "name": "Teeth",
+      "base_class": "Teeth",
+      "tissue_group": "tooth",
+      "natural": [
+        0.7578,
+        0.6052,
+        0.5658,
+        1.0
+      ],
+      "natural_hex": "#e1cbc5",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Teeth-roots": {
+      "id": 116,
+      "name": "Teeth-roots",
+      "base_class": "Teeth-roots",
+      "tissue_group": "tooth",
+      "natural": [
+        0.6562,
+        0.606,
+        0.4652,
+        1.0
+      ],
+      "natural_hex": "#d3cbb4",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Temporal lobe": {
+      "id": 117,
+      "name": "Temporal lobe",
+      "base_class": "Temporal lobe",
+      "tissue_group": "cortex",
+      "natural": [
+        0.8,
+        0.3034,
+        0.3221,
+        1.0
+      ],
+      "natural_hex": "#e69498",
+      "key": [
+        1.0,
+        0.0565,
+        0.0371,
+        1.0
+      ],
+      "key_hex": "#ff4539",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Tendon": {
+      "id": 118,
+      "name": "Tendon",
+      "base_class": "Tendon",
+      "tissue_group": "tendon",
+      "natural": [
+        0.9259,
+        0.8038,
+        0.8015,
+        1.0
+      ],
+      "natural_hex": "#f6e7e7",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Text": {
+      "id": 119,
+      "name": "Text",
+      "base_class": "Text",
+      "tissue_group": "other",
+      "natural": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "natural_hex": "#e6e6e6",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "Trapezius": {
+      "id": 120,
+      "name": "Trapezius",
+      "base_class": "Trapezius",
+      "tissue_group": "muscle",
+      "natural": [
+        0.8,
+        0.1555,
+        0.0945,
+        1.0
+      ],
+      "natural_hex": "#e66d57",
+      "key": [
+        1.0,
+        0.1217,
+        0.0,
+        1.0
+      ],
+      "key_hex": "#ff6200",
+      "key_kind": "category",
+      "alpha": 1.0,
+      "notes": [
+        "key_switch"
+      ]
+    },
+    "Vein": {
+      "id": 121,
+      "name": "Vein",
+      "base_class": "Vein",
+      "tissue_group": "vein",
+      "natural": [
+        0.1888,
+        0.1722,
+        0.7845,
+        1.0
+      ],
+      "natural_hex": "#7873e4",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    },
+    "White matter": {
+      "id": 122,
+      "name": "White matter",
+      "base_class": "White matter",
+      "tissue_group": "white_matter",
+      "natural": [
+        0.5129,
+        0.5129,
+        0.5129,
+        1.0
+      ],
+      "natural_hex": "#bcbcbc",
+      "key": null,
+      "key_hex": null,
+      "key_kind": null,
+      "alpha": 1.0,
+      "notes": []
+    }
+  },
+  "tag_to_name": {
+    "1": "Abductor",
+    "2": "Adductor",
+    "3": "Artery",
+    "4": "Articular capsule",
+    "5": "Biarticular",
+    "6": "Bone",
+    "7": "Bone-1",
+    "8": "Bone-2",
+    "9": "Bone-3",
+    "10": "Bone-4",
+    "11": "Bone-5",
+    "12": "Bone-6",
+    "13": "Bone-7",
+    "14": "Bone-8",
+    "15": "Brain",
+    "16": "Brain-Inner",
+    "17": "Bronchi",
+    "18": "Bronchi-1",
+    "19": "Bronchi-2",
+    "20": "Bronchi-3",
+    "21": "Bronchi-4",
+    "22": "Bronchi-5",
+    "23": "Bronchi-6",
+    "24": "Bronchi-7",
+    "25": "Bronchi-8",
+    "26": "Bursa",
+    "27": "Cartilage",
+    "28": "Cerebellum",
+    "29": "Cornea",
+    "30": "Dentine",
+    "31": "Depressor",
+    "32": "Diaphragm",
+    "33": "Ductus",
+    "34": "Extension",
+    "35": "Extension hand/foot",
+    "36": "Extensor extremities",
+    "37": "External rotation",
+    "38": "Eye",
+    "39": "Fascia",
+    "40": "Fat",
+    "41": "Flexion",
+    "42": "Flexion fingers",
+    "43": "Flexion hand/foot",
+    "44": "Frontal lobe",
+    "45": "Gallbladder",
+    "46": "Gland",
+    "47": "Ingestion",
+    "48": "Insula",
+    "49": "Interlobar sulci",
+    "50": "Internal rotator",
+    "51": "Intestine",
+    "52": "Iris",
+    "53": "LCR",
+    "54": "Levator",
+    "55": "Ligament",
+    "56": "Limbic lobe",
+    "57": "Lung-1",
+    "58": "Lung-2",
+    "59": "Lung-3",
+    "60": "Lung-4",
+    "61": "Lung-5",
+    "62": "Lung-6",
+    "63": "Lung-7",
+    "64": "Lung-8",
+    "65": "Lung-9",
+    "66": "Lung-base",
+    "67": "Lymph-1",
+    "68": "Lymph-2",
+    "69": "Lymph-3",
+    "70": "Lymph-4",
+    "71": "Lymph-5",
+    "72": "Lymph-6",
+    "73": "Lymph-7",
+    "74": "Lymph-8",
+    "75": "Masticator",
+    "76": "Mucosa",
+    "77": "Mucosa of stomach",
+    "78": "Nerve",
+    "79": "Nerve-1",
+    "80": "Nerve-2",
+    "81": "Nerve-3",
+    "82": "Nerve-4",
+    "83": "Nerve-5",
+    "84": "Nerve-6",
+    "85": "Nerve-8",
+    "86": "Nucleus",
+    "87": "Nucleus (afferent fibers)",
+    "88": "Nucleus (efferent fibers)",
+    "89": "Occipital lobe",
+    "90": "Orbicularis/Constrictor",
+    "91": "Organ",
+    "92": "Organ-1",
+    "93": "Organ-2",
+    "94": "Organ-3",
+    "95": "Organ-4",
+    "96": "Organ-5",
+    "97": "Organ-6",
+    "98": "Organ-7",
+    "99": "Organ-8",
+    "100": "Parietal lobe",
+    "101": "Peritoneum",
+    "102": "Phonation",
+    "103": "Pulmonary artery",
+    "104": "Pulmonary vein",
+    "105": "Superficial",
+    "106": "Suture",
+    "107": "Suture-1",
+    "108": "Suture-2",
+    "109": "Suture-3",
+    "110": "Suture-4",
+    "111": "Suture-5",
+    "112": "Suture-6",
+    "113": "Suture-7",
+    "114": "Suture-8",
+    "115": "Teeth",
+    "116": "Teeth-roots",
+    "117": "Temporal lobe",
+    "118": "Tendon",
+    "119": "Text",
+    "120": "Trapezius",
+    "121": "Vein",
+    "122": "White matter"
+  },
+  "name_to_tag": {
+    "Abductor": 1,
+    "Adductor": 2,
+    "Artery": 3,
+    "Articular capsule": 4,
+    "Biarticular": 5,
+    "Bone": 6,
+    "Bone-1": 7,
+    "Bone-2": 8,
+    "Bone-3": 9,
+    "Bone-4": 10,
+    "Bone-5": 11,
+    "Bone-6": 12,
+    "Bone-7": 13,
+    "Bone-8": 14,
+    "Brain": 15,
+    "Brain-Inner": 16,
+    "Bronchi": 17,
+    "Bronchi-1": 18,
+    "Bronchi-2": 19,
+    "Bronchi-3": 20,
+    "Bronchi-4": 21,
+    "Bronchi-5": 22,
+    "Bronchi-6": 23,
+    "Bronchi-7": 24,
+    "Bronchi-8": 25,
+    "Bursa": 26,
+    "Cartilage": 27,
+    "Cerebellum": 28,
+    "Cornea": 29,
+    "Dentine": 30,
+    "Depressor": 31,
+    "Diaphragm": 32,
+    "Ductus": 33,
+    "Extension": 34,
+    "Extension hand/foot": 35,
+    "Extensor extremities": 36,
+    "External rotation": 37,
+    "Eye": 38,
+    "Fascia": 39,
+    "Fat": 40,
+    "Flexion": 41,
+    "Flexion fingers": 42,
+    "Flexion hand/foot": 43,
+    "Frontal lobe": 44,
+    "Gallbladder": 45,
+    "Gland": 46,
+    "Ingestion": 47,
+    "Insula": 48,
+    "Interlobar sulci": 49,
+    "Internal rotator": 50,
+    "Intestine": 51,
+    "Iris": 52,
+    "LCR": 53,
+    "Levator": 54,
+    "Ligament": 55,
+    "Limbic lobe": 56,
+    "Lung-1": 57,
+    "Lung-2": 58,
+    "Lung-3": 59,
+    "Lung-4": 60,
+    "Lung-5": 61,
+    "Lung-6": 62,
+    "Lung-7": 63,
+    "Lung-8": 64,
+    "Lung-9": 65,
+    "Lung-base": 66,
+    "Lymph-1": 67,
+    "Lymph-2": 68,
+    "Lymph-3": 69,
+    "Lymph-4": 70,
+    "Lymph-5": 71,
+    "Lymph-6": 72,
+    "Lymph-7": 73,
+    "Lymph-8": 74,
+    "Masticator": 75,
+    "Mucosa": 76,
+    "Mucosa of stomach": 77,
+    "Nerve": 78,
+    "Nerve-1": 79,
+    "Nerve-2": 80,
+    "Nerve-3": 81,
+    "Nerve-4": 82,
+    "Nerve-5": 83,
+    "Nerve-6": 84,
+    "Nerve-8": 85,
+    "Nucleus": 86,
+    "Nucleus (afferent fibers)": 87,
+    "Nucleus (efferent fibers)": 88,
+    "Occipital lobe": 89,
+    "Orbicularis/Constrictor": 90,
+    "Organ": 91,
+    "Organ-1": 92,
+    "Organ-2": 93,
+    "Organ-3": 94,
+    "Organ-4": 95,
+    "Organ-5": 96,
+    "Organ-6": 97,
+    "Organ-7": 98,
+    "Organ-8": 99,
+    "Parietal lobe": 100,
+    "Peritoneum": 101,
+    "Phonation": 102,
+    "Pulmonary artery": 103,
+    "Pulmonary vein": 104,
+    "Superficial": 105,
+    "Suture": 106,
+    "Suture-1": 107,
+    "Suture-2": 108,
+    "Suture-3": 109,
+    "Suture-4": 110,
+    "Suture-5": 111,
+    "Suture-6": 112,
+    "Suture-7": 113,
+    "Suture-8": 114,
+    "Teeth": 115,
+    "Teeth-roots": 116,
+    "Temporal lobe": 117,
+    "Tendon": 118,
+    "Text": 119,
+    "Trapezius": 120,
+    "Vein": 121,
+    "White matter": 122
+  }
+}

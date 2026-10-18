@@ -18,7 +18,10 @@ def get_mesh_properties(obj):
     bm.from_mesh(obj.data)
     bm.transform(obj.matrix_world) # Apply transforms
     
-    volume = bm.calc_volume()
+    try:
+        volume = abs(bm.calc_volume())
+    except Exception:
+        volume = 0.0
     area = sum(f.calc_area() for f in bm.faces)
     
     bm.free()
@@ -40,7 +43,7 @@ def classify_geometry(obj):
     
     volume, area, diagonal = get_mesh_properties(obj)
     
-    if volume == 0:
+    if volume <= 1e-7:
         return 'SHEET', (volume, area, diagonal)
         
     # 1. Thinness Test

@@ -1,0 +1,62 @@
+{
+  "hcp_core/funcLabels_ctx.csv": {
+    "etag": "\"d885ce6b563729712ae5d78378af324a57175b41f9df68af4ffd239ed9a8918d\"",
+    "last_modified": null,
+    "size": 1164,
+    "checked_at": "2026-10-11T17:42:10.810517+00:00"
+  },
+  "hcp_core/funcLabels_sctx.csv": {
+    "etag": "\"ac538bb0fc520f4ae9811d8d22227380032401d593e694b4db9d8872b7cd7ec7\"",
+    "last_modified": null,
+    "size": 86,
+    "checked_at": "2026-10-11T17:42:11.116993+00:00"
+  },
+  "hcp_core/funcMatrix_ctx.csv": {
+    "etag": "\"3434f081d75c35d57cf8e52f54b69bdc3c3ffac78aeb0c9e9d34c089e427e89b\"",
+    "last_modified": null,
+    "size": 81846,
+    "checked_at": "2026-10-11T17:42:11.475140+00:00"
+  },
+  "hcp_core/funcMatrix_sctx.csv": {
+    "etag": "\"9988ca36d112c7d62301038c97bdc64aa1eed058752167341b9dbb158e2faa03\"",
+    "last_modified": null,
+    "size": 17577,
+    "checked_at": "2026-10-11T17:42:11.773503+00:00"
+  },
+  "hcp_core/funcMatrix_with_sctx.csv": {
+    "etag": "\"9c3fe47c74c8567aa84db15b96bc5029c967e3f3202eb3600374211e8b4b0c5d\"",
+    "last_modified": null,
+    "size": 54118,
+    "checked_at": "2026-10-11T17:42:12.112617+00:00"
+  },
+  "hcp_core/strucLabels_ctx.csv": {
+    "etag": "\"d885ce6b563729712ae5d78378af324a57175b41f9df68af4ffd239ed9a8918d\"",
+    "last_modified": null,
+    "size": 1164,
+    "checked_at": "2026-10-11T17:42:12.401747+00:00"
+  },
+  "hcp_core/strucLabels_sctx.csv": {
+    "etag": "\"ac538bb0fc520f4ae9811d8d22227380032401d593e694b4db9d8872b7cd7ec7\"",
+    "last_modified": null,
+    "size": 86,
+    "checked_at": "2026-10-11T17:42:12.708692+00:00"
+  },
+  "hcp_core/strucMatrix_ctx.csv": {
+    "etag": "\"57359169f5d1ba9cbca93166611cc26878cc41019c4b6b3d415c0bcb62a8e2aa\"",
+    "last_modified": null,
+    "size": 30014,
+    "checked_at": "2026-10-11T17:42:13.043500+00:00"
+  },
+  "hcp_core/strucMatrix_sctx.csv": {
+    "etag": "\"8427b168d9bc42180a4ae00a4104208a98d3cfd5624b6fc071df95947ce45478\"",
+    "last_modified": null,
+    "size": 8123,
+    "checked_at": "2026-10-11T17:42:13.338351+00:00"
+  },
+  "hcp_core/strucMatrix_with_sctx.csv": {
+    "etag": "\"a21bdfc2e9fc30b2ab4f05ce88d9be6d04ede4d9eb3d81e3b9fe25aa92645312\"",
+    "last_modified": null,
+    "size": 25098,
+    "checked_at": "2026-10-11T17:42:13.634442+00:00"
+  }
+}

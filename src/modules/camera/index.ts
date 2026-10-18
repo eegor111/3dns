@@ -1,0 +1,23 @@
+import { Camera } from 'lucide-react'
+import type { AppModule } from '../../types/engine'
+import { CameraPanel } from './CameraPanel'
+import { cameraSettings } from './cameraSettings'
+import { CameraScene } from './CameraScene'
+
+export const CameraModule: AppModule = {
+  id: 'camera',
+  name: 'Camera & Viewport',
+  description: 'Camera controls, perspective presets, orientation gizmo, and live metadata telemetry.',
+  icon: Camera,
+  sidebarPanels: [
+    {
+      id: 'camera',
+      icon: Camera,
+      label: 'Camera',
+      component: CameraPanel,
+      defaultPosition: 'right'
+    }
+  ],
+  sceneComponent: CameraScene,
+  settingsSection: cameraSettings
+}

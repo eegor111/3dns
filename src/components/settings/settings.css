@@ -1,0 +1,121 @@
+/* Settings modal shell. Colors from theme roles only. Overlay reuses .modal-overlay (index.css). */
+
+.settings-modal {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  width: min(880px, 92vw);
+  height: min(640px, 86vh);
+  background: var(--bg-primary);
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px var(--ui-shadow);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+/* ---------- Navigation ---------- */
+
+.settings-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+  background: var(--bg-shell);
+  border-right: 1px solid var(--ui-border);
+  overflow-y: auto;
+}
+.settings-nav-title {
+  padding: 4px 8px 10px;
+  color: var(--text-strong);
+  font-weight: var(--font-weight-medium);
+}
+.settings-nav-heading {
+  padding: 12px 8px 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.settings-nav-divider {
+  height: 1px;
+  margin: 8px;
+  background: var(--ui-border);
+}
+
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.settings-nav-item svg { flex-shrink: 0; color: var(--text-secondary); }
+.settings-nav-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-nav-item:hover { background: var(--bg-hover); }
+.settings-nav-item:focus-visible { outline: 1px solid var(--ui-focus); outline-offset: -1px; }
+.settings-nav-item[data-on="true"] {
+  background: color-mix(in srgb, var(--text-strong) 10%, transparent);
+  color: var(--text-strong);
+}
+.settings-nav-item[data-on="true"] svg { color: var(--text-primary); }
+
+/* ---------- Content ---------- */
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.settings-content-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px 8px 28px;
+  font-size: 20px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-strong);
+}
+.settings-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.settings-close:hover { background: var(--bg-hover); color: var(--text-primary); }
+.settings-close:focus-visible { outline: 1px solid var(--ui-focus); outline-offset: -1px; }
+
+.settings-content-body {
+  container-type: inline-size;
+  flex: 1;
+  padding: 4px 28px 28px;
+  overflow-y: auto;
+}
+/* Space between a section and whatever follows it */
+.settings-content-body > .ctl-section + *,
+.settings-content-body > * + .ctl-section { margin-top: 24px; }
+
+/* ---------- Narrow windows: the nav collapses to icons so the content keeps its width ---------- */
+
+@media (max-width: 720px) {
+  .settings-modal { grid-template-columns: 48px 1fr; width: 96vw; }
+  .settings-nav-item { justify-content: center; padding: 0; }
+  .settings-nav-item span,
+  .settings-nav-title,
+  .settings-nav-heading { display: none; }
+  .settings-content-head { padding-left: 20px; }
+  .settings-content-body { padding: 4px 20px 20px; }
+}

@@ -4,25 +4,59 @@ import subprocess
 import json
 from modules.runners import ui
 
-def run_extraction(blender_path, blend_file, json_dir, output_dir, selected_systems):
+def has_chunk_meshes(node, target_chunk):
+    if node.get("type") == "mesh" and node.get("chunk", "core") == target_chunk:
+        return True
+    for child in node.get("children", []):
+        if has_chunk_meshes(child, target_chunk):
+            return True
+    return False
+
+
+def run_extraction(blender_path, blend_file, json_dir, output_dir, selected_systems, selected_chunks=None):
     """
     Spins up a headless Blender instance to export the selected systems as Raw GLB files.
     """
+    if selected_chunks is None:
+        selected_chunks = ["core", "detail"]
+
     exporter_script = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "blender", "glb_exporter.py"))
     
     os.makedirs(output_dir, exist_ok=True)
     
     from modules.utils import sanitize_filename
         
+    rules_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "chunk_rules.json"))
+    rules_mtime = os.path.getmtime(rules_file) if os.path.exists(rules_file) else 0
     blend_mtime = os.path.getmtime(blend_file) if os.path.exists(blend_file) else 0
+    exporter_mtime = os.path.getmtime(exporter_script) if os.path.exists(exporter_script) else 0
     
     systems_to_extract = []
     for sys_name in selected_systems:
         safe_name = sanitize_filename(sys_name)
-        core_file = os.path.join(output_dir, f"Raw_{safe_name}_core.glb")
+        json_file = os.path.join(json_dir, f"{safe_name}.json")
+        json_mtime = os.path.getmtime(json_file) if os.path.exists(json_file) else 0
         
-        # If the core file exists and is newer than the blend file, we can safely skip extraction
-        if os.path.exists(core_file) and os.path.getmtime(core_file) > blend_mtime:
+        src_mtime = max(blend_mtime, rules_mtime, json_mtime, exporter_mtime)
+        
+        tree_data = None
+        if os.path.exists(json_file):
+            try:
+                with open(json_file, "r") as jf:
+                    tree_data = json.load(jf)
+            except Exception:
+                pass
+
+        is_fresh = True
+        for chunk in selected_chunks:
+            if tree_data and not has_chunk_meshes(tree_data, chunk):
+                continue
+            chunk_file = os.path.join(output_dir, f"Raw_{safe_name}_{chunk}.glb")
+            if not os.path.exists(chunk_file) or os.path.getmtime(chunk_file) <= src_mtime:
+                is_fresh = False
+                break
+            
+        if is_fresh:
             ui.print_step(f"Cached extraction: {sys_name}")
         else:
             systems_to_extract.append(sys_name)
@@ -35,6 +69,7 @@ def run_extraction(blender_path, blend_file, json_dir, output_dir, selected_syst
     env["PIPELINE_OUTPUT_JSON_DIR"] = json_dir
     env["PIPELINE_STAGING_GLB_DIR"] = output_dir
     env["PIPELINE_SELECTED_SYSTEMS"] = json.dumps(systems_to_extract)
+    env["PIPELINE_SELECTED_CHUNKS"] = json.dumps(selected_chunks)
     
     from rich.live import Live
     from rich.console import Group

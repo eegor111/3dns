@@ -12,16 +12,22 @@ export const systemUrls: Record<string, { core?: string, detail?: string }> = {}
 // Determine which GLB files actually exist in the models directory
 const availableGlbs = new Set(
   Object.keys(glbModules).map(path => {
-    // Extract 'nervous_system' and 'core'/'detail' from '../../public/models/anatomy/nervous_system_core@0.02.glb'
-    // This allows zanatomy_import to append metadata suffixes to the file names.
-    const match = path.match(/\/([^/]+)_(core|detail)(?:@[^.]+)?\.glb$/);
+    // Extract 'nervous_system_and_sense_organs' and 'core'/'detail' from:
+    // - '../../public/models/anatomy/nervous_system_and_sense_organs_core@0.02.glb'
+    // - '../../public/models/anatomy/nervous_system_and_sense_organs_core.glb'
+    // - '../../public/models/anatomy/Raw_nervous_system_and_sense_organs_core.glb'
+    const match = path.match(/\/(?:Raw_|Optimized_)?([^/]+)_(core|detail)(?:@[^/]+)?\.glb$/i);
     if (match) {
-      const safeName = match[1];
-      const chunk = match[2] as 'core' | 'detail';
+      const safeName = match[1].toLowerCase();
+      const chunk = match[2].toLowerCase() as 'core' | 'detail';
+      const isStagingFile = /\/(Raw_|Optimized_)/i.test(path);
       if (!systemUrls[safeName]) {
         systemUrls[safeName] = {};
       }
-      systemUrls[safeName][chunk] = (glbModules as any)[path].default || (glbModules as any)[path];
+      // Prefer final compressed GLBs over Raw_/Optimized_ if both exist
+      if (!systemUrls[safeName][chunk] || !isStagingFile) {
+        systemUrls[safeName][chunk] = (glbModules as any)[path].default || (glbModules as any)[path];
+      }
       
       // We consider the system "valid" if it has at least a core chunk
       if (chunk === 'core') return safeName;
@@ -30,16 +36,124 @@ const availableGlbs = new Set(
   }).filter(Boolean)
 );
 
+// @ts-ignore
+import chunkRules from '../../.zanatomy_import/chunk_rules.json';
+
+function applyChunkRules(node: any, systemName: string, parentLock: 'core' | 'detail' | null = null) {
+  if (node.type === 'mesh' && node.poly_count === 0) {
+    node.type = 'folder';
+  }
+
+  const isMesh = node.type === 'mesh';
+  let lock: 'core' | 'detail' | null = null;
+
+  // 1. Hard detail propagation from parent folder
+  if (parentLock === 'detail') {
+    lock = 'detail';
+  }
+
+  // 2. Blacklist folders
+  if (!lock && !isMesh) {
+    const blacklistFolders = chunkRules.blacklist_folders || (chunkRules as any).hard_detail_folders || [];
+    const isHardFolder = blacklistFolders.some((f: string) =>
+      f === node.id || f === node.name || f.replace(/\.[gj]$/, '') === node.name
+    );
+    if (isHardFolder) {
+      lock = 'detail';
+    }
+  }
+
+  // 3. Blacklist patterns (evaluated on all nodes before core inheritance)
+  if (!lock) {
+    const blacklistPatterns = chunkRules.blacklist_patterns || (chunkRules as any).hard_detail_patterns || [];
+    for (const pat of blacklistPatterns) {
+      try {
+        const regex = new RegExp(pat);
+        if (regex.test(node.id) || regex.test(node.name)) {
+          lock = 'detail';
+          break;
+        }
+      } catch {}
+    }
+  }
+
+  // 4. Whole-system whitelist
+  if (!lock) {
+    const isSysWhitelisted = (chunkRules.whitelist_systems || []).some((s: string) =>
+      s === systemName || systemName.includes(s)
+    );
+    if (isSysWhitelisted) {
+      lock = 'core';
+    }
+  }
+
+  // 5. Inherit parent's core lock if not blacklisted
+  if (!lock && parentLock === 'core') {
+    lock = 'core';
+  }
+
+  // 6. Whitelist keywords (major muscles, vital viscera, key bones, core joints)
+  if (!lock && isMesh) {
+    const whitelistMap = (chunkRules.whitelist_keywords || (chunkRules as any).core_whitelist || {}) as Record<string, string[]>;
+    const keywords = whitelistMap[systemName];
+    if (keywords) {
+      const lower = (node.name || '').toLowerCase();
+      for (const kw of keywords) {
+        if (lower.includes(kw.toLowerCase())) {
+          lock = 'core';
+          break;
+        }
+      }
+    }
+  }
+
+  if (isMesh) {
+    node.lock = lock;
+    node.locked = Boolean(lock);
+    if (lock) {
+      node.chunk = lock;
+    } else if (!node.chunk) {
+      // 7. System default fallback ONLY for unlocked leaf meshes without a chunk assignment
+      const sysDefaults = (chunkRules as any).system_defaults || {};
+      node.chunk = sysDefaults[systemName] || 'core';
+    }
+  } else {
+    node.lock = lock;
+    node.locked = Boolean(lock);
+  }
+
+  if (node.children) {
+    for (const child of node.children) {
+      applyChunkRules(child, systemName, lock);
+    }
+    node.children = node.children.filter(
+      (child: any) => !(child.type === 'folder' && (!child.children || child.children.length === 0))
+    );
+  }
+}
+
 // Filter JSON systems to ONLY those that have a compiled 3D model, and attach original filename
 const validSystems = Object.entries(jsonModules).map(([path, sys]: [string, any]) => {
+  if (!sys || !sys.name || path.includes('palette.')) return null;
   const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   if (!availableGlbs.has(safeName)) return null;
   
   // Clone to avoid mutating Vite's frozen module object
   const sysClone = JSON.parse(JSON.stringify(sys));
   sysClone._filename = path.split('/').pop();
+
+  // Apply chunk rules live in memory
+  applyChunkRules(sysClone, sysClone.name);
+
   return sysClone;
 }).filter(Boolean);
+
+/**
+ * Whether a top-level dataset loads. Until the user toggles it, only the nervous system loads.
+ * Used by the renderer and the Settings > Model tab, so both always agree.
+ */
+export const isSystemVisible = (visibleSystems: Record<string, boolean>, sys: { id: string; name: string }): boolean =>
+  visibleSystems[sys.id] ?? sys.name.toLowerCase().includes('nervous')
 
 export const hierarchyData = {
   id: "root",

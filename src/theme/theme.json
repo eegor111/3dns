@@ -5,23 +5,41 @@
   "colors": {
     "background": {
       "bg-primary": "#121212",
-      "bg-secondary": "#1A1A1A",
-      "bg-hover": "rgba(255, 255, 255, 0.08)"
+      "bg-secondary": "#181818",
+      "bg-hover": "rgba(255, 59, 38, 0.08)",
+      "bg-red": "#1A0306",
+      "bg-blue": "#070C14",
+      "bg-gray": "#121212"
     },
     "text": {
       "text-primary": "#D4D4D4",
       "text-secondary": "#888888",
-      "text-interactive": "#FFAA00"
+      "text-interactive": "#FF3B26"
     },
     "accent": {
-      "accent-active": "#00FFFF",
-      "accent-alert": "#FFEA00",
-      "accent-success": "#39FF14",
-      "accent-danger": "#FF1111"
+      "accent-active": "#00F0FF",
+      "accent-alert": "#FCEE0A",
+      "accent-success": "#00FF66",
+      "accent-danger": "#FF3B26",
+      "accent-crimson": "#C5003C",
+      "accent-magenta": "#FF0055"
     },
     "ui": {
-      "ui-border": "#2A2A2A",
-      "ui-guide": "rgba(255, 170, 0, 0.35)"
+      "ui-border": "#242424",
+      "ui-guide": "rgba(255, 59, 38, 0.35)"
+    },
+    "palette": {
+      "cyber-yellow": "#FCEE0A",
+      "cyber-cyan": "#00F0FF",
+      "cyber-red": "#FF3B26",
+      "cyber-red-bright": "#FF4A35",
+      "cyber-crimson": "#C5003C",
+      "cyber-magenta": "#FF0055",
+      "cyber-green": "#00FF66",
+      "cyber-bg-red": "#1A0306",
+      "cyber-bg-blue": "#070C14",
+      "cyber-bg-gray": "#121212",
+      "cyber-black": "#050505"
     }
   },
   "typography": {

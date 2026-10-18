@@ -1,32 +1,133 @@
-import { ReactNode } from 'react';
+import React from 'react';
+import type { SettingSpec } from './settings';
 
+/** Any icon component (lucide-react or our own SVG icons) that accepts the common icon props */
+export type IconComponent = React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties; className?: string }>;
+
+/** Sidebar tab contributed by a module to left or right activity bars */
 export interface ModuleSidebarPanel {
   id: string;
-  icon: React.ElementType;
+  icon: IconComponent;
   label: string;
   component: React.FC;
   defaultPosition: 'left' | 'right';
+  defaultOpen?: boolean;
+  priority?: number;
 }
 
+/** Dynamic card / section contributed by a module to the unified Inspector */
+export interface InspectorContribution {
+  id: string;
+  label?: string;
+  priority?: number;
+  /** Returns true if this card applies to the currently selected entity */
+  predicate?: (selectedId: string | null) => boolean;
+  component: React.FC<{ entityId: string }>;
+}
+
+/**
+ * Settings tab contributed by a module to the unified Settings host.
+ * Prefer `settings` (data, rendered with the shared control primitives);
+ * `component` is the escape hatch for UI no primitive covers. If both are given,
+ * `settings` render first, then `component`.
+ */
+export interface ModuleSettingsSection {
+  id: string;
+  label: string;
+  icon?: IconComponent;
+  priority?: number;
+  settings?: SettingSpec[];
+  component?: React.FC;
+}
+
+/** Context locations where a command can be rendered or executed */
+export type CommandContext = 
+  | 'entity-context-menu'   // Right-click on a tree node or 3D mesh
+  | 'canvas-context-menu'   // Right-click on empty canvas space
+  | 'floating-toolbar'      // Floating HUD docked over 3D canvas above bottom panel
+  | 'command-palette'       // Ctrl+K quick action palette
+  | 'sidebar-header';       // Quick actions in panel headers
+
+/** Executable action/command serving as universal UI dispatch catchpoint */
+export interface ModuleCommand {
+  id: string;
+  label: string;
+  icon?: IconComponent;
+  category?: string;
+  shortcut?: string;
+  contexts?: CommandContext[];
+  /** Hides the command entirely when false (e.g. show "Unsolo" only while soloed) */
+  isVisible?: (context?: { entityId?: string | null }) => boolean;
+  /** Renders the command greyed out when false */
+  isEnabled?: (context?: { entityId?: string | null }) => boolean;
+  execute: (context?: { entityId?: string | null }) => void | Promise<void>;
+}
+
+/** Center viewport canvas definition (e.g. 3D WebGL Canvas, 2D Cytoscape Graph, Slice Viewer) */
+export interface ModuleCanvas {
+  id: string;
+  label: string;
+  icon?: IconComponent;
+  component: React.FC;
+}
+
+/** Bottom panel contribution (either a bare React component or structured metadata) */
+export type ModuleBottomPanel = 
+  | React.FC 
+  | {
+      id: string;
+      label: string;
+      icon?: IconComponent;
+      component: React.FC;
+    };
+
+/** The unified specification for a 3DNS pluggable module */
 export interface AppModule {
   id: string;
-  name: string;
-  description: string;
-  icon: React.ElementType;
-  
-  // Custom panels this module injects into the activity bars
+  name?: string;
+  label?: string; // Backwards-compatible alias for name
+  description?: string;
+  icon: IconComponent;
+  category?: 'core' | 'visualization' | 'analytics' | 'tools';
+
+  // --- UI Slots ---
+  /** Custom sidebar panels injected into left or right sidebars */
   sidebarPanels?: ModuleSidebarPanel[];
-  
-  // Custom bottom panel specifically for this module
-  bottomPanel?: React.FC;
-  
-  // Custom floating menus (overlay)
+
+  /** Custom center viewports / canvases */
+  canvases?: ModuleCanvas[];
+
+  /** Bottom panel injected into the collapsible console/timeline area */
+  bottomPanel?: ModuleBottomPanel;
+  bottomPanels?: ModuleBottomPanel[];
+
+  /** Controls floating directly on top of the 3D canvas above the bottom panel border */
+  floatingControls?: React.FC;
+
+  /** Custom floating menus / overlays above the canvas */
   floatingMenu?: React.FC;
-  
-  // The 3D Component that renders inside the <Canvas>
+  overlayComponent?: React.FC;
+
+  /** The 3D component rendered inside the Three.js <Canvas> */
   sceneComponent?: React.FC;
-  
-  // Lifecycle
+
+  // --- Core Surface Contributions ---
+  /** Dynamic cards contributed to the unified Inspector when an entity is selected */
+  inspectorContributions?: InspectorContribution[];
+
+  /** Preferences sub-panel contributed to the unified Settings modal */
+  settingsSection?: ModuleSettingsSection;
+
+  /** Registered commands for context menus, hotkeys, floating HUD, and command palette */
+  commands?: ModuleCommand[];
+
+  // --- Lifecycle Hooks ---
+  /** Called once during application initialization */
+  init?: () => void | Promise<void>;
+
+  /** Called when the module is activated/enabled by the user */
   onActivate?: () => void;
+
+  /** Called when the module is deactivated/disabled (cleanup WebGL buffers, listeners) */
   onDeactivate?: () => void;
 }

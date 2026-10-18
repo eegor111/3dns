@@ -10,6 +10,13 @@ def run_initial_scan(blender_path, blend_file, output_dir, log_dir):
     # Locate the internal Blender python script
     extractor_script = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "blender", "extractor.py"))
 
+    if os.path.exists(output_dir):
+        json_files = [os.path.join(output_dir, f) for f in os.listdir(output_dir) if f.endswith(".json") and not f.startswith("palette.")]
+        if len(json_files) >= 7:
+            ui.print_step("Hierarchy JSONs already exist (skipping scan).")
+            ui.print_divider()
+            return
+
     # Pass configuration to Blender via environment variables so we don't 
     # have to mess with sys.argv parsing inside the Blender environment
     env = os.environ.copy()

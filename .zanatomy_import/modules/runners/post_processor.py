@@ -2,6 +2,7 @@ import os
 import sys
 import subprocess
 import json
+from datetime import datetime, timezone
 from rich.table import Table
 from modules.runners import ui
 
@@ -12,11 +13,14 @@ def format_size(size_in_bytes):
         size_in_bytes /= 1024.0
     return f"{size_in_bytes:.2f} TB"
 
-def run_post_processing(raw_dir, input_dir, output_dir, selected_systems):
+def run_post_processing(raw_dir, input_dir, output_dir, selected_systems, selected_chunks=None):
     """
     Runs gltf-transform locally via node_modules to optimize materials, apply quantization,
     and compress geometry with EXT_meshopt_compression.
     """
+    if selected_chunks is None:
+        selected_chunks = ["core", "detail"]
+
     # Path to custom node script
     process_script = os.path.abspath(os.path.join(
         os.path.dirname(__file__), "..", "..", "process_gltf.js"
@@ -58,11 +62,14 @@ def run_post_processing(raw_dir, input_dir, output_dir, selected_systems):
         for sys_name in selected_systems:
             safe_name = sanitize_filename(sys_name)
             sys_threshold = thresholds.get(sys_name, default_threshold)
+            pct_val = round(sys_threshold * 100, 4)
+            pct_str = str(int(pct_val)) if pct_val == int(pct_val) else str(pct_val).replace(".", "-")
+            threshold_tag = f"{pct_str}pct"
             
-            for chunk in ["core", "detail"]:
+            for chunk in selected_chunks:
                 raw_file = os.path.join(raw_dir, f"Raw_{safe_name}_{chunk}.glb")
                 input_file = os.path.join(input_dir, f"Optimized_{safe_name}_{chunk}.glb")
-                output_file = os.path.join(output_dir, f"{safe_name}_{chunk}@{sys_threshold}.glb")
+                output_file = os.path.join(output_dir, f"{safe_name}_{chunk}@{threshold_tag}.glb")
                 
                 if not os.path.exists(input_file):
                     continue
@@ -87,6 +94,12 @@ def run_post_processing(raw_dir, input_dir, output_dir, selected_systems):
                         
                         system_stats.append({
                             "name": f"{sys_name} ({chunk})",
+                            "system": sys_name,
+                            "chunk": chunk,
+                            "file": os.path.basename(output_file),
+                            "raw_bytes": raw_size,
+                            "final_bytes": final_size,
+                            "saved_bytes": saved,
                             "raw": raw_size,
                             "final": final_size,
                             "saved": saved,
@@ -147,4 +160,28 @@ def run_post_processing(raw_dir, input_dir, output_dir, selected_systems):
         )
         
         ui.console.print(table)
+        
+        # Export comprehensive benchmark data report
+        reports_dir = os.path.abspath(os.path.join(script_dir, "..", "..", "reports"))
+        os.makedirs(reports_dir, exist_ok=True)
+        report_file = os.path.join(reports_dir, "benchmark_report.json")
+        
+        report_payload = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "summary": {
+                "total_raw_bytes": total_raw_size,
+                "total_compressed_bytes": total_final_size,
+                "total_saved_bytes": total_saved,
+                "total_saved_pct": round(total_saved_pct, 2)
+            },
+            "systems": system_stats
+        }
+        
+        try:
+            with open(report_file, 'w', encoding='utf-8') as f:
+                json.dump(report_payload, f, indent=2)
+            ui.console.print()
+            ui.print_step(f"Detailed benchmark metrics exported to: [info]{report_file}[/info]")
+        except Exception as e:
+            ui.print_warning(f"Failed to write benchmark report: {e}")
 

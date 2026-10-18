@@ -21,7 +21,15 @@
           "properties": {
             "bg-primary": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
             "bg-secondary": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
-            "bg-hover": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" }
+            "bg-hover": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-red": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-blue": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-gray": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-shell": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-module": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-elevated": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-topbar": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" },
+            "bg-header": { "type": "string", "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^rgba?\\(" }
           },
           "required": ["bg-primary", "bg-secondary", "bg-hover"]
         },
@@ -49,6 +57,10 @@
             "ui-guide": { "type": "string" }
           },
           "required": ["ui-border", "ui-guide"]
+        },
+        "palette": {
+          "type": "object",
+          "description": "Raw Cyberpunk palette tokens for Zustand, 3D Canvas, and custom shaders."
         }
       },
       "required": ["background", "text", "accent", "ui"]

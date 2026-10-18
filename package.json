@@ -8,13 +8,19 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview-app": "vite preview",
-    "import": "cd .zanatomy_import && .venv\\Scripts\\python.exe main.py"
+    "import": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\main.py",
+    "zanatomy": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\main.py",
+    "connectome": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\connectome.py",
+    "parse-hcp": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\parse_hcp.py",
+    "sync": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\download_connectome_data.py",
+    "pns": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\compile_pns.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
     "@react-three/postprocessing": "^3.0.4",
+    "cytoscape": "^3.34.3",
     "lucide-react": "^1.28.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
@@ -25,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/cytoscape": "^3.21.9",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

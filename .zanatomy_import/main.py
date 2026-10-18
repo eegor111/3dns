@@ -1,17 +1,23 @@
 import os
 import sys
+
+# Ensure local modules can be loaded regardless of invocation directory
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+if CURRENT_DIR not in sys.path:
+    sys.path.insert(0, CURRENT_DIR)
+
 from dotenv import load_dotenv
 from modules.runners import ui
 from modules.runners.scan_runner import run_initial_scan
-from modules.runners.menu import prompt_system_selection
+from modules.runners.palette_runner import run_palette_harvest, validate_palette
+from modules.runners.menu import prompt_system_selection, prompt_chunk_selection
 from modules.runners.export_runner import run_extraction
 from modules.runners.optimize_runner import run_optimization
 from modules.runners.post_processor import run_post_processing
 
-
-
 # Load environment variables from .env
-load_dotenv()
+ENV_FILE = os.path.join(CURRENT_DIR, ".env")
+load_dotenv(ENV_FILE) if os.path.exists(ENV_FILE) else load_dotenv()
 
 BLENDER_EXECUTABLE_PATH = os.getenv("BLENDER_EXECUTABLE_PATH")
 SOURCE_BLEND_FILE = os.getenv("SOURCE_BLEND_FILE")
@@ -20,8 +26,8 @@ OUTPUT_GLB_DIR = os.getenv("OUTPUT_GLB_DIR")
 TEMP_DIR = os.getenv("TEMP_DIR", ".temp")
 
 # Resolve absolute paths to ensure subprocesses don't get lost
-ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-OUTPUT_JSON_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, OUTPUT_JSON_DIR))
+ROOT_DIR = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
+OUTPUT_JSON_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, OUTPUT_JSON_DIR)) if OUTPUT_JSON_DIR else os.path.join(ROOT_DIR, "public", "data", "anatomy")
 TEMP_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, TEMP_DIR))
 RAW_GLB_DIR_ABS = os.path.join(TEMP_DIR_ABS, "raw")
 OPTIMIZED_GLB_DIR_ABS = os.path.join(TEMP_DIR_ABS, "optimized")
@@ -44,8 +50,17 @@ def main():
         ui.print_fatal("Source blend file not found at:", f"'{SOURCE_BLEND_FILE}'. Please update .env")
         sys.exit(1)
 
-    # --- PHASE 1: RECONNAISSANCE ---
-    # Spin up headless Blender to parse the .blend file and export the hierarchy JSONs
+    # --- PHASE 1: RECONNAISSANCE & PALETTE HARVEST ---
+    # 1. Extract master natural & key palette from Blender and validate bidirectional mappings
+    run_palette_harvest(
+        blender_path=BLENDER_EXECUTABLE_PATH,
+        blend_file=SOURCE_BLEND_FILE,
+        output_dir=OUTPUT_JSON_DIR_ABS,
+        log_dir=TEMP_DIR_ABS
+    )
+    validate_palette(OUTPUT_JSON_DIR_ABS)
+
+    # 2. Spin up headless Blender to parse the .blend file and export the hierarchy JSONs
     run_initial_scan(
         blender_path=BLENDER_EXECUTABLE_PATH,
         blend_file=SOURCE_BLEND_FILE,
@@ -58,9 +73,16 @@ def main():
     selected_systems = prompt_system_selection(OUTPUT_JSON_DIR_ABS)
     
     if selected_systems:
+        selected_chunks = prompt_chunk_selection()
+        if not selected_chunks:
+            ui.console.print()
+            ui.print_info("No chunks selected. Exiting gracefully.")
+            return
+
+        chunk_label = "Core only" if selected_chunks == ["core"] else "Core + Detail"
         ui.clear_screen()
         ui.print_header("Z Anatomy 3d Model Extraction and Optimization")
-        ui.print_step(f"Selected for extraction: {', '.join(selected_systems)}")
+        ui.print_step(f"Selected for extraction: {', '.join(selected_systems)} [{chunk_label}]")
         
         # Ensure directories exist
         os.makedirs(RAW_GLB_DIR_ABS, exist_ok=True)
@@ -72,7 +94,8 @@ def main():
             blend_file=SOURCE_BLEND_FILE,
             json_dir=OUTPUT_JSON_DIR_ABS,
             output_dir=RAW_GLB_DIR_ABS,
-            selected_systems=selected_systems
+            selected_systems=selected_systems,
+            selected_chunks=selected_chunks
         )
         
         # --- PHASE 4: OPTIMIZATION ---
@@ -80,7 +103,8 @@ def main():
             blender_path=BLENDER_EXECUTABLE_PATH,
             input_dir=RAW_GLB_DIR_ABS,
             output_dir=OPTIMIZED_GLB_DIR_ABS,
-            selected_systems=selected_systems
+            selected_systems=selected_systems,
+            selected_chunks=selected_chunks
         )
         
         # --- PHASE 5: POST-PROCESSING & COMPRESSION ---
@@ -89,7 +113,8 @@ def main():
             raw_dir=RAW_GLB_DIR_ABS,
             input_dir=OPTIMIZED_GLB_DIR_ABS,
             output_dir=OUTPUT_GLB_DIR_ABS,
-            selected_systems=selected_systems
+            selected_systems=selected_systems,
+            selected_chunks=selected_chunks
         )
     else:
         # Reached if the user quits ('q') or selects nothing

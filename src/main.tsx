@@ -7,11 +7,17 @@ import { useModuleStore } from './store/moduleStore.ts'
 import { ExplorerModule } from './modules/explorer/index.ts'
 import { InspectorModule } from './modules/inspector/index.ts'
 import { AgentModule } from './modules/agent/index.ts'
+import { CameraModule } from './modules/camera/index.ts'
+import { ConnectomeModule } from './modules/connectome/index.ts'
+import { LookModule } from './modules/look/index.ts'
 
 // Auto-register core modules on boot
 useModuleStore.getState().registerModule(ExplorerModule)
 useModuleStore.getState().registerModule(InspectorModule)
 useModuleStore.getState().registerModule(AgentModule)
+useModuleStore.getState().registerModule(CameraModule)
+useModuleStore.getState().registerModule(ConnectomeModule)
+useModuleStore.getState().registerModule(LookModule)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

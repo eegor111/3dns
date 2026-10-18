@@ -1,6 +1,8 @@
 import { ListTree } from 'lucide-react'
 import type { AppModule } from '../../types/module'
 import { ExplorerPanel } from './ExplorerPanel'
+import { explorerCommands } from './commands'
+import { explorerSettings } from './explorerSettings'
 
 export const ExplorerModule: AppModule = {
   id: 'explorer',
@@ -14,5 +16,7 @@ export const ExplorerModule: AppModule = {
       component: ExplorerPanel,
       defaultPosition: 'left'
     }
-  ]
+  ],
+  commands: explorerCommands,
+  settingsSection: explorerSettings
 }

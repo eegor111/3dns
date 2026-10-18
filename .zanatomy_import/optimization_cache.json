@@ -3948,7 +3948,7 @@
         "loss_threshold": 0.02
     },
     "Zonular fibres.l": {
-        "raw_vertices": 24931,
+        "raw_vertices": 12,
         "topology": "SHEET",
         "ratio": 0.10625000000000001,
         "loss": 0.0,
@@ -10983,10 +10983,10 @@
         "loss_threshold": 0.1
     },
     "Superficial part of tibial collateral ligament.l": {
-        "raw_vertices": 78,
+        "raw_vertices": 250,
         "topology": "TUBE",
         "ratio": 0.10625000000000001,
-        "loss": 0.012658805004815778,
+        "loss": 0.003942221628089559,
         "loss_threshold": 0.1
     },
     "Superficial part of tibial collateral ligament.r": {
@@ -11515,10 +11515,10 @@
         "loss_threshold": 0.1
     },
     "Transverse humeral ligament.l": {
-        "raw_vertices": 70,
-        "topology": "SOLID",
-        "ratio": 0.33125000000000004,
-        "loss": 0.07000374581434403,
+        "raw_vertices": 234,
+        "topology": "SHEET",
+        "ratio": 0.10625000000000001,
+        "loss": 0.0,
         "loss_threshold": 0.1
     },
     "Transverse humeral ligament.r": {

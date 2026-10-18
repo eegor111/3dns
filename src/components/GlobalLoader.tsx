@@ -10,7 +10,7 @@ export const GlobalLoader = () => {
       position: 'absolute', bottom: 20, right: 20, zIndex: 9999,
       background: 'var(--bg-secondary)', padding: '15px', borderRadius: '8px',
       border: '1px solid var(--ui-border)', color: 'var(--text-primary)', width: '350px',
-      fontFamily: 'var(--font-ui)', fontSize: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.5)'
+      fontFamily: 'var(--font-ui)', fontSize: '12px', boxShadow: '0 4px 12px var(--ui-shadow)'
     }}>
       <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', color: 'var(--accent-active)' }}>
         <strong>RENDERING ENGINE</strong>
