@@ -26,6 +26,8 @@ interface AppState {
   hoveredNodeId: string | null
   /** Entity the user is previewing from a list (not the 3D viewport); drives the view cutaway while nothing is selected */
   previewNodeId: string | null
+  /** Multiple entities marked/highlighted simultaneously by an active module (e.g. a circuit) */
+  markedEntityIds: string[]
   
   // Model Settings State
   activeGender: Gender
@@ -65,6 +67,7 @@ interface AppState {
   setSelectedNodeId: (id: string | null) => void
   setHoveredNodeId: (id: string | null) => void
   setPreviewNodeId: (id: string | null) => void
+  setMarkedEntityIds: (ids: string[]) => void
   setActiveGender: (gender: Gender) => void
   toggleSystem: (systemId: string, forceValue?: boolean) => void
   setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
@@ -95,6 +98,7 @@ export const useStore = create<AppState>()(
   selectedNodePath: [],
   hoveredNodeId: null,
   previewNodeId: null,
+  markedEntityIds: [],
   
   activeGender: 'male', // Default to male as discussed for full rigor
   visibleSystems: {}, // Dynamically populated based on loaded systems. Undefined means 'visible' by default!
@@ -103,7 +107,7 @@ export const useStore = create<AppState>()(
   colorMode: 'natural',
   customPalette: {},
   
-  leftSidebarTabs: ['explorer', 'connectome', 'engines'],
+  leftSidebarTabs: ['explorer', 'connectome', 'circuits', 'engines'],
   rightSidebarTabs: ['inspector', 'agent'],
   hiddenTabs: [],
   activeLeftTab: 'explorer',
@@ -167,6 +171,7 @@ export const useStore = create<AppState>()(
     return state.hoveredNodeId === resolvedId ? state : { hoveredNodeId: resolvedId };
   }),
   setPreviewNodeId: (id) => set((state) => state.previewNodeId === id ? state : { previewNodeId: id }),
+  setMarkedEntityIds: (ids) => set({ markedEntityIds: ids }),
   setActiveGender: (gender) => set({ activeGender: gender }),
   toggleSystem: (system, forceValue?: boolean) => set((state) => {
     const nextVisible = forceValue !== undefined ? forceValue : !state.visibleSystems[system];

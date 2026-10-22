@@ -1,7 +1,7 @@
 # 3DNS Architecture
 
 One-page map. How the app is built today.
-Why: `VISION.md`. Decisions: `adr/`. Data: `PIPELINE.md`.
+Why: `VISION.md`. Decisions: `adr/`. Data: `PIPELINE.md`. Viewport ghosting/cutaway rules: `VIEWPORT_VISIBILITY.md`.
 Checked against code 2026-10-16. Code wins if this disagrees.
 
 ## Shape
@@ -31,7 +31,7 @@ App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas, 
 | `src/components/look/` | render pipeline, materials, contour effect |
 | `src/store/` | core Zustand stores (blackboard, layout, modules, render) |
 | `src/modules/<name>/` | one module each |
-| `src/theme/` | themes (JSON), theme store, resolver |
+| `src/theme/` | one theme (JSON), palettes (brand colours in `3dns`), theme store, resolver |
 | `src/types/` | contracts: `engine.ts` (module manifest), `settings.ts` |
 | `src/services/` | `gemini.ts` (agent LLM), `paletteService.ts` |
 | `public/data/`, `public/models/` | pipeline output (see `PIPELINE.md`) |

@@ -203,7 +203,7 @@ export default function App() {
   })
 
   // Enforce a fixed, predictable sort order for the activity bars
-  const defaultOrder = ['explorer', 'connectome', 'inspector', 'camera', 'agent']
+  const defaultOrder = ['explorer', 'connectome', 'circuits', 'inspector', 'camera', 'agent']
   const sortTabs = (a: string, b: string) => {
     const indexA = defaultOrder.indexOf(a)
     const indexB = defaultOrder.indexOf(b)

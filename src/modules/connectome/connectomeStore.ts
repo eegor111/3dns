@@ -135,7 +135,7 @@ export const useConnectomeStore = create<ConnectomeState>()(persist((set, get) =
   isLoaded: false,
   error: null,
 
-  isEnabled: true,
+  isEnabled: false, // Off on first load; remembered after that (see partialize)
   density: 68.5, // Default to mathematical cost-efficiency peak
   curveMode: 'anatomical_spline',
   streamerSpeed: 1.0,
@@ -247,6 +247,15 @@ export const useConnectomeStore = create<ConnectomeState>()(persist((set, get) =
   setShowBodyNerves: (showBodyNerves: boolean) => set({ showBodyNerves })
 }), {
   name: '3dns:connectome',
-  // Only how the connectome is drawn persists; loaded data and exploration state do not
-  partialize: (s) => ({ curveMode: s.curveMode, streamerSpeed: s.streamerSpeed, streamerIntensity: s.streamerIntensity, nodeScale: s.nodeScale })
+  // Only the display switches and how the connectome is drawn persist; loaded data and exploration state do not
+  partialize: (s) => ({
+    isEnabled: s.isEnabled,
+    showNodes: s.showNodes,
+    showTracts: s.showTracts,
+    showBodyNerves: s.showBodyNerves,
+    curveMode: s.curveMode,
+    streamerSpeed: s.streamerSpeed,
+    streamerIntensity: s.streamerIntensity,
+    nodeScale: s.nodeScale
+  })
 }))

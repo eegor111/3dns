@@ -9,6 +9,7 @@ import { InspectorModule } from './modules/inspector/index.ts'
 import { AgentModule } from './modules/agent/index.ts'
 import { CameraModule } from './modules/camera/index.ts'
 import { ConnectomeModule } from './modules/connectome/index.ts'
+import { CircuitsModule } from './modules/circuits/index.ts'
 import { LookModule } from './modules/look/index.ts'
 
 // Auto-register core modules on boot
@@ -17,6 +18,7 @@ useModuleStore.getState().registerModule(InspectorModule)
 useModuleStore.getState().registerModule(AgentModule)
 useModuleStore.getState().registerModule(CameraModule)
 useModuleStore.getState().registerModule(ConnectomeModule)
+useModuleStore.getState().registerModule(CircuitsModule)
 useModuleStore.getState().registerModule(LookModule)
 
 createRoot(document.getElementById('root')!).render(

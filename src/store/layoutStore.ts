@@ -43,7 +43,7 @@ export interface LayoutState {
 export const useLayoutStore = create<LayoutState>()(
   persist(
     (set) => ({
-      leftSidebarTabs: ['explorer', 'connectome'],
+      leftSidebarTabs: ['explorer', 'connectome', 'circuits'],
       rightSidebarTabs: ['inspector', 'agent'],
       hiddenTabs: [],
       activeLeftTab: 'explorer',

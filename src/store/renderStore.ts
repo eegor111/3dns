@@ -24,10 +24,13 @@ export interface RenderState {
   cutawayGhostOpacity: number
   /** Color of the x-ray ghost (hex) */
   cutawayGhostColor: string
-  /** Dome radius as a multiple of the fly-in distance; camera-side meshes outside the dome are hidden */
-  cutawayDomeScale: number
-  /** Ghosts show only while the camera is at least this fraction of the dome radius from the pivot */
-  cutawayGhostMinRatio: number
+  /**
+   * Selection ghost fade. Zoom = camera-to-pivot distance / the distance that frames the selection.
+   * Ghosts are fully visible at or beyond `cutawayGhostFullAt` and gone at or below `cutawayGhostGoneAt`
+   * (equal values = a hard switch).
+   */
+  cutawayGhostFullAt: number
+  cutawayGhostGoneAt: number
 
   // --- Look (see components/look). Material effects cost no extra draw calls; post effects do. ---
   /** Matcap index in the drei matcap library (lighting look of every surface) */
@@ -90,8 +93,8 @@ export interface RenderState {
   setCutawayEnabled: (val: boolean) => void
   setCutawayGhostOpacity: (val: number) => void
   setCutawayGhostColor: (val: string) => void
-  setCutawayDomeScale: (val: number) => void
-  setCutawayGhostMinRatio: (val: number) => void
+  setCutawayGhostFullAt: (val: number) => void
+  setCutawayGhostGoneAt: (val: number) => void
 }
 
 export const useRenderStore = create<RenderState>()(
@@ -107,8 +110,8 @@ export const useRenderStore = create<RenderState>()(
       cutawayEnabled: true,
       cutawayGhostOpacity: 0.15,
       cutawayGhostColor: '#B8C4CC',
-      cutawayDomeScale: 1.0,
-      cutawayGhostMinRatio: 0.6,
+      cutawayGhostFullAt: 2.0,
+      cutawayGhostGoneAt: 1.0,
 
       matcapId: 64,
       rimStrength: 0,
@@ -146,8 +149,8 @@ export const useRenderStore = create<RenderState>()(
       setCutawayEnabled: (cutawayEnabled) => set({ cutawayEnabled }),
       setCutawayGhostOpacity: (cutawayGhostOpacity) => set({ cutawayGhostOpacity }),
       setCutawayGhostColor: (cutawayGhostColor) => set({ cutawayGhostColor }),
-      setCutawayDomeScale: (cutawayDomeScale) => set({ cutawayDomeScale }),
-      setCutawayGhostMinRatio: (cutawayGhostMinRatio) => set({ cutawayGhostMinRatio })
+      setCutawayGhostFullAt: (cutawayGhostFullAt) => set({ cutawayGhostFullAt }),
+      setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt })
     }),
     {
       name: '3dns:render',
@@ -158,8 +161,8 @@ export const useRenderStore = create<RenderState>()(
         cutawayEnabled: state.cutawayEnabled,
         cutawayGhostOpacity: state.cutawayGhostOpacity,
         cutawayGhostColor: state.cutawayGhostColor,
-        cutawayDomeScale: state.cutawayDomeScale,
-        cutawayGhostMinRatio: state.cutawayGhostMinRatio,
+        cutawayGhostFullAt: state.cutawayGhostFullAt,
+        cutawayGhostGoneAt: state.cutawayGhostGoneAt,
         matcapId: state.matcapId,
         rimStrength: state.rimStrength,
         rimPower: state.rimPower,

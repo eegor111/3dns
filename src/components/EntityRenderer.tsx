@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import { FRAME_PADDING } from './CameraController'
 import {
   applyLook, setLookTint,
-  HIGHLIGHT_SELECT_LAYER, HIGHLIGHT_HOVER_LAYER, HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR
+  HIGHLIGHT_SELECT_LAYER, HIGHLIGHT_HOVER_LAYER, HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR, HIGHLIGHT_MARKED_COLOR
 } from './look/lookMaterial'
 
 // Same source drei's useMatcapTexture reads from; used to swap matcaps at runtime without suspending
@@ -23,6 +23,16 @@ const loadMatcapList = () => (matcapListPromise ??= fetch(MATCAP_LIST_URL).then(
   matcapListPromise = null
   return {}
 }))
+
+/** Which cutaway mechanism is running (see docs/VIEWPORT_VISIBILITY.md) */
+type CutMode = 'isolate' | 'plane'
+
+/**
+ * Per loaded model (keyed by GLB url): does it currently draw any mesh of the Explorer-hovered entity?
+ * Hover isolate runs only if at least one model does, so hovering something hidden, toggled off or
+ * not loaded leaves the view alone. Each model writes its own entry every frame (one frame of lag at most).
+ */
+const previewVisibleBySource = new Map<string, boolean>()
 
 // 'front' culls inner walls (open sheets/tubes show holes, see ZANATOMY_QUIRKS.md 3.2); 'double' renders both
 const toThreeSide = (side: 'front' | 'double'): THREE.Side => side === 'double' ? THREE.DoubleSide : THREE.FrontSide
@@ -59,6 +69,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
   const hoveredNodeId = useStore(state => state.hoveredNodeId)
   const setHoveredNodeId = useStore(state => state.setHoveredNodeId)
+  const markedEntityIds = useStore(state => state.markedEntityIds)
   const colorMode = useStore(state => state.colorMode)
   const customPalette = useStore(state => state.customPalette)
 
@@ -75,8 +86,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
   const cutawayGhostOpacity = useRenderStore(state => state.cutawayGhostOpacity)
   const cutawayGhostColor = useRenderStore(state => state.cutawayGhostColor)
-  const cutawayDomeScale = useRenderStore(state => state.cutawayDomeScale)
-  const cutawayGhostMinRatio = useRenderStore(state => state.cutawayGhostMinRatio)
+  const cutawayGhostFullAt = useRenderStore(state => state.cutawayGhostFullAt)
+  const cutawayGhostGoneAt = useRenderStore(state => state.cutawayGhostGoneAt)
   const targetBounds = useStore(state => state.targetBounds)
   const highlightFill = useRenderStore(state => state.highlightFill)
   const highlightTint = useRenderStore(state => state.highlightTint)
@@ -137,12 +148,25 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     return mat
   }, [matcap])
 
+  const markedMaterial = useMemo(() => {
+    const mat = new THREE.MeshMatcapMaterial({
+      matcap: matcap,
+      color: new THREE.Color(1, 1, 1),
+      vertexColors: true,
+      side: THREE.FrontSide
+    })
+    applyLook(mat, 'focus')
+    setLookTint(mat, HIGHLIGHT_MARKED_COLOR, 0.72) // Warm gold tint over vertex colors
+    return mat
+  }, [matcap])
+
   // Highlight fill: tint uniforms only, no recompile
   useEffect(() => {
     const mix = highlightFill === 'solid' ? 1 : highlightFill === 'tint' ? highlightTint : 0
     setLookTint(selectMaterial, HIGHLIGHT_SELECT_COLOR, mix)
     setLookTint(hoverMaterial, HIGHLIGHT_HOVER_COLOR, mix)
-  }, [highlightFill, highlightTint, selectMaterial, hoverMaterial])
+    setLookTint(markedMaterial, HIGHLIGHT_MARKED_COLOR, highlightFill === 'none' ? 0 : Math.min(mix, 0.75))
+  }, [highlightFill, highlightTint, selectMaterial, hoverMaterial, markedMaterial])
 
   // Neon yellow wireframe material to visually flag phantom / unmapped meshes
   const unmappedMaterial = useMemo(() => new THREE.MeshBasicMaterial({
@@ -151,10 +175,13 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     side: THREE.DoubleSide
   }), [])
 
-  // --- View cutaway (active while something is selected) ---
-  // A plane through the camera pivot, facing the camera. Opaque materials keep only what lies
-  // beyond the plane; a ghost child renders the camera-side part translucent. Meshes whose
-  // bounding sphere contains the camera are hidden. Selected (focus) meshes are exempt.
+  // --- View cutaway: two separate mechanisms (rules: docs/VIEWPORT_VISIBILITY.md) ---
+  // Hover isolate (Explorer row hover): the hovered entity and the selection stay solid,
+  // every other mesh ghosts whole. No plane.
+  // Plane cutaway (selection, no Explorer hover): a plane through the camera pivot, facing the
+  // camera. Opaque materials keep only what lies beyond the plane; a ghost child renders the
+  // camera-side part translucent. Selected (focus) meshes are exempt.
+  // In both, meshes whose bounding sphere contains the camera are hidden.
   const cutPlane = useMemo(() => new THREE.Plane(), [])
   const ghostPlane = useMemo(() => new THREE.Plane(), [])
 
@@ -166,6 +193,13 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     clippingPlanes: [ghostPlane]
   }), [ghostPlane])
 
+  // Hover isolate ghost: the same flat look, on whole meshes (never clipped)
+  const isolateGhostMaterial = useMemo(() => new THREE.MeshBasicMaterial({
+    side: THREE.FrontSide,
+    transparent: true,
+    depthWrite: false
+  }), [])
+
   // Material.visible = false skips rendering without touching mesh.visible (which mirrors hiddenNodeIds)
   const cutHiddenMaterial = useMemo(() => new THREE.MeshBasicMaterial({ visible: false }), [])
 
@@ -176,6 +210,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const allMeshesRef = useRef<THREE.Mesh[]>([])
   const prevHoveredMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
   const prevSelectedMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
+  const prevMarkedMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
 
   const pointerDownPosRef = useRef<{ x: number, y: number } | null>(null)
 
@@ -383,7 +418,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     const assign = (tex: THREE.Texture) => {
       const previous = currentMatcapRef.current
       currentMatcapRef.current = tex === matcap ? null : tex
-      const mats: THREE.MeshMatcapMaterial[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, ...fallbackMaterialsRef.current.values()]
+      const mats: THREE.MeshMatcapMaterial[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ...fallbackMaterialsRef.current.values()]
       for (const mat of mats) mat.matcap = tex
       if (previous && previous !== tex) previous.dispose() // Never the boot texture: drei caches it
     }
@@ -408,10 +443,10 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
       cancelled = true
       clearTimeout(timer)
     }
-  }, [matcapId, bootMatcapId, matcap, defaultVertexColorMaterial, hoverMaterial, selectMaterial])
+  }, [matcapId, bootMatcapId, matcap, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial])
 
   // Helper to determine and assign the material for a mesh based on state priority
-  const applyMaterialToMesh = (mesh: THREE.Mesh, isSelected: boolean, isHovered: boolean) => {
+  const applyMaterialToMesh = (mesh: THREE.Mesh, isSelected: boolean, isHovered: boolean, isMarked = false) => {
     // Highlight layers feed the contour pass; cut-away and phantom-flagged meshes never outline
     const canHighlight = !mesh.userData.cutHidden && !(highlightUnmapped && mesh.userData.isUnmapped)
     if (canHighlight && isSelected) mesh.layers.enable(HIGHLIGHT_SELECT_LAYER)
@@ -428,6 +463,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
       targetMat = selectMaterial
     } else if (isHovered) {
       targetMat = hoverMaterial
+    } else if (isMarked) {
+      targetMat = markedMaterial
     } else {
       targetMat = mesh.userData.defaultMaterial || mesh.material
     }
@@ -455,7 +492,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     return result
   }
 
-  // Targeted O(1) hover & selection updates via pre-indexed mesh map (zero whole-scene traversals)
+  // Targeted O(1) hover, selection & marked updates via pre-indexed mesh map (zero whole-scene traversals)
   useEffect(() => {
     // 1. Resolve current selected meshes
     const currentSelectedMeshes = resolveEntityMeshes(selectedNodeId)
@@ -463,29 +500,42 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     // 2. Resolve current hovered meshes
     const currentHoveredMeshes = resolveEntityMeshes(hoveredNodeId)
 
-    // 3. Compute dirty meshes whose state changed
+    // 3. Resolve current marked meshes (multi-highlight)
+    const currentMarkedMeshes = new Set<THREE.Mesh>()
+    for (const entityId of markedEntityIds) {
+      for (const m of resolveEntityMeshes(entityId)) {
+        currentMarkedMeshes.add(m)
+      }
+    }
+
+    // 4. Compute dirty meshes whose state changed
     const dirtyMeshes = new Set<THREE.Mesh>()
     for (const m of prevHoveredMeshesRef.current) dirtyMeshes.add(m)
     for (const m of prevSelectedMeshesRef.current) dirtyMeshes.add(m)
+    for (const m of prevMarkedMeshesRef.current) dirtyMeshes.add(m)
     for (const m of currentHoveredMeshes) dirtyMeshes.add(m)
     for (const m of currentSelectedMeshes) dirtyMeshes.add(m)
+    for (const m of currentMarkedMeshes) dirtyMeshes.add(m)
 
-    // 4. Apply targeted material updates only to dirty meshes
+    // 5. Apply targeted material updates only to dirty meshes
     for (const mesh of dirtyMeshes) {
       const isSelected = currentSelectedMeshes.has(mesh)
       const isHovered = currentHoveredMeshes.has(mesh)
-      applyMaterialToMesh(mesh, isSelected, isHovered)
+      const isMarked = currentMarkedMeshes.has(mesh)
+      applyMaterialToMesh(mesh, isSelected, isHovered, isMarked)
     }
 
     prevHoveredMeshesRef.current = currentHoveredMeshes
     prevSelectedMeshesRef.current = currentSelectedMeshes
-  }, [selectedNodeId, hoveredNodeId, selectMaterial, hoverMaterial, unmappedMaterial, highlightUnmapped])
+    prevMarkedMeshesRef.current = currentMarkedMeshes
+  }, [selectedNodeId, hoveredNodeId, markedEntityIds, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial, highlightUnmapped])
 
   // Global viewport display toggles: update wireframe on shared materials in O(1) & apply unmapped highlight swaps
   useEffect(() => {
     defaultVertexColorMaterial.wireframe = wireframeMode
     hoverMaterial.wireframe = wireframeMode
     selectMaterial.wireframe = wireframeMode
+    markedMaterial.wireframe = wireframeMode
     fallbackMaterialsRef.current.forEach(mat => {
       mat.wireframe = wireframeMode
     })
@@ -493,9 +543,10 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     for (const mesh of allMeshesRef.current) {
       const isSelected = prevSelectedMeshesRef.current.has(mesh)
       const isHovered = prevHoveredMeshesRef.current.has(mesh)
-      applyMaterialToMesh(mesh, isSelected, isHovered)
+      const isMarked = prevMarkedMeshesRef.current.has(mesh)
+      applyMaterialToMesh(mesh, isSelected, isHovered, isMarked)
     }
-  }, [wireframeMode, highlightUnmapped, defaultVertexColorMaterial, selectMaterial, hoverMaterial, unmappedMaterial])
+  }, [wireframeMode, highlightUnmapped, defaultVertexColorMaterial, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial])
 
   // --- View cutaway: per-frame classification ---
   const { gl, camera, controls } = useThree()
@@ -503,6 +554,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const cutForwardRef = useRef(new THREE.Vector3())
   // Inputs of the last classification; when none changed, the frame skips all per-mesh work
   const cutLastRef = useRef({
+    mode: null as CutMode | null,
     camera: new THREE.Vector3(NaN, NaN, NaN),
     target: new THREE.Vector3(NaN, NaN, NaN),
     focus: null as Set<THREE.Mesh> | null,
@@ -516,51 +568,71 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   // Settings sync: face culling on all anatomy materials, ghost look; any change forces a full cutaway pass
   useEffect(() => {
     const side = toThreeSide(meshSide)
-    const mats: THREE.Material[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, ghostMaterial, ...fallbackMaterialsRef.current.values()]
+    const mats: THREE.Material[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ghostMaterial, isolateGhostMaterial, ...fallbackMaterialsRef.current.values()]
     for (const mat of mats) {
       if (mat.side !== side) {
         mat.side = side
         mat.needsUpdate = true
       }
     }
-  }, [meshSide, defaultVertexColorMaterial, hoverMaterial, selectMaterial, ghostMaterial])
+  }, [meshSide, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ghostMaterial, isolateGhostMaterial])
 
   useEffect(() => {
     ghostMaterial.color.set(cutawayGhostColor)
-    ghostMaterial.opacity = cutawayGhostOpacity
-  }, [ghostMaterial, cutawayGhostColor, cutawayGhostOpacity])
+    isolateGhostMaterial.color.set(cutawayGhostColor)
+    isolateGhostMaterial.opacity = cutawayGhostOpacity // The plane ghost's opacity fades per frame
+  }, [ghostMaterial, isolateGhostMaterial, cutawayGhostColor, cutawayGhostOpacity])
 
+  // Any input of the per-frame pass changed: force a full pass
   useEffect(() => {
     cutLastRef.current.meshes = null
-  }, [targetBounds, cutawayDomeScale, cutawayGhostMinRatio])
+  }, [targetBounds, cutawayGhostOpacity, cutawayGhostFullAt, cutawayGhostGoneAt])
 
   // Opaque materials that get cut by the plane (the select material never is: focus stays whole)
-  // During a preview the hovered meshes are the focus, so the hover material must stay whole
-  const syncCutClipping = (active: boolean, clipHover: boolean) => {
+  const syncCutClipping = (active: boolean) => {
     const apply = (mat: THREE.Material, on: boolean) => {
       if ((mat.clippingPlanes?.length ?? 0) !== (on ? 1 : 0)) {
         mat.clippingPlanes = on ? [cutPlane] : []
       }
     }
     apply(defaultVertexColorMaterial, active)
-    apply(hoverMaterial, active && clipHover)
+    apply(hoverMaterial, active)
+    apply(markedMaterial, active)
     fallbackMaterialsRef.current.forEach(mat => apply(mat, active))
   }
 
-  // Preview (list hover while nothing is selected): focus meshes and their pivot from precomputed JSON bounds
+  // Hover isolate trigger: an Explorer row hover (previewNodeId). This scene's share of the hovered entity
   const previewNodeId = useStore(state => state.previewNodeId)
   const previewMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
-  const previewCenterRef = useRef<THREE.Vector3 | null>(null)
   useEffect(() => {
     previewMeshesRef.current = resolveEntityMeshes(previewNodeId)
-    const center = previewNodeId ? findNodeAndPath(hierarchyData, previewNodeId)?.node?.center : null
-    previewCenterRef.current = center ? new THREE.Vector3(...center) : null
   }, [previewNodeId])
+  useEffect(() => () => { previewVisibleBySource.delete(url) }, [url])
 
-  // Meshes exempt from the cut in the current mode (selection or preview)
+  // Isolate focus = hovered + selected; rebuilt only when either set changes, so the frame skip keeps working
+  const isolateFocusRef = useRef({
+    preview: null as Set<THREE.Mesh> | null,
+    selected: null as Set<THREE.Mesh> | null,
+    focus: new Set<THREE.Mesh>()
+  })
+  const getIsolateFocus = (): Set<THREE.Mesh> => {
+    const cache = isolateFocusRef.current
+    const preview = previewMeshesRef.current
+    const selected = prevSelectedMeshesRef.current
+    if (cache.preview !== preview || cache.selected !== selected) {
+      cache.preview = preview
+      cache.selected = selected
+      cache.focus = new Set([...preview, ...selected])
+    }
+    return cache.focus
+  }
+
+  // Meshes exempt from the cut in the current mode, and which mode is running
   const cutFocusRef = useRef<Set<THREE.Mesh>>(new Set())
+  const cutModeRef = useRef<CutMode | null>(null)
 
-  type CutState = 'none' | 'hidden' | 'clipped'
+  // 'clipped': sliced by the plane, camera-side part ghosted. 'ghost': whole mesh ghosted (isolate)
+  type CutState = 'none' | 'hidden' | 'clipped' | 'ghost'
 
   const setMeshCut = (mesh: THREE.Mesh, state: CutState) => {
     const prev: CutState = mesh.userData.cutState ?? 'none'
@@ -568,7 +640,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     mesh.userData.cutState = state
 
     let ghost: THREE.Mesh | undefined = mesh.userData.cutGhost
-    if (state === 'clipped' && !ghost) {
+    const ghosted = state === 'clipped' || state === 'ghost'
+    if (ghosted && !ghost) {
       ghost = new THREE.Mesh(mesh.geometry, ghostMaterial)
       ghost.raycast = () => {} // Ghosts must never intercept raycasting
       ghost.userData.isCutGhost = true
@@ -576,14 +649,15 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
       mesh.userData.cutGhost = ghost
     }
     if (ghost) {
-      ghost.material = ghostMaterial
-      ghost.visible = state === 'clipped'
+      ghost.material = state === 'ghost' ? isolateGhostMaterial : ghostMaterial
+      ghost.visible = ghosted
     }
 
+    // A whole-mesh ghost hides the opaque mesh, like 'hidden' (no highlight, pointer passes through)
     const wasHidden = Boolean(mesh.userData.cutHidden)
-    mesh.userData.cutHidden = state === 'hidden'
+    mesh.userData.cutHidden = state === 'hidden' || state === 'ghost'
     if (wasHidden !== mesh.userData.cutHidden) {
-      applyMaterialToMesh(mesh, prevSelectedMeshesRef.current.has(mesh), prevHoveredMeshesRef.current.has(mesh))
+      applyMaterialToMesh(mesh, prevSelectedMeshesRef.current.has(mesh), prevHoveredMeshesRef.current.has(mesh), prevMarkedMeshesRef.current.has(mesh))
     }
   }
 
@@ -598,16 +672,32 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   }
 
   useFrame(() => {
-    // Selection drives the cutaway; a list preview only applies while nothing is selected
-    const isSelection = Boolean(selectedNodeId)
-    const active = cutawayEnabled && (isSelection
-      ? typeof (controls as any)?.getTarget === 'function'
-      : previewCenterRef.current !== null)
-    syncCutClipping(active, isSelection)
+    // An Explorer hover isolates (with or without a selection) if any model draws part of the hovered
+    // entity; otherwise a selection drives the plane.
+    let drawsPreview = false
+    for (const mesh of previewMeshesRef.current) {
+      if (mesh.visible) { drawsPreview = true; break }
+    }
+    previewVisibleBySource.set(url, drawsPreview)
+    let previewShown = false
+    if (previewNodeId !== null) {
+      for (const shown of previewVisibleBySource.values()) {
+        if (shown) { previewShown = true; break }
+      }
+    }
+    const mode: CutMode | null = !cutawayEnabled
+      ? null
+      : previewShown
+        ? 'isolate'
+        : selectedNodeId && typeof (controls as any)?.getTarget === 'function'
+          ? 'plane'
+          : null
+    cutModeRef.current = mode
+    syncCutClipping(mode === 'plane')
 
     const last = cutLastRef.current
 
-    if (!active) {
+    if (!mode) {
       if (cutActiveRef.current) {
         cutActiveRef.current = false
         last.meshes = null // Force a full pass on the next activation
@@ -617,15 +707,44 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     }
     cutActiveRef.current = true
 
-    // Pivot: the orbit target for a selection, the previewed entity's center for a preview
+    if (mode === 'isolate') {
+      const focus = getIsolateFocus()
+      cutFocusRef.current = focus
+      // Skip when mode, camera, focus and the mesh list are unchanged (no pivot: there is no plane)
+      if (
+        last.mode === mode &&
+        last.camera.equals(camera.position) &&
+        last.focus === focus &&
+        last.meshes === allMeshesRef.current
+      ) {
+        return
+      }
+      last.mode = mode
+      last.camera.copy(camera.position)
+      last.focus = focus
+      last.meshes = allMeshesRef.current
+
+      for (const mesh of allMeshesRef.current) {
+        if (focus.has(mesh) || !mesh.visible) {
+          setMeshCut(mesh, 'none')
+        } else if (getWorldSphere(mesh).containsPoint(camera.position)) {
+          setMeshCut(mesh, 'hidden') // Camera is inside it
+        } else {
+          setMeshCut(mesh, 'ghost')
+        }
+      }
+      return
+    }
+
+    // Plane cutaway. Pivot: the orbit target
     const target = cutTargetRef.current
-    if (isSelection) (controls as any).getTarget(target)
-    else target.copy(previewCenterRef.current!)
-    const focus = isSelection ? prevSelectedMeshesRef.current : previewMeshesRef.current
+    ;(controls as any).getTarget(target)
+    const focus = prevSelectedMeshesRef.current
     cutFocusRef.current = focus
 
-    // Skip when camera, pivot, focus and the mesh list (rebuilt on visibility changes) are unchanged
+    // Skip when mode, camera, pivot, focus and the mesh list (rebuilt on visibility changes) are unchanged
     if (
+      last.mode === mode &&
       last.camera.equals(camera.position) &&
       last.target.equals(target) &&
       last.focus === focus &&
@@ -633,6 +752,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     ) {
       return
     }
+    last.mode = mode
     last.camera.copy(camera.position)
     last.target.copy(target)
     last.focus = focus
@@ -645,19 +765,20 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     cutPlane.setFromNormalAndCoplanarPoint(forward, target)
     ghostPlane.copy(cutPlane).negate()
 
-    // Dome around the pivot. Selection: sized to where the camera lands when framing it.
-    // Preview: the camera doesn't move, so the dome reaches the camera's current distance.
-    // Camera-side meshes inside it are x-rayed; outside it (around/behind the camera) they are hidden.
+    // Ghost fade by zoom: how far the camera is, relative to the distance that frames the selection,
+    // so zooming in on a tonsil and on the whole brain feel the same. Far: ghosts give context.
+    // Close: what blocks the selection disappears completely. Unknown framing: ghosts stay.
     const cameraDistance = camera.position.distanceTo(target)
     const perspective = camera as THREE.PerspectiveCamera
-    const domeRadius = !isSelection
-      ? cameraDistance * cutawayDomeScale
-      : targetBounds && perspective.isPerspectiveCamera
-        ? getFitDistance(perspective, targetBounds.radius * FRAME_PADDING) * cutawayDomeScale
-        : Infinity
-
-    // Up close the x-ray disorients: suppress ghosts (and their draw calls) below the threshold
-    ghostMaterial.visible = cameraDistance >= domeRadius * cutawayGhostMinRatio
+    let ghostFade = 1
+    if (targetBounds && perspective.isPerspectiveCamera) {
+      const zoom = cameraDistance / getFitDistance(perspective, targetBounds.radius * FRAME_PADDING)
+      ghostFade = cutawayGhostFullAt > cutawayGhostGoneAt
+        ? THREE.MathUtils.clamp((zoom - cutawayGhostGoneAt) / (cutawayGhostFullAt - cutawayGhostGoneAt), 0, 1)
+        : zoom > cutawayGhostGoneAt ? 1 : 0
+    }
+    ghostMaterial.opacity = cutawayGhostOpacity * ghostFade
+    ghostMaterial.visible = ghostFade > 0 // Fully faded: skip the ghosts' draw calls
 
     for (const mesh of allMeshesRef.current) {
       if (focus.has(mesh) || !mesh.visible) {
@@ -669,10 +790,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
         setMeshCut(mesh, 'hidden') // Camera is inside it
       } else if (cutPlane.distanceToPoint(sphere.center) >= sphere.radius) {
         setMeshCut(mesh, 'none') // Entirely beyond the plane
-      } else if (sphere.center.distanceTo(target) > domeRadius) {
-        setMeshCut(mesh, 'hidden') // Camera side, outside the dome
       } else {
-        setMeshCut(mesh, 'clipped') // Camera side, inside the dome: x-ray
+        setMeshCut(mesh, 'clipped') // Reaches the camera side: sliced, camera-side part ghosted (fading)
       }
     }
   })
@@ -683,7 +802,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     const obj = e.object
     if (obj.userData.cutHidden) return true
     if (cutFocusRef.current.has(obj)) return false
-    return cutPlane.distanceToPoint(e.point) < 0
+    return cutModeRef.current === 'plane' && cutPlane.distanceToPoint(e.point) < 0
   }
 
   const handleClick = (e: any) => {

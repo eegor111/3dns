@@ -60,7 +60,7 @@ export function RenderPipeline() {
     contoursEnabled: s.contoursEnabled,
     aoEnabled: s.aoEnabled
   })))
-  const hasSelection = useStore(s => s.selectedNodeId !== null)
+  const hasSelection = useStore(s => s.selectedNodeId !== null || s.markedEntityIds.length > 0)
   const themeId = useThemeStore(s => s.activeThemeId)
 
   // Captured before any composer mounts (the composer switches the renderer's tone mapping off)
@@ -74,7 +74,7 @@ export function RenderPipeline() {
     lookUniforms.uLookDepthFade.value = look.depthFade
   }, [look.rimStrength, look.rimPower, look.rimMode, look.depthFade])
 
-  // Focus + context applies only while something is selected
+  // Focus + context applies only while something is selected or marked
   useEffect(() => {
     lookUniforms.uLookDesat.value = hasSelection ? look.contextDesaturate : 0
     lookUniforms.uLookContextFade.value = hasSelection ? look.contextFade : 0

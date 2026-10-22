@@ -87,8 +87,15 @@ export function ConnectomeScene() {
     showBodyNerves,
     activeNerveBundleId,
     isEnabled,
-    isLoaded
+    isLoaded,
+    loadConnectome
   } = useConnectomeStore()
+
+  // The scene fetches its own data whenever the switch is on, so a remembered "on" draws after reload
+  // without first opening the Connectome panel. loadConnectome() does nothing if already loaded.
+  useEffect(() => {
+    if (isEnabled) loadConnectome()
+  }, [isEnabled, loadConnectome])
 
   const selectedNodeId = useStore(state => state.selectedNodeId)
   const setSelectedNodeId = useStore(state => state.setSelectedNodeId)

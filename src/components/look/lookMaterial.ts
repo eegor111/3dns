@@ -20,6 +20,7 @@ export const HIGHLIGHT_HOVER_LAYER = 12
 /** Highlight colors (content palette): shared by the fill materials and the contour lines */
 export const HIGHLIGHT_SELECT_COLOR = '#00FFFF'
 export const HIGHLIGHT_HOVER_COLOR = '#FF2A1B'
+export const HIGHLIGHT_MARKED_COLOR = '#FFD700'
 
 export type LookRole = 'context' | 'focus'
 

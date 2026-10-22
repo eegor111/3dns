@@ -127,8 +127,8 @@ const rendering: ModuleSettingsSection = {
       kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, children: [
         { kind: 'toggle', id: 'cutawayEnabled', label: 'Cutaway', description: 'While something is selected, cut away what blocks the view of it', bind: bind(useRenderStore, 'cutawayEnabled') },
         { kind: 'slider', id: 'cutawayGhostOpacity', label: 'X-ray opacity', min: 0, max: 1, step: 0.05, showIf: bind(useRenderStore, 'cutawayEnabled'), bind: bind(useRenderStore, 'cutawayGhostOpacity') },
-        { kind: 'slider', id: 'cutawayDomeScale', label: 'X-ray dome size', description: 'Relative to the framing distance; beyond it, blockers are hidden', min: 0.25, max: 3, step: 0.05, unit: '×', showIf: bind(useRenderStore, 'cutawayEnabled'), bind: bind(useRenderStore, 'cutawayDomeScale') },
-        { kind: 'slider', id: 'cutawayGhostMinRatio', label: 'X-ray fade-in distance', description: 'Hide the x-ray when the camera is closer than this share of the dome', min: 0, max: 1, step: 0.05, showIf: bind(useRenderStore, 'cutawayEnabled'), bind: bind(useRenderStore, 'cutawayGhostMinRatio') }
+        { kind: 'slider', id: 'cutawayGhostFullAt', label: 'X-ray fully visible from', description: 'Camera distance, as a multiple of the distance that frames the selection', min: 0, max: 6, step: 0.1, unit: '×', showIf: bind(useRenderStore, 'cutawayEnabled'), bind: bind(useRenderStore, 'cutawayGhostFullAt') },
+        { kind: 'slider', id: 'cutawayGhostGoneAt', label: 'X-ray gone at', description: 'Closer than this, what blocks the selection disappears completely', min: 0, max: 6, step: 0.1, unit: '×', showIf: bind(useRenderStore, 'cutawayEnabled'), bind: bind(useRenderStore, 'cutawayGhostGoneAt') }
       ]
     },
     {

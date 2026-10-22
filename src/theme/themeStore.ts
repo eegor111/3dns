@@ -5,7 +5,7 @@ import vscodeDarkModernTheme from './themes/vscode-dark-modern.json';
 import { resolveTheme } from './themeResolver';
 import type { ResolvedTheme, RawThemeDefinition } from './themeResolver';
 
-// cyberpunk.json and clinical-*.json in ./themes are kept as a record of earlier palettes, not registered
+// Single theme for now; brand accents live in the "3dns" palette (palettes.json)
 const BUILTIN_THEMES: Record<string, RawThemeDefinition> = {
   'vscode-dark-modern': vscodeDarkModernTheme as unknown as RawThemeDefinition,
 };
