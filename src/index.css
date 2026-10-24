@@ -78,10 +78,38 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+/* Bottom status bar: same look as the topbar, thinner */
+.statusbar {
+  height: 22px;
+  background-color: var(--bg-topbar);
+  border-top: 1px solid var(--ui-border);
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.statusbar-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.statusbar-item {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
 .main-body {
   display: flex;
   flex-grow: 1;
-  height: calc(100vh - 35px);
+  /* Fill the space left by the topbar (and status bar); min-height lets it shrink */
+  min-height: 0;
   overflow: hidden;
 }
 

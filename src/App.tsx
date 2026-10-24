@@ -16,6 +16,8 @@ import { useModuleStore } from './store/moduleStore'
 import type { IconComponent } from './types/engine'
 import { EntityContextMenu } from './components/EntityContextMenu'
 import { SettingsModal } from './components/settings/SettingsModal'
+import { PanelErrorBoundary } from './components/PanelErrorBoundary'
+import { StatusBar } from './components/StatusBar'
 
 // --- GLOBAL LOADING UI ---
 
@@ -30,45 +32,6 @@ const VSToggleIcon = ({ active, type }: { active: boolean, type: 'left' | 'botto
 
 // --- PANEL REGISTRY ---
 const PANELS: Record<string, { icon: IconComponent, label: string, component: React.FC }> = {
-}
-
-class PanelErrorBoundary extends React.Component<{ panelName: string, children: React.ReactNode }, { hasError: boolean, error: any }> {
-  constructor(props: any) {
-    super(props)
-    this.state = { hasError: false, error: null }
-  }
-  static getDerivedStateFromError(error: any) {
-    return { hasError: true, error }
-  }
-  componentDidCatch(error: any, info: any) {
-    console.error(`Error in panel [${this.props.panelName}]:`, error, info)
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{ padding: '15px', color: 'var(--text-secondary)' }}>
-          <h4 style={{ color: 'var(--accent-danger)', margin: '0 0 8px 0' }}>Panel Error ({this.props.panelName})</h4>
-          <p style={{ fontSize: '12px' }}>{this.state.error?.message || 'An error occurred.'}</p>
-          <button
-            onClick={() => this.setState({ hasError: false, error: null })}
-            style={{
-              marginTop: '10px',
-              padding: '4px 10px',
-              fontSize: '11px',
-              background: 'transparent',
-              border: '1px solid var(--ui-border)',
-              color: 'var(--text-primary)',
-              borderRadius: '4px',
-              cursor: 'pointer'
-            }}
-          >
-            Retry
-          </button>
-        </div>
-      )
-    }
-    return this.props.children
-  }
 }
 
 export default function App() {
@@ -763,6 +726,8 @@ export default function App() {
         )}
 
       </div>
+
+      <StatusBar />
     </div>
   )
 }

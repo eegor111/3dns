@@ -81,6 +81,19 @@ export type ModuleBottomPanel =
       component: React.FC;
     };
 
+/**
+ * Small item in the bottom status bar (VS Code style).
+ * It is always on screen, so keep it cheap: subscribe to your own store fields
+ * with selectors (useXStore(s => s.field)), never a bare useStore().
+ */
+export interface ModuleStatusBarItem {
+  id: string;
+  side: 'left' | 'right';
+  /** Lower = closer to the outer edge of its side. Same "lower first" rule as other priority fields. */
+  priority?: number;
+  component: React.FC;
+}
+
 /** The unified specification for a 3DNS pluggable module */
 export interface AppModule {
   id: string;
@@ -110,6 +123,9 @@ export interface AppModule {
 
   /** The 3D component rendered inside the Three.js <Canvas> */
   sceneComponent?: React.FC;
+
+  /** Small readouts in the bottom status bar (left or right side) */
+  statusBarItems?: ModuleStatusBarItem[];
 
   // --- Core Surface Contributions ---
   /** Dynamic cards contributed to the unified Inspector when an entity is selected */

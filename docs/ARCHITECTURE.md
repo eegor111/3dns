@@ -75,6 +75,7 @@ An extension exports one `AppModule` from `index.ts`. Fields ("slots") it can fi
 | `canvases` | center viewport dropdown |
 | `bottomPanels` (old: `bottomPanel`) | bottom panel tabs |
 | `floatingControls` | HUD over 3D canvas |
+| `statusBarItems` | bottom status bar, left / right (lower `priority` = nearer the edge); user can hide the bar |
 | `sceneComponent` | inside the 3D `<Canvas>` |
 | `inspectorContributions` | Inspector cards |
 | `commands` | right-click menu (other contexts declared, not rendered yet) |

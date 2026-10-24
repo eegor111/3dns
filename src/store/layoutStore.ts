@@ -12,6 +12,7 @@ export interface LayoutState {
   showLeftSidebar: boolean
   showRightSidebar: boolean
   showBottomPanel: boolean
+  showStatusBar: boolean
   activeCanvasId: string
   activeBottomTab: string | null
   /** Transient (not persisted): open entity context menu position and target */
@@ -31,6 +32,7 @@ export interface LayoutState {
   setShowLeftSidebar: (show: boolean) => void
   setShowRightSidebar: (show: boolean) => void
   setShowBottomPanel: (show: boolean) => void
+  setShowStatusBar: (show: boolean) => void
   setActiveCanvasId: (id: string) => void
   setActiveBottomTab: (tab: string | null) => void
   openEntityContextMenu: (x: number, y: number, entityId: string) => void
@@ -53,6 +55,7 @@ export const useLayoutStore = create<LayoutState>()(
       showLeftSidebar: true,
       showRightSidebar: true,
       showBottomPanel: false,
+      showStatusBar: true,
       activeCanvasId: 'anatomy-3d',
       activeBottomTab: null,
       entityContextMenu: null,
@@ -69,6 +72,7 @@ export const useLayoutStore = create<LayoutState>()(
       setShowLeftSidebar: (show) => set({ showLeftSidebar: show }),
       setShowRightSidebar: (show) => set({ showRightSidebar: show }),
       setShowBottomPanel: (show) => set({ showBottomPanel: show }),
+      setShowStatusBar: (show) => set({ showStatusBar: show }),
       setActiveCanvasId: (id) => set({ activeCanvasId: id }),
       setActiveBottomTab: (tab) => set({ activeBottomTab: tab }),
       openEntityContextMenu: (x, y, entityId) => set({ entityContextMenu: { x, y, entityId } }),
@@ -109,6 +113,7 @@ export const useLayoutStore = create<LayoutState>()(
         showLeftSidebar: state.showLeftSidebar,
         showRightSidebar: state.showRightSidebar,
         showBottomPanel: state.showBottomPanel,
+        showStatusBar: state.showStatusBar,
         activeCanvasId: state.activeCanvasId,
         activeBottomTab: state.activeBottomTab,
         settingsTab: state.settingsTab

@@ -41,7 +41,8 @@ const layout: ModuleSettingsSection = {
       kind: 'group', id: 'panels', title: 'Panels', children: [
         { kind: 'toggle', id: 'leftSidebar', label: 'Left sidebar', bind: bind(useLayoutStore, 'showLeftSidebar') },
         { kind: 'toggle', id: 'rightSidebar', label: 'Right sidebar', bind: bind(useLayoutStore, 'showRightSidebar') },
-        { kind: 'toggle', id: 'bottomPanel', label: 'Bottom panel', bind: bind(useLayoutStore, 'showBottomPanel') }
+        { kind: 'toggle', id: 'bottomPanel', label: 'Bottom panel', bind: bind(useLayoutStore, 'showBottomPanel') },
+        { kind: 'toggle', id: 'statusBar', label: 'Status bar', bind: bind(useLayoutStore, 'showStatusBar') }
       ]
     },
     {
