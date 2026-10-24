@@ -4,20 +4,8 @@ import { hierarchyData } from './entityRegistry'
 import { findNodeAndPath } from '../utils/treeUtils'
 import { useLayoutStore } from './layoutStore'
 
-export { useLayoutStore } from './layoutStore'
-
-export type Gender = 'unisex' | 'male' | 'female'
 export type ChunkMode = 'core' | 'anatomical'
 export type ColorMode = 'natural' | 'functional' | 'contrast' | 'simplified' | 'custom'
-
-export interface VisibleSystems {
-  nervous: boolean
-  skeletal: boolean
-  muscular: boolean
-  internal_organs: boolean
-  cardiovascular: boolean
-  lymphoid: boolean
-}
 
 interface AppState {
   // Knowledge Graph / Selection State
@@ -30,24 +18,12 @@ interface AppState {
   markedEntityIds: string[]
   
   // Model Settings State
-  activeGender: Gender
   visibleSystems: Record<string, boolean>
   targetBounds: { center: [number, number, number], radius: number } | null
   /** World-space bounding boxes of loaded entity sources (keyed by source id); keeps the camera pivot inside them */
   entityBounds: Record<string, { min: [number, number, number], max: [number, number, number] }>
   colorMode: ColorMode
   customPalette: Record<number, string>
-  
-  leftSidebarTabs: string[]
-  rightSidebarTabs: string[]
-  hiddenTabs: string[]
-  activeLeftTab: string | null
-  activeRightTab: string | null
-  showLeftActivityBar: boolean
-  showRightActivityBar: boolean
-  showLeftSidebar: boolean
-  showRightSidebar: boolean
-  showBottomPanel: boolean
   
   hiddenNodeIds: string[]
   expandedNodeIds: string[]
@@ -68,20 +44,9 @@ interface AppState {
   setHoveredNodeId: (id: string | null) => void
   setPreviewNodeId: (id: string | null) => void
   setMarkedEntityIds: (ids: string[]) => void
-  setActiveGender: (gender: Gender) => void
   toggleSystem: (systemId: string, forceValue?: boolean) => void
   setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
   setEntityBounds: (sourceId: string, bounds: { min: [number, number, number], max: [number, number, number] } | null) => void
-  setLeftSidebarTabs: (tabs: string[]) => void
-  setRightSidebarTabs: (tabs: string[]) => void
-  setHiddenTabs: (tabs: string[]) => void
-  setActiveLeftTab: (tab: string | null) => void
-  setActiveRightTab: (tab: string | null) => void
-  setShowLeftActivityBar: (show: boolean) => void
-  setShowRightActivityBar: (show: boolean) => void
-  setShowLeftSidebar: (show: boolean) => void
-  setShowRightSidebar: (show: boolean) => void
-  setShowBottomPanel: (show: boolean) => void
   
   toggleNodeVisibility: (id: string) => void
   setHiddenNodeIds: (ids: string[]) => void
@@ -100,23 +65,11 @@ export const useStore = create<AppState>()(
   previewNodeId: null,
   markedEntityIds: [],
   
-  activeGender: 'male', // Default to male as discussed for full rigor
   visibleSystems: {}, // Dynamically populated based on loaded systems. Undefined means 'visible' by default!
   targetBounds: null,
   entityBounds: {},
   colorMode: 'natural',
   customPalette: {},
-  
-  leftSidebarTabs: ['explorer', 'connectome', 'circuits', 'engines'],
-  rightSidebarTabs: ['inspector', 'agent'],
-  hiddenTabs: [],
-  activeLeftTab: 'explorer',
-  activeRightTab: 'inspector',
-  showLeftActivityBar: true,
-  showRightActivityBar: true,
-  showLeftSidebar: true,
-  showRightSidebar: true,
-  showBottomPanel: false,
   
   hiddenNodeIds: [],
 
@@ -156,9 +109,7 @@ export const useStore = create<AppState>()(
     return { 
       selectedNodeId: canonicalId, 
       selectedNodePath: pathIds,
-      expandedNodeIds: Array.from(newExpanded),
-      showRightSidebar: true,
-      activeRightTab: 'inspector'
+      expandedNodeIds: Array.from(newExpanded)
     };
   }),
   setHoveredNodeId: (id) => set((state) => {
@@ -172,7 +123,6 @@ export const useStore = create<AppState>()(
   }),
   setPreviewNodeId: (id) => set((state) => state.previewNodeId === id ? state : { previewNodeId: id }),
   setMarkedEntityIds: (ids) => set({ markedEntityIds: ids }),
-  setActiveGender: (gender) => set({ activeGender: gender }),
   toggleSystem: (system, forceValue?: boolean) => set((state) => {
     const nextVisible = forceValue !== undefined ? forceValue : !state.visibleSystems[system];
     let nextHidden = state.hiddenNodeIds;
@@ -200,47 +150,6 @@ export const useStore = create<AppState>()(
     else delete next[sourceId]
     return { entityBounds: next }
   }),
-  setLeftSidebarTabs: (tabs) => {
-    useLayoutStore.getState().setLeftSidebarTabs(tabs);
-    set({ leftSidebarTabs: tabs });
-  },
-  setRightSidebarTabs: (tabs) => {
-    useLayoutStore.getState().setRightSidebarTabs(tabs);
-    set({ rightSidebarTabs: tabs });
-  },
-  setHiddenTabs: (tabs) => {
-    useLayoutStore.getState().setHiddenTabs(tabs);
-    set({ hiddenTabs: tabs });
-  },
-  setActiveLeftTab: (tab) => {
-    useLayoutStore.getState().setActiveLeftTab(tab);
-    set({ activeLeftTab: tab });
-  },
-  setActiveRightTab: (tab) => {
-    useLayoutStore.getState().setActiveRightTab(tab);
-    set({ activeRightTab: tab });
-  },
-  setShowLeftActivityBar: (show) => {
-    useLayoutStore.getState().setShowLeftActivityBar(show);
-    set({ showLeftActivityBar: show });
-  },
-  setShowRightActivityBar: (show) => {
-    useLayoutStore.getState().setShowRightActivityBar(show);
-    set({ showRightActivityBar: show });
-  },
-  setShowLeftSidebar: (show) => {
-    useLayoutStore.getState().setShowLeftSidebar(show);
-    set({ showLeftSidebar: show });
-  },
-  setShowRightSidebar: (show) => {
-    useLayoutStore.getState().setShowRightSidebar(show);
-    set({ showRightSidebar: show });
-  },
-  setShowBottomPanel: (show) => {
-    useLayoutStore.getState().setShowBottomPanel(show);
-    set({ showBottomPanel: show });
-  },
-  
   toggleNodeVisibility: (id) => set((state) => {
     const newSet = new Set(state.hiddenNodeIds)
     if (newSet.has(id)) newSet.delete(id)

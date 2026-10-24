@@ -333,35 +333,11 @@ export default function App() {
     })
   }
 
-  const [genderToggle, setGenderToggle] = useState('M')
-
   return (
     <div className="app-container">
       <div className="topbar" style={{ display: 'flex', justifyContent: 'space-between', paddingRight: '10px' }}>
         <div>3DNS - Neuro-Visualizer</div>
         <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-          <button
-            style={{
-              background: 'transparent',
-              border: '1px solid var(--ui-border)',
-              color: 'var(--text-primary)',
-              borderRadius: '3px',
-              width: '20px',
-              height: '20px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              fontSize: '11px',
-              fontWeight: 'bold',
-              marginRight: '8px'
-            }}
-            onClick={() => setGenderToggle(g => g === 'M' ? 'F' : 'M')}
-            title="Toggle Gender (Placeholder)"
-          >
-            {genderToggle}
-          </button>
-
           <button className={`topbar-btn ${showLeftSidebar ? 'active' : ''}`} onClick={() => setShowLeftSidebar(!showLeftSidebar)} title="Toggle Left Sidebar">
             <VSToggleIcon active={showLeftSidebar} type="left" />
           </button>

@@ -118,5 +118,4 @@ command contexts other than `entity-context-menu`.
 - Blackboard (`useStore`) holds domain names (`nervous`, `Gender`, `ChunkMode`) and
   layout-looking fields that also exist in `layoutStore`. Check before moving.
 - Gender toggle in top bar: placeholder, does nothing.
-- `README.md` describes a different stack (MongoDB, Express, Draco): outdated.
 - `src/components/panels/` empty.

@@ -3,6 +3,25 @@
 Why 3DNS exists, what it is and isn't, how it handles evidence.
 How it's built: `ARCHITECTURE.md`. Decisions: `adr/`.
 
+## 0. v1 anchor
+
+Changes rarely, and only by deliberate decision. Everything else here and in the vault may evolve.
+Last set: 2026-10-23.
+
+- **v1 is:** a proof of concept. The 3D atlas plus one control loop running on it: the baroreflex.
+  Click any step: what it does, how sure we are, sources.
+- **v1 isn't:** public subjective contributions, community grading, biofeedback, claims about perception.
+  Those are directions (§10), not promises.
+- **Content rule:** least questionable data only. Every claim traces to a standard textbook or review.
+  Animal-only evidence is labelled. Anything beyond that: not in v1.
+- **Grading:** maintainer assigns, provisionally (§9 Q1). Every grade challengeable.
+- **Contribution:** "Challenge this step" = link to a prefilled GitHub issue. No in-app system.
+- **Gates.** Go further only if both pass:
+  1. **Makes sense:** a physiology teacher and a somatic practitioner each follow the baroreflex loop
+     without explanation. Watch, don't explain.
+  2. **Runs on an average PC:** 20+ FPS with the loop active on the reference laptop
+     (HP EliteBook 840 G8, 11th-gen i5, 32 GB RAM, integrated graphics).
+
 ## 1. Mission
 
 Accessibility of real, empirical knowledge about the nervous system.
@@ -20,7 +39,8 @@ Accessibility of real, empirical knowledge about the nervous system.
 | 2. Knowledge | per node: short summary (from Wikipedia), sources, personal notes | what it does, what we know |
 | 3. Claims ladder | circuits, loops, activation patterns, each step graded | how it fits together, how sure |
 
-Layers 1+2 = dependable core, first release. Layer 3 = opt-in, labeled extensions.
+Layers 1+2 = dependable core. v1 adds one Layer 3 loop (baroreflex) as proof of concept (§0).
+Further Layer 3 content = opt-in, labeled extensions.
 
 ## 3. Openness
 
@@ -110,3 +130,18 @@ Open:
 3. Licensing: Wikipedia text CC BY-SA (attribution, share-alike). Z-Anatomy: CC BY-SA 4.0, some parts non-commercial (details: vault, Science Standards §4.1).
 4. Visual channel for confidence; must not collide with the Visual Encoding Spec (vault).
 5. Claim extensions × canvas scoping (vault, Modules §10).
+
+## 10. Directions (not v1)
+
+Only pursued if the §0 gates pass. Exploratory thinking: vault `3dNeuroCybernetics Vision (draft).md`.
+
+- **Control loops as the identity.** Atlas = stage, loops = play, evidence ladder = honesty.
+  Headline macro loop: stress response (baroreflex → sympathetic arm → breathing → HPA axis).
+- **Meso-scale map.** Nucleus-to-nucleus graph across loops, keyed by shared anatomy IDs.
+  Open question it lets people test, not a claim it makes: how far does architecture alone
+  explain how layers of perception are built?
+- **Subjective layer.** Reports from practitioners (therapists, athletes) shown alongside evidence,
+  never mixed with it. Measured / reported / interpreted kept visibly separate.
+  Starts as introspection mode (maintainer, N=1, labelled).
+- **Biofeedback training.** Education and training, not therapy. Needs hardware; latest stage.
+- **Community curation.** Domain experts review and grade; shown per item (`reviewed_by`).
