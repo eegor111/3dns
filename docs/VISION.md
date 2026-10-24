@@ -129,7 +129,7 @@ Open:
 2. Data sources for stress tests: Cognitive Atlas, Neurosynth / NiMARE. Status + licenses unchecked.
 3. Licensing: Wikipedia text CC BY-SA (attribution, share-alike). Z-Anatomy: CC BY-SA 4.0, some parts non-commercial (details: vault, Science Standards §4.1).
 4. Visual channel for confidence; must not collide with the Visual Encoding Spec (vault).
-5. Claim extensions × canvas scoping (vault, Modules §10).
+5. Claim extensions × canvas scoping (vault, Extension API §9).
 
 ## 10. Directions (not v1)
 

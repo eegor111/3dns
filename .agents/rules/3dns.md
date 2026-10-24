@@ -21,21 +21,21 @@ trigger: always_on
 
 The UI follows a robust, VS Code-style grid layout:
 
-* **Left/Right Activity Bars:** Thin vertical strips for switching active modules or opening tools.
+* **Left/Right Activity Bars:** Thin vertical strips for switching active extensions or opening tools.
 * **Left Sidebar (Explorer):** The anatomical hierarchy tree (e.g., CNS -> Brain -> Diencephalon).
 * **Right Sidebar (Inspector/Knowledge Layer):** Displays wiki articles, user notes, and theoretical data.
 * **Bottom Panel (Console/Timeline):** Context-specific tools (playback timeline, simulation logs).
 * **Center:** The full-bleed 3D WebGL Canvas.
 
-## Core + Modules Architecture (Data-Driven UI)
+## Core + Extensions Architecture (Data-Driven UI)
 
-The application follows a strictly decoupled "Core + Modules" pattern.
+The application follows a strictly decoupled "Core + Extensions" pattern.
 
 * **The Core:** The UI Shell (VS Code grid) and the Zustand Blackboard (Global State). Contains no biological logic.
 * **Domain-Agnostic Naming:** The Core must remain completely agnostic to the data it displays (e.g., use `Entity` or `Data` instead of `Anatomy`).
-* **The Modules:** Independent features (e.g., 3D Viewer, Explorer, Inspector) that plug into a central Module Registry. They communicate exclusively via the Zustand Blackboard.
+* **The Extensions:** Independent features (e.g., 3D Viewer, Explorer, Inspector) that plug into a central Extension Registry. They communicate exclusively via the Zustand Blackboard.
 * **The Dual-Lens Approach (3D vs 2D):** Separates physical anatomy (WebGL Canvas) from logical circuits (Cytoscape.js network diagram).
-* **Headless Math Engines:** Complex topological calculations (shortest-path tracing) are handled by running Cytoscape headless in the background, feeding results to visual modules via Zustand.
+* **Headless Math Engines:** Complex topological calculations (shortest-path tracing) are handled by running Cytoscape headless in the background, feeding results to visual extensions via Zustand.
 
 ## AI Agent Directives
 
@@ -64,12 +64,13 @@ Any AI agent working on this repository MUST adhere to the following rules:
 * **Pre-Calculated Spatial Metadata:** The JSON hierarchy must contain pre-calculated `center: [x,y,z]` and `radius` bounding sphere variables for every object so the WebGL camera can fly to objects instantly without expensive on-the-fly math.
 * **Precision Quantization:** The pipeline must truncate Blender's 7-decimal 32-bit floats down to reasonable millimeter precision using a GLTF post-processor, saving massive file space.
 
-### 4. Module Architecture (CRITICAL FOR AI AGENTS)
+### 4. Extension Architecture (CRITICAL FOR AI AGENTS)
 
 Do not rely on memory or on this file for the details; read the sources of truth:
 
-* **Why:** `docs/adr/` (start with 0001: microkernel modules + blackboard).
-* **Contract:** the `AppModule` interface in `src/types/engine.ts`. A module appears in the UI only by declaring contributions there; never hardcode module UI into core files.
-* **Which slots are actually rendered:** `modules.md`, section 2. Some declared slots have no host yet.
-* **Enforced:** run `npm run lint` before finishing. Core importing a module, or a module importing another module, is an error (`eslint-rules/module-boundaries.js`); raw colors in `style` props are a warning (use theme tokens).
-* **Not enforced, still required:** core files use generic names (`entityId`, `targetBounds`, `dataset`), never biological ones. Cross-module coordination goes through the blackboard fields in `src/store/useStore.ts`.
+* **Why:** `docs/adr/` (start with 0001: microkernel extensions + blackboard).
+* **Contract:** the `AppModule` interface in `src/types/engine.ts`. An extension appears in the UI only by declaring contributions there; never hardcode extension UI into core files.
+* **Which slots are actually rendered:** `docs/ARCHITECTURE.md`, "Extension contract". Some declared slots have no host yet.
+* **Words:** the docs say "extension"; the code still says "module" (`AppModule`, `src/modules/`) until it is renamed.
+* **Enforced:** run `npm run lint` before finishing. Core importing an extension, or an extension importing another extension, is an error (`eslint-rules/module-boundaries.js`); raw colors in `style` props are a warning (use theme tokens).
+* **Not enforced, still required:** core files use generic names (`entityId`, `targetBounds`, `dataset`), never biological ones. Cross-extension coordination goes through the blackboard fields in `src/store/useStore.ts`.

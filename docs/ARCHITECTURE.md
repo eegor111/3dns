@@ -15,24 +15,26 @@ App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas, 
    └── modules      self-contained features, each with private state
 ```
 
-- Architecture: **microkernel** (core + plugins). ADR 0001.
-- Modules never import each other. They meet on the blackboard.
-- Core never imports a module. Core stays domain-agnostic.
+- Architecture: **microkernel** (core + extensions). ADR 0001.
+- Words: **core** = shell + blackboard + registry. **Built-in extension** = ships with 3DNS, can be turned off.
+  **Extension** = any feature that plugs into the core. The code still says "module" (rename planned, below).
+- Extensions never import each other. They meet on the blackboard.
+- Core never imports an extension. Core stays domain-agnostic.
 - Enforced by `npm run lint` (`eslint-rules/module-boundaries.js`).
 
 ## Folders
 
 | Path | What |
 | :--- | :--- |
-| `src/main.tsx` | boot, module registration |
-| `src/App.tsx` | shell layout, renders module contributions |
+| `src/main.tsx` | boot, extension registration |
+| `src/App.tsx` | shell layout, renders extension contributions |
 | `src/components/` | core UI: renderer, camera controller, context menu, settings modal |
 | `src/components/controls/` | shared control primitives (toggle, slider, choice, …) |
 | `src/components/look/` | render pipeline, materials, contour effect |
-| `src/store/` | core Zustand stores (blackboard, layout, modules, render) |
-| `src/modules/<name>/` | one module each |
+| `src/store/` | core Zustand stores (blackboard, layout, extensions, render) |
+| `src/modules/<name>/` | one extension each |
 | `src/theme/` | one theme (JSON), palettes (brand colours in `3dns`), theme store, resolver |
-| `src/types/` | contracts: `engine.ts` (module manifest), `settings.ts` |
+| `src/types/` | contracts: `engine.ts` (extension manifest), `settings.ts` |
 | `src/services/` | `gemini.ts` (agent LLM), `paletteService.ts` |
 | `public/data/`, `public/models/` | pipeline output (see `PIPELINE.md`) |
 | `.zanatomy_import/` | data pipeline |
@@ -46,26 +48,26 @@ App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas, 
 | :--- | :--- |
 | `useStore` | blackboard: selected / hovered / previewed entity, `targetBounds`, visibility, color mode |
 | `layoutStore` | shell layout: sidebars, tabs, bottom panel, settings modal |
-| `moduleStore` | registered + active modules, activate / deactivate |
+| `moduleStore` | registered + active extensions, activate / deactivate |
 | `renderStore` | how meshes draw: wireframe, cutaway, diagnostics |
 | `entityRegistry` | loads all `public/data/anatomy/*.json` + GLB urls at build time |
 | `theme/themeStore` | active theme |
 
-## Modules
+## Extensions
 
-| Module | Does |
+| Extension | Does |
 | :--- | :--- |
 | `explorer` | anatomy tree, visibility, solo, right-click commands |
-| `inspector` | details of selected entity; other modules add cards |
+| `inspector` | details of selected entity; other extensions add cards |
 | `camera` | views, framing, lens, viewport overlays |
 | `connectome` | brain graph, tracts, nerves, 2D graph view |
 | `look` | render style: materials, outlines, post effects |
 | `agent` | AI assistant panel (Gemini) |
 
-## Module contract
+## Extension contract
 
 Source of truth: `AppModule` in `src/types/engine.ts`.
-A module exports one `AppModule` from `index.ts`. Fields ("slots") it can fill:
+An extension exports one `AppModule` from `index.ts`. Fields ("slots") it can fill:
 
 | Slot | Appears in |
 | :--- | :--- |
@@ -82,20 +84,20 @@ A module exports one `AppModule` from `index.ts`. Fields ("slots") it can fill:
 Declared, not rendered by anything yet: `floatingMenu`, `overlayComponent`, `init`,
 command contexts other than `entity-context-menu`.
 
-## Module rules
+## Extension rules
 
 1. State in own store: `src/modules/<name>/<name>Store.ts`.
-2. No imports from other modules. Coordinate via blackboard.
+2. No imports from other extensions. Coordinate via blackboard.
 3. Core uses generic names (`entityId`, `targetBounds`), never biological ones.
 4. `sceneComponent` shares the canvas; never assumes it owns it.
 5. Free what you allocate in `onDeactivate`.
 
 ## Planned (not in code yet)
 
-- **Rename:** module → **extension**, `AppModule` → `ExtensionManifest`,
-  slots → one `contributes` field.
+- **Code rename:** docs say "extension", code still says "module": `AppModule` → `ExtensionManifest`,
+  `src/modules/` → `src/extensions/`, `moduleStore` → `extensionStore`, slots → one `contributes` field.
 - **Properties + commands + registry:** one door for UI, agent, console. ADR 0002.
-  Draft types: vault `tech/Module API.md`.
+  Draft types: vault `tech/Extension API.md`.
 - **Highlight layer:** extensions add marks (entities + emphasis + source); core renderer
   resolves all marks once, using Visual Encoding levels. Animation in render loop, not store.
 - **Workbench:** resources (things with ids), views (sidebar lists), editors (center panes per
@@ -114,7 +116,7 @@ command contexts other than `entity-context-menu`.
   Explorer reads that one tree. Breaks "core is data-agnostic". Fix: collection providers.
 
 - Two bottom panel fields (`bottomPanel`, `bottomPanels`).
-- Sidebar order hardcoded in `App.tsx` by module id: core knows module names.
+- Sidebar order hardcoded in `App.tsx` by extension id: core knows extension names.
 - Blackboard (`useStore`) holds domain names (`nervous`, `Gender`, `ChunkMode`) and
   layout-looking fields that also exist in `layoutStore`. Check before moving.
 - Gender toggle in top bar: placeholder, does nothing.
