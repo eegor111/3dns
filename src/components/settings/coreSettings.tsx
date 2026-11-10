@@ -92,6 +92,13 @@ const model: ModuleSettingsSection = {
             { value: 'simplified', label: 'Simplified', title: 'High-level tissue categories' }
           ],
           bind: bind(useStore, 'colorMode', (v: ColorMode) => useStore.getState().setColorMode(v))
+        },
+        {
+          kind: 'toggle',
+          id: 'linkEntities',
+          label: 'Select left and right together',
+          description: 'Selecting or hovering one side also highlights the other',
+          bind: bind(useStore, 'linkEntities')
         }
       ]
     },

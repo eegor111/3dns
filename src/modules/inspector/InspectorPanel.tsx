@@ -3,7 +3,135 @@ import { useStore } from '../../store/useStore';
 import { hierarchyData } from '../../store/entityRegistry';
 import { findNodeAndPath } from '../../utils/treeUtils';
 import { useModuleStore } from '../../store/moduleStore';
-import { ControlGroup, Note, Telemetry } from '../../components/controls';
+import { useLayoutStore } from '../../store/layoutStore';
+import { Note, Telemetry } from '../../components/controls';
+import type { AppModule, IconComponent } from '../../types/engine';
+import { ChevronDown, ChevronRight } from 'lucide-react';
+
+function getDestinationLabel(targetId: string, registeredModules: Record<string, AppModule>): string {
+  const modules = Object.values(registeredModules);
+  // Check canvases
+  for (const m of modules) {
+    const c = m.canvases?.find(canvas => canvas.id === targetId);
+    if (c) return c.label;
+  }
+  if (targetId === 'anatomy-3d') return '3D Anatomy';
+  // Check sidebar panels
+  for (const m of modules) {
+    const p = m.sidebarPanels?.find(panel => panel.id === targetId);
+    if (p) return p.label;
+  }
+  // Check module itself
+  const mod = modules.find(m => m.id === targetId);
+  if (mod) return mod.name || mod.label || mod.id;
+  return targetId.charAt(0).toUpperCase() + targetId.slice(1);
+}
+
+export interface InspectorCardProps {
+  id: string;
+  title: string;
+  icon?: IconComponent;
+  aside?: React.ReactNode;
+  opens?: string;
+  children: React.ReactNode;
+}
+
+export const InspectorCard: React.FC<InspectorCardProps> = ({
+  id,
+  title,
+  icon: Icon,
+  aside,
+  opens,
+  children
+}) => {
+  const collapsedCardIds = useLayoutStore(state => state.collapsedCardIds);
+  const toggleCardCollapsed = useLayoutStore(state => state.toggleCardCollapsed);
+  const openDestination = useLayoutStore(state => state.openDestination);
+  const registeredModules = useModuleStore(state => state.registeredModules);
+
+  const isCollapsed = collapsedCardIds.includes(id);
+  const destLabel = opens ? getDestinationLabel(opens, registeredModules) : undefined;
+
+  return (
+    <section className="ctl ctl-section">
+      <header
+        className="ctl-section-head"
+        style={{ cursor: 'pointer', userSelect: 'none' }}
+        onClick={() => toggleCardCollapsed(id)}
+      >
+        <span className="ctl-section-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              color: 'var(--text-secondary)'
+            }}
+          >
+            {isCollapsed ? <ChevronRight size={13} /> : <ChevronDown size={13} />}
+          </span>
+          {Icon && <Icon size={14} />}
+          {opens ? (
+            <span
+              role="link"
+              tabIndex={0}
+              style={{
+                cursor: 'pointer',
+                color: 'var(--text-interactive)'
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                openDestination(opens);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.stopPropagation();
+                  e.preventDefault();
+                  openDestination(opens);
+                }
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+              onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+            >
+              {title}
+            </span>
+          ) : (
+            <span>{title}</span>
+          )}
+        </span>
+        {aside && <span className="ctl-section-aside">{aside}</span>}
+      </header>
+
+      {!isCollapsed && (
+        <>
+          {children}
+          {opens && destLabel && (
+            <div style={{ marginTop: '8px', paddingTop: '4px' }}>
+              <button
+                type="button"
+                onClick={() => openDestination(opens)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  color: 'var(--text-interactive)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+              >
+                Open in {destLabel} &rarr;
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+};
 
 export const InspectorPanel = () => {
   const selectedNodeId = useStore(state => state.selectedNodeId);
@@ -18,7 +146,8 @@ export const InspectorPanel = () => {
       .filter(id => activeModulesRecord[id])
       .map(id => registeredModules[id])
       .filter(Boolean)
-      .flatMap(m => m.inspectorContributions || []);
+      .flatMap(m => m.inspectorContributions || [])
+      .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0)); // lower first, like other priority fields
   }, [activeModulesRecord, registeredModules]);
 
   const selectionInfo = useMemo(() => {
@@ -68,7 +197,7 @@ export const InspectorPanel = () => {
               </h2>
             </div>
 
-            <ControlGroup title="Properties">
+            <InspectorCard id="properties" title="Properties">
               <Telemetry label="Type" value={<span style={{ textTransform: 'capitalize' }}>{selectionInfo.node.type}</span>} />
               {selectionInfo.node.type === 'mesh' && (
                 <>
@@ -76,20 +205,22 @@ export const InspectorPanel = () => {
                   <Telemetry label="Raw vertices" value={selectionInfo.node.vert_count?.toLocaleString()} />
                 </>
               )}
-            </ControlGroup>
+            </InspectorCard>
 
             {/* Dynamic module inspector contributions */}
             {inspectorContributions
               .filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
               .map(contrib => (
-                <contrib.component key={contrib.id} entityId={selectedNodeId!} />
+                <InspectorCard
+                  key={contrib.id}
+                  id={contrib.id}
+                  title={contrib.label || contrib.id}
+                  icon={contrib.icon}
+                  opens={contrib.opens}
+                >
+                  <contrib.component entityId={selectedNodeId!} />
+                </InspectorCard>
               ))}
-
-            <ControlGroup title="Article">
-              <Note>
-                Wiki database content for <strong>{selectionInfo.node.name}</strong> will be dynamically injected here in the future.
-              </Note>
-            </ControlGroup>
           </>
         )}
       </div>

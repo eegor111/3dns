@@ -50,7 +50,8 @@ App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas, 
 | `layoutStore` | shell layout: sidebars, tabs, bottom panel, settings modal |
 | `moduleStore` | registered + active extensions, activate / deactivate |
 | `renderStore` | how meshes draw: wireframe, cutaway, diagnostics |
-| `entityRegistry` | loads all `public/data/anatomy/*.json` + GLB urls at build time |
+| `entityRegistry` | loads pre-baked `public/data/anatomy/*.json` + GLB urls (chunk rules baked at build, ADR 0006) |
+| `entityLinks` | entities sharing a group key (left + right copy) select/hover together when `linkEntities` is on |
 | `theme/themeStore` | active theme |
 
 ## Extensions
@@ -62,6 +63,7 @@ App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas, 
 | `camera` | views, framing, lens, viewport overlays |
 | `connectome` | brain graph, tracts, nerves, 2D graph view |
 | `look` | render style: materials, outlines, post effects |
+| `knowledge` | Inspector card: sourced summary + links out per structure; loads `structures.json` and `text/` on first use (ADR 0003) |
 | `agent` | AI assistant panel (Gemini) |
 
 ## Extension contract
@@ -81,6 +83,18 @@ An extension exports one `AppModule` from `index.ts`. Fields ("slots") it can fi
 | `commands` | right-click menu (other contexts declared, not rendered yet) |
 | `settingsSection` | Settings window tab (data via `SettingSpec`) |
 | `onActivate` / `onDeactivate` | lifecycle |
+
+### Inspector card contract
+
+An extension with knowledge about structures contributes an Inspector card (`inspectorContributions` in `AppModule`). The Inspector acts as a sampler across all active extensions for the current selection:
+
+- **Visibility:** A card only renders when it has relevant data for the selected entity (via `predicate(entityId)`). If there is no data, the card is omitted entirely.
+- **Header & Navigation (`opens`):** The card title links to its full home panel or canvas (e.g. `'connectome'`, `'circuits-2d'`). A footer link ("Open in {Label} →") provides an explicit call to action to jump to that view.
+- **Collapsible:** Card headers have a collapse toggle; collapsed card IDs persist in `layoutStore`.
+- **Row budget:** Cards are samplers, strictly budgeted to 3–5 representative rows, followed by a "+N more" link pointing to the extension's panel or canvas.
+- **Interaction:**
+  - **Hover:** Uses the shared core hover action (`hoverEntity(id)`). Highlights the mesh in 3D immediately; after pointer rest (`hoverRestMs`), activates x-ray isolate preview without flicker.
+  - **Click:** Selects the entity in the application (`setSelectedNodeId`).
 
 Declared, not rendered by anything yet: `floatingMenu`, `overlayComponent`, `init`,
 command contexts other than `entity-context-menu`.
@@ -117,7 +131,6 @@ command contexts other than `entity-context-menu`.
   Explorer reads that one tree. Breaks "core is data-agnostic". Fix: collection providers.
 
 - Two bottom panel fields (`bottomPanel`, `bottomPanels`).
-- Sidebar order hardcoded in `App.tsx` by extension id: core knows extension names.
 - Blackboard (`useStore`) holds domain names (`nervous`, `Gender`, `ChunkMode`) and
   layout-looking fields that also exist in `layoutStore`. Check before moving.
 - Gender toggle in top bar: placeholder, does nothing.

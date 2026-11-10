@@ -2,6 +2,9 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useMemo } from 'react'
 import type { AppModule } from '../types/module'
+import { registerVariable, unregisterVariablesForModule } from './variableRegistry'
+import { registerModel, unregisterModelsForModule } from './simulationEngine'
+import { registerBinding, unregisterBindingsForModule } from './bindingRegistry'
 
 interface ModuleState {
   registeredModules: Record<string, AppModule>;
@@ -16,18 +19,49 @@ export const useModuleStore = create<ModuleState>()(persist((set, get) => ({
   registeredModules: {},
   activeModules: {},
   
-  registerModule: (module, defaultActive = true) => 
+  registerModule: (module, defaultActive = true) => {
+    const isActive = get().activeModules[module.id] ?? defaultActive;
+    if (isActive) {
+      if (module.variables) {
+        module.variables.forEach(v => registerVariable(v, module.id));
+      }
+      if (module.models) {
+        module.models.forEach(m => registerModel(m, module.id));
+      }
+      if (module.bindings) {
+        module.bindings.forEach(b => registerBinding(b, module.id));
+      }
+      if (module.onActivate) {
+        module.onActivate();
+      }
+    }
     set((state) => ({
       registeredModules: { ...state.registeredModules, [module.id]: module },
-      activeModules: { ...state.activeModules, [module.id]: state.activeModules[module.id] ?? defaultActive }
-    })),
+      activeModules: { ...state.activeModules, [module.id]: isActive }
+    }));
+  },
     
   toggleModule: (id) => {
     const isActive = get().activeModules[id];
     const module = get().registeredModules[id];
     
-    if (isActive && module?.onDeactivate) module.onDeactivate();
-    if (!isActive && module?.onActivate) module.onActivate();
+    if (isActive) {
+      if (module?.onDeactivate) module.onDeactivate();
+      if (module?.variables) unregisterVariablesForModule(id);
+      if (module?.models) unregisterModelsForModule(id);
+      if (module?.bindings) unregisterBindingsForModule(id);
+    } else {
+      if (module?.variables) {
+        module.variables.forEach(v => registerVariable(v, module.id));
+      }
+      if (module?.models) {
+        module.models.forEach(m => registerModel(m, module.id));
+      }
+      if (module?.bindings) {
+        module.bindings.forEach(b => registerBinding(b, module.id));
+      }
+      if (module?.onActivate) module.onActivate();
+    }
     
     set((state) => ({
       activeModules: { ...state.activeModules, [id]: !isActive }

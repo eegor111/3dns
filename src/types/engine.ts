@@ -1,5 +1,12 @@
 import React from 'react';
 import type { SettingSpec } from './settings';
+import type { VariableDescriptor } from '../store/variableRegistry';
+import type { SimulationModel } from '../store/simulationEngine';
+import type { SimulationBinding } from '../store/bindingRegistry';
+export type { VariableDescriptor, VariableSource } from '../store/variableRegistry';
+export type { SimulationModel, ModelParameter, SimulationScenario, ScenarioEvent, EvidenceGrade } from '../store/simulationEngine';
+export type { SimulationBinding, VisualChannel } from '../store/bindingRegistry';
+export type { TopicTag, TopicTaggedSource, TopicDefinition, TopicHighlightedEntity, TopicSearchResult } from './topic';
 
 /** Any icon component (lucide-react or our own SVG icons) that accepts the common icon props */
 export type IconComponent = React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties; className?: string }>;
@@ -13,16 +20,23 @@ export interface ModuleSidebarPanel {
   defaultPosition: 'left' | 'right';
   defaultOpen?: boolean;
   priority?: number;
+  /** Fixed display order in activity bar (lower numbers first). Non-pinned panels default to 999. */
+  order?: number;
+  /** Pinned panels stay at the very top of their activity bar, above unpinned ones */
+  pinned?: boolean;
 }
 
 /** Dynamic card / section contributed by a module to the unified Inspector */
 export interface InspectorContribution {
   id: string;
   label?: string;
+  icon?: IconComponent;
   priority?: number;
   /** Returns true if this card applies to the currently selected entity */
   predicate?: (selectedId: string | null) => boolean;
   component: React.FC<{ entityId: string }>;
+  /** ID of sidebar panel or canvas this card sampler opens */
+  opens?: string;
 }
 
 /**
@@ -126,6 +140,18 @@ export interface AppModule {
 
   /** Small readouts in the bottom status bar (left or right side) */
   statusBarItems?: ModuleStatusBarItem[];
+
+  /** Declares whether this module provides playable simulation/dynamics content */
+  hasPlayableContent?: boolean | (() => boolean);
+
+  /** Shared simulation variables owned and written by this module */
+  variables?: VariableDescriptor[];
+
+  /** Sourced simulation models contributed by this module */
+  models?: SimulationModel[];
+
+  /** Simulation variable bindings to 3D atlas visual channels */
+  bindings?: SimulationBinding[];
 
   // --- Core Surface Contributions ---
   /** Dynamic cards contributed to the unified Inspector when an entity is selected */

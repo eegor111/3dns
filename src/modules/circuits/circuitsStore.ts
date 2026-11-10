@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { useStore } from '../../store/useStore'
+import { useStore, subscribeToTick, subscribeToStep } from '../../store/useStore'
+import { useTopicRegistry } from '../../store/topicRegistry'
+import type { TopicTag, TopicTaggedSource, TopicHighlightedEntity } from '../../types/topic'
 
 export type EvidenceGrade = 'high' | 'moderate' | 'low' | 'very_low' | 'ungraded'
 export type EvidenceModel = 'human' | 'animal_homology' | 'mixed'
@@ -48,7 +50,7 @@ export interface CircuitStep {
   reviewed_by?: string[]
 }
 
-export interface CircuitSource {
+export interface CircuitSource extends TopicTaggedSource {
   id: string
   title: string
   authors: string
@@ -57,6 +59,8 @@ export interface CircuitSource {
   url?: string
   license?: string
   excerpt?: string
+  topics?: (TopicTag | string)[]
+  topicIds?: { wikidata?: string; mesh?: string }
 }
 
 export interface DisturbanceTick {
@@ -84,6 +88,12 @@ export interface CircuitData {
   controlledVariable?: string
   setPoint?: string
   summary: string
+  topics?: (TopicTag | string)[]
+  topicIds?: {
+    wikidata?: string
+    mesh?: string
+    [authority: string]: string | undefined
+  }
   disturbances?: CircuitDisturbance[]
   nodes: CircuitNode[]
   steps: CircuitStep[]
@@ -174,6 +184,69 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
         isLoading: false,
         isLoaded: true
       })
+      if (data.sources) {
+        useTopicRegistry.getState().registerSources(Object.values(data.sources), 'circuits')
+      }
+
+      // Register circuit topic definition into blackboard
+      const primaryTopicId = (data.topics?.[0] as string | undefined) || 'wikidata:Q808725'
+      useTopicRegistry.getState().registerTopic(
+        {
+          id: primaryTopicId,
+          label: data.name || 'Baroreflex',
+          aliases: ['baroreflex', 'baroreceptor reflex', 'arterial baroreflex', 'blood pressure reflex'],
+          description: data.summary,
+          topicIds: data.topicIds
+        },
+        'circuits'
+      )
+
+      // Build topic entity associations with "why highlighted" rationale and source citations
+      if (data.nodes && data.nodes.length > 0) {
+        const associations: TopicHighlightedEntity[] = []
+        for (const node of data.nodes) {
+          const entityIds = [...(node.entityIds || []), ...(node.hostEntityIds || [])]
+          if (entityIds.length === 0) continue
+
+          const stepSources = new Set<string>()
+          if (data.steps) {
+            for (const step of data.steps) {
+              if (step.from === node.id || step.to === node.id) {
+                step.sources?.forEach(s => stepSources.add(s))
+              }
+            }
+          }
+          const sourceIdList =
+            stepSources.size > 0 ? Array.from(stepSources) : Object.keys(data.sources || {})
+          const sourceTitles = sourceIdList
+            .map(sId => data.sources[sId]?.title)
+            .filter(Boolean) as string[]
+
+          for (const entityId of entityIds) {
+            associations.push({
+              entityId,
+              entityName: node.label,
+              role: node.role,
+              why: node.description || `${node.label} (${node.role}) in ${data.name}`,
+              sources: sourceIdList,
+              sourceTitles
+            })
+          }
+        }
+
+        if (associations.length > 0) {
+          useTopicRegistry.getState().registerEntityAssociations(primaryTopicId, associations, 'circuits')
+          if (data.topics) {
+            for (const t of data.topics) {
+              if (t !== primaryTopicId) {
+                useTopicRegistry.getState().registerEntityAssociations(t, associations, 'circuits')
+              }
+            }
+          }
+        }
+      }
+
+      useStore.getState().setHasPlayableContent(true)
       get().sync3DHighlights()
     } catch (err: unknown) {
       console.error('Failed to load circuit:', err)
@@ -212,6 +285,8 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
   setShowMarkerLabels: (show) => set({ showMarkerLabels: show }),
 
   startDisturbance: (disturbanceId) => {
+    useStore.getState().stop()
+    stepAccumulator = 0
     set({
       activeDisturbanceId: disturbanceId,
       currentTickIndex: 0,
@@ -221,6 +296,8 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
   },
 
   stopDisturbance: () => {
+    useStore.getState().stop()
+    stepAccumulator = 0
     set({
       currentTickIndex: null,
       isPlaying: false
@@ -229,6 +306,7 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
   },
 
   setTickIndex: (index) => {
+    stepAccumulator = 0
     set({ currentTickIndex: index })
     get().sync3DHighlights()
   },
@@ -244,29 +322,40 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
     } else if (currentTickIndex < dist.ticks.length - 1) {
       set({ currentTickIndex: currentTickIndex + 1 })
     } else {
+      stepAccumulator = 0
       set({ isPlaying: false })
+      useStore.getState().pause()
     }
     get().sync3DHighlights()
   },
 
   prevTick: () => {
     const { currentTickIndex } = get()
+    stepAccumulator = 0
     if (currentTickIndex === null) return
     if (currentTickIndex > 0) {
       set({ currentTickIndex: currentTickIndex - 1 })
     } else {
       set({ currentTickIndex: null, isPlaying: false })
+      useStore.getState().stop()
     }
     get().sync3DHighlights()
   },
 
   setIsPlaying: (playing) => {
     const { currentTickIndex, circuit, activeDisturbanceId } = get()
-    if (playing && currentTickIndex === null) {
-      const firstId = activeDisturbanceId || circuit?.disturbances?.[0]?.id || null
-      set({ activeDisturbanceId: firstId, currentTickIndex: 0, isPlaying: true })
+    stepAccumulator = 0
+    if (playing) {
+      if (currentTickIndex === null) {
+        const firstId = activeDisturbanceId || circuit?.disturbances?.[0]?.id || null
+        set({ activeDisturbanceId: firstId, currentTickIndex: 0, isPlaying: true })
+      } else {
+        set({ isPlaying: true })
+      }
+      useStore.getState().play()
     } else {
-      set({ isPlaying: playing })
+      set({ isPlaying: false })
+      useStore.getState().pause()
     }
     get().sync3DHighlights()
   },
@@ -322,6 +411,8 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
   },
 
   clearAll: () => {
+    useStore.getState().stop()
+    stepAccumulator = 0
     set({
       isPlaying: false,
       currentTickIndex: null,
@@ -340,3 +431,84 @@ export const useCircuitsStore = create<CircuitsState>()(persist((set, get) => ({
     showMarkerLabels: s.showMarkerLabels
   })
 }))
+
+let stepAccumulator = 0
+const STEP_PACING_SECONDS = 2.4 // 2.4 seconds of simulation time per step (matches original pacing)
+
+// Step circuit disturbances via the core clock
+subscribeToTick((dt) => {
+  const { circuit, activeDisturbanceId, currentTickIndex, nextTick } = useCircuitsStore.getState()
+  if (!circuit || !activeDisturbanceId || currentTickIndex === null) {
+    stepAccumulator = 0
+    return
+  }
+
+  // Only step if core clock is playing
+  if (useStore.getState().transportState !== 'playing') {
+    return
+  }
+
+  stepAccumulator += dt
+  if (stepAccumulator >= STEP_PACING_SECONDS) {
+    stepAccumulator -= STEP_PACING_SECONDS
+    nextTick()
+  }
+})
+
+// Keep circuits isPlaying in sync with core transportState changes
+useStore.subscribe((state, prevState) => {
+  if (state.transportState !== prevState.transportState) {
+    const isPlaying = state.transportState === 'playing'
+    if (useCircuitsStore.getState().isPlaying !== isPlaying) {
+      useCircuitsStore.setState({ isPlaying })
+    }
+
+    if (isPlaying) {
+      const cState = useCircuitsStore.getState()
+      if (!cState.isLoaded && !cState.isLoading) {
+        cState.loadBaroreflex().then(() => {
+          const updated = useCircuitsStore.getState()
+          if (updated.circuit?.disturbances?.length) {
+            const firstId = updated.activeDisturbanceId || updated.circuit.disturbances[0].id
+            useCircuitsStore.setState({ activeDisturbanceId: firstId, currentTickIndex: 0 })
+            updated.sync3DHighlights()
+          }
+        })
+      } else if (cState.currentTickIndex === null && cState.circuit?.disturbances?.length) {
+        const firstId = cState.activeDisturbanceId || cState.circuit.disturbances[0].id
+        useCircuitsStore.setState({ activeDisturbanceId: firstId, currentTickIndex: 0 })
+        cState.sync3DHighlights()
+      }
+    } else if (state.transportState === 'stopped') {
+      stepAccumulator = 0
+      useCircuitsStore.setState({ currentTickIndex: null, isPlaying: false })
+      useCircuitsStore.getState().sync3DHighlights()
+    }
+  }
+})
+
+// Support single stepping from core clock
+subscribeToStep(() => {
+  const cState = useCircuitsStore.getState()
+  if (!cState.isLoaded && !cState.isLoading) {
+    cState.loadBaroreflex().then(() => {
+      const updated = useCircuitsStore.getState()
+      if (updated.circuit?.disturbances?.length) {
+        const firstId = updated.activeDisturbanceId || updated.circuit.disturbances[0].id
+        useCircuitsStore.setState({ activeDisturbanceId: firstId, currentTickIndex: 0 })
+        updated.sync3DHighlights()
+      }
+    })
+    return
+  }
+
+  if (cState.circuit?.disturbances?.length) {
+    if (cState.currentTickIndex === null) {
+      const firstId = cState.activeDisturbanceId || cState.circuit.disturbances[0].id
+      useCircuitsStore.setState({ activeDisturbanceId: firstId, currentTickIndex: 0 })
+      cState.sync3DHighlights()
+    } else {
+      cState.nextTick()
+    }
+  }
+})

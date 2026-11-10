@@ -13,7 +13,11 @@
     "connectome": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\connectome.py",
     "parse-hcp": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\parse_hcp.py",
     "sync": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\download_connectome_data.py",
-    "pns": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\compile_pns.py"
+    "pns": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\compile_pns.py",
+    "structures": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\structures.py",
+    "chunk-rules": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\chunk_rules.py",
+    "match": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\match_sources.py",
+    "wikipedia": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\fetch_wikipedia.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

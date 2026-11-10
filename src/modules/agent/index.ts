@@ -13,7 +13,8 @@ export const AgentModule: AppModule = {
       icon: Bot,
       label: 'AI Agent',
       component: AgentPanel,
-      defaultPosition: 'right'
+      defaultPosition: 'right',
+      order: 20
     }
   ],
   settingsSection: agentSettings

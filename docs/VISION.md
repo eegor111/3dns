@@ -2,24 +2,23 @@
 
 Why 3DNS exists, what it is and isn't, how it handles evidence.
 How it's built: `ARCHITECTURE.md`. Decisions: `adr/`.
+Written by AI from conversations with the maintainer. Evolves with the project; not set in stone.
 
 ## 0. v1 anchor
 
 Changes rarely, and only by deliberate decision. Everything else here and in the vault may evolve.
-Last set: 2026-10-23.
+Last set: 2026-11-02.
 
-- **v1 is:** a proof of concept. The 3D atlas plus one control loop running on it: the baroreflex.
-  Click any step: what it does, how sure we are, sources.
-- **v1 isn't:** public subjective contributions, community grading, biofeedback, claims about perception.
-  Those are directions (§10), not promises.
-- **Content rule:** least questionable data only. Every claim traces to a standard textbook or review.
-  Animal-only evidence is labelled. Anything beyond that: not in v1.
-- **Grading:** maintainer assigns, provisionally (§9 Q1). Every grade challengeable.
-- **Contribution:** "Challenge this step" = link to a prefilled GitHub issue. No in-app system.
+- **v1 is:** a polished, nervous-system-centric 3D anatomy explorer of the whole body (layers 1+2, §2).
+  Click anything: what it is (short summary), a link out to read more, your own note.
+- **v1 isn't:** control loops, evidence grading, community contributions, biofeedback, claims about perception.
+  Control loops + grading come next, version not fixed (§10). The rest: directions, not promises.
+- **Content rule:** every piece of text carries its source. Summaries from Wikipedia, attributed (CC BY-SA),
+  with a link to the full article. Personal notes stay visibly separate from sourced content.
 - **Gates.** Go further only if both pass:
-  1. **Makes sense:** a physiology teacher and a somatic practitioner each follow the baroreflex loop
-     without explanation. Watch, don't explain.
-  2. **Runs on an average PC:** 20+ FPS with the loop active on the reference laptop
+  1. **Makes sense:** a student finds a structure, its neighbours and its summary without explanation.
+     Watch, don't explain.
+  2. **Runs on an average PC:** 20+ FPS in the default view on the reference laptop
      (HP EliteBook 840 G8, 11th-gen i5, 32 GB RAM, integrated graphics).
 
 ## 1. Mission
@@ -39,7 +38,7 @@ Accessibility of real, empirical knowledge about the nervous system.
 | 2. Knowledge | per node: short summary (from Wikipedia), sources, personal notes | what it does, what we know |
 | 3. Claims ladder | circuits, loops, activation patterns, each step graded | how it fits together, how sure |
 
-Layers 1+2 = dependable core. v1 adds one Layer 3 loop (baroreflex) as proof of concept (§0).
+Layers 1+2 = dependable core = v1 (§0). Layer 3 comes next, starting with one loop (baroreflex) as proof of concept.
 Further Layer 3 content = opt-in, labeled extensions.
 
 ## 3. Openness
@@ -69,11 +68,21 @@ Molecular               transmitters, receptors, hormones
 
 ## 5. Evidence model
 
+Not v1 (§0). Applies when Layer 3 ships. Plain transparent language with sources is acceptable; it isn't an invented score.
+
 Decided:
 1. Transparency over coverage.
-2. Established grading frameworks, not invented scores. Base: GRADE (high / moderate / low / very low). Adapted for mechanistic claims; say so.
+2. Established grading frameworks, not invented scores.
 3. Framework runs out of grades → mark **ungraded**, explicitly.
 4. Polyvagal theory excluded as mechanism source.
+
+Open: which framework.
+- GRADE (high / moderate / low / very low) rates a body of evidence for clinical outcomes, via systematic review.
+  Using its labels per mechanistic step without its process overclaims. If used: "GRADE-inspired" + written rubric.
+- Check first (not yet verified): EBM+ (Parkkinen et al. 2018, mechanisms in medicine),
+  OHAT (US NTP; human + animal + mechanistic evidence), Hooijmans et al. 2018 (GRADE for animal studies).
+- Serial chain: weakest step limits it. Parallel paths (e.g. vagal + sympathetic arms): the loop can be
+  better established than its weakest single step.
 
 Proposed:
 5. Separate uncertainty types per step: **connection** (is link real), **association** (is relationship real), **construct** (is concept coherent).
@@ -109,7 +118,7 @@ Step shape (illustrative):
 
 ## 7. Process
 
-- Before release: grade existing content per §5.
+- Before Layer 3 ships: grade its content per §5.
 - After release: public criticism expected. Sort for constructive, harden.
 - Long-term: domain experts review; shown per item (`reviewed_by`).
 - Each graded step challengeable individually.
@@ -130,12 +139,16 @@ Open:
 3. Licensing: Wikipedia text CC BY-SA (attribution, share-alike). Z-Anatomy: CC BY-SA 4.0, some parts non-commercial (details: vault, Science Standards §4.1).
 4. Visual channel for confidence; must not collide with the Visual Encoding Spec (vault).
 5. Claim extensions × canvas scoping (vault, Extension API §9).
+6. Notes storage (v1): export/import JSON, direct file write (Chrome/Edge), or desktop app.
+7. Summary order (v1): which nodes first. By hand, organ by organ.
+8. Friction log (v1): one line per snag while learning in the app (wanted X, did Y, hard because Z). Where: vault?
+9. Connectome grain: today 82 regions (ENIGMA) + tract curves, no nuclei. The curves are drawn by rules (`parse_hcp.py`), not traced from the HCP842 atlas; their metadata still says HCP842. Nucleus-level needs other data; human data at that grain is sparse.
 
 ## 10. Directions (not v1)
 
 Only pursued if the §0 gates pass. Exploratory thinking: vault `3dNeuroCybernetics Vision (draft).md`.
 
-- **Control loops as the identity.** Atlas = stage, loops = play, evidence ladder = honesty.
+- **Next: control loops as the identity** (version not fixed; the grant ask). First loop: baroreflex (vault `Baroreflex (draft).md`). Atlas = stage, loops = play, evidence ladder = honesty.
   Headline macro loop: stress response (baroreflex → sympathetic arm → breathing → HPA axis).
 - **Meso-scale map.** Nucleus-to-nucleus graph across loops, keyed by shared anatomy IDs.
   Open question it lets people test, not a claim it makes: how far does architecture alone
@@ -143,5 +156,14 @@ Only pursued if the §0 gates pass. Exploratory thinking: vault `3dNeuroCybernet
 - **Subjective layer.** Reports from practitioners (therapists, athletes) shown alongside evidence,
   never mixed with it. Measured / reported / interpreted kept visibly separate.
   Starts as introspection mode (maintainer, N=1, labelled).
+- **Loop playback.** Run loops in real time with published quantitative models; fast subloops collapsed into one equation. Vault `Science/Quantitative Loop Models (parked).md`.
+- **Mental control loops.** Exploratory, published as conjecture, never fact. Precedent: Perceptual Control Theory (Powers 1973).
 - **Biofeedback training.** Education and training, not therapy. Needs hardware; latest stage.
 - **Community curation.** Domain experts review and grade; shown per item (`reviewed_by`).
+
+### Idea pins (parked until graded claims + per-item sources exist)
+
+- **Nerve neurochemistry.** Transmitter, receptor and effector per nerve. Today `get_neurochemistry`
+  (`.zanatomy_import/modules/neuro_modalities.py`) fills it from category templates, so all mixed nerves
+  share one text and one citation. Ignore; rebuild per nerve with sources, or drop.
+- **Neuromodulation systems.** `neuromodulation_systems.json`, 4 systems, origin unverified (§8). Ignore for now.

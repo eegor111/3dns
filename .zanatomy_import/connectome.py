@@ -205,52 +205,9 @@ OUTPUT_JSON_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "connectome_graph.json")
 OUTPUT_VARIANTS_DIR = os.path.join(OUTPUT_CONNECTOME_DIR, "variants")
 OUTPUT_MANIFEST_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "manifest.json")
 
-# Synonyms dictionary to bridge ENIGMA labels with Z-Anatomy nomenclature
-SYNONYMS = {
-    # Subcortical
-    "accumb": ["nucleus accumbens", "accumbens", "accumbens nucleus"],
-    "amyg": ["amygdala", "amygdaloid body", "corpus amygdaloideum"],
-    "caud": ["caudate nucleus", "caudate", "nucleus caudatus"],
-    "hippo": ["hippocampus", "hippocampal formation", "cornu ammonis"],
-    "pal": ["globus pallidus", "pallidum", "lentiform nucleus"],
-    "put": ["putamen", "lentiform nucleus"],
-    "thal": ["thalamus", "dorsal thalamus"],
-    # Cortical Desikan-Killiany
-    "bankssts": ["superior temporal sulcus", "banks of superior temporal sulcus"],
-    "caudalanteriorcingulate": ["caudal anterior cingulate", "anterior cingulate gyrus", "cingulate gyrus"],
-    "caudalmiddlefrontal": ["caudal middle frontal", "middle frontal gyrus", "frontal lobe"],
-    "cuneus": ["cuneus", "cuneate gyrus"],
-    "entorhinal": ["entorhinal cortex", "entorhinal area"],
-    "fusiform": ["fusiform gyrus", "lateral occipitotemporal gyrus"],
-    "inferiorparietal": ["inferior parietal lobule", "inferior parietal gyrus"],
-    "inferiortemporal": ["inferior temporal gyrus"],
-    "isthmuscingulate": ["isthmus of cingulate gyrus", "isthmus of the cingulate gyrus"],
-    "lateraloccipital": ["lateral occipital cortex", "occipital lobe"],
-    "lateralorbitofrontal": ["lateral orbitofrontal", "orbital gyri"],
-    "lingual": ["lingual gyrus", "medial occipitotemporal gyrus"],
-    "medialorbitofrontal": ["medial orbitofrontal", "rectus gyrus", "orbital gyri"],
-    "middletemporal": ["middle temporal gyrus"],
-    "parahippocampal": ["parahippocampal gyrus"],
-    "paracentral": ["paracentral lobule"],
-    "parsopercularis": ["pars opercularis", "inferior frontal gyrus"],
-    "parsorbitalis": ["pars orbitalis", "inferior frontal gyrus"],
-    "parstriangularis": ["pars triangularis", "inferior frontal gyrus"],
-    "pericalcarine": ["pericalcarine cortex", "calcarine sulcus"],
-    "postcentral": ["postcentral gyrus", "primary somatosensory cortex"],
-    "posteriorcingulate": ["posterior cingulate gyrus", "cingulate gyrus"],
-    "precentral": ["precentral gyrus", "primary motor cortex"],
-    "precuneus": ["precuneus"],
-    "rostralanteriorcingulate": ["rostral anterior cingulate", "anterior cingulate gyrus"],
-    "rostralmiddlefrontal": ["rostral middle frontal", "middle frontal gyrus"],
-    "superiorfrontal": ["superior frontal gyrus"],
-    "superiorparietal": ["superior parietal lobule", "superior parietal gyrus"],
-    "superiortemporal": ["superior temporal gyrus"],
-    "supramarginal": ["supramarginal gyrus"],
-    "frontalpole": ["frontal pole"],
-    "temporalpole": ["temporal pole"],
-    "transversetemporal": ["transverse temporal gyrus", "heshl's gyrus"],
-    "insula": ["insular cortex", "insula"]
-}
+# Hand-made map: ENIGMA region -> Z-Anatomy structure keys, with how well they match.
+# Replaces name matching, which put the insula on an artery and all three "pars" regions on one gyrus.
+REGIONS_PATH = os.path.join(CURRENT_DIR, "connectome_regions.json")
 
 # Standard MNI152 centroids converted to 3DNS space (1 mm = 0.001 m, brain centered at Y~1.616, Z~-0.005)
 # Left hemisphere baseline: X is positive for Left (+X), negative for Right (-X) in Z-Anatomy.
@@ -324,57 +281,68 @@ def load_labels(filename):
         line = f.read().strip()
     return [lbl.strip() for lbl in line.split(",") if lbl.strip()]
 
-def index_anatomy_nodes(node, index_dict):
-    """
-    Recursively indexes all nodes from Z-Anatomy JSON hierarchies by clean lowercase name.
-    """
-    node_name = node.get("name", "").strip().lower()
-    node_id = node.get("id", "").strip()
-    
-    if node_name and node_id:
-        index_dict[node_name] = node
-        # Also index without .l / .r suffix for base name lookups
-        if node_name.endswith(".l") or node_name.endswith(".r"):
-            base = node_name[:-2].strip()
-            index_dict.setdefault(base, []).append(node) if isinstance(index_dict.get(base), list) else None
+def parse_label(label):
+    """'L_precentral' / 'Lthal' -> ('l', 'precentral') / ('l', 'thal')."""
+    if label.startswith(("L_", "R_")):
+        return label[0].lower(), label[2:].lower()
+    if label.startswith(("L", "R")):
+        return label[0].lower(), label[1:].lower()
+    return "unspecified", label.lower()
 
+
+def index_by_structure(node, index):
+    """structure key -> every anatomy node (mesh or folder) carrying it."""
+    key = node.get("structure")
+    if key:
+        index.setdefault(key, []).append(node)
     for child in node.get("children", []):
-        index_anatomy_nodes(child, index_dict)
+        index_by_structure(child, index)
 
-def find_anatomy_match(enigma_label, anatomy_index):
-    """
-    Matches an ENIGMA label (e.g., Lcaud, R_precentral) to a 3D Z-Anatomy mesh/node.
-    """
-    # Parse hemisphere and clean anatomical token
-    if enigma_label.startswith("L_") or enigma_label.startswith("R_"):
-        hemi = "l" if enigma_label.startswith("L_") else "r"
-        token = enigma_label[2:].lower()
-    elif enigma_label.startswith("L") or enigma_label.startswith("R"):
-        hemi = "l" if enigma_label.startswith("L") else "r"
-        token = enigma_label[1:].lower()
-    else:
-        hemi = "unspecified"
-        token = enigma_label.lower()
 
-    synonym_candidates = SYNONYMS.get(token, [token])
-    
-    # Try direct match with hemisphere suffix (e.g., 'caudate nucleus.l')
-    for syn in synonym_candidates:
-        target_exact = f"{syn}.{hemi}"
-        if target_exact in anatomy_index and isinstance(anatomy_index[target_exact], dict):
-            return anatomy_index[target_exact], hemi
+def meshes_on_side(node, side):
+    """Meshes under a node (itself included) on one side."""
+    found = []
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if n.get("type") == "mesh" and n.get("side") == side:
+            found.append(n)
+        stack.extend(n.get("children", []))
+    return found
 
-    # Try matching by substring in indexed names
-    for key, node_obj in anatomy_index.items():
-        if isinstance(node_obj, dict):
-            name_lower = key.lower()
-            if hemi in ["l", "r"] and not name_lower.endswith(f".{hemi}"):
-                continue
-            for syn in synonym_candidates:
-                if syn in name_lower:
-                    return node_obj, hemi
 
-    return None, hemi
+def resolve_region(token, hemi, regions, by_structure):
+    """Anatomy nodes for one region on one side, via its structure keys."""
+    entry = regions.get(token)
+    if entry is None:
+        ui.print_fatal(f"Region '{token}' is missing from {os.path.basename(REGIONS_PATH)}.")
+        sys.exit(1)
+    side = {"l": "left", "r": "right"}.get(hemi)
+    entities = []
+    for key in entry["structures"]:
+        nodes = by_structure.get(key)
+        if not nodes:
+            ui.print_fatal(f"Structure key '{key}' (region '{token}') has no node in the anatomy data.")
+            sys.exit(1)
+        on_side = [n for n in nodes if n.get("side") == side]
+        if not on_side:
+            # A structure without sides (a folder): its meshes on this side
+            on_side = [m for n in nodes if not n.get("side") for m in meshes_on_side(n, side)]
+        if not on_side:
+            ui.print_warning(f"Structure '{key}' has nothing on the {side} side (region '{token}').")
+        entities.extend(on_side)
+    return entry, entities
+
+
+def union_sphere(nodes):
+    """Center and radius enclosing every node's bounding sphere."""
+    nodes = [n for n in nodes if n.get("center")]
+    if not nodes:
+        return None, None
+    center = [sum(n["center"][i] for n in nodes) / len(nodes) for i in range(3)]
+    radius = max(math.dist(center, n["center"]) + n.get("radius", 0.0) for n in nodes)
+    return [round(c, 5) for c in center], round(radius, 5)
+
 
 def main():
     ui.clear_screen()
@@ -407,19 +375,20 @@ def main():
         ui.print_fatal(f"Matrix shape mismatch: SC {sc_shape}, FC {fc_shape}. Expected (82, 82).")
         sys.exit(1)
 
-    # 2. Index local anatomy tree for 3D coordinate mapping
-    anatomy_index = {}
+    # 2. Index the anatomy tree by structure key, load the region map
+    by_structure = {}
     if os.path.exists(ANATOMY_DIR):
         for json_file in os.listdir(ANATOMY_DIR):
-            if json_file.endswith(".json"):
+            if json_file.endswith(".json") and not json_file.startswith("palette"):
                 try:
                     with open(os.path.join(ANATOMY_DIR, json_file), "r", encoding="utf-8") as f:
-                        tree = json.load(f)
-                        index_anatomy_nodes(tree, anatomy_index)
+                        index_by_structure(json.load(f), by_structure)
                 except Exception as e:
                     ui.print_warning(f"Could not index {json_file}: {e}")
+    with open(REGIONS_PATH, "r", encoding="utf-8") as f:
+        regions = json.load(f)["regions"]
 
-    ui.print_step(f"Indexed [info]{len(anatomy_index)}[/info] anatomical structures from local anatomy hierarchy.")
+    ui.print_step(f"Indexed [info]{len(by_structure)}[/info] structure keys; [info]{len(regions)}[/info] regions in the map.")
     ui.console.print()
 
     # 3. Cross-walk ENIGMA regions to 3D Nodes using Cyberpunk Progress Bar
@@ -430,50 +399,43 @@ def main():
         task = progress.add_task("Mapping 82 ENIGMA parcellations to 3D anatomical meshes...", total=len(all_labels))
         for i, label in enumerate(all_labels):
             node_type = "subcortical" if i >= len(ctx_labels) else "cortical"
-            matched_node, hemi = find_anatomy_match(label, anatomy_index)
-            
+            hemi, token = parse_label(label)
+            entry, entities = resolve_region(token, hemi, regions, by_structure)
+
             node_id = f"{label.lower()}_node"
             hemi_str = "left" if hemi == "l" else ("right" if hemi == "r" else "midline")
-
-            # Determine canonical token for fallback lookup
-            if label.startswith("L_") or label.startswith("R_"):
-                token = label[2:].lower()
-            elif label.startswith("L") or label.startswith("R"):
-                token = label[1:].lower()
-            else:
-                token = label.lower()
 
             fallback_info = CANONICAL_MNI_FALLBACK.get(token)
             if fallback_info:
                 base_c = fallback_info["center_left"]
                 fallback_center = [base_c[0] if hemi == "l" else -base_c[0], base_c[1], base_c[2]]
                 fallback_radius = fallback_info.get("radius", 0.02)
-                fallback_label = f"{fallback_info['label']}.{hemi}" if hemi in ["l", "r"] else fallback_info["label"]
+                region_label = f"{fallback_info['label']}.{hemi}" if hemi in ["l", "r"] else fallback_info["label"]
             else:
                 fallback_center = [0.0, 1.630, 0.0]
                 fallback_radius = 0.02
-                fallback_label = label
+                region_label = label
 
-            if matched_node and matched_node.get("center") and matched_node["center"][1] > 1.4:
+            # The node is the region; the meshes only show where it is
+            center, radius = union_sphere(entities)
+            if entities and center and center[1] > 1.4:
                 matched_3d_count += 1
-                display_name = matched_node.get("name", label)
-                mesh_id = matched_node.get("id")
-                center = matched_node.get("center", fallback_center)
-                radius = matched_node.get("radius", fallback_radius)
             else:
-                display_name = fallback_label
-                mesh_id = None
-                center = fallback_center
-                radius = fallback_radius
+                entities = []
+                center, radius = fallback_center, fallback_radius
 
             nodes.append({
                 "id": node_id,
-                "label": display_name,
+                "label": region_label,
                 "enigma_id": label,
                 "index": i,
                 "type": node_type,
                 "hemisphere": hemi_str,
-                "mesh_id": mesh_id,
+                # First mesh, for single-entity hover; entity_ids lists all of them
+                "mesh_id": entities[0]["id"] if entities else None,
+                "entity_ids": [n["id"] for n in entities],
+                "structures": entry["structures"] if entities else [],
+                "match": entry["match"] if entities else "none",
                 "center": center,
                 "radius": radius
             })

@@ -17,7 +17,7 @@ import {
   FlaskConical
 } from 'lucide-react'
 import { useCircuitsStore, type CircuitNode, type CircuitStep, type EvidenceGrade } from './circuitsStore'
-import { useStore } from '../../store/useStore'
+import { useStore, hoverEntity } from '../../store/useStore'
 import { hierarchyData } from '../../store/entityRegistry'
 import { findNodeAndPath } from '../../utils/treeUtils'
 import { IconButton } from '../../components/controls'
@@ -91,19 +91,11 @@ export function Circuits2DView() {
 
   const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
   const setTargetBounds = useStore(state => state.setTargetBounds)
+  const markedEntityIds = useStore(state => state.markedEntityIds)
 
   useEffect(() => {
     loadBaroreflex()
   }, [loadBaroreflex])
-
-  // Auto-advance disturbance ticks when playing
-  useEffect(() => {
-    if (!isPlaying) return
-    const timer = setInterval(() => {
-      nextTick()
-    }, 2400)
-    return () => clearInterval(timer)
-  }, [isPlaying, nextTick])
 
   const activeDisturbance = useMemo(() => {
     if (!circuit || !activeDisturbanceId) return null
@@ -279,6 +271,16 @@ export function Circuits2DView() {
           }
         },
         {
+          selector: 'node.topic-lit',
+          style: {
+            'background-color': '#164e63',
+            'border-color': '#38bdf8',
+            'border-width': 3.5,
+            color: '#ffffff',
+            'z-index': 990
+          }
+        },
+        {
           selector: 'edge.active-selected',
           style: {
             width: 4.5,
@@ -365,6 +367,17 @@ export function Circuits2DView() {
       selectCircuitStep(stepId)
     })
 
+    cy.on('mouseover', 'node', (evt: EventObject) => {
+      const nodeId = evt.target.id()
+      const cNode = circuit.nodes.find(n => n.id === nodeId)
+      const primaryEntityId = cNode?.entityIds?.[0] || cNode?.hostEntityIds?.[0] || null
+      hoverEntity(primaryEntityId)
+    })
+
+    cy.on('mouseout', 'node', () => {
+      hoverEntity(null)
+    })
+
     cy.on('tap', (evt: EventObject) => {
       if (evt.target === cy) {
         selectCircuitNode(null)
@@ -392,7 +405,7 @@ export function Circuits2DView() {
     if (!cy || !circuit) return
 
     cy.batch(() => {
-      cy.elements().removeClass('active-selected tick-up tick-down tick-restored tick-active dimmed')
+      cy.elements().removeClass('active-selected topic-lit tick-up tick-down tick-restored tick-active dimmed')
 
       // Reset labels to default
       circuit.nodes.forEach(n => {
@@ -408,6 +421,20 @@ export function Circuits2DView() {
           el.data('label', `${n.shortLabel || n.label}${arrow}\n[${roleTag} · ${presenceBadge}]`)
         }
       })
+
+      // Light up nodes whose atlas entities are currently marked / topic-lit
+      if (markedEntityIds && markedEntityIds.length > 0) {
+        const markedSet = new Set(markedEntityIds)
+        circuit.nodes.forEach(n => {
+          const entities = [...(n.entityIds || []), ...(n.hostEntityIds || [])]
+          if (entities.some(id => markedSet.has(id))) {
+            const el = cy.getElementById(n.id)
+            if (el.length > 0) {
+              el.addClass('topic-lit')
+            }
+          }
+        })
+      }
 
       if (activeTick) {
         cy.elements().addClass('dimmed')
@@ -439,7 +466,7 @@ export function Circuits2DView() {
         edge.connectedNodes().removeClass('dimmed').addClass('active-selected')
       }
     })
-  }, [circuit, selectedCircuitNodeId, selectedCircuitStepId, activeTick])
+  }, [circuit, selectedCircuitNodeId, selectedCircuitStepId, activeTick, markedEntityIds])
 
   const handleZoomIn = () => cyRef.current?.zoom(cyRef.current.zoom() * 1.25)
   const handleZoomOut = () => cyRef.current?.zoom(cyRef.current.zoom() * 0.8)

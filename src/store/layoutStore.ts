@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useModuleStore } from './moduleStore'
 
 export interface LayoutState {
   leftSidebarTabs: string[]
@@ -14,7 +15,11 @@ export interface LayoutState {
   showBottomPanel: boolean
   showStatusBar: boolean
   activeCanvasId: string
+  secondaryCanvasId: string
+  canvasSplitMode: 'single' | 'horizontal' | 'vertical'
   activeBottomTab: string | null
+  /** IDs of inspector cards currently collapsed (persisted) */
+  collapsedCardIds: string[]
   /** Transient (not persisted): open entity context menu position and target */
   entityContextMenu: { x: number, y: number, entityId: string } | null
   /** Transient: whether the settings modal is open */
@@ -34,7 +39,13 @@ export interface LayoutState {
   setShowBottomPanel: (show: boolean) => void
   setShowStatusBar: (show: boolean) => void
   setActiveCanvasId: (id: string) => void
+  setSecondaryCanvasId: (id: string) => void
+  setCanvasSplitMode: (mode: 'single' | 'horizontal' | 'vertical') => void
+  swapCanvases: () => void
   setActiveBottomTab: (tab: string | null) => void
+  toggleCardCollapsed: (cardId: string) => void
+  /** Opens a destination target (canvas, sidebar panel, or bottom panel) */
+  openDestination: (targetId: string) => void
   openEntityContextMenu: (x: number, y: number, entityId: string) => void
   closeEntityContextMenu: () => void
   /** Opens the settings modal, optionally at a specific tab id */
@@ -44,7 +55,7 @@ export interface LayoutState {
 
 export const useLayoutStore = create<LayoutState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       leftSidebarTabs: ['explorer', 'connectome', 'circuits'],
       rightSidebarTabs: ['inspector', 'agent'],
       hiddenTabs: [],
@@ -57,7 +68,10 @@ export const useLayoutStore = create<LayoutState>()(
       showBottomPanel: false,
       showStatusBar: true,
       activeCanvasId: 'anatomy-3d',
+      secondaryCanvasId: 'circuits-2d',
+      canvasSplitMode: 'single',
       activeBottomTab: null,
+      collapsedCardIds: [],
       entityContextMenu: null,
       settingsOpen: false,
       settingsTab: null,
@@ -74,7 +88,55 @@ export const useLayoutStore = create<LayoutState>()(
       setShowBottomPanel: (show) => set({ showBottomPanel: show }),
       setShowStatusBar: (show) => set({ showStatusBar: show }),
       setActiveCanvasId: (id) => set({ activeCanvasId: id }),
+      setSecondaryCanvasId: (id) => set({ secondaryCanvasId: id }),
+      setCanvasSplitMode: (mode) => set({ canvasSplitMode: mode }),
+      swapCanvases: () => set((state) => ({
+        activeCanvasId: state.secondaryCanvasId,
+        secondaryCanvasId: state.activeCanvasId
+      })),
       setActiveBottomTab: (tab) => set({ activeBottomTab: tab }),
+      toggleCardCollapsed: (cardId) => set((state) => {
+        const setIds = new Set(state.collapsedCardIds);
+        if (setIds.has(cardId)) setIds.delete(cardId);
+        else setIds.add(cardId);
+        return { collapsedCardIds: Array.from(setIds) };
+      }),
+      openDestination: (targetId) => {
+        const modules = Object.values(useModuleStore.getState().registeredModules);
+        const isCanvas = targetId === 'anatomy-3d' || modules.some(m => m.canvases?.some(c => c.id === targetId));
+        if (isCanvas) {
+          if (get().canvasSplitMode !== 'single') {
+            if (get().activeCanvasId === targetId) {
+              return;
+            }
+            set({ secondaryCanvasId: targetId });
+          } else {
+            set({ activeCanvasId: targetId });
+          }
+          return;
+        }
+        const panel = modules.flatMap(m => m.sidebarPanels || []).find(p => p.id === targetId);
+        const isLeft = panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId);
+        if (isLeft) {
+          set({ activeLeftTab: targetId, showLeftSidebar: true });
+          return;
+        }
+        const isRight = panel ? panel.defaultPosition === 'right' : get().rightSidebarTabs.includes(targetId);
+        if (isRight) {
+          set({ activeRightTab: targetId, showRightSidebar: true });
+          return;
+        }
+        const isBottom = modules.some(m => (m.bottomPanels || []).some(b => typeof b === 'object' && b.id === targetId));
+        if (isBottom) {
+          set({ activeBottomTab: targetId, showBottomPanel: true });
+          return;
+        }
+        if (get().leftSidebarTabs.includes(targetId)) {
+          set({ activeLeftTab: targetId, showLeftSidebar: true });
+        } else {
+          set({ activeRightTab: targetId, showRightSidebar: true });
+        }
+      },
       openEntityContextMenu: (x, y, entityId) => set({ entityContextMenu: { x, y, entityId } }),
       closeEntityContextMenu: () => set({ entityContextMenu: null }),
       openSettings: (tabId) => set((state) => ({ settingsOpen: true, settingsTab: tabId ?? state.settingsTab })),
@@ -115,7 +177,10 @@ export const useLayoutStore = create<LayoutState>()(
         showBottomPanel: state.showBottomPanel,
         showStatusBar: state.showStatusBar,
         activeCanvasId: state.activeCanvasId,
+        secondaryCanvasId: state.secondaryCanvasId,
+        canvasSplitMode: state.canvasSplitMode,
         activeBottomTab: state.activeBottomTab,
+        collapsedCardIds: state.collapsedCardIds,
         settingsTab: state.settingsTab
       })
     }

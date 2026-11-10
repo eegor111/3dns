@@ -11,8 +11,8 @@ import {
   Layers,
   Sparkles
 } from 'lucide-react'
-import { useConnectomeStore } from './connectomeStore'
-import { useStore } from '../../store/useStore'
+import { useConnectomeStore, nodeEntityIds } from './connectomeStore'
+import { useStore, hoverEntity } from '../../store/useStore'
 import { buildCytoscapeElements } from './utils/cytoscapeAdapter'
 import { IconButton } from '../../components/controls'
 import type { IconComponent } from '../../types/engine'
@@ -52,7 +52,6 @@ export function Connectome2DView() {
   const selectedNodeId = useStore(state => state.selectedNodeId)
   const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
   const setTargetBounds = useStore(state => state.setTargetBounds)
-  const setHoveredNodeId = useStore(state => state.setHoveredNodeId)
 
   const [activeLayout, setActiveLayout] = useState<LayoutType>('axial')
   const [hoveredNodeInfo, setHoveredNodeInfo] = useState<{
@@ -75,7 +74,8 @@ export function Connectome2DView() {
     const map = new Map<string, typeof nodes[0]>()
     nodes.forEach(n => {
       map.set(n.id, n)
-      if (n.mesh_id) map.set(n.mesh_id, n)
+      // Regions can share a mesh (e.g. caudal + rostral middle frontal): the first region keeps it
+      for (const id of nodeEntityIds(n)) if (!map.has(id)) map.set(id, n)
     })
     return map
   }, [nodes])
@@ -284,12 +284,12 @@ export function Connectome2DView() {
         x: renderedPos.x,
         y: renderedPos.y
       })
-      setHoveredNodeId(node.data('mesh_id') || node.data('id'))
+      hoverEntity(node.data('mesh_id') || node.data('id'))
     })
 
     cy.on('mouseout', 'node', () => {
       setHoveredNodeInfo(null)
-      setHoveredNodeId(null)
+      hoverEntity(null)
     })
 
     // Window / Panel Resize Observer
@@ -308,7 +308,7 @@ export function Connectome2DView() {
       cy.destroy()
       cyRef.current = null
     }
-  }, [isLoaded, nodes, runLayout, setSelectedNodeId, setTargetBounds, setHoveredNodeId])
+  }, [isLoaded, nodes, runLayout, setSelectedNodeId, setTargetBounds])
 
   // Sync Cytoscape elements when activeEdges change (Density Slider scrubbing)
   useEffect(() => {

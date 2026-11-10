@@ -19,7 +19,8 @@ export const LookModule: AppModule = {
       icon: Contrast,
       label: 'Look',
       component: LookPanel,
-      defaultPosition: 'right'
+      defaultPosition: 'right',
+      order: 30
     }
   ]
 }

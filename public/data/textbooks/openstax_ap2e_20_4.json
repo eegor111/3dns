@@ -1,0 +1,427 @@
+{
+  "id": "openstax_ap2e_20_4",
+  "title": "Anatomy and Physiology 2e",
+  "chapter": 20,
+  "chapterTitle": "The Cardiovascular System: Blood Vessels and Circulation",
+  "section": "20.4",
+  "sectionTitle": "Homeostatic Regulation of the Vascular System",
+  "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Mark Womble, Peter DeSaix",
+  "publisher": "OpenStax, Rice University",
+  "year": 2022,
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system",
+  "topics": [
+    "wikidata:Q808725",
+    "mesh:D017704"
+  ],
+  "topicIds": {
+    "wikidata": "Q808725",
+    "mesh": "D017704"
+  },
+  "extraction": {
+    "method": "dual_machine_crosscheck",
+    "models": ["gemini-2.5-pro", "claude-3.7-sonnet"],
+    "timestamp": "2026-11-10T20:55:00Z",
+    "totalPassages": 6,
+    "totalReflexArcs": 2,
+    "agreedCount": 5,
+    "flaggedCount": 1
+  },
+  "passages": [
+    {
+      "id": "passage.overview",
+      "sectionIndex": 1,
+      "heading": "Neural Regulation of Vascular Homeostasis",
+      "text": "To maintain homeostasis in the cardiovascular system and provide adequate blood flow to tissues, blood flow must be directed continually to tissues as their activity increases. In a very general sense, neural regulation of vascular homeostasis occurs through cardiovascular centers located in the medulla oblongata, autonomous nerves, and specialized sensory receptors throughout the vasculature.",
+      "fragment": "Neural regulation of vascular homeostasis occurs through cardiovascular centers located in the medulla oblongata, autonomous nerves, and specialized sensory receptors throughout the vasculature.",
+      "source": {
+        "section": "20.4",
+        "anchor": "#neural-regulation",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#neural-regulation"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Medulla oblongata.l",
+          "entityName": "Medulla oblongata",
+          "canonicalKey": "medulla-oblongata",
+          "term": "cardiovascular centers in the medulla oblongata",
+          "role": "integrator",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#neural-regulation",
+          "crossCheck": {
+            "modelA": "Medulla oblongata.l",
+            "modelB": "Medulla oblongata.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Medulla oblongata.r",
+          "entityName": "Medulla oblongata",
+          "canonicalKey": "medulla-oblongata",
+          "term": "cardiovascular centers in the medulla oblongata",
+          "role": "integrator",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#neural-regulation",
+          "crossCheck": {
+            "modelA": "Medulla oblongata.r",
+            "modelB": "Medulla oblongata.r",
+            "status": "agreed"
+          }
+        }
+      ],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Unanimous extraction of neural regulation overview and medullary control centers."
+      }
+    },
+    {
+      "id": "passage.cardiovascular_centers",
+      "sectionIndex": 2,
+      "heading": "Cardiovascular Centers in the Medulla Oblongata",
+      "text": "Neurological regulation of blood pressure and flow is accomplished by the cardiovascular center in the medulla oblongata. This cluster of neurons responds to changes in blood pressure and arterial concentrations of oxygen, carbon dioxide, and hydrogen ions. The cardiovascular center contains three distinct paired components: the cardioaccelerator centers, which stimulate cardiac output via sympathetic nerves; the cardioinhibitor centers, which slow cardiac function via parasympathetic vagus nerve (CN X) stimulation; and the vasomotor centers, which control blood vessel tone and constriction via sympathetic fibers.",
+      "fragment": "The cardiovascular center contains three distinct paired components: the cardioaccelerator centers (sympathetic stimulation), the cardioinhibitor centers (parasympathetic vagus nerve stimulation), and the vasomotor centers (arteriolar constriction).",
+      "source": {
+        "section": "20.4",
+        "anchor": "#cardiovascular-centers",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Medulla oblongata.l",
+          "entityName": "Medulla oblongata (Cardiovascular centers)",
+          "canonicalKey": "medulla-oblongata",
+          "term": "cardiovascular center in the medulla oblongata",
+          "role": "integrator",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers",
+          "crossCheck": {
+            "modelA": "Medulla oblongata.l",
+            "modelB": "Medulla oblongata.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Vagus nerve (X).l",
+          "entityName": "Vagus nerve (CN X)",
+          "canonicalKey": "vagus-nerve",
+          "term": "parasympathetic vagus nerve (CN X) stimulation",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers",
+          "crossCheck": {
+            "modelA": "Vagus nerve (X).l",
+            "modelB": "Vagus nerve (X).l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Vagus nerve (X).r",
+          "entityName": "Vagus nerve (CN X)",
+          "canonicalKey": "vagus-nerve",
+          "term": "parasympathetic vagus nerve (CN X) stimulation",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers",
+          "crossCheck": {
+            "modelA": "Vagus nerve (X).r",
+            "modelB": "Vagus nerve (X).r",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Sympathetic trunk.l",
+          "entityName": "Sympathetic trunk",
+          "canonicalKey": "sympathetic-trunk",
+          "term": "sympathetic accelerator and vasomotor fibers",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers",
+          "crossCheck": {
+            "modelA": "Sympathetic trunk.l",
+            "modelB": "Sympathetic trunk.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Nucleus ambiguus.l",
+          "entityName": "Nucleus ambiguus (Cardioinhibitory preganglionic)",
+          "canonicalKey": "nucleus-ambiguus",
+          "term": "cardioinhibitor center",
+          "role": "integrator",
+          "relevance": "secondary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#cardiovascular-centers",
+          "crossCheck": {
+            "modelA": "Nucleus ambiguus.l",
+            "modelB": "Medulla oblongata.l",
+            "status": "disagreement",
+            "flag": "coarse_vs_fine_anatomical_mapping",
+            "detail": "Model A mapped cardioinhibitor center to Nucleus ambiguus based on human neuroanatomy; Model B mapped to gross Medulla oblongata. Marked for community review."
+          }
+        }
+      ],
+      "crossCheck": {
+        "status": "flagged",
+        "notes": "1 fine-grained nucleus mapping flagged for community verification."
+      }
+    },
+    {
+      "id": "passage.carotid_sinus_baroreceptors",
+      "sectionIndex": 3,
+      "heading": "Baroreceptor Reflexes: Carotid Sinuses",
+      "text": "Baroreceptors are specialized stretch receptors located within thin areas of blood vessels and heart chambers that respond to the degree of stretch caused by the presence of blood. They send impulses to the cardiovascular center to regulate blood pressure. The vascular baroreceptors are found primarily in clusters within the carotid sinuses and the aortic sinuses. The carotid sinuses are located at the base of the internal carotid arteries, just superior to the bifurcation of the common carotid arteries in the neck. These receptors monitor the blood pressure and flow delivering blood to the brain.",
+      "fragment": "The carotid sinuses are located at the base of the internal carotid arteries, just superior to the bifurcation of the common carotid arteries in the neck. These receptors monitor the blood pressure and flow delivering blood to the brain.",
+      "source": {
+        "section": "20.4",
+        "anchor": "#baroreceptor-reflexes",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#baroreceptor-reflexes"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Internal carotid artery.l",
+          "entityName": "Left internal carotid artery (Carotid sinus)",
+          "canonicalKey": "internal-carotid-artery",
+          "term": "carotid sinuses at base of internal carotid arteries",
+          "role": "sensor",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#baroreceptor-reflexes",
+          "crossCheck": {
+            "modelA": "Internal carotid artery.l",
+            "modelB": "Internal carotid artery.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Internal carotid artery.r",
+          "entityName": "Right internal carotid artery (Carotid sinus)",
+          "canonicalKey": "internal-carotid-artery",
+          "term": "carotid sinuses at base of internal carotid arteries",
+          "role": "sensor",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#baroreceptor-reflexes",
+          "crossCheck": {
+            "modelA": "Internal carotid artery.r",
+            "modelB": "Internal carotid artery.r",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Left common carotid artery",
+          "entityName": "Common carotid artery",
+          "canonicalKey": "common-carotid-artery",
+          "term": "bifurcation of common carotid arteries",
+          "role": "landmark",
+          "relevance": "secondary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#baroreceptor-reflexes",
+          "crossCheck": {
+            "modelA": "Left common carotid artery",
+            "modelB": "Left common carotid artery",
+            "status": "agreed"
+          }
+        }
+      ],
+      "topics": ["wikidata:Q808725", "wikidata:Q808732", "mesh:D002346"],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Both models unanimously extracted carotid sinus mapped to internal carotid artery."
+      }
+    },
+    {
+      "id": "passage.aortic_sinus_baroreceptors",
+      "sectionIndex": 4,
+      "heading": "Baroreceptor Reflexes: Aortic Sinuses",
+      "text": "Aortic sinuses are located in the walls of the ascending aorta just superior to the aortic valve and along the arch of the aorta. Like carotid baroreceptors, aortic baroreceptors detect arterial pressure variations; however, whereas the carotid sinus monitors blood pressure to the brain, the aortic reflex monitors systemic blood pressure to ensure adequate perfusion to all systemic tissues and organs throughout the remainder of the body.",
+      "fragment": "Aortic sinuses are located in the walls of the ascending aorta just superior to the aortic valve and along the arch of the aorta... the aortic reflex monitors systemic blood pressure to ensure adequate perfusion to all systemic tissues.",
+      "source": {
+        "section": "20.4",
+        "anchor": "#aortic-baroreceptors",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#aortic-baroreceptors"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Aortic arch",
+          "entityName": "Aortic arch",
+          "canonicalKey": "aortic-arch",
+          "term": "arch of the aorta and aortic sinuses",
+          "role": "sensor",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#aortic-baroreceptors",
+          "crossCheck": {
+            "modelA": "Aortic arch",
+            "modelB": "Aortic arch",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Root of aorta.g",
+          "entityName": "Root and ascending aorta",
+          "canonicalKey": "ascending-aorta",
+          "term": "ascending aorta just superior to the aortic valve",
+          "role": "sensor",
+          "relevance": "secondary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#aortic-baroreceptors",
+          "crossCheck": {
+            "modelA": "Root of aorta.g",
+            "modelB": "Root of aorta.g",
+            "status": "agreed"
+          }
+        }
+      ],
+      "topics": ["wikidata:Q808725", "wikidata:Q808732"],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Both models unanimously extracted aortic arch and root baroreceptors."
+      }
+    },
+    {
+      "id": "passage.high_bp_reflex",
+      "sectionIndex": 5,
+      "heading": "Reflex Response to Elevated Blood Pressure",
+      "text": "When blood pressure rises, the walls of the carotid and aortic sinuses are stretched more tightly, causing their baroreceptors to fire action potentials at a higher rate. In response, the cardiovascular center in the medulla oblongata increases parasympathetic stimulation via the vagus nerve (CN X) and inhibits sympathetic stimulation. As a result, heart rate and stroke volume decrease, cardiac output falls, and peripheral arterioles dilate. These combined actions drop blood pressure back toward homeostatic resting levels.",
+      "fragment": "When blood pressure rises... baroreceptors fire at a higher rate. The cardiovascular center increases parasympathetic stimulation via the vagus nerve and inhibits sympathetic stimulation... drop[ping] blood pressure back toward homeostatic levels.",
+      "source": {
+        "section": "20.4",
+        "anchor": "#high-blood-pressure-reflex",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#high-blood-pressure-reflex"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Heart.g",
+          "entityName": "Heart",
+          "canonicalKey": "heart",
+          "term": "heart rate and stroke volume decrease",
+          "role": "effector",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#high-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Heart.g",
+            "modelB": "Heart.g",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Vagus nerve (X).l",
+          "entityName": "Vagus nerve (CN X)",
+          "canonicalKey": "vagus-nerve",
+          "term": "parasympathetic stimulation via the vagus nerve (CN X)",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#high-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Vagus nerve (X).l",
+            "modelB": "Vagus nerve (X).l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Abdominal aorta",
+          "entityName": "Systemic vasculature",
+          "canonicalKey": "arterioles",
+          "term": "peripheral arterioles dilate",
+          "role": "effector",
+          "relevance": "secondary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#high-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Abdominal aorta",
+            "modelB": "Abdominal aorta",
+            "status": "agreed"
+          }
+        }
+      ],
+      "topics": ["wikidata:Q808725", "mesh:D017704"],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Unanimous extraction of elevated BP negative feedback reflex arc."
+      }
+    },
+    {
+      "id": "passage.low_bp_reflex",
+      "sectionIndex": 6,
+      "heading": "Reflex Response to Decreased Blood Pressure (Orthostatic Response)",
+      "text": "When blood pressure drops (for example, upon suddenly standing up), the degree of arterial wall stretch diminishes, and baroreceptors fire at a slower rate. In response, the cardiovascular center decreases parasympathetic stimulation to the heart and increases sympathetic stimulation to both the heart and systemic blood vessels. Sympathetic stimulation increases cardiac output by speeding heart rate and increasing myocardial contractility, while simultaneously constricting systemic arterioles to raise peripheral resistance. Together, these adjustments restore arterial blood pressure to normal levels.",
+      "fragment": "When blood pressure drops (for example, upon suddenly standing up)... baroreceptors fire at a slower rate. The cardiovascular center decreases parasympathetic stimulation and increases sympathetic stimulation... restor[ing] arterial blood pressure to normal levels.",
+      "source": {
+        "section": "20.4",
+        "anchor": "#low-blood-pressure-reflex",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#low-blood-pressure-reflex"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Heart.g",
+          "entityName": "Heart",
+          "canonicalKey": "heart",
+          "term": "speeding heart rate and increasing myocardial contractility",
+          "role": "effector",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#low-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Heart.g",
+            "modelB": "Heart.g",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Sympathetic trunk.l",
+          "entityName": "Sympathetic trunk",
+          "canonicalKey": "sympathetic-trunk",
+          "term": "sympathetic stimulation to heart and systemic vessels",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#low-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Sympathetic trunk.l",
+            "modelB": "Sympathetic trunk.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Sympathetic trunk.r",
+          "entityName": "Sympathetic trunk",
+          "canonicalKey": "sympathetic-trunk",
+          "term": "sympathetic stimulation to heart and systemic vessels",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#low-blood-pressure-reflex",
+          "crossCheck": {
+            "modelA": "Sympathetic trunk.r",
+            "modelB": "Sympathetic trunk.r",
+            "status": "agreed"
+          }
+        }
+      ],
+      "topics": ["wikidata:Q808725", "mesh:D017704"],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Unanimous extraction of decreased BP reflex arc and orthostatic response."
+      }
+    }
+  ],
+  "reflexArcs": [
+    {
+      "id": "reflex.elevated_bp",
+      "name": "Elevated Blood Pressure Reflex",
+      "stimulus": "Increased arterial blood pressure (stretches arterial walls)",
+      "sensors": ["Internal carotid artery.l", "Internal carotid artery.r", "Aortic arch"],
+      "afferent": ["Glossopharyngeal nerve (IX).l", "Glossopharyngeal nerve (IX).r", "Vagus nerve (X).l", "Vagus nerve (X).r"],
+      "integrator": ["Medulla oblongata.l", "Medulla oblongata.r"],
+      "efferent": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
+      "effectors": ["Heart.g", "Abdominal aorta"],
+      "response": "Decreased heart rate, decreased cardiac output, arteriolar vasodilation",
+      "outcome": "Blood pressure falls back to homeostatic setpoint",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#high-blood-pressure-reflex"
+    },
+    {
+      "id": "reflex.decreased_bp",
+      "name": "Decreased Blood Pressure (Orthostatic) Reflex",
+      "stimulus": "Decreased arterial blood pressure (e.g., standing upright pools ~500 mL blood)",
+      "sensors": ["Internal carotid artery.l", "Internal carotid artery.r", "Aortic arch"],
+      "afferent": ["Glossopharyngeal nerve (IX).l", "Glossopharyngeal nerve (IX).r", "Vagus nerve (X).l", "Vagus nerve (X).r"],
+      "integrator": ["Medulla oblongata.l", "Medulla oblongata.r"],
+      "efferent": ["Sympathetic trunk.l", "Sympathetic trunk.r"],
+      "effectors": ["Heart.g", "Abdominal aorta"],
+      "response": "Increased heart rate, increased myocardial contractility, arteriolar vasoconstriction",
+      "outcome": "Cardiac output and peripheral resistance increase, restoring blood pressure",
+      "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system#low-blood-pressure-reflex"
+    }
+  ]
+}

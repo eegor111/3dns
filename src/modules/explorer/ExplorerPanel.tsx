@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useContext, createContext } from 'react';
 import { createPortal } from 'react-dom';
-import { useStore } from '../../store/useStore';
+import { useStore, hoverEntity } from '../../store/useStore';
 import { hierarchyData } from '../../store/entityRegistry';
+import { areLinked } from '../../store/entityLinks';
 import { useLayoutStore } from '../../store/layoutStore';
 import { AssemblyIcon } from '../../components/icons/AssemblyIcon';
 import { RegionIcon } from '../../components/icons/RegionIcon';
@@ -57,22 +58,108 @@ const LaserFlyout = ({ pos, color, background, icon, name, isMesh }: {
   document.body
 );
 
-const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any, level?: number, path?: string[] }) => {
+// --- Virtual list ------------------------------------------------------------
+// The tree is flattened into the rows that are open, and only the rows on screen are mounted.
+// Sticky folder headers and indent guide lines are computed from the flat list, not left to CSS.
+const ROW_H = 26;
+const INDENT = 12;
+const PAD_TOP = 2;
+const PAD_BOTTOM = 4;
+/** Extra rows mounted above and below the viewport, so fast scrolling doesn't show gaps */
+const OVERSCAN = 10;
+
+interface FlatRow {
+  node: any;
+  level: number;
+  /** Ancestor ids, root first (shared between siblings) */
+  path: string[];
+  index: number;
+  /** Index after this row's last open descendant */
+  end: number;
+  parent: number;
+  isOpenFolder: boolean;
+}
+
+/** getChunkStatus walks the whole subtree; cache it until chunks change */
+let chunkCache = new WeakMap<object, 'core' | 'detail' | 'mixed'>();
+let chunkCacheVersion = -1;
+const cachedChunkStatus = (node: any, version: number) => {
+  if (version !== chunkCacheVersion) { chunkCache = new WeakMap(); chunkCacheVersion = version; }
+  let s = chunkCache.get(node);
+  if (!s) { s = getChunkStatus(node); chunkCache.set(node, s); }
+  return s;
+};
+
+const flattenTree = (systems: any[], expanded: Set<string>, skip: (n: any) => boolean): FlatRow[] => {
+  const rows: FlatRow[] = [];
+  const walk = (node: any, level: number, path: string[], parent: number) => {
+    if (skip(node)) return;
+    const index = rows.length;
+    const isOpenFolder = !!node.children?.length && expanded.has(node.id);
+    const row: FlatRow = { node, level, path, index, end: index + 1, parent, isOpenFolder };
+    rows.push(row);
+    if (isOpenFolder) {
+      const childPath = [...path, node.id];
+      for (const child of node.children) walk(child, level + 1, childPath, index);
+      row.end = rows.length;
+    }
+  };
+  systems.forEach(s => walk(s, 0, EmptyPath, -1));
+  return rows;
+};
+
+const rowTop = (index: number) => PAD_TOP + index * ROW_H;
+
+
+
+/**
+ * Folders currently pinned to the top, like `position: sticky` would place them: an open folder at
+ * level L sticks L rows below the top while its children are in view, and is pushed up by its own end.
+ * `y` is in content coordinates. Only folders moved from their natural place are returned.
+ */
+const stuckFolders = (rows: FlatRow[], scrollTop: number): { row: FlatRow; y: number }[] => {
+  const stuck: { row: FlatRow; y: number }[] = [];
+  for (let level = 0; ; level++) {
+    const line = scrollTop + level * ROW_H;
+    const at = Math.floor((line - PAD_TOP) / ROW_H);
+    if (at < 0 || at >= rows.length) break;
+    let r: FlatRow | undefined = rows[at];
+    while (r && r.level > level) r = r.parent >= 0 ? rows[r.parent] : undefined;
+    if (!r || r.level !== level || !r.isOpenFolder) break;
+    const y = Math.max(rowTop(r.index), Math.min(line, rowTop(r.end) - ROW_H));
+    if (y > rowTop(r.index)) stuck.push({ row: r, y });
+  }
+  return stuck;
+};
+
+/** One Set per array instance (store arrays are replaced, never mutated), so lookups are O(1) */
+const setCache = new WeakMap<readonly string[], Set<string>>();
+const asSet = (ids: readonly string[]): Set<string> => {
+  let s = setCache.get(ids);
+  if (!s) { s = new Set(ids); setCache.set(ids, s); }
+  return s;
+};
+
+/**
+ * One explorer row, absolutely placed by the virtual list.
+ * `top` is in its parent's coordinates; `stuck` rows are the copies pinned to the top.
+ */
+const TreeRow = React.memo(({ node, level, path, top, stuck = false }: { node: any, level: number, path: string[], top: number, stuck?: boolean }) => {
   // Granular boolean/primitive selectors prevent non-affected TreeNodes from re-rendering on hover/selection
-  const isSelected = useStore(state => state.selectedNodeId === node.id);
+  // Linked partner (e.g. the other side) of the selection / hover: drawn the same way
+  const isLinkedSelected = useStore(state => state.linkEntities && areLinked(state.selectedNodeId, node.id));
+  const isSelected = useStore(state => state.selectedNodeId === node.id) || isLinkedSelected;
   const isSelectedAncestor = useStore(state => state.selectedNodePath.includes(node.id));
-  const isExpanded = useStore(state => state.expandedNodeIds.includes(node.id));
-  const isGlobalHovered = useStore(state => state.hoveredNodeId === node.id);
-  const isTrailHovered = useExplorerStore(state => state.hoverTrailIds.includes(node.id));
+  // Set lookup, not Array.includes: every row runs this on every store update
+  const isExpanded = useStore(state => asSet(state.expandedNodeIds).has(node.id));
+  const isGlobalHovered = useStore(state => state.hoveredNodeId === node.id || (state.linkEntities && areLinked(state.hoveredNodeId, node.id)));
+  const isTrailHovered = useExplorerStore(state => asSet(state.hoverTrailIds).has(node.id));
   const editChunkMode = useStore(state => state.editChunkMode);
   const chunkVersion = useStore(state => state.chunkVersion);
   const chunkMode = useStore(state => state.chunkMode);
-  const hideUnavailable = useStore(state => state.hideUnavailable);
 
   const toggleNodeExpansion = useStore(state => state.toggleNodeExpansion);
   const bumpChunkVersion = useStore(state => state.bumpChunkVersion);
-  const setHoveredNodeId = useStore(state => state.setHoveredNodeId);
-  const setPreviewNodeId = useStore(state => state.setPreviewNodeId);
 
   const hiddenSet = useContext(HiddenSetContext);
 
@@ -87,17 +174,10 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
   );
 
   const textRef = useRef<HTMLSpanElement>(null);
-  const rowRef = useRef<HTMLDivElement>(null);
   const [isRowHovered, setIsRowHovered] = useState(false);
   const isHovered = isRowHovered || isGlobalHovered;
   const [isLaserActive, setIsLaserActive] = useState(false);
   const [laserPos, setLaserPos] = useState<{ top: number; left: number; height: number } | null>(null);
-
-  useEffect(() => {
-    if (isSelected && rowRef.current) {
-      rowRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }, [isSelected]);
 
   // Text area click: open/close immediately. The second click of a double click
   // (e.detail === 2) is ignored, so double-clicking only toggles once.
@@ -139,12 +219,8 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
   };
 
   // Memoize tri-state chunk status so it only recalculates when chunkVersion bumps
-  const chunkStatus = useMemo(() => getChunkStatus(node), [node, chunkVersion]);
+  const chunkStatus = cachedChunkStatus(node, chunkVersion);
   const isUnloaded = chunkMode === 'core' && chunkStatus === 'detail';
-
-  if (!editChunkMode && chunkMode === 'core' && hideUnavailable && isUnloaded) {
-    return null;
-  }
 
   const isCoreLocked = node.lock === 'core' || (node.locked && node.chunk === 'core');
   const isDetailLocked = node.lock === 'detail' || (node.locked && node.chunk === 'detail');
@@ -189,33 +265,77 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
     // Find the root system this node belongs to
     const rootSystem = hierarchyData.children.find((s: any) => s.id === currentPath[0]);
 
-    if (rootSystem && rootSystem._filename) {
-      // Create a clean copy to save (remove _filename before saving)
-      const dataToSave = JSON.parse(JSON.stringify(rootSystem));
-      delete dataToSave._filename;
-
+    if (rootSystem) {
       try {
-        // The endpoint only exists on the Vite dev server (vite.config.ts); fetch does not
-        // throw on HTTP errors, so the status must be checked explicitly
-        const response = await fetch('/api/save-anatomy-json', {
+        // Dev build only: read existing rules, modify them, and save back to chunk_rules.json
+        const rulesRes = await fetch('/api/chunk-rules');
+        if (!rulesRes.ok) throw new Error(`HTTP ${rulesRes.status}`);
+        const rules = await rulesRes.json();
+
+        const systemName = rootSystem.name;
+        if (node.type === 'folder') {
+          rules.blacklist_folders = rules.blacklist_folders || [];
+          const folderKey = node.id || node.name;
+          if (newChunk === 'detail') {
+            if (!rules.blacklist_folders.includes(folderKey)) {
+              rules.blacklist_folders.push(folderKey);
+            }
+          } else {
+            rules.blacklist_folders = rules.blacklist_folders.filter(
+              (f: string) => f !== folderKey && f !== node.name && f !== node.id
+            );
+          }
+        } else {
+          // Mesh: update whitelist_keywords or blacklist_patterns
+          const baseKeyword = (node.name || node.id).replace(/\.(l|r)$/i, '').trim();
+          if (newChunk === 'core') {
+            rules.whitelist_keywords = rules.whitelist_keywords || {};
+            rules.whitelist_keywords[systemName] = rules.whitelist_keywords[systemName] || [];
+            if (!rules.whitelist_keywords[systemName].includes(baseKeyword)) {
+              rules.whitelist_keywords[systemName].push(baseKeyword);
+            }
+            if (rules.blacklist_patterns) {
+              rules.blacklist_patterns = rules.blacklist_patterns.filter((p: string) => !p.includes(baseKeyword));
+            }
+          } else {
+            if (rules.whitelist_keywords?.[systemName]) {
+              rules.whitelist_keywords[systemName] = rules.whitelist_keywords[systemName].filter(
+                (k: string) => k.toLowerCase() !== baseKeyword.toLowerCase()
+              );
+            }
+            const sysDefault = rules.system_defaults?.[systemName] || 'core';
+            if (sysDefault === 'core') {
+              rules.blacklist_patterns = rules.blacklist_patterns || [];
+              const escaped = baseKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              const pattern = `^${escaped}(\\.[lr])?$`;
+              if (!rules.blacklist_patterns.includes(pattern)) {
+                rules.blacklist_patterns.push(pattern);
+              }
+            }
+          }
+        }
+
+        // The endpoint only exists on the Vite dev server (vite.config.ts)
+        const saveRes = await fetch('/api/save-chunk-rules', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ filename: rootSystem._filename, data: dataToSave })
+          body: JSON.stringify({ rules })
         });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        console.log(`Saved ${node.name} as ${newChunk} chunk to ${rootSystem._filename}`);
+        if (!saveRes.ok) throw new Error(`HTTP ${saveRes.status}`);
+        console.log(`Saved chunk rule for ${node.name} (${newChunk}) to chunk_rules.json`);
       } catch (err) {
         previousChunks.forEach((chunk, meshNode) => { meshNode.chunk = chunk; });
         bumpChunkVersion();
-        console.error(`Failed to save chunk modification to ${rootSystem._filename}; reverted in memory:`, err);
+        console.error(`Failed to save chunk modification to chunk_rules.json; reverted in memory:`, err);
       }
     }
   };
 
+  const isOpenFolder = hasChildren && isExpanded;
+
   return (
-    <div style={{ marginLeft: `${level > 0 ? 12 : 0}px` }}>
-      <div 
-        ref={rowRef}
+    <>
+      <div
         data-node-id={node.id}
         className="tree-node-row"
         onClick={handleClick}
@@ -227,24 +347,25 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
           justifyContent: 'space-between',
           gap: '4px',
           padding: '0 4px 0 0',
-          height: '26px',
+          height: `${ROW_H}px`,
           cursor: 'pointer',
-          position: (hasChildren && isExpanded) ? 'sticky' : 'static',
-          top: (hasChildren && isExpanded) ? `${level * 26}px` : 'auto',
-          zIndex: (hasChildren && isExpanded) ? 10 - level : 1,
-          backgroundColor: (hasChildren && isExpanded) ? 'var(--bg-secondary)' : 'transparent',
+          position: 'absolute',
+          top: `${top}px`,
+          left: `${level * INDENT}px`,
+          right: 0,
+          zIndex: stuck ? 20 - level : (isOpenFolder ? 2 : 1),
+          backgroundColor: isOpenFolder ? 'var(--bg-secondary)' : 'transparent',
           backgroundImage: (isSelected || isHovered || isTrailHovered) ? 'linear-gradient(var(--bg-hover), var(--bg-hover))' : 'none',
           color: getNodeColor(),
           borderRadius: '3px',
           userSelect: 'none',
           fontSize: '13px',
-          boxShadow: (hasChildren && isExpanded) ? '0 1px 2px var(--ui-shadow)' : 'none',
+          boxShadow: isOpenFolder ? '0 1px 2px var(--ui-shadow)' : 'none',
           opacity: isUnloaded ? 0.35 : 1
         }}
         onMouseEnter={(e) => {
           setIsRowHovered(true);
-          setHoveredNodeId(node.id);
-          setPreviewNodeId(node.id);
+          hoverEntity(node.id);
           
           // Chunk toggle blocks lasering!
           if (editChunkMode) return;
@@ -258,8 +379,7 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
         }}
         onMouseLeave={() => {
           setIsRowHovered(false);
-          setHoveredNodeId(null);
-          setPreviewNodeId(null);
+          hoverEntity(null);
           setIsLaserActive(false);
           setLaserPos(null);
         }}
@@ -371,7 +491,7 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
         <LaserFlyout
           pos={laserPos}
           color={getNodeColor()}
-          background={(hasChildren && isExpanded) ? 'var(--bg-secondary)' : 'var(--bg-module)'}
+          background={isOpenFolder ? 'var(--bg-secondary)' : 'var(--bg-module)'}
           name={node.name}
           isMesh={isMesh}
           icon={hasChildren ? (
@@ -382,60 +502,60 @@ const TreeNode = React.memo(({ node, level = 0, path = EmptyPath }: { node: any,
         />
       )}
 
-      {isExpanded && node.children && (
-        <div 
-          className="tree-children-container" 
-          style={{ 
-            position: 'relative',
-            backgroundColor: isGlobalHovered ? 'color-mix(in srgb, var(--tree-guide-hover) 4%, transparent)' : undefined
+    </>
+  );
+});
+
+/**
+ * Indent guide for an open folder: a click target in the gutter beside its children
+ * (collapses the folder) and a tint over the group while the folder is hovered.
+ */
+const GuideSegment = React.memo(({ node, top, height, left }: { node: any, top: number, height: number, left: number }) => {
+  const isGlobalHovered = useStore(state => state.hoveredNodeId === node.id || (state.linkEntities && areLinked(state.hoveredNodeId, node.id)));
+  const toggleNodeExpansion = useStore(state => state.toggleNodeExpansion);
+  return (
+    <div
+      className="tree-children-container"
+      style={{
+        position: 'absolute',
+        top: `${top}px`,
+        height: `${height}px`,
+        left: `${left}px`,
+        right: 0,
+        pointerEvents: 'none',
+        backgroundColor: isGlobalHovered ? 'color-mix(in srgb, var(--tree-guide-hover) 4%, transparent)' : undefined
+      }}
+    >
+      <div
+        className="tree-guide-line"
+        style={{ pointerEvents: 'auto' }}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleNodeExpansion(node.id);
+        }}
+        onMouseEnter={() => hoverEntity(node.id)}
+        onMouseLeave={() => hoverEntity(null)}
+        title={`Click to collapse ${node.name}`}
+      >
+        <div
+          className="tree-guide-bar"
+          style={{
+            backgroundColor: isGlobalHovered ? 'var(--tree-guide-hover)' : undefined,
+            width: isGlobalHovered ? '2px' : undefined
           }}
-        >
-          <div
-            className="tree-guide-line"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleNodeExpansion(node.id);
-            }}
-            onMouseEnter={(e) => {
-              e.stopPropagation();
-              setHoveredNodeId(node.id);
-              setPreviewNodeId(node.id);
-            }}
-            onMouseLeave={(e) => {
-              e.stopPropagation();
-              setHoveredNodeId(null);
-              setPreviewNodeId(null);
-            }}
-            title={`Click to collapse ${node.name}`}
-          >
-            <div 
-              className="tree-guide-bar" 
-              style={{
-                backgroundColor: isGlobalHovered ? 'var(--tree-guide-hover)' : undefined,
-                width: isGlobalHovered ? '2px' : undefined
-              }}
-            />
-          </div>
-          {node.children.map((child: any) => (
-            <TreeNode 
-              key={child.id} 
-              node={child} 
-              level={level + 1} 
-              path={currentPath} 
-            />
-          ))}
-        </div>
-      )}
+        />
+      </div>
     </div>
   );
 });
+
 
 /**
  * Display-only row used by the 3D hover stack. Mirrors the sticky folder row look;
  * indentation matches the tree (12px per level, 22px icon slot).
  */
 const HoverStackRow = ({ node, level, isAnchor, stackKey }: { node: any, level: number, isAnchor: boolean, stackKey: string }) => {
-  const isExpanded = useStore(state => state.expandedNodeIds.includes(node.id));
+  const isExpanded = useStore(state => asSet(state.expandedNodeIds).has(node.id));
   const hasChildren = node.children && node.children.length > 0;
   const isMesh = node.type === 'mesh';
 
@@ -501,6 +621,21 @@ export const ExplorerPanel = () => {
   const hoveredNodeId = useStore(state => state.hoveredNodeId);
 
   const hiddenSet = useMemo(() => new Set(hiddenNodeIds), [hiddenNodeIds]);
+  const selectedNodeId = useStore(state => state.selectedNodeId);
+  const editChunkMode = useStore(state => state.editChunkMode);
+  const chunkMode = useStore(state => state.chunkMode);
+  const chunkVersion = useStore(state => state.chunkVersion);
+  const hideUnavailable = useStore(state => state.hideUnavailable);
+
+  // Every open row, in order; only the ones on screen get mounted
+  const rows = useMemo(() => {
+    const systems = hierarchyData.children.filter((sys: any) =>
+      visibleSystems[sys.id] !== undefined ? visibleSystems[sys.id] : sys.name.toLowerCase().includes('nervous'));
+    const hideDetail = !editChunkMode && chunkMode === 'core' && hideUnavailable;
+    const skip = hideDetail ? (n: any) => cachedChunkStatus(n, chunkVersion) === 'detail' : () => false;
+    return flattenTree(systems, asSet(expandedNodeIds), skip);
+  }, [visibleSystems, expandedNodeIds, editChunkMode, chunkMode, hideUnavailable, chunkVersion]);
+  const rowIndex = useMemo(() => new Map(rows.map(r => [r.node.id, r.index])), [rows]);
 
   const isAnyExpanded = expandedNodeIds.length > 0;
 
@@ -546,6 +681,55 @@ export const ExplorerPanel = () => {
   };
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [scrollTop, setScrollTop] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    setViewportHeight(container.clientHeight);
+    const observer = new ResizeObserver(() => setViewportHeight(container.clientHeight));
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  // Collapsing can shrink the list below the scroll position; the browser clamps scrollTop, mirror that
+  const contentHeight = PAD_TOP + rows.length * ROW_H + PAD_BOTTOM;
+  const top = Math.max(0, Math.min(scrollTop, contentHeight - viewportHeight));
+  const first = Math.max(0, Math.floor((top - PAD_TOP) / ROW_H) - OVERSCAN);
+  const last = Math.min(rows.length, Math.ceil((top + viewportHeight - PAD_TOP) / ROW_H) + OVERSCAN);
+  const stuck = useMemo(() => stuckFolders(rows, top), [rows, top]);
+
+  // Guides for every open folder whose children overlap the mounted window
+  const guides = useMemo(() => {
+    const folders = new Set<FlatRow>();
+    if (first < last) {
+      for (let r: FlatRow | undefined = rows[first]; r; r = r.parent >= 0 ? rows[r.parent] : undefined) {
+        if (r.isOpenFolder) folders.add(r);
+      }
+      for (let i = first; i < last; i++) if (rows[i].isOpenFolder) folders.add(rows[i]);
+    }
+    return [...folders];
+  }, [rows, first, last]);
+
+  // Scroll the selection into view (below the folders that will stick above it), once per selection
+  const scrolledForRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!selectedNodeId) { scrolledForRef.current = null; return; }
+    if (scrolledForRef.current === selectedNodeId) return;
+    const index = rowIndex.get(selectedNodeId);
+    const container = scrollContainerRef.current;
+    if (index === undefined || !container) return;
+    scrolledForRef.current = selectedNodeId;
+    // A folder pinned at the top is already in view
+    if (stuckFolders(rows, container.scrollTop).some(p => p.row.index === index)) return;
+    const y = rowTop(index);
+    const minTop = y - rows[index].level * ROW_H;
+    const maxTop = y + ROW_H - container.clientHeight;
+    if (container.scrollTop > minTop) container.scrollTo({ top: minTop, behavior: 'smooth' });
+    else if (container.scrollTop < maxTop) container.scrollTo({ top: maxTop, behavior: 'smooth' });
+  }, [selectedNodeId, rowIndex, rows]);
+
   const isDraggingRef = useRef(false);
   const startYRef = useRef(0);
   const startScrollTopRef = useRef(0);
@@ -622,16 +806,10 @@ export const ExplorerPanel = () => {
 
     const chain = [...findAncestors(node), node];
     let anchorIndex = -1;
-    let anchorRow: HTMLElement | null = null;
     for (let i = chain.length - 1; i >= 0; i--) {
-      const row = container.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(chain[i].id)}"]`);
-      if (row) {
-        anchorIndex = i;
-        anchorRow = row;
-        break;
-      }
+      if (rowIndex.has(chain[i].id)) { anchorIndex = i; break; }
     }
-    if (!anchorRow) {
+    if (anchorIndex < 0) {
       clearHoverPeek();
       return;
     }
@@ -641,20 +819,23 @@ export const ExplorerPanel = () => {
     useExplorerStore.setState({ hoverTrailIds: isInsideClosedFolder ? shownChain.map(n => n.id) : [] });
 
     // Where is a row relative to what the user can see? null = visible.
-    // Outside the viewport, or covered by sticky headers, counts as hidden.
-    const viewport = container.getBoundingClientRect();
-    const hiddenSide = (row: HTMLElement): 'top' | 'bottom' | null => {
-      const rect = row.getBoundingClientRect();
-      const centerY = rect.top + rect.height / 2;
-      if (centerY < viewport.top) return 'top';
-      if (centerY > viewport.bottom) return 'bottom';
-      const probeX = Math.min(viewport.right - 2, Math.max(viewport.left + 2, rect.left + rect.width / 2));
-      const hit = document.elementFromPoint(probeX, centerY);
-      if (hit && row.contains(hit)) return null;
-      return centerY < viewport.top + viewport.height / 2 ? 'top' : 'bottom';
+    // Outside the viewport, or covered by the stuck folders, counts as hidden.
+    const scroll = container.scrollTop;
+    const height = container.clientHeight;
+    const pinned = stuckFolders(rows, scroll);
+    const pinnedIds = new Set(pinned.map(p => p.row.node.id));
+    const coveredTo = pinned.reduce((m, p) => Math.max(m, p.y - scroll + ROW_H), 0);
+    const hiddenSide = (id: string): 'top' | 'bottom' | null => {
+      if (pinnedIds.has(id)) return null;
+      const index = rowIndex.get(id);
+      if (index === undefined) return 'top';
+      const centerY = rowTop(index) - scroll + ROW_H / 2;
+      if (centerY < coveredTo) return 'top';
+      if (centerY > height) return 'bottom';
+      return null;
     };
 
-    const side = hiddenSide(anchorRow);
+    const side = hiddenSide(shownChain[anchorIndex].id);
     if (!side) {
       setHoverStack(null);
       return;
@@ -662,16 +843,12 @@ export const ExplorerPanel = () => {
 
     // Top stack keeps the full path (it draws over the sticky folders).
     // Bottom stack only repeats folders the user can't currently see.
-    const rows = shownChain
+    const stackRows = shownChain
       .map((n, level) => ({ node: n, level }))
-      .filter(({ node: n }, i) => {
-        if (side === 'top' || i === shownChain.length - 1) return true;
-        const row = container.querySelector<HTMLElement>(`[data-node-id="${CSS.escape(n.id)}"]`);
-        return !row || hiddenSide(row) !== null;
-      });
+      .filter(({ node: n }, i) => side === 'top' || i === shownChain.length - 1 || hiddenSide(n.id) !== null);
 
-    setHoverStack({ side, rows });
-  }, [hoveredNodeId, expandedNodeIds, hiddenNodeIds, visibleSystems]);
+    setHoverStack({ side, rows: stackRows });
+  }, [hoveredNodeId, rows, rowIndex, hiddenNodeIds]);
 
   const handleClickCapture = (e: React.MouseEvent) => {
     if (hasDraggedRef.current) {
@@ -720,19 +897,31 @@ export const ExplorerPanel = () => {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onClickCapture={handleClickCapture}
+        onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
         style={{ flex: 1, overflowY: 'overlay' as any, overflowX: 'hidden', padding: 0 }}
       >
-        <div style={{ paddingTop: '2px', paddingBottom: '4px' }}>
-          <HiddenSetContext.Provider value={hiddenSet}>
-            {hierarchyData.children.filter((sys: any) => {
-              return visibleSystems[sys.id] !== undefined 
-                ? visibleSystems[sys.id] 
-                : sys.name.toLowerCase().includes('nervous');
-            }).map((child: any) => {
-              return <TreeNode key={child.id} node={child} />;
-            })}
-          </HiddenSetContext.Provider>
-        </div>
+        <HiddenSetContext.Provider value={hiddenSet}>
+          {/* Stuck folder copies: a zero-height sticky layer, so they stay put while the list scrolls */}
+          <div style={{ position: 'sticky', top: 0, height: 0, zIndex: 15 }}>
+            {stuck.map(({ row, y }) => (
+              <TreeRow key={row.node.id} node={row.node} level={row.level} path={row.path} top={y - top} stuck />
+            ))}
+          </div>
+          <div style={{ position: 'relative', height: `${contentHeight}px` }}>
+            {guides.map(r => (
+              <GuideSegment
+                key={r.node.id}
+                node={r.node}
+                top={rowTop(r.index + 1)}
+                height={(r.end - r.index - 1) * ROW_H}
+                left={r.level * INDENT}
+              />
+            ))}
+            {rows.slice(first, last).map(r => (
+              <TreeRow key={r.node.id} node={r.node} level={r.level} path={r.path} top={rowTop(r.index)} />
+            ))}
+          </div>
+        </HiddenSetContext.Provider>
       </div>
 
       {/* 3D hover peek: drawn above the sticky folders; display only */}

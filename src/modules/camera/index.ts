@@ -15,7 +15,8 @@ export const CameraModule: AppModule = {
       icon: Camera,
       label: 'Camera',
       component: CameraPanel,
-      defaultPosition: 'right'
+      defaultPosition: 'right',
+      order: 10
     }
   ],
   sceneComponent: CameraScene,

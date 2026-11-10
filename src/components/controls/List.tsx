@@ -29,12 +29,22 @@ export interface ListItemProps {
   /** Tooltip */
   hint?: string
   onClick: () => void
+  onMouseEnter?: () => void
+  onMouseLeave?: () => void
 }
 
 /** One clickable item: [leading] title / subtitle ────── [trailing] */
-export function ListItem({ title, subtitle, leading, trailing, selected, hint, onClick }: ListItemProps) {
+export function ListItem({ title, subtitle, leading, trailing, selected, hint, onClick, onMouseEnter, onMouseLeave }: ListItemProps) {
   return (
-    <button type="button" className="ctl-item" data-on={selected || undefined} title={hint} onClick={onClick}>
+    <button
+      type="button"
+      className="ctl-item"
+      data-on={selected || undefined}
+      title={hint}
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       {leading !== undefined && <span className="ctl-item-leading">{leading}</span>}
       <span className="ctl-item-text">
         <span className="ctl-item-title">{title}</span>

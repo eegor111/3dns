@@ -1,9 +1,9 @@
 {
   "title": "3DNS Connectome Spectrum Catalog",
   "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
-  "generated_at": "2026-10-11T23:13:01.554186+00:00",
+  "generated_at": "2026-11-07T20:23:05.560472+00:00",
   "node_count": 82,
-  "matched_3d_meshes": 62,
+  "matched_3d_meshes": 78,
   "center_percentile": 68.5,
   "optimal_percentile": 68.5,
   "percolation_percentile": 75.8,

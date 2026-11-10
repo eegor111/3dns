@@ -5,6 +5,7 @@ export interface CameraState {
   showAxes: boolean
   showGrid: boolean
   showGizmo: boolean
+  showNavCluster: boolean
   showVaporwaveChamber: boolean
   showSelectionBounds: boolean
   showTargetReticle: boolean
@@ -19,10 +20,13 @@ export interface CameraState {
   autoRotate: boolean
   autoRotateSpeed: number
   rotateViewAction: { azimuth: number, polar: number } | null
+  activeNavAction: 'orbit' | 'pan' | 'zoom' | null
+  resetViewTrigger: number
 
   setShowAxes: (show: boolean) => void
   setShowGrid: (show: boolean) => void
   setShowGizmo: (show: boolean) => void
+  setShowNavCluster: (show: boolean) => void
   setShowVaporwaveChamber: (show: boolean) => void
   setShowSelectionBounds: (show: boolean) => void
   setShowTargetReticle: (show: boolean) => void
@@ -34,12 +38,15 @@ export interface CameraState {
   setAutoRotate: (val: boolean) => void
   setAutoRotateSpeed: (val: number) => void
   setRotateViewAction: (action: { azimuth: number, polar: number } | null) => void
+  setActiveNavAction: (action: 'orbit' | 'pan' | 'zoom' | null) => void
+  triggerResetView: () => void
 }
 
 export const useCameraStore = create<CameraState>()(persist((set) => ({
   showAxes: true,
   showGrid: false,
   showGizmo: true,
+  showNavCluster: true,
   showVaporwaveChamber: true, // Vaporwave laser grid floor and ceiling
   showSelectionBounds: true,  // Bounding box, bounding sphere, and centroid
   showTargetReticle: true,    // Camera focal target indicator
@@ -53,15 +60,20 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   autoRotate: false,
   autoRotateSpeed: 1.0,
   rotateViewAction: null,
+  activeNavAction: null,
+  resetViewTrigger: 0,
 
   setShowAxes: (showAxes) => set({ showAxes }),
   setShowGrid: (showGrid) => set({ showGrid }),
   setShowGizmo: (showGizmo) => set({ showGizmo }),
+  setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
   setShowVaporwaveChamber: (showVaporwaveChamber) => set({ showVaporwaveChamber }),
   setShowSelectionBounds: (showSelectionBounds) => set({ showSelectionBounds }),
   setShowTargetReticle: (showTargetReticle) => set({ showTargetReticle }),
   setAllowTilt: (allowTilt) => set({ allowTilt }),
   setFov: (fov) => set({ fov }),
+  setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
+  triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 })),
   setCameraTelemetry: (cameraPosition, cameraTarget) => set((state) => {
     if (
       state.cameraPosition[0] === cameraPosition[0] &&
@@ -84,7 +96,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   name: '3dns:camera',
   // Preferences persist; live telemetry and one-shot view commands do not
   partialize: (s) => ({
-    showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo,
+    showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo, showNavCluster: s.showNavCluster,
     showVaporwaveChamber: s.showVaporwaveChamber, showSelectionBounds: s.showSelectionBounds,
     showTargetReticle: s.showTargetReticle, allowTilt: s.allowTilt, fov: s.fov,
     dollyToCursor: s.dollyToCursor, smoothTime: s.smoothTime,

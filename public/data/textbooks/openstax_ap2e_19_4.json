@@ -1,0 +1,244 @@
+{
+  "id": "openstax_ap2e_19_4",
+  "title": "Anatomy and Physiology 2e",
+  "chapter": 19,
+  "chapterTitle": "The Cardiovascular System: The Heart",
+  "section": "19.4",
+  "sectionTitle": "Cardiac Physiology",
+  "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Mark Womble, Peter DeSaix",
+  "publisher": "OpenStax, Rice University",
+  "year": 2022,
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+  "topics": [
+    "wikidata:Q1072",
+    "wikidata:Q808725",
+    "mesh:D006321"
+  ],
+  "topicIds": {
+    "wikidata": "Q808725",
+    "mesh": "D006321"
+  },
+  "extraction": {
+    "method": "dual_machine_crosscheck",
+    "models": [
+      "gemini-2.5-pro",
+      "claude-3.7-sonnet"
+    ],
+    "timestamp": "2026-11-10T21:18:00Z",
+    "totalPassages": 3,
+    "totalReflexArcs": 1,
+    "agreedCount": 3,
+    "flaggedCount": 0
+  },
+  "passages": [
+    {
+      "id": "passage.19_4.autonomic_innervation",
+      "sectionIndex": 1,
+      "heading": "Autonomic Innervation of the Heart",
+      "text": "Although the heart possesses intrinsic autorhythmicity originating at the sinoatrial (SA) node, its rate and force of contraction are modulated by the autonomic nervous system. The cardioaccelerator center stimulates cardiac function via sympathetic nerves originating in the sympathetic trunk (T1–T4), releasing norepinephrine. Conversely, the cardioinhibitor center decreases heart rate via the parasympathetic vagus nerve (cranial nerve X), releasing acetylcholine.",
+      "fragment": "The cardioaccelerator center stimulates cardiac function via sympathetic nerves, while the cardioinhibitor center decreases heart rate via the parasympathetic vagus nerve.",
+      "source": {
+        "section": "19.4",
+        "anchor": "#autonomic-innervation",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#autonomic-innervation"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Heart",
+          "entityName": "Heart (Sinoatrial node & myocardium)",
+          "canonicalKey": "heart",
+          "term": "sinoatrial (SA) node and myocardium",
+          "role": "effector",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#autonomic-innervation",
+          "crossCheck": {
+            "modelA": "Heart",
+            "modelB": "Heart",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Vagus nerve.l",
+          "entityName": "Vagus nerve (CN X)",
+          "canonicalKey": "vagus-nerve-x",
+          "term": "parasympathetic vagus nerve (cranial nerve X)",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#autonomic-innervation",
+          "crossCheck": {
+            "modelA": "Vagus nerve.l",
+            "modelB": "Vagus nerve.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Sympathetic trunk.l",
+          "entityName": "Sympathetic trunk",
+          "canonicalKey": "sympathetic-trunk",
+          "term": "sympathetic nerves originating in the sympathetic trunk",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#autonomic-innervation",
+          "crossCheck": {
+            "modelA": "Sympathetic trunk.l",
+            "modelB": "Sympathetic trunk.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Medulla oblongata.l",
+          "entityName": "Medulla oblongata",
+          "canonicalKey": "medulla-oblongata",
+          "term": "cardioaccelerator and cardioinhibitor centers",
+          "role": "integrator",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#autonomic-innervation",
+          "crossCheck": {
+            "modelA": "Medulla oblongata.l",
+            "modelB": "Medulla oblongata.l",
+            "status": "agreed"
+          }
+        }
+      ],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Both models unanimously identify dual autonomic innervation of SA node and myocardium."
+      }
+    },
+    {
+      "id": "passage.19_4.vagal_tone",
+      "sectionIndex": 2,
+      "heading": "Vagal Tone and Resting Heart Rate",
+      "text": "Without neural stimulation, the SA node fires spontaneously at approximately 100 beats per minute. Under resting conditions, parasympathetic stimulation from the vagus nerve predominates, providing constant inhibitory hyperpolarization known as vagal tone. This slows the resting heart rate of a healthy adult to an average of 70 to 80 beats per minute.",
+      "fragment": "Under resting conditions, parasympathetic stimulation from the vagus nerve predominates, providing constant inhibitory vagal tone slowing resting heart rate to 70-80 bpm.",
+      "source": {
+        "section": "19.4",
+        "anchor": "#vagal-tone",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#vagal-tone"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Vagus nerve.l",
+          "entityName": "Vagus nerve (CN X)",
+          "canonicalKey": "vagus-nerve-x",
+          "term": "parasympathetic stimulation from the vagus nerve",
+          "role": "efferent",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#vagal-tone",
+          "crossCheck": {
+            "modelA": "Vagus nerve.l",
+            "modelB": "Vagus nerve.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Heart",
+          "entityName": "Heart",
+          "canonicalKey": "heart",
+          "term": "sinoatrial node firing rate",
+          "role": "effector",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#vagal-tone",
+          "crossCheck": {
+            "modelA": "Heart",
+            "modelB": "Heart",
+            "status": "agreed"
+          }
+        }
+      ],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Unanimous extraction of vagal tone physiology."
+      }
+    },
+    {
+      "id": "passage.19_4.baroreceptor_reflex_loop",
+      "sectionIndex": 3,
+      "heading": "Cardiovascular Feedback Control",
+      "text": "The cardiac center in the medulla continuously receives input from baroreceptors located in the carotid sinus and aortic arch. An increase in pressure stimulates parasympathetic activity and inhibits sympathetic activity, rapidly slowing the heart rate to preserve cardiovascular stability.",
+      "fragment": "An increase in pressure stimulates parasympathetic activity and inhibits sympathetic activity, rapidly slowing heart rate.",
+      "source": {
+        "section": "19.4",
+        "anchor": "#feedback-control",
+        "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#feedback-control"
+      },
+      "structuresMentioned": [
+        {
+          "entityId": "Internal carotid artery.l",
+          "entityName": "Internal carotid artery (Carotid sinus)",
+          "canonicalKey": "internal-carotid-artery",
+          "term": "baroreceptors in the carotid sinus",
+          "role": "sensor",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#feedback-control",
+          "crossCheck": {
+            "modelA": "Internal carotid artery.l",
+            "modelB": "Internal carotid artery.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Arch of aorta.l",
+          "entityName": "Arch of aorta",
+          "canonicalKey": "aorta",
+          "term": "baroreceptors in the aortic arch",
+          "role": "sensor",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#feedback-control",
+          "crossCheck": {
+            "modelA": "Arch of aorta.l",
+            "modelB": "Arch of aorta.l",
+            "status": "agreed"
+          }
+        },
+        {
+          "entityId": "Medulla oblongata.l",
+          "entityName": "Medulla oblongata",
+          "canonicalKey": "medulla-oblongata",
+          "term": "cardiac center in the medulla",
+          "role": "integrator",
+          "relevance": "primary",
+          "sourceLink": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology#feedback-control",
+          "crossCheck": {
+            "modelA": "Medulla oblongata.l",
+            "modelB": "Medulla oblongata.l",
+            "status": "agreed"
+          }
+        }
+      ],
+      "crossCheck": {
+        "status": "agreed",
+        "notes": "Agreed: baroreceptor feedback afferents feeding medullary cardiac center."
+      }
+    }
+  ],
+  "reflexArcs": [
+    {
+      "id": "arc.cardiac.vagal_brake",
+      "name": "Parasympathetic Vagal Brake on Cardiac Pacemaker",
+      "stimulus": "Elevated arterial pressure or resting homeostatic state",
+      "sensors": [
+        "Internal carotid artery.l",
+        "Arch of aorta.l"
+      ],
+      "afferent": [
+        "Glossopharyngeal nerve.l",
+        "Vagus nerve.l"
+      ],
+      "integrator": [
+        "Medulla oblongata.l"
+      ],
+      "efferent": [
+        "Vagus nerve.l"
+      ],
+      "effectors": [
+        "Heart"
+      ],
+      "response": "Acetylcholine binding muscarinic M2 receptors on SA node causing hyperpolarization",
+      "outcome": "Reduction of SA node firing from intrinsic 100 bpm to resting 72 bpm",
+      "source": "OpenStax A&P 2e §19.4"
+    }
+  ]
+}

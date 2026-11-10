@@ -18,12 +18,56 @@ Checked against code 2026-10-16.
 | :---------------------- | :---------------------------- | :------------------------------------------- |
 | `import` (= `zanatomy`) | `main.py`                     | anatomy JSON + GLB models                    |
 | `sync`                  | `download_connectome_data.py` | downloads ENIGMA files →`sources/enigma/`   |
-| `connectome`            | `connectome.py`               | brain region graph + density variants        |
-| `parse-hcp`             | `parse_hcp.py`                | white-matter tract bundles (HCP842 atlas)    |
+| `connectome`            | `connectome.py`               | brain region graph + density variants; regions → meshes via `connectome_regions.json` (hand-made, ADR 0003 §7) |
+| `parse-hcp`             | `parse_hcp.py`                | tract curves between connected regions, drawn by rules (reads HCP842 metadata only) |
 | `pns`                   | `compile_pns.py`              | peripheral nerve bundles (from nerve meshes) |
+| `structures`            | `structures.py`               | structure keys on anatomy nodes + `structures.json` (also runs inside `import`) |
+| `chunk-rules`           | `chunk_rules.py`              | bakes chunk rules (`chunk`, `lock`, `locked`) into anatomy JSONs (runs inside `import` and `structures`) |
+| `match`                 | `match_sources.py`            | Wikidata item, anatomy IDs, Wikipedia link per structure (network) |
+| `wikipedia`             | `fetch_wikipedia.py`          | Wikipedia lead sections → `text/wikipedia.json` (network) |
 
 Order on a fresh clone: `import` → `sync` → `connectome` → `parse-hcp` → `pns`.
+Knowledge layer: `structures` → `match` → `wikipedia`.
 (`parse-hcp` reads the connectome graph; `pns` reads the anatomy JSON.)
+
+## `structures`: structure keys (ADR 0003)
+
+- Every anatomy node gets `structure` (key, e.g. `medulla-oblongata`); left/right meshes also get `side`.
+  Key = slug of the name without `.l`/`.r`/`.g`. Recomputed every run (generated data).
+- `public/data/structures.json`: one row per structure. **Append only**: new keys are added,
+  existing rows are never rewritten or deleted. Keys that no longer match a node = orphans, reported.
+- `structure_overrides.json`: name → key, for typos and renames (point a new name at the old key).
+- Collisions (two names, one slug) stop the run before writing. Report: `reports/structures_report.json`.
+- Side of a mesh without a suffix is inferred only from its pair partner, never from the parent
+  (Z-Anatomy files midline structures like the basilar artery under sided parents).
+
+## `chunk-rules`: core vs detail (ADR 0003, ADR 0006)
+
+- Rules from `.zanatomy_import/chunk_rules.json` (whitelist, blacklist, folders, system defaults)
+  are baked into `public/data/anatomy/*.json` at build time (`npm run chunk-rules`).
+- Every node carries its pre-calculated `chunk` (`core` | `detail`), `lock`, and `locked` status.
+- Live client builds consume only the contract files in `public/data/anatomy/` without runtime rules evaluation.
+- Dev-only chunk editor in ExplorerPanel modifies `chunk_rules.json` via `/api/save-chunk-rules` and
+  re-applies in memory, keeping hand-made rules separate from generated hierarchy data.
+
+## `match` + `wikipedia`: sources (ADR 0003)
+
+- `match` fills `structures.json` rows: `wikidata`, `ids` (fma, uberon, ta98, ta2), `description`
+  (Wikidata, CC0), `wikipedia` {title, kind}, `match` (method), `review: "unreviewed"`.
+  1. Wikidata label/alias = name, **and** the item has an anatomy ID (FMA/UBERON/TA98/TA2).
+     The ID filter is what stops "Olive" matching the fruit.
+  2. Else, or if the item has no article: a Wikipedia page with that exact title whose item is anatomical.
+- Wikipedia link kinds: `article` (about this structure), `redirect` (usually a synonym, sometimes
+  broader), `section` (part of a broader article; link only).
+- Never touches rows with `review` approved/rejected. Default: only new rows; `--redo`: all unreviewed rows.
+  Toss-ups (two equally good items) are kept in `alternatives` and listed in `reports/match_report.json`.
+- `wikipedia` fetches only the lead section, plain text, for `article` and `redirect` links.
+  Keyed by title, with revision ID; licence + attribution template in the file header.
+- Network etiquette (`modules/wiki_client.py`): descriptive User-Agent, requests in series,
+  `maxlag`, honours `Retry-After`. Every response cached in `.temp/source_cache`
+  (delete it to force fresh copies). First full run: ~25 SPARQL + ~100 Wikipedia API requests.
+- First run 2026-11-07: 1,490/2,041 structures on Wikidata, 1,132 with a Wikipedia link,
+  1,065 with a summary (1,006 articles).
 
 ## `import`: anatomy
 
@@ -48,6 +92,8 @@ Z-Anatomy .blend
 | Path                                                      | What                                | From                                             |
 | :-------------------------------------------------------- | :---------------------------------- | :----------------------------------------------- |
 | `public/data/anatomy/<system>.json`                       | hierarchy per body system (7 files) | impo``rt                                         |
+| `public/data/structures.json`                             | one row per structure (CC0)         | `structures` (append only), `match` (fills rows) |
+| `public/data/text/wikipedia.json`                         | Wikipedia lead sections (CC BY-SA 4.0) | `wikipedia`                                   |
 | `public/data/anatomy/palette.source.json`                 | harvested colors                    | `import`                                         |
 | `public/data/anatomy/palette.overrides.json`              | color overrides                     | hand-edited (not checked)                        |
 | `public/models/anatomy/`                                  | optimized GLBs                      | `import`                                         |

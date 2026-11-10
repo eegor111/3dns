@@ -5,10 +5,26 @@ trigger: always_on
 
 - Treat docs in repos/vault/3dns_docs as a place for dumping clumsy undecided ideas
 - Treat the repos/3dns/docs with extreme care, don't edit carelessly, but also keep in mind, i'm not a real dev, i don't know how docs are done, and none of them are set in stone, i'm just learning along the way.
+- **How docs work here.** Docs are written by AI, for AI. The maintainer has limited cognitive bandwidth: keep docs terse, do the cognitive crunching in conversation.
+  - **Vault** (`C:\repos\vault\3dns_docs`): external memory of past conversations. Loose ideas, drafts, session dumps. Records of thinking, not rules. Split into `design/`, `Science/`, `tech/`, plus drafts and session dumps at the root.
+  - **Repo** (`docs/`): the hardened layer. Meant to grow into a self-documenting app split by science, tech and design, so future contributors (with AI) can build extensions that mesh with the existing UI/UX. Follow it, but it can still be wrong: point out problems.
+  - Ideas move from vault to repo once they harden.
+- Current stage: **v1** (polished atlas, no control loops), see `docs/VISION.md` §0. Not every conversation is for building: if the maintainer is reflecting, reflect; don't push toward solutions.
 
 ## Project Vision
 
-3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system. It is designed as an educational and exploratory tool for students, academics, and individuals interested in neural control loops and somatic experiences. The application visualizes the nervous system as the core functional graph, while integrating muscles and internal organs to map how bodily functions and emotions are generated, processed, and felt.
+3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system and body. An educational and exploratory tool for students, academics, and curious people. v1: nervous-system-centric atlas of the whole body, with sourced summaries and personal notes. Control loops come in v2. Details and scope: `docs/VISION.md`.
+
+## Who does the work (maintainer's intent, 2026-11-10)
+
+- **The point of the project:** gather a community of experts, make them talk to each other and to the public. 3DNS is the meeting place.
+- **The maintainer never reviews datasets or content by hand.** Never suggest it, never imply it ("you'd need to check…", "hand-review the mappings…"). He can't, and it isn't his role.
+- **AI does the bulk work:** extraction, matching, summaries, filtering.
+- **Machines cross-check machines:** extract twice and compare, compare against a second source, flag disagreements automatically.
+- **People fix what's flagged or what they notice,** one item at a time: experts, teachers, students, the public.
+- **The maintainer builds the system that makes this possible:** a source link on every field, flags, review queues, contribution paths.
+- **Prefer superimposing existing datasets and open textbooks** over hand-written content. Gaps no source covers wait for experts.
+- "Reviewed" / review status always means review by the community, later. Not by the maintainer.
 
 ## Core Architecture
 
@@ -35,7 +51,7 @@ The application follows a strictly decoupled "Core + Extensions" pattern.
 * **Domain-Agnostic Naming:** The Core must remain completely agnostic to the data it displays (e.g., use `Entity` or `Data` instead of `Anatomy`).
 * **The Extensions:** Independent features (e.g., 3D Viewer, Explorer, Inspector) that plug into a central Extension Registry. They communicate exclusively via the Zustand Blackboard.
 * **The Dual-Lens Approach (3D vs 2D):** Separates physical anatomy (WebGL Canvas) from logical circuits (Cytoscape.js network diagram).
-* **Headless Math Engines:** Complex topological calculations (shortest-path tracing) are handled by running Cytoscape headless in the background, feeding results to visual extensions via Zustand.
+* **2D graph:** Cytoscape.js powers the 2D graph view (`src/modules/connectome/`). Headless Cytoscape for path tracing: idea, not verified in code (2026-11-02).
 
 ## AI Agent Directives
 
@@ -43,7 +59,7 @@ Any AI agent working on this repository MUST adhere to the following rules:
 
 ### 1. Performance & Rendering (Crucial)
 
-* **Keep it Lightweight:** The 3D scene must maintain 60 FPS on mid-tier hardware and avoid UI thread locks.
+* **Keep it Lightweight:** The 3D scene must maintain 20+ FPS on the reference laptop (`docs/VISION.md` §0) and avoid UI thread locks.
 * **Meshopt > Draco:** Do NOT use Draco compression. All assets must use `EXT_meshopt_compression` (via `gltf-transform` / `gltfpack`) to ensure instant GPU-buffer decoding without locking the CPU, which is vital for the Electron app experience.
 * **Progressive Disclosure (Core vs Detail):** Rely on modular chunking instead of discrete distance-based LODs. Systems are split into `Core` and `Detail` chunks. Heavy items (like tiny lymph nodes or fascia) sit in the `Detail` chunk and are not loaded into RAM by default.
 * **One Master JSON (UI Decoupling):** The 2D Explorer sidebar builds the *entire* hierarchy using a Master JSON, checking the `"chunk": "core" | "detail"` flag to gray-out items that belong to currently unloaded 3D chunks.

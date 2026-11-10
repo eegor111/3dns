@@ -1,7 +1,7 @@
 import { useRef, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useConnectomeStore, type ConnectomeNode } from './connectomeStore'
+import { useConnectomeStore, nodeEntityIds, type ConnectomeNode } from './connectomeStore'
 import { buildAnatomicalTractCurve } from './utils/waypointRouter'
 import { useStore } from '../../store/useStore'
 
@@ -116,7 +116,8 @@ export function ConnectomeScene() {
     const map = new Map<string, ConnectomeNode>()
     nodes.forEach(n => {
       map.set(n.id, n)
-      if (n.mesh_id) map.set(n.mesh_id, n)
+      // Regions can share a mesh (e.g. caudal + rostral middle frontal): the first region keeps it
+      for (const id of nodeEntityIds(n)) if (!map.has(id)) map.set(id, n)
     })
     return map
   }, [nodes])

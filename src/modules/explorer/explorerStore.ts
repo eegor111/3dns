@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 
 /**
  * Explorer-local state. Not persisted.
@@ -30,3 +31,13 @@ export const useExplorerStore = create<ExplorerState>(() => ({
   soloRemovedIds: [],
   hoverTrailIds: []
 }))
+
+/** Explorer preferences (persisted) */
+interface ExplorerPrefs {
+  /** How long the pointer rests on a row before the 3D x-ray isolates it (ms) */
+  hoverRestMs: number
+}
+
+export const useExplorerPrefs = create<ExplorerPrefs>()(
+  persist(() => ({ hoverRestMs: 150 }), { name: '3dns:explorer' })
+)

@@ -16,6 +16,17 @@ export const explorerSettings: ModuleSettingsSection = {
       bind: bind(useStore, 'hideUnavailable', (v) => useStore.getState().setHideUnavailable(v))
     },
     {
+      kind: 'slider',
+      id: 'hoverRestMs',
+      label: 'X-ray hover delay',
+      description: 'How long to rest on a row before the 3D view x-rays everything else. Higher is lighter on weak computers',
+      min: 0,
+      max: 600,
+      step: 25,
+      unit: 'ms',
+      bind: bind(useStore, 'hoverRestMs', (v) => useStore.getState().setHoverRestMs(v))
+    },
+    {
       kind: 'group', id: 'developer', title: 'Developer', children: [
         {
           kind: 'toggle',

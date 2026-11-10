@@ -12,7 +12,9 @@ export const InspectorModule: AppModule = {
       icon: BookOpen,
       label: 'Inspector',
       component: InspectorPanel,
-      defaultPosition: 'right'
+      defaultPosition: 'right',
+      pinned: true,
+      order: 0
     }
   ]
 }

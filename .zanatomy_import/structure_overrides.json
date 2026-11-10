@@ -1,0 +1,5 @@
+{
+  "_comment": "Z-Anatomy name (without .l/.r/.g) -> structure key. For typos, inconsistent names, and renames (point a new name at the old key so it never changes). Used by structures.py.",
+  "Middle cerebral artery (M3-segment)": "middle-cerebral-artery-m3-segment",
+  "Central canal'": "central-canal"
+}

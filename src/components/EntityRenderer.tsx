@@ -5,7 +5,10 @@ import { useStore } from '../store/useStore'
 import { useRenderStore } from '../store/renderStore'
 import { hierarchyData, systemUrls, isSystemVisible } from '../store/entityRegistry'
 import { findNodeAndPath, getDescendantMeshIds } from '../utils/treeUtils'
+import { getLinkedEntityIds } from '../store/entityLinks'
 import { resolveColorArray, applyPaletteToMesh } from '../services/paletteService'
+import { getAllBindings, subscribeToBindings, type SimulationBinding } from '../store/bindingRegistry'
+import { getSimValue, getVariable } from '../store/variableRegistry'
 import * as THREE from 'three'
 
 import { FRAME_PADDING } from './CameraController'
@@ -23,6 +26,8 @@ const loadMatcapList = () => (matcapListPromise ??= fetch(MATCAP_LIST_URL).then(
   matcapListPromise = null
   return {}
 }))
+
+const WHITE_COLOR = new THREE.Color(1, 1, 1)
 
 /** Which cutaway mechanism is running (see docs/VIEWPORT_VISIBILITY.md) */
 type CutMode = 'isolate' | 'plane'
@@ -70,6 +75,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const hoveredNodeId = useStore(state => state.hoveredNodeId)
   const setHoveredNodeId = useStore(state => state.setHoveredNodeId)
   const markedEntityIds = useStore(state => state.markedEntityIds)
+  const linkEntities = useStore(state => state.linkEntities)
   const colorMode = useStore(state => state.colorMode)
   const customPalette = useStore(state => state.customPalette)
 
@@ -211,6 +217,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
   const prevHoveredMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
   const prevSelectedMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
   const prevMarkedMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
+  const boundMeshGroupsRef = useRef<{ binding: SimulationBinding; meshes: THREE.Mesh[] }[]>([])
+  const boundMeshesSetRef = useRef<Set<THREE.Mesh>>(new Set())
 
   const pointerDownPosRef = useRef<{ x: number, y: number } | null>(null)
 
@@ -420,6 +428,9 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
       currentMatcapRef.current = tex === matcap ? null : tex
       const mats: THREE.MeshMatcapMaterial[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ...fallbackMaterialsRef.current.values()]
       for (const mat of mats) mat.matcap = tex
+      for (const mesh of boundMeshesSetRef.current) {
+        if (mesh.userData.boundMaterial) mesh.userData.boundMaterial.matcap = tex
+      }
       if (previous && previous !== tex) previous.dispose() // Never the boot texture: drei caches it
     }
 
@@ -463,6 +474,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
       targetMat = selectMaterial
     } else if (isHovered) {
       targetMat = hoverMaterial
+    } else if (mesh.userData.isBound && mesh.userData.boundMaterial) {
+      targetMat = mesh.userData.boundMaterial
     } else if (isMarked) {
       targetMat = markedMaterial
     } else {
@@ -474,14 +487,16 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     }
   }
 
-  // Resolve an entity id (mesh or folder) to this scene's meshes via the pre-indexed map
-  const resolveEntityMeshes = (entityId: string | null): Set<THREE.Mesh> => {
+  // Resolve an entity id (mesh or folder) to this scene's meshes via the pre-indexed map.
+  // With `linked`, entities sharing its group key (left + right copy) resolve too.
+  const resolveEntityMeshes = (entityId: string | null, linked = false): Set<THREE.Mesh> => {
     const result = new Set<THREE.Mesh>()
     if (!entityId) return result
-    const match = findNodeAndPath(hierarchyData, entityId)
-    const ids = [entityId]
-    if (match) {
-      ids.push(...getDescendantMeshIds(match.node))
+    const roots = linked && useStore.getState().linkEntities ? getLinkedEntityIds(entityId) : [entityId]
+    const ids = [...roots]
+    for (const root of roots) {
+      const match = findNodeAndPath(hierarchyData, root)
+      if (match) ids.push(...getDescendantMeshIds(match.node))
     }
     for (const id of ids) {
       const meshes = meshMapRef.current.get(id)
@@ -492,13 +507,85 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     return result
   }
 
+  const [bindingRevision, setBindingRevision] = useState(0)
+
+  // Keep bindings in sync with global binding registry changes
+  useEffect(() => {
+    return subscribeToBindings(() => {
+      setBindingRevision(r => r + 1)
+    })
+  }, [])
+
+  const unbindMesh = (mesh: THREE.Mesh) => {
+    mesh.userData.isBound = false
+    if (mesh.material === mesh.userData.boundMaterial) {
+      mesh.material = mesh.userData.defaultMaterial || mesh.material
+    }
+    if (mesh.userData.boundMaterial) {
+      mesh.userData.boundMaterial.dispose()
+      delete mesh.userData.boundMaterial
+      delete mesh.userData.baseColor
+    }
+  }
+
+  // Reconcile simulation bindings targeting structures loaded in this scene
+  useEffect(() => {
+    const activeBindings = getAllBindings()
+    const newBoundMeshes = new Set<THREE.Mesh>()
+    const groups: { binding: SimulationBinding; meshes: THREE.Mesh[] }[] = []
+
+    for (const binding of activeBindings) {
+      const meshesSet = resolveEntityMeshes(binding.structureKey, true)
+      const meshes = Array.from(meshesSet)
+      if (meshes.length > 0) {
+        groups.push({ binding, meshes })
+        for (const mesh of meshes) {
+          newBoundMeshes.add(mesh)
+          mesh.userData.isBound = true
+          if (!mesh.userData.boundMaterial) {
+            const baseMat = mesh.userData.defaultMaterial || mesh.material
+            const boundMat = baseMat.clone()
+            const baseColor = baseMat.color ? baseMat.color.clone() : new THREE.Color(1, 1, 1)
+            boundMat.color = baseColor.clone()
+            mesh.userData.baseColor = baseColor
+            mesh.userData.boundMaterial = boundMat
+          }
+        }
+      }
+    }
+
+    // Unbind meshes that are no longer bound in this system
+    for (const oldMesh of boundMeshesSetRef.current) {
+      if (!newBoundMeshes.has(oldMesh)) {
+        unbindMesh(oldMesh)
+      }
+    }
+
+    boundMeshesSetRef.current = newBoundMeshes
+    boundMeshGroupsRef.current = groups
+
+    // Apply materials to all affected meshes
+    for (const mesh of newBoundMeshes) {
+      const isSelected = prevSelectedMeshesRef.current.has(mesh)
+      const isHovered = prevHoveredMeshesRef.current.has(mesh)
+      const isMarked = prevMarkedMeshesRef.current.has(mesh)
+      applyMaterialToMesh(mesh, isSelected, isHovered, isMarked)
+    }
+
+    return () => {
+      for (const mesh of newBoundMeshes) {
+        unbindMesh(mesh)
+      }
+    }
+  }, [bindingRevision, scene, hiddenIds, chunkMode, selectedNodeId, hoveredNodeId, markedEntityIds, linkEntities, applyMaterialToMesh])
+
   // Targeted O(1) hover, selection & marked updates via pre-indexed mesh map (zero whole-scene traversals)
   useEffect(() => {
     // 1. Resolve current selected meshes
-    const currentSelectedMeshes = resolveEntityMeshes(selectedNodeId)
+    const currentSelectedMeshes = resolveEntityMeshes(selectedNodeId, true)
 
     // 2. Resolve current hovered meshes
-    const currentHoveredMeshes = resolveEntityMeshes(hoveredNodeId)
+    const currentHoveredMeshes = resolveEntityMeshes(hoveredNodeId, true)
 
     // 3. Resolve current marked meshes (multi-highlight)
     const currentMarkedMeshes = new Set<THREE.Mesh>()
@@ -528,7 +615,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     prevHoveredMeshesRef.current = currentHoveredMeshes
     prevSelectedMeshesRef.current = currentSelectedMeshes
     prevMarkedMeshesRef.current = currentMarkedMeshes
-  }, [selectedNodeId, hoveredNodeId, markedEntityIds, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial, highlightUnmapped])
+  }, [selectedNodeId, hoveredNodeId, markedEntityIds, linkEntities, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial, highlightUnmapped])
 
   // Global viewport display toggles: update wireframe on shared materials in O(1) & apply unmapped highlight swaps
   useEffect(() => {
@@ -539,6 +626,11 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     fallbackMaterialsRef.current.forEach(mat => {
       mat.wireframe = wireframeMode
     })
+    for (const mesh of boundMeshesSetRef.current) {
+      if (mesh.userData.boundMaterial) {
+        mesh.userData.boundMaterial.wireframe = wireframeMode
+      }
+    }
 
     for (const mesh of allMeshesRef.current) {
       const isSelected = prevSelectedMeshesRef.current.has(mesh)
@@ -565,17 +657,24 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     gl.localClippingEnabled = true
   }, [gl])
 
-  // Settings sync: face culling on all anatomy materials, ghost look; any change forces a full cutaway pass
+  // Settings sync: face culling on the solid anatomy materials. Ghosts stay front faces only:
+  // they are blended, so inner walls would double the costliest part of the x-ray for little gain.
   useEffect(() => {
     const side = toThreeSide(meshSide)
-    const mats: THREE.Material[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ghostMaterial, isolateGhostMaterial, ...fallbackMaterialsRef.current.values()]
+    const mats: THREE.Material[] = [defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ...fallbackMaterialsRef.current.values()]
     for (const mat of mats) {
       if (mat.side !== side) {
         mat.side = side
         mat.needsUpdate = true
       }
     }
-  }, [meshSide, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial, ghostMaterial, isolateGhostMaterial])
+    for (const mesh of boundMeshesSetRef.current) {
+      if (mesh.userData.boundMaterial && mesh.userData.boundMaterial.side !== side) {
+        mesh.userData.boundMaterial.side = side
+        mesh.userData.boundMaterial.needsUpdate = true
+      }
+    }
+  }, [meshSide, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial])
 
   useEffect(() => {
     ghostMaterial.color.set(cutawayGhostColor)
@@ -599,14 +698,17 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     apply(hoverMaterial, active)
     apply(markedMaterial, active)
     fallbackMaterialsRef.current.forEach(mat => apply(mat, active))
+    for (const mesh of boundMeshesSetRef.current) {
+      if (mesh.userData.boundMaterial) apply(mesh.userData.boundMaterial, active)
+    }
   }
 
   // Hover isolate trigger: an Explorer row hover (previewNodeId). This scene's share of the hovered entity
   const previewNodeId = useStore(state => state.previewNodeId)
   const previewMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
   useEffect(() => {
-    previewMeshesRef.current = resolveEntityMeshes(previewNodeId)
-  }, [previewNodeId])
+    previewMeshesRef.current = resolveEntityMeshes(previewNodeId, true)
+  }, [previewNodeId, linkEntities])
   useEffect(() => () => { previewVisibleBySource.delete(url) }, [url])
 
   // Isolate focus = hovered + selected; rebuilt only when either set changes, so the frame skip keeps working
@@ -670,6 +772,39 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     }
     return sphere
   }
+
+  // Apply simulation variable bindings to 3D visual channels (brightness first) each frame
+  useFrame(() => {
+    const boundGroups = boundMeshGroupsRef.current
+    if (boundGroups.length === 0) return
+
+    for (let i = 0; i < boundGroups.length; i++) {
+      const { binding, meshes } = boundGroups[i]
+      if (meshes.length === 0) continue
+
+      const val = getSimValue(binding.variableId) ?? getVariable(binding.variableId)?.defaultValue ?? 0
+      const [minVal, maxVal] = binding.valueRange
+      const span = maxVal - minVal
+      const t = span === 0 ? 0.5 : THREE.MathUtils.clamp((val - minVal) / span, 0, 1)
+
+      if (binding.channel === 'brightness') {
+        const outMin = binding.outputRange?.[0] ?? 0.4
+        const outMax = binding.outputRange?.[1] ?? 2.0
+        const brightness = outMin + t * (outMax - outMin)
+
+        for (let j = 0; j < meshes.length; j++) {
+          const m = meshes[j]
+          const boundMat = m.userData.boundMaterial
+          if (boundMat && boundMat.color) {
+            const base = m.userData.baseColor || WHITE_COLOR
+            boundMat.color.r = base.r * brightness
+            boundMat.color.g = base.g * brightness
+            boundMat.color.b = base.b * brightness
+          }
+        }
+      }
+    }
+  })
 
   useFrame(() => {
     // An Explorer hover isolates (with or without a selection) if any model draws part of the hovered

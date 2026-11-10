@@ -1,6 +1,7 @@
 {
   "id": "3: Joints",
   "name": "Joints",
+  "structure": "joints",
   "type": "collection",
   "lock": null,
   "locked": false,
@@ -8,21 +9,26 @@
     {
       "id": "Joints of lower limb.g",
       "name": "Joints of lower limb",
+      "structure": "joints-of-lower-limb",
       "type": "folder",
       "children": [
         {
           "id": "Joints of free lower limb.g",
           "name": "Joints of free lower limb",
+          "structure": "joints-of-free-lower-limb",
           "type": "folder",
           "children": [
             {
               "id": "Fibrous joints of free lower limb.g",
               "name": "Fibrous joints of free lower limb",
+              "structure": "fibrous-joints-of-free-lower-limb",
               "type": "folder",
               "children": [
                 {
                   "id": "Interosseous membrane of leg.l",
                   "name": "Interosseous membrane of leg.l",
+                  "structure": "interosseous-membrane-of-leg",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -40,6 +46,8 @@
                 {
                   "id": "Interosseous membrane of leg.r",
                   "name": "Interosseous membrane of leg.r",
+                  "structure": "interosseous-membrane-of-leg",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -57,11 +65,14 @@
                 {
                   "id": "Tibiofibular syndesmosis.g",
                   "name": "Tibiofibular syndesmosis",
+                  "structure": "tibiofibular-syndesmosis",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Anterior tibiofibular ligament.l",
                       "name": "Anterior tibiofibular ligament.l",
+                      "structure": "anterior-tibiofibular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -79,6 +90,8 @@
                     {
                       "id": "Anterior tibiofibular ligament.r",
                       "name": "Anterior tibiofibular ligament.r",
+                      "structure": "anterior-tibiofibular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -96,6 +109,8 @@
                     {
                       "id": "Posterior tibiofibular ligament.l",
                       "name": "Posterior tibiofibular ligament.l",
+                      "structure": "posterior-tibiofibular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -113,6 +128,8 @@
                     {
                       "id": "Posterior tibiofibular ligament.r",
                       "name": "Posterior tibiofibular ligament.r",
+                      "structure": "posterior-tibiofibular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -130,6 +147,8 @@
                     {
                       "id": "Transverse tibiofibular ligament.l",
                       "name": "Transverse tibiofibular ligament.l",
+                      "structure": "transverse-tibiofibular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -147,6 +166,8 @@
                     {
                       "id": "Transverse tibiofibular ligament.r",
                       "name": "Transverse tibiofibular ligament.r",
+                      "structure": "transverse-tibiofibular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -184,21 +205,26 @@
             {
               "id": "Synovial joints of free lower limb.g",
               "name": "Synovial joints of free lower limb",
+              "structure": "synovial-joints-of-free-lower-limb",
               "type": "folder",
               "children": [
                 {
                   "id": "Ankle joint.g",
                   "name": "Ankle joint",
+                  "structure": "ankle-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Lateral collateral ligament of ankle.g",
                       "name": "Lateral collateral ligament of ankle",
+                      "structure": "lateral-collateral-ligament-of-ankle",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Anterior talofibular ligament.l",
                           "name": "Anterior talofibular ligament.l",
+                          "structure": "anterior-talofibular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -216,6 +242,8 @@
                         {
                           "id": "Anterior talofibular ligament.r",
                           "name": "Anterior talofibular ligament.r",
+                          "structure": "anterior-talofibular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -233,6 +261,8 @@
                         {
                           "id": "Calcaneofibular ligament.l",
                           "name": "Calcaneofibular ligament.l",
+                          "structure": "calcaneofibular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -250,6 +280,8 @@
                         {
                           "id": "Calcaneofibular ligament.r",
                           "name": "Calcaneofibular ligament.r",
+                          "structure": "calcaneofibular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -267,6 +299,8 @@
                         {
                           "id": "Posterior talofibular ligament.l",
                           "name": "Posterior talofibular ligament.l",
+                          "structure": "posterior-talofibular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -284,6 +318,8 @@
                         {
                           "id": "Posterior talofibular ligament.r",
                           "name": "Posterior talofibular ligament.r",
+                          "structure": "posterior-talofibular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -311,11 +347,14 @@
                     {
                       "id": "Medial collateral ligament of ankle.g",
                       "name": "Medial collateral ligament of ankle",
+                      "structure": "medial-collateral-ligament-of-ankle",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Posterior tibiotalar ligament.l",
                           "name": "Posterior tibiotalar ligament.l",
+                          "structure": "posterior-tibiotalar-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -333,6 +372,8 @@
                         {
                           "id": "Posterior tibiotalar ligament.r",
                           "name": "Posterior tibiotalar ligament.r",
+                          "structure": "posterior-tibiotalar-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -350,6 +391,8 @@
                         {
                           "id": "Tibiocalcaneal ligament.l",
                           "name": "Tibiocalcaneal ligament.l",
+                          "structure": "tibiocalcaneal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -367,6 +410,8 @@
                         {
                           "id": "Tibiocalcaneal ligament.r",
                           "name": "Tibiocalcaneal ligament.r",
+                          "structure": "tibiocalcaneal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -384,6 +429,8 @@
                         {
                           "id": "Tibionavicular ligament.l",
                           "name": "Tibionavicular ligament.l",
+                          "structure": "tibionavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -401,6 +448,8 @@
                         {
                           "id": "Tibionavicular ligament.r",
                           "name": "Tibionavicular ligament.r",
+                          "structure": "tibionavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -438,11 +487,14 @@
                 {
                   "id": "Hip joint.g",
                   "name": "Hip joint",
+                  "structure": "hip-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Acetabular labrum.l",
                       "name": "Acetabular labrum.l",
+                      "structure": "acetabular-labrum",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -460,6 +512,8 @@
                     {
                       "id": "Acetabular labrum.r",
                       "name": "Acetabular labrum.r",
+                      "structure": "acetabular-labrum",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -477,6 +531,8 @@
                     {
                       "id": "Articular capsule of hip joint.l",
                       "name": "Articular capsule of hip joint.l",
+                      "structure": "articular-capsule-of-hip-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -494,6 +550,8 @@
                     {
                       "id": "Articular capsule of hip joint.r",
                       "name": "Articular capsule of hip joint.r",
+                      "structure": "articular-capsule-of-hip-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -511,6 +569,8 @@
                     {
                       "id": "Descending part of iliofemoral ligament.l",
                       "name": "Descending part of iliofemoral ligament.l",
+                      "structure": "descending-part-of-iliofemoral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -528,6 +588,8 @@
                     {
                       "id": "Descending part of iliofemoral ligament.r",
                       "name": "Descending part of iliofemoral ligament.r",
+                      "structure": "descending-part-of-iliofemoral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -545,6 +607,8 @@
                     {
                       "id": "Frenula capsulae.l",
                       "name": "Frenula capsulae.l",
+                      "structure": "frenula-capsulae",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -562,6 +626,8 @@
                     {
                       "id": "Frenula capsulae.r",
                       "name": "Frenula capsulae.r",
+                      "structure": "frenula-capsulae",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -579,6 +645,8 @@
                     {
                       "id": "Ischiofemoral ligament.l",
                       "name": "Ischiofemoral ligament.l",
+                      "structure": "ischiofemoral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -596,6 +664,8 @@
                     {
                       "id": "Ischiofemoral ligament.r",
                       "name": "Ischiofemoral ligament.r",
+                      "structure": "ischiofemoral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -613,6 +683,8 @@
                     {
                       "id": "Ligament of head of femur.l",
                       "name": "Ligament of head of femur.l",
+                      "structure": "ligament-of-head-of-femur",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -630,6 +702,8 @@
                     {
                       "id": "Ligament of head of femur.r",
                       "name": "Ligament of head of femur.r",
+                      "structure": "ligament-of-head-of-femur",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -647,6 +721,8 @@
                     {
                       "id": "Pubofemoral ligament.l",
                       "name": "Pubofemoral ligament.l",
+                      "structure": "pubofemoral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -664,6 +740,8 @@
                     {
                       "id": "Pubofemoral ligament.r",
                       "name": "Pubofemoral ligament.r",
+                      "structure": "pubofemoral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -681,6 +759,8 @@
                     {
                       "id": "Transverse acetabular ligament.l",
                       "name": "Transverse acetabular ligament.l",
+                      "structure": "transverse-acetabular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -698,6 +778,8 @@
                     {
                       "id": "Transverse acetabular ligament.r",
                       "name": "Transverse acetabular ligament.r",
+                      "structure": "transverse-acetabular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -715,6 +797,8 @@
                     {
                       "id": "Transverse part of iliofemoral ligament.l",
                       "name": "Transverse part of iliofemoral ligament.l",
+                      "structure": "transverse-part-of-iliofemoral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -732,6 +816,8 @@
                     {
                       "id": "Transverse part of iliofemoral ligament.r",
                       "name": "Transverse part of iliofemoral ligament.r",
+                      "structure": "transverse-part-of-iliofemoral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -759,16 +845,20 @@
                 {
                   "id": "Joints of foot.g",
                   "name": "Joints of foot",
+                  "structure": "joints-of-foot",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Intermetatarsal joints.g",
                       "name": "Intermetatarsal joints",
+                      "structure": "intermetatarsal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Dorsal metatarsal ligaments.l",
                           "name": "Dorsal metatarsal ligaments.l",
+                          "structure": "dorsal-metatarsal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -786,6 +876,8 @@
                         {
                           "id": "Dorsal metatarsal ligaments.r",
                           "name": "Dorsal metatarsal ligaments.r",
+                          "structure": "dorsal-metatarsal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -803,6 +895,8 @@
                         {
                           "id": "Intersesamoid ligament.l",
                           "name": "Intersesamoid ligament.l",
+                          "structure": "intersesamoid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -820,6 +914,8 @@
                         {
                           "id": "Intersesamoid ligament.r",
                           "name": "Intersesamoid ligament.r",
+                          "structure": "intersesamoid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -837,6 +933,8 @@
                         {
                           "id": "Metatarsal interosseous ligaments.l",
                           "name": "Metatarsal interosseous ligaments.l",
+                          "structure": "metatarsal-interosseous-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -854,6 +952,8 @@
                         {
                           "id": "Metatarsal interosseous ligaments.r",
                           "name": "Metatarsal interosseous ligaments.r",
+                          "structure": "metatarsal-interosseous-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -871,6 +971,8 @@
                         {
                           "id": "Plantar metatarsal ligaments.l",
                           "name": "Plantar metatarsal ligaments.l",
+                          "structure": "plantar-metatarsal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -888,6 +990,8 @@
                         {
                           "id": "Plantar metatarsal ligaments.r",
                           "name": "Plantar metatarsal ligaments.r",
+                          "structure": "plantar-metatarsal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -915,11 +1019,14 @@
                     {
                       "id": "Interphalangeal joints of foot.g",
                       "name": "Interphalangeal joints of foot",
+                      "structure": "interphalangeal-joints-of-foot",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Articular capsule of interphalangeal joint of great toe.l",
                           "name": "Articular capsule of interphalangeal joint of great toe.l",
+                          "structure": "articular-capsule-of-interphalangeal-joint-of-great-toe",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -937,6 +1044,8 @@
                         {
                           "id": "Articular capsule of interphalangeal joint of great toe.r",
                           "name": "Articular capsule of interphalangeal joint of great toe.r",
+                          "structure": "articular-capsule-of-interphalangeal-joint-of-great-toe",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -954,6 +1063,8 @@
                         {
                           "id": "Articular capsules of distal interphalangeal joints of foot.l",
                           "name": "Articular capsules of distal interphalangeal joints of foot.l",
+                          "structure": "articular-capsules-of-distal-interphalangeal-joints-of-foot",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -971,6 +1082,8 @@
                         {
                           "id": "Articular capsules of distal interphalangeal joints of foot.r",
                           "name": "Articular capsules of distal interphalangeal joints of foot.r",
+                          "structure": "articular-capsules-of-distal-interphalangeal-joints-of-foot",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -988,6 +1101,8 @@
                         {
                           "id": "Articular capsules of proximal interphalangeal joints of foot.l",
                           "name": "Articular capsules of proximal interphalangeal joints of foot.l",
+                          "structure": "articular-capsules-of-proximal-interphalangeal-joints-of-foot",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1005,6 +1120,8 @@
                         {
                           "id": "Articular capsules of proximal interphalangeal joints of foot.r",
                           "name": "Articular capsules of proximal interphalangeal joints of foot.r",
+                          "structure": "articular-capsules-of-proximal-interphalangeal-joints-of-foot",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1022,6 +1139,8 @@
                         {
                           "id": "Collateral interphalangeal ligaments of foot.l",
                           "name": "Collateral interphalangeal ligaments of foot.l",
+                          "structure": "collateral-interphalangeal-ligaments-of-foot",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1039,6 +1158,8 @@
                         {
                           "id": "Collateral interphalangeal ligaments of foot.r",
                           "name": "Collateral interphalangeal ligaments of foot.r",
+                          "structure": "collateral-interphalangeal-ligaments-of-foot",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1056,6 +1177,8 @@
                         {
                           "id": "Plantar interphalangeal ligaments.l",
                           "name": "Plantar interphalangeal ligaments.l",
+                          "structure": "plantar-interphalangeal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1073,6 +1196,8 @@
                         {
                           "id": "Plantar interphalangeal ligaments.r",
                           "name": "Plantar interphalangeal ligaments.r",
+                          "structure": "plantar-interphalangeal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1100,11 +1225,14 @@
                     {
                       "id": "Intertarsal joints.g",
                       "name": "Intertarsal joints",
+                      "structure": "intertarsal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Anterior talocalcaneal ligament.l",
                           "name": "Anterior talocalcaneal ligament.l",
+                          "structure": "anterior-talocalcaneal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1122,6 +1250,8 @@
                         {
                           "id": "Anterior talocalcaneal ligament.r",
                           "name": "Anterior talocalcaneal ligament.r",
+                          "structure": "anterior-talocalcaneal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1139,6 +1269,8 @@
                         {
                           "id": "Calcaneocuboid ligament.l",
                           "name": "Calcaneocuboid ligament.l",
+                          "structure": "calcaneocuboid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1156,6 +1288,8 @@
                         {
                           "id": "Calcaneocuboid ligament.r",
                           "name": "Calcaneocuboid ligament.r",
+                          "structure": "calcaneocuboid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1173,6 +1307,8 @@
                         {
                           "id": "Calcaneonavicular ligament.l",
                           "name": "Calcaneonavicular ligament.l",
+                          "structure": "calcaneonavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1190,6 +1326,8 @@
                         {
                           "id": "Calcaneonavicular ligament.r",
                           "name": "Calcaneonavicular ligament.r",
+                          "structure": "calcaneonavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1207,6 +1345,8 @@
                         {
                           "id": "Cuneocuboid interosseous ligament.l",
                           "name": "Cuneocuboid interosseous ligament.l",
+                          "structure": "cuneocuboid-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1224,6 +1364,8 @@
                         {
                           "id": "Cuneocuboid interosseous ligament.r",
                           "name": "Cuneocuboid interosseous ligament.r",
+                          "structure": "cuneocuboid-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1241,6 +1383,8 @@
                         {
                           "id": "Dorsal calcaneocuboid ligament.l",
                           "name": "Dorsal calcaneocuboid ligament.l",
+                          "structure": "dorsal-calcaneocuboid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1258,6 +1402,8 @@
                         {
                           "id": "Dorsal calcaneocuboid ligament.r",
                           "name": "Dorsal calcaneocuboid ligament.r",
+                          "structure": "dorsal-calcaneocuboid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1275,6 +1421,8 @@
                         {
                           "id": "Dorsal cuboideonavicular ligament.l",
                           "name": "Dorsal cuboideonavicular ligament.l",
+                          "structure": "dorsal-cuboideonavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1292,6 +1440,8 @@
                         {
                           "id": "Dorsal cuboideonavicular ligament.r",
                           "name": "Dorsal cuboideonavicular ligament.r",
+                          "structure": "dorsal-cuboideonavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1309,6 +1459,8 @@
                         {
                           "id": "Dorsal cuneocuboid ligament.l",
                           "name": "Dorsal cuneocuboid ligament.l",
+                          "structure": "dorsal-cuneocuboid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1326,6 +1478,8 @@
                         {
                           "id": "Dorsal cuneocuboid ligament.r",
                           "name": "Dorsal cuneocuboid ligament.r",
+                          "structure": "dorsal-cuneocuboid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1343,6 +1497,8 @@
                         {
                           "id": "Dorsal cuneonavicular ligaments.l",
                           "name": "Dorsal cuneonavicular ligaments.l",
+                          "structure": "dorsal-cuneonavicular-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1360,6 +1516,8 @@
                         {
                           "id": "Dorsal cuneonavicular ligaments.r",
                           "name": "Dorsal cuneonavicular ligaments.r",
+                          "structure": "dorsal-cuneonavicular-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1377,6 +1535,8 @@
                         {
                           "id": "Dorsal intercuneiform ligaments.l",
                           "name": "Dorsal intercuneiform ligaments.l",
+                          "structure": "dorsal-intercuneiform-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1394,6 +1554,8 @@
                         {
                           "id": "Dorsal intercuneiform ligaments.r",
                           "name": "Dorsal intercuneiform ligaments.r",
+                          "structure": "dorsal-intercuneiform-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1411,6 +1573,8 @@
                         {
                           "id": "Intercuneiform interosseous ligaments.l",
                           "name": "Intercuneiform interosseous ligaments.l",
+                          "structure": "intercuneiform-interosseous-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1428,6 +1592,8 @@
                         {
                           "id": "Intercuneiform interosseous ligaments.r",
                           "name": "Intercuneiform interosseous ligaments.r",
+                          "structure": "intercuneiform-interosseous-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1445,6 +1611,8 @@
                         {
                           "id": "Lateral talocalcaneal ligament.l",
                           "name": "Lateral talocalcaneal ligament.l",
+                          "structure": "lateral-talocalcaneal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1462,6 +1630,8 @@
                         {
                           "id": "Lateral talocalcaneal ligament.r",
                           "name": "Lateral talocalcaneal ligament.r",
+                          "structure": "lateral-talocalcaneal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1479,6 +1649,8 @@
                         {
                           "id": "Long plantar ligament.l",
                           "name": "Long plantar ligament.l",
+                          "structure": "long-plantar-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1496,6 +1668,8 @@
                         {
                           "id": "Long plantar ligament.r",
                           "name": "Long plantar ligament.r",
+                          "structure": "long-plantar-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1513,6 +1687,8 @@
                         {
                           "id": "Medial talocalcaneal ligament.l",
                           "name": "Medial talocalcaneal ligament.l",
+                          "structure": "medial-talocalcaneal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1530,6 +1706,8 @@
                         {
                           "id": "Medial talocalcaneal ligament.r",
                           "name": "Medial talocalcaneal ligament.r",
+                          "structure": "medial-talocalcaneal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1547,6 +1725,8 @@
                         {
                           "id": "Plantar calcaneocuboid ligament.l",
                           "name": "Plantar calcaneocuboid ligament.l",
+                          "structure": "plantar-calcaneocuboid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1564,6 +1744,8 @@
                         {
                           "id": "Plantar calcaneocuboid ligament.r",
                           "name": "Plantar calcaneocuboid ligament.r",
+                          "structure": "plantar-calcaneocuboid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1581,6 +1763,8 @@
                         {
                           "id": "Plantar cuneocuboid ligament.l",
                           "name": "Plantar cuneocuboid ligament.l",
+                          "structure": "plantar-cuneocuboid-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1598,6 +1782,8 @@
                         {
                           "id": "Plantar cuneocuboid ligament.r",
                           "name": "Plantar cuneocuboid ligament.r",
+                          "structure": "plantar-cuneocuboid-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1615,6 +1801,8 @@
                         {
                           "id": "Plantar cuneonavicular ligaments.l",
                           "name": "Plantar cuneonavicular ligaments.l",
+                          "structure": "plantar-cuneonavicular-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1632,6 +1820,8 @@
                         {
                           "id": "Plantar cuneonavicular ligaments.r",
                           "name": "Plantar cuneonavicular ligaments.r",
+                          "structure": "plantar-cuneonavicular-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1649,6 +1839,8 @@
                         {
                           "id": "Plantar intercuneiform ligaments.l",
                           "name": "Plantar intercuneiform ligaments.l",
+                          "structure": "plantar-intercuneiform-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1666,6 +1858,8 @@
                         {
                           "id": "Plantar intercuneiform ligaments.r",
                           "name": "Plantar intercuneiform ligaments.r",
+                          "structure": "plantar-intercuneiform-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1683,6 +1877,8 @@
                         {
                           "id": "Posterior talocalcaneal ligament.l",
                           "name": "Posterior talocalcaneal ligament.l",
+                          "structure": "posterior-talocalcaneal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1700,6 +1896,8 @@
                         {
                           "id": "Posterior talocalcaneal ligament.r",
                           "name": "Posterior talocalcaneal ligament.r",
+                          "structure": "posterior-talocalcaneal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1717,6 +1915,8 @@
                         {
                           "id": "Plantar calcaneonavicular ligament.l",
                           "name": "Plantar calcaneonavicular ligament.l",
+                          "structure": "plantar-calcaneonavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1734,6 +1934,8 @@
                         {
                           "id": "Plantar calcaneonavicular ligament.r",
                           "name": "Plantar calcaneonavicular ligament.r",
+                          "structure": "plantar-calcaneonavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1751,6 +1953,8 @@
                         {
                           "id": "Plantar cuboideonavicular ligament.l",
                           "name": "Plantar cuboideonavicular ligament.l",
+                          "structure": "plantar-cuboideonavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1768,6 +1972,8 @@
                         {
                           "id": "Plantar cuboideonavicular ligament.r",
                           "name": "Plantar cuboideonavicular ligament.r",
+                          "structure": "plantar-cuboideonavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1785,6 +1991,8 @@
                         {
                           "id": "Talocalcaneal interosseous ligament.l",
                           "name": "Talocalcaneal interosseous ligament.l",
+                          "structure": "talocalcaneal-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1802,6 +2010,8 @@
                         {
                           "id": "Talocalcaneal interosseous ligament.r",
                           "name": "Talocalcaneal interosseous ligament.r",
+                          "structure": "talocalcaneal-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1819,6 +2029,8 @@
                         {
                           "id": "Talonavicular ligament.l",
                           "name": "Talonavicular ligament.l",
+                          "structure": "talonavicular-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1836,6 +2048,8 @@
                         {
                           "id": "Talonavicular ligament.r",
                           "name": "Talonavicular ligament.r",
+                          "structure": "talonavicular-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1863,11 +2077,14 @@
                     {
                       "id": "Metatarsophalangeal joints.g",
                       "name": "Metatarsophalangeal joints",
+                      "structure": "metatarsophalangeal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Articular capsules of metatarsophalangeal joints.l",
                           "name": "Articular capsules of metatarsophalangeal joints.l",
+                          "structure": "articular-capsules-of-metatarsophalangeal-joints",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1885,6 +2102,8 @@
                         {
                           "id": "Articular capsules of metatarsophalangeal joints.r",
                           "name": "Articular capsules of metatarsophalangeal joints.r",
+                          "structure": "articular-capsules-of-metatarsophalangeal-joints",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1902,6 +2121,8 @@
                         {
                           "id": "Collateral metatarsophalangeal ligaments.l",
                           "name": "Collateral metatarsophalangeal ligaments.l",
+                          "structure": "collateral-metatarsophalangeal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1919,6 +2140,8 @@
                         {
                           "id": "Collateral metatarsophalangeal ligaments.r",
                           "name": "Collateral metatarsophalangeal ligaments.r",
+                          "structure": "collateral-metatarsophalangeal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1936,6 +2159,8 @@
                         {
                           "id": "Deep transverse metatarsal ligament.l",
                           "name": "Deep transverse metatarsal ligament.l",
+                          "structure": "deep-transverse-metatarsal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1953,6 +2178,8 @@
                         {
                           "id": "Deep transverse metatarsal ligament.r",
                           "name": "Deep transverse metatarsal ligament.r",
+                          "structure": "deep-transverse-metatarsal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1970,6 +2197,8 @@
                         {
                           "id": "Plantar metatarsophalangeal ligaments.l",
                           "name": "Plantar metatarsophalangeal ligaments.l",
+                          "structure": "plantar-metatarsophalangeal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1987,6 +2216,8 @@
                         {
                           "id": "Plantar metatarsophalangeal ligaments.r",
                           "name": "Plantar metatarsophalangeal ligaments.r",
+                          "structure": "plantar-metatarsophalangeal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2014,11 +2245,14 @@
                     {
                       "id": "Tarsometatarsal joints.g",
                       "name": "Tarsometatarsal joints",
+                      "structure": "tarsometatarsal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Cuneometatarsal interosseous ligaments.l",
                           "name": "Cuneometatarsal interosseous ligaments.l",
+                          "structure": "cuneometatarsal-interosseous-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2036,6 +2270,8 @@
                         {
                           "id": "Cuneometatarsal interosseous ligaments.r",
                           "name": "Cuneometatarsal interosseous ligaments.r",
+                          "structure": "cuneometatarsal-interosseous-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2053,6 +2289,8 @@
                         {
                           "id": "Dorsal tarsometatarsal ligaments.l",
                           "name": "Dorsal tarsometatarsal ligaments.l",
+                          "structure": "dorsal-tarsometatarsal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2070,6 +2308,8 @@
                         {
                           "id": "Dorsal tarsometatarsal ligaments.r",
                           "name": "Dorsal tarsometatarsal ligaments.r",
+                          "structure": "dorsal-tarsometatarsal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2087,6 +2327,8 @@
                         {
                           "id": "Plantar tarsometatarsal ligaments.l",
                           "name": "Plantar tarsometatarsal ligaments.l",
+                          "structure": "plantar-tarsometatarsal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2104,6 +2346,8 @@
                         {
                           "id": "Plantar tarsometatarsal ligaments.r",
                           "name": "Plantar tarsometatarsal ligaments.r",
+                          "structure": "plantar-tarsometatarsal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2141,11 +2385,14 @@
                 {
                   "id": "Knee joint.g",
                   "name": "Knee joint",
+                  "structure": "knee-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Anterior cruciate ligament.l",
                       "name": "Anterior cruciate ligament.l",
+                      "structure": "anterior-cruciate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2163,6 +2410,8 @@
                     {
                       "id": "Anterior cruciate ligament.r",
                       "name": "Anterior cruciate ligament.r",
+                      "structure": "anterior-cruciate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2180,6 +2429,8 @@
                     {
                       "id": "Anterior meniscotibial ligament (Lateral meniscus).l",
                       "name": "Anterior meniscotibial ligament (Lateral meniscus).l",
+                      "structure": "anterior-meniscotibial-ligament-lateral-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2197,6 +2448,8 @@
                     {
                       "id": "Anterior meniscotibial ligament (Lateral meniscus).r",
                       "name": "Anterior meniscotibial ligament (Lateral meniscus).r",
+                      "structure": "anterior-meniscotibial-ligament-lateral-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2214,6 +2467,8 @@
                     {
                       "id": "Anterior meniscotibial ligament (Medial meniscus).l",
                       "name": "Anterior meniscotibial ligament (Medial meniscus).l",
+                      "structure": "anterior-meniscotibial-ligament-medial-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2231,6 +2486,8 @@
                     {
                       "id": "Anterior meniscotibial ligament (Medial meniscus).r",
                       "name": "Anterior meniscotibial ligament (Medial meniscus).r",
+                      "structure": "anterior-meniscotibial-ligament-medial-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2248,6 +2505,8 @@
                     {
                       "id": "Arcuate popliteal ligament.l",
                       "name": "Arcuate popliteal ligament.l",
+                      "structure": "arcuate-popliteal-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2265,6 +2524,8 @@
                     {
                       "id": "Arcuate popliteal ligament.r",
                       "name": "Arcuate popliteal ligament.r",
+                      "structure": "arcuate-popliteal-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2282,6 +2543,8 @@
                     {
                       "id": "Articular capsule of knee joint.l",
                       "name": "Articular capsule of knee joint.l",
+                      "structure": "articular-capsule-of-knee-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2299,6 +2562,8 @@
                     {
                       "id": "Articular capsule of knee joint.r",
                       "name": "Articular capsule of knee joint.r",
+                      "structure": "articular-capsule-of-knee-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2316,6 +2581,8 @@
                     {
                       "id": "Deep part of tibial collateral ligament.l",
                       "name": "Deep part of tibial collateral ligament.l",
+                      "structure": "deep-part-of-tibial-collateral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2333,6 +2600,8 @@
                     {
                       "id": "Deep part of tibial collateral ligament.r",
                       "name": "Deep part of tibial collateral ligament.r",
+                      "structure": "deep-part-of-tibial-collateral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2350,6 +2619,8 @@
                     {
                       "id": "Fibular collateral ligament.l",
                       "name": "Fibular collateral ligament.l",
+                      "structure": "fibular-collateral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2367,6 +2638,8 @@
                     {
                       "id": "Fibular collateral ligament.r",
                       "name": "Fibular collateral ligament.r",
+                      "structure": "fibular-collateral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2384,6 +2657,8 @@
                     {
                       "id": "Infrapatellar fat pad.l",
                       "name": "Infrapatellar fat pad.l",
+                      "structure": "infrapatellar-fat-pad",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2401,6 +2676,8 @@
                     {
                       "id": "Infrapatellar fat pad.r",
                       "name": "Infrapatellar fat pad.r",
+                      "structure": "infrapatellar-fat-pad",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2418,6 +2695,8 @@
                     {
                       "id": "Lateral meniscus.l",
                       "name": "Lateral meniscus.l",
+                      "structure": "lateral-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2435,6 +2714,8 @@
                     {
                       "id": "Lateral meniscus.r",
                       "name": "Lateral meniscus.r",
+                      "structure": "lateral-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2452,6 +2733,8 @@
                     {
                       "id": "Medial meniscus.l",
                       "name": "Medial meniscus.l",
+                      "structure": "medial-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2469,6 +2752,8 @@
                     {
                       "id": "Medial meniscus.r",
                       "name": "Medial meniscus.r",
+                      "structure": "medial-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2486,6 +2771,8 @@
                     {
                       "id": "Meniscopatellar ligament.l",
                       "name": "Meniscopatellar ligament.l",
+                      "structure": "meniscopatellar-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2503,6 +2790,8 @@
                     {
                       "id": "Meniscopatellar ligament.r",
                       "name": "Meniscopatellar ligament.r",
+                      "structure": "meniscopatellar-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2520,6 +2809,8 @@
                     {
                       "id": "Oblique popliteal ligament.l",
                       "name": "Oblique popliteal ligament.l",
+                      "structure": "oblique-popliteal-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2537,6 +2828,8 @@
                     {
                       "id": "Oblique popliteal ligament.r",
                       "name": "Oblique popliteal ligament.r",
+                      "structure": "oblique-popliteal-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2554,6 +2847,8 @@
                     {
                       "id": "Popliteofibular ligament.l",
                       "name": "Popliteofibular ligament.l",
+                      "structure": "popliteofibular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2571,6 +2866,8 @@
                     {
                       "id": "Popliteofibular ligament.r",
                       "name": "Popliteofibular ligament.r",
+                      "structure": "popliteofibular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2588,6 +2885,8 @@
                     {
                       "id": "Posterior cruciate ligament.l",
                       "name": "Posterior cruciate ligament.l",
+                      "structure": "posterior-cruciate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2605,6 +2904,8 @@
                     {
                       "id": "Posterior cruciate ligament.r",
                       "name": "Posterior cruciate ligament.r",
+                      "structure": "posterior-cruciate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2622,6 +2923,8 @@
                     {
                       "id": "Posterior meniscotibial ligament (Lateral meniscus).l",
                       "name": "Posterior meniscotibial ligament (Lateral meniscus).l",
+                      "structure": "posterior-meniscotibial-ligament-lateral-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2639,6 +2942,8 @@
                     {
                       "id": "Posterior meniscotibial ligament (Lateral meniscus).r",
                       "name": "Posterior meniscotibial ligament (Lateral meniscus).r",
+                      "structure": "posterior-meniscotibial-ligament-lateral-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2656,6 +2961,8 @@
                     {
                       "id": "Posterior meniscotibial ligament (Medial meniscus).l",
                       "name": "Posterior meniscotibial ligament (Medial meniscus).l",
+                      "structure": "posterior-meniscotibial-ligament-medial-meniscus",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2673,6 +2980,8 @@
                     {
                       "id": "Posterior meniscotibial ligament (Medial meniscus).r",
                       "name": "Posterior meniscotibial ligament (Medial meniscus).r",
+                      "structure": "posterior-meniscotibial-ligament-medial-meniscus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2690,6 +2999,8 @@
                     {
                       "id": "Superficial part of tibial collateral ligament.l",
                       "name": "Superficial part of tibial collateral ligament.l",
+                      "structure": "superficial-part-of-tibial-collateral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2707,6 +3018,8 @@
                     {
                       "id": "Superficial part of tibial collateral ligament.r",
                       "name": "Superficial part of tibial collateral ligament.r",
+                      "structure": "superficial-part-of-tibial-collateral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2724,6 +3037,8 @@
                     {
                       "id": "Transverse ligament of knee.l",
                       "name": "Transverse ligament of knee.l",
+                      "structure": "transverse-ligament-of-knee",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2741,6 +3056,8 @@
                     {
                       "id": "Transverse ligament of knee.r",
                       "name": "Transverse ligament of knee.r",
+                      "structure": "transverse-ligament-of-knee",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2768,11 +3085,14 @@
                 {
                   "id": "Superior tibiofibular joint.g",
                   "name": "Superior tibiofibular joint",
+                  "structure": "superior-tibiofibular-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Anterior ligament of fibular head.l",
                       "name": "Anterior ligament of fibular head.l",
+                      "structure": "anterior-ligament-of-fibular-head",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2790,6 +3110,8 @@
                     {
                       "id": "Anterior ligament of fibular head.r",
                       "name": "Anterior ligament of fibular head.r",
+                      "structure": "anterior-ligament-of-fibular-head",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2807,6 +3129,8 @@
                     {
                       "id": "Articular capsule of superior tibiofibular joint.l",
                       "name": "Articular capsule of superior tibiofibular joint.l",
+                      "structure": "articular-capsule-of-superior-tibiofibular-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2824,6 +3148,8 @@
                     {
                       "id": "Articular capsule of superior tibiofibular joint.r",
                       "name": "Articular capsule of superior tibiofibular joint.r",
+                      "structure": "articular-capsule-of-superior-tibiofibular-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2841,6 +3167,8 @@
                     {
                       "id": "Posterior ligament of fibular head.l",
                       "name": "Posterior ligament of fibular head.l",
+                      "structure": "posterior-ligament-of-fibular-head",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2858,6 +3186,8 @@
                     {
                       "id": "Posterior ligament of fibular head.r",
                       "name": "Posterior ligament of fibular head.r",
+                      "structure": "posterior-ligament-of-fibular-head",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2905,21 +3235,25 @@
         {
           "id": "Joints of pelvic girdle.g",
           "name": "Joints of pelvic girdle",
+          "structure": "joints-of-pelvic-girdle",
           "type": "folder",
           "children": [
             {
               "id": "Cartilaginous joints of pelvic girdle.g",
               "name": "Cartilaginous joints of pelvic girdle",
+              "structure": "cartilaginous-joints-of-pelvic-girdle",
               "type": "folder",
               "children": [
                 {
                   "id": "Pubic symphysis",
                   "name": "Pubic symphysis",
+                  "structure": "pubic-symphysis",
                   "type": "mesh",
                   "children": [
                     {
                       "id": "Inferior pubic ligament",
                       "name": "Inferior pubic ligament",
+                      "structure": "inferior-pubic-ligament",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2937,6 +3271,7 @@
                     {
                       "id": "Interpubic disc",
                       "name": "Interpubic disc",
+                      "structure": "interpubic-disc",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -2954,6 +3289,7 @@
                     {
                       "id": "Superior pubic ligament",
                       "name": "Superior pubic ligament",
+                      "structure": "superior-pubic-ligament",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -2984,6 +3320,8 @@
                 {
                   "id": "Triradiate cartilage.l",
                   "name": "Triradiate cartilage.l",
+                  "structure": "triradiate-cartilage",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -3001,6 +3339,8 @@
                 {
                   "id": "Triradiate cartilage.r",
                   "name": "Triradiate cartilage.r",
+                  "structure": "triradiate-cartilage",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -3028,11 +3368,14 @@
             {
               "id": "Fibrous joints of pelvic girdle.g",
               "name": "Fibrous joints of pelvic girdle",
+              "structure": "fibrous-joints-of-pelvic-girdle",
               "type": "folder",
               "children": [
                 {
                   "id": "Iliolumbar ligament.l",
                   "name": "Iliolumbar ligament.l",
+                  "structure": "iliolumbar-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3050,6 +3393,8 @@
                 {
                   "id": "Iliolumbar ligament.r",
                   "name": "Iliolumbar ligament.r",
+                  "structure": "iliolumbar-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3067,6 +3412,8 @@
                 {
                   "id": "Obturator membrane.l",
                   "name": "Obturator membrane.l",
+                  "structure": "obturator-membrane",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -3084,6 +3431,8 @@
                 {
                   "id": "Obturator membrane.r",
                   "name": "Obturator membrane.r",
+                  "structure": "obturator-membrane",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -3101,6 +3450,8 @@
                 {
                   "id": "Sacrospinous ligament.l",
                   "name": "Sacrospinous ligament.l",
+                  "structure": "sacrospinous-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3118,6 +3469,8 @@
                 {
                   "id": "Sacrospinous ligament.r",
                   "name": "Sacrospinous ligament.r",
+                  "structure": "sacrospinous-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3135,6 +3488,8 @@
                 {
                   "id": "Sacrotuberous ligament.l",
                   "name": "Sacrotuberous ligament.l",
+                  "structure": "sacrotuberous-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3152,6 +3507,8 @@
                 {
                   "id": "Sacrotuberous ligament.r",
                   "name": "Sacrotuberous ligament.r",
+                  "structure": "sacrotuberous-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3179,16 +3536,20 @@
             {
               "id": "Synovial joints of pelvic girdle.g",
               "name": "Synovial joints of pelvic girdle",
+              "structure": "synovial-joints-of-pelvic-girdle",
               "type": "folder",
               "children": [
                 {
                   "id": "Sacro-iliac joint.g",
                   "name": "Sacro-iliac joint",
+                  "structure": "sacro-iliac-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Anterior sacro-iliac ligament.l",
                       "name": "Anterior sacro-iliac ligament.l",
+                      "structure": "anterior-sacro-iliac-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3206,6 +3567,8 @@
                     {
                       "id": "Anterior sacro-iliac ligament.r",
                       "name": "Anterior sacro-iliac ligament.r",
+                      "structure": "anterior-sacro-iliac-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3223,6 +3586,8 @@
                     {
                       "id": "Interosseous sacro-iliac ligament.l",
                       "name": "Interosseous sacro-iliac ligament.l",
+                      "structure": "interosseous-sacro-iliac-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3240,6 +3605,8 @@
                     {
                       "id": "Interosseous sacro-iliac ligament.r",
                       "name": "Interosseous sacro-iliac ligament.r",
+                      "structure": "interosseous-sacro-iliac-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3257,6 +3624,8 @@
                     {
                       "id": "Posterior sacro-iliac ligament.l",
                       "name": "Posterior sacro-iliac ligament.l",
+                      "structure": "posterior-sacro-iliac-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3274,6 +3643,8 @@
                     {
                       "id": "Posterior sacro-iliac ligament.r",
                       "name": "Posterior sacro-iliac ligament.r",
+                      "structure": "posterior-sacro-iliac-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3331,21 +3702,26 @@
     {
       "id": "Joints of skull.g",
       "name": "Joints of skull",
+      "structure": "joints-of-skull",
       "type": "folder",
       "children": [
         {
           "id": "Cranial fibrous joints.g",
           "name": "Cranial fibrous joints",
+          "structure": "cranial-fibrous-joints",
           "type": "folder",
           "children": [
             {
               "id": "Cranial syndesmoses.g",
               "name": "Cranial syndesmoses",
+              "structure": "cranial-syndesmoses",
               "type": "folder",
               "children": [
                 {
                   "id": "Pterygospinous ligament.l",
                   "name": "Pterygospinous ligament.l",
+                  "structure": "pterygospinous-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3363,6 +3739,8 @@
                 {
                   "id": "Pterygospinous ligament.r",
                   "name": "Pterygospinous ligament.r",
+                  "structure": "pterygospinous-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3380,6 +3758,8 @@
                 {
                   "id": "Sphenomandibular ligament.l",
                   "name": "Sphenomandibular ligament.l",
+                  "structure": "sphenomandibular-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3397,6 +3777,8 @@
                 {
                   "id": "Sphenomandibular ligament.r",
                   "name": "Sphenomandibular ligament.r",
+                  "structure": "sphenomandibular-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3414,6 +3796,8 @@
                 {
                   "id": "Stylohyoid ligament.l",
                   "name": "Stylohyoid ligament.l",
+                  "structure": "stylohyoid-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3431,6 +3815,8 @@
                 {
                   "id": "Stylohyoid ligament.r",
                   "name": "Stylohyoid ligament.r",
+                  "structure": "stylohyoid-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3448,6 +3834,8 @@
                 {
                   "id": "Stylomandibular ligament.l",
                   "name": "Stylomandibular ligament.l",
+                  "structure": "stylomandibular-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3465,6 +3853,8 @@
                 {
                   "id": "Stylomandibular ligament.r",
                   "name": "Stylomandibular ligament.r",
+                  "structure": "stylomandibular-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3502,11 +3892,14 @@
         {
           "id": "Temporomandibular joint.g",
           "name": "Temporomandibular joint",
+          "structure": "temporomandibular-joint",
           "type": "folder",
           "children": [
             {
               "id": "Articular capsule of temporomandibular joint.l",
               "name": "Articular capsule of temporomandibular joint.l",
+              "structure": "articular-capsule-of-temporomandibular-joint",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -3524,6 +3917,8 @@
             {
               "id": "Articular capsule of temporomandibular joint.r",
               "name": "Articular capsule of temporomandibular joint.r",
+              "structure": "articular-capsule-of-temporomandibular-joint",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -3541,6 +3936,8 @@
             {
               "id": "Articular disc of temporomandibular joint.l",
               "name": "Articular disc of temporomandibular joint.l",
+              "structure": "articular-disc-of-temporomandibular-joint",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -3558,6 +3955,8 @@
             {
               "id": "Articular disc of temporomandibular joint.r",
               "name": "Articular disc of temporomandibular joint.r",
+              "structure": "articular-disc-of-temporomandibular-joint",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -3575,6 +3974,8 @@
             {
               "id": "Lateral temporomandibular ligament.l",
               "name": "Lateral temporomandibular ligament.l",
+              "structure": "lateral-temporomandibular-ligament",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -3592,6 +3993,8 @@
             {
               "id": "Lateral temporomandibular ligament.r",
               "name": "Lateral temporomandibular ligament.r",
+              "structure": "lateral-temporomandibular-ligament",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -3629,26 +4032,32 @@
     {
       "id": "Joints of upper limb.g",
       "name": "Joints of upper limb",
+      "structure": "joints-of-upper-limb",
       "type": "folder",
       "children": [
         {
           "id": "Joints of free upper limb.g",
           "name": "Joints of free upper limb",
+          "structure": "joints-of-free-upper-limb",
           "type": "folder",
           "children": [
             {
               "id": "Fibrous joints of free upper limb.g",
               "name": "Fibrous joints of free upper limb",
+              "structure": "fibrous-joints-of-free-upper-limb",
               "type": "folder",
               "children": [
                 {
                   "id": "Radio-ulnar syndesmoses.g",
                   "name": "Radio-ulnar syndesmoses",
+                  "structure": "radio-ulnar-syndesmoses",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Interosseous membrane of forearm.l",
                       "name": "Interosseous membrane of forearm.l",
+                      "structure": "interosseous-membrane-of-forearm",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3666,6 +4075,8 @@
                     {
                       "id": "Interosseous membrane of forearm.r",
                       "name": "Interosseous membrane of forearm.r",
+                      "structure": "interosseous-membrane-of-forearm",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3683,6 +4094,8 @@
                     {
                       "id": "Oblique cord.l",
                       "name": "Oblique cord.l",
+                      "structure": "oblique-cord",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3700,6 +4113,8 @@
                     {
                       "id": "Oblique cord.r",
                       "name": "Oblique cord.r",
+                      "structure": "oblique-cord",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3737,16 +4152,20 @@
             {
               "id": "Synovial joints of free upper limb.g",
               "name": "Synovial joints of free upper limb",
+              "structure": "synovial-joints-of-free-upper-limb",
               "type": "folder",
               "children": [
                 {
                   "id": "Distal radio-ulnar joint.g",
                   "name": "Distal radio-ulnar joint",
+                  "structure": "distal-radio-ulnar-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Articular disc of distal radio-ulnar joint.l",
                       "name": "Articular disc of distal radio-ulnar joint.l",
+                      "structure": "articular-disc-of-distal-radio-ulnar-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -3764,6 +4183,8 @@
                     {
                       "id": "Articular disc of distal radio-ulnar joint.r",
                       "name": "Articular disc of distal radio-ulnar joint.r",
+                      "structure": "articular-disc-of-distal-radio-ulnar-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -3781,6 +4202,8 @@
                     {
                       "id": "Dorsal radio-ulnar ligament.l",
                       "name": "Dorsal radio-ulnar ligament.l",
+                      "structure": "dorsal-radio-ulnar-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3798,6 +4221,8 @@
                     {
                       "id": "Dorsal radio-ulnar ligament.r",
                       "name": "Dorsal radio-ulnar ligament.r",
+                      "structure": "dorsal-radio-ulnar-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3815,6 +4240,8 @@
                     {
                       "id": "Palmar radio-ulnar ligament.l",
                       "name": "Palmar radio-ulnar ligament.l",
+                      "structure": "palmar-radio-ulnar-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3832,6 +4259,8 @@
                     {
                       "id": "Palmar radio-ulnar ligament.r",
                       "name": "Palmar radio-ulnar ligament.r",
+                      "structure": "palmar-radio-ulnar-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3859,11 +4288,14 @@
                 {
                   "id": "Elbow joint.g",
                   "name": "Elbow joint",
+                  "structure": "elbow-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Annular ligament of radius.l",
                       "name": "Annular ligament of radius.l",
+                      "structure": "annular-ligament-of-radius",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3881,6 +4313,8 @@
                     {
                       "id": "Annular ligament of radius.r",
                       "name": "Annular ligament of radius.r",
+                      "structure": "annular-ligament-of-radius",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3898,6 +4332,8 @@
                     {
                       "id": "Articular capsule of elbow joint.l",
                       "name": "Articular capsule of elbow joint.l",
+                      "structure": "articular-capsule-of-elbow-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3915,6 +4351,8 @@
                     {
                       "id": "Articular capsule of elbow joint.r",
                       "name": "Articular capsule of elbow joint.r",
+                      "structure": "articular-capsule-of-elbow-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3932,6 +4370,8 @@
                     {
                       "id": "Quadrate ligament.l",
                       "name": "Quadrate ligament.l",
+                      "structure": "quadrate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3949,6 +4389,8 @@
                     {
                       "id": "Quadrate ligament.r",
                       "name": "Quadrate ligament.r",
+                      "structure": "quadrate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3966,6 +4408,8 @@
                     {
                       "id": "Radial collateral ligament.l",
                       "name": "Radial collateral ligament.l",
+                      "structure": "radial-collateral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -3983,6 +4427,8 @@
                     {
                       "id": "Radial collateral ligament.r",
                       "name": "Radial collateral ligament.r",
+                      "structure": "radial-collateral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4000,6 +4446,8 @@
                     {
                       "id": "Ulnar collateral ligament.l",
                       "name": "Ulnar collateral ligament.l",
+                      "structure": "ulnar-collateral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4017,6 +4465,8 @@
                     {
                       "id": "Ulnar collateral ligament.r",
                       "name": "Ulnar collateral ligament.r",
+                      "structure": "ulnar-collateral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4044,11 +4494,14 @@
                 {
                   "id": "Glenohumeral joint.g",
                   "name": "Glenohumeral joint",
+                  "structure": "glenohumeral-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Articular capsule of glenohumeral joint.l",
                       "name": "Articular capsule of glenohumeral joint.l",
+                      "structure": "articular-capsule-of-glenohumeral-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4066,6 +4519,8 @@
                     {
                       "id": "Articular capsule of glenohumeral joint.r",
                       "name": "Articular capsule of glenohumeral joint.r",
+                      "structure": "articular-capsule-of-glenohumeral-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4083,6 +4538,8 @@
                     {
                       "id": "Coracohumeral ligament.l",
                       "name": "Coracohumeral ligament.l",
+                      "structure": "coracohumeral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4100,6 +4557,8 @@
                     {
                       "id": "Coracohumeral ligament.r",
                       "name": "Coracohumeral ligament.r",
+                      "structure": "coracohumeral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4117,6 +4576,8 @@
                     {
                       "id": "Glenoid labrum.l",
                       "name": "Glenoid labrum.l",
+                      "structure": "glenoid-labrum",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4134,6 +4595,8 @@
                     {
                       "id": "Glenoid labrum.r",
                       "name": "Glenoid labrum.r",
+                      "structure": "glenoid-labrum",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4151,6 +4614,8 @@
                     {
                       "id": "Inferior glenohumeral ligament.l",
                       "name": "Inferior glenohumeral ligament.l",
+                      "structure": "inferior-glenohumeral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4168,6 +4633,8 @@
                     {
                       "id": "Inferior glenohumeral ligament.r",
                       "name": "Inferior glenohumeral ligament.r",
+                      "structure": "inferior-glenohumeral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4185,6 +4652,8 @@
                     {
                       "id": "Middle glenohumeral ligament.l",
                       "name": "Middle glenohumeral ligament.l",
+                      "structure": "middle-glenohumeral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4202,6 +4671,8 @@
                     {
                       "id": "Middle glenohumeral ligament.r",
                       "name": "Middle glenohumeral ligament.r",
+                      "structure": "middle-glenohumeral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4219,6 +4690,8 @@
                     {
                       "id": "Superior glenohumeral ligament.l",
                       "name": "Superior glenohumeral ligament.l",
+                      "structure": "superior-glenohumeral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4236,6 +4709,8 @@
                     {
                       "id": "Superior glenohumeral ligament.r",
                       "name": "Superior glenohumeral ligament.r",
+                      "structure": "superior-glenohumeral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4253,6 +4728,8 @@
                     {
                       "id": "Transverse humeral ligament.l",
                       "name": "Transverse humeral ligament.l",
+                      "structure": "transverse-humeral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4270,6 +4747,8 @@
                     {
                       "id": "Transverse humeral ligament.r",
                       "name": "Transverse humeral ligament.r",
+                      "structure": "transverse-humeral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -4297,16 +4776,20 @@
                 {
                   "id": "Joints of hand.g",
                   "name": "Joints of hand",
+                  "structure": "joints-of-hand",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Carpometacarpal joints.g",
                       "name": "Carpometacarpal joints",
+                      "structure": "carpometacarpal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Dorsal carpometacarpal ligaments.l",
                           "name": "Dorsal carpometacarpal ligaments.l",
+                          "structure": "dorsal-carpometacarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4324,6 +4807,8 @@
                         {
                           "id": "Dorsal carpometacarpal ligaments.r",
                           "name": "Dorsal carpometacarpal ligaments.r",
+                          "structure": "dorsal-carpometacarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4341,6 +4826,8 @@
                         {
                           "id": "Palmar carpometacarpal ligaments.l",
                           "name": "Palmar carpometacarpal ligaments.l",
+                          "structure": "palmar-carpometacarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4358,6 +4845,8 @@
                         {
                           "id": "Palmar carpometacarpal ligaments.r",
                           "name": "Palmar carpometacarpal ligaments.r",
+                          "structure": "palmar-carpometacarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4385,11 +4874,14 @@
                     {
                       "id": "Intercarpal joints.g",
                       "name": "Intercarpal joints",
+                      "structure": "intercarpal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Capitohamate interosseous ligament.l",
                           "name": "Capitohamate interosseous ligament.l",
+                          "structure": "capitohamate-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4407,6 +4899,8 @@
                         {
                           "id": "Capitohamate interosseous ligament.r",
                           "name": "Capitohamate interosseous ligament.r",
+                          "structure": "capitohamate-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4424,11 +4918,15 @@
                         {
                           "id": "Dorsal intercarpal ligaments.l",
                           "name": "Dorsal intercarpal ligaments.l",
+                          "structure": "dorsal-intercarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [
                             {
                               "id": "Dorsal scaphotriquetral ligament.l",
                               "name": "Dorsal scaphotriquetral ligament.l",
+                              "structure": "dorsal-scaphotriquetral-ligament",
+                              "side": "left",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -4459,11 +4957,15 @@
                         {
                           "id": "Dorsal intercarpal ligaments.r",
                           "name": "Dorsal intercarpal ligaments.r",
+                          "structure": "dorsal-intercarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [
                             {
                               "id": "Dorsal scaphotriquetral ligament.r",
                               "name": "Dorsal scaphotriquetral ligament.r",
+                              "structure": "dorsal-scaphotriquetral-ligament",
+                              "side": "right",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -4494,6 +4996,8 @@
                         {
                           "id": "Dorsal ulnocarpal ligament.l",
                           "name": "Dorsal ulnocarpal ligament.l",
+                          "structure": "dorsal-ulnocarpal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4511,6 +5015,8 @@
                         {
                           "id": "Dorsal ulnocarpal ligament.r",
                           "name": "Dorsal ulnocarpal ligament.r",
+                          "structure": "dorsal-ulnocarpal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4528,6 +5034,8 @@
                         {
                           "id": "Lunotriquetral interosseous ligament.l",
                           "name": "Lunotriquetral interosseous ligament.l",
+                          "structure": "lunotriquetral-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4545,6 +5053,8 @@
                         {
                           "id": "Lunotriquetral interosseous ligament.r",
                           "name": "Lunotriquetral interosseous ligament.r",
+                          "structure": "lunotriquetral-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4562,6 +5072,8 @@
                         {
                           "id": "Palmar capitohamate ligament.l",
                           "name": "Palmar capitohamate ligament.l",
+                          "structure": "palmar-capitohamate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4579,6 +5091,8 @@
                         {
                           "id": "Palmar capitohamate ligament.r",
                           "name": "Palmar capitohamate ligament.r",
+                          "structure": "palmar-capitohamate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4596,6 +5110,8 @@
                         {
                           "id": "Palmar lunotriquetral ligament.l",
                           "name": "Palmar lunotriquetral ligament.l",
+                          "structure": "palmar-lunotriquetral-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4613,6 +5129,8 @@
                         {
                           "id": "Palmar lunotriquetral ligament.r",
                           "name": "Palmar lunotriquetral ligament.r",
+                          "structure": "palmar-lunotriquetral-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4630,6 +5148,8 @@
                         {
                           "id": "Palmar scaphotriquetral ligament.l",
                           "name": "Palmar scaphotriquetral ligament.l",
+                          "structure": "palmar-scaphotriquetral-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4647,6 +5167,8 @@
                         {
                           "id": "Palmar scaphotriquetral ligament.r",
                           "name": "Palmar scaphotriquetral ligament.r",
+                          "structure": "palmar-scaphotriquetral-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4664,6 +5186,8 @@
                         {
                           "id": "Palmar trapezoideocapitate ligament.l",
                           "name": "Palmar trapezoideocapitate ligament.l",
+                          "structure": "palmar-trapezoideocapitate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4681,6 +5205,8 @@
                         {
                           "id": "Palmar trapezoideocapitate ligament.r",
                           "name": "Palmar trapezoideocapitate ligament.r",
+                          "structure": "palmar-trapezoideocapitate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4698,6 +5224,8 @@
                         {
                           "id": "Pisohamate ligament.l",
                           "name": "Pisohamate ligament.l",
+                          "structure": "pisohamate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4715,6 +5243,8 @@
                         {
                           "id": "Pisohamate ligament.r",
                           "name": "Pisohamate ligament.r",
+                          "structure": "pisohamate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4732,6 +5262,8 @@
                         {
                           "id": "Pisometacarpal ligament.l",
                           "name": "Pisometacarpal ligament.l",
+                          "structure": "pisometacarpal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4749,6 +5281,8 @@
                         {
                           "id": "Pisometacarpal ligament.r",
                           "name": "Pisometacarpal ligament.r",
+                          "structure": "pisometacarpal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4766,6 +5300,8 @@
                         {
                           "id": "Pisotriquetral ligament.l",
                           "name": "Pisotriquetral ligament.l",
+                          "structure": "pisotriquetral-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4783,6 +5319,8 @@
                         {
                           "id": "Pisotriquetral ligament.r",
                           "name": "Pisotriquetral ligament.r",
+                          "structure": "pisotriquetral-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4800,6 +5338,8 @@
                         {
                           "id": "Radial collateral ligament of wrist joint.r",
                           "name": "Radial collateral ligament of wrist joint.r",
+                          "structure": "radial-collateral-ligament-of-wrist-joint",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4817,6 +5357,8 @@
                         {
                           "id": "Radiate carpal ligament.l",
                           "name": "Radiate carpal ligament.l",
+                          "structure": "radiate-carpal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4834,6 +5376,8 @@
                         {
                           "id": "Radiate carpal ligament.r",
                           "name": "Radiate carpal ligament.r",
+                          "structure": "radiate-carpal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4851,6 +5395,8 @@
                         {
                           "id": "Scaphocapitate ligament.l",
                           "name": "Scaphocapitate ligament.l",
+                          "structure": "scaphocapitate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4868,6 +5414,8 @@
                         {
                           "id": "Scaphocapitate ligament.r",
                           "name": "Scaphocapitate ligament.r",
+                          "structure": "scaphocapitate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4885,6 +5433,8 @@
                         {
                           "id": "Scaphotrapeziotrapezoidal ligament.l",
                           "name": "Scaphotrapeziotrapezoidal ligament.l",
+                          "structure": "scaphotrapeziotrapezoidal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4902,6 +5452,8 @@
                         {
                           "id": "Scaphotrapeziotrapezoidal ligament.r",
                           "name": "Scaphotrapeziotrapezoidal ligament.r",
+                          "structure": "scaphotrapeziotrapezoidal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4919,6 +5471,8 @@
                         {
                           "id": "Scapholunate interosseous ligament.l",
                           "name": "Scapholunate interosseous ligament.l",
+                          "structure": "scapholunate-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4936,6 +5490,8 @@
                         {
                           "id": "Scapholunate interosseous ligament.r",
                           "name": "Scapholunate interosseous ligament.r",
+                          "structure": "scapholunate-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4953,6 +5509,8 @@
                         {
                           "id": "Trapeziotrapezoidal interosseous ligament.l",
                           "name": "Trapeziotrapezoidal interosseous ligament.l",
+                          "structure": "trapeziotrapezoidal-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4970,6 +5528,8 @@
                         {
                           "id": "Trapeziotrapezoidal interosseous ligament.r",
                           "name": "Trapeziotrapezoidal interosseous ligament.r",
+                          "structure": "trapeziotrapezoidal-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -4987,6 +5547,8 @@
                         {
                           "id": "Trapezoideocapitate interosseous ligament.l",
                           "name": "Trapezoideocapitate interosseous ligament.l",
+                          "structure": "trapezoideocapitate-interosseous-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5004,6 +5566,8 @@
                         {
                           "id": "Trapezoideocapitate interosseous ligament.r",
                           "name": "Trapezoideocapitate interosseous ligament.r",
+                          "structure": "trapezoideocapitate-interosseous-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5021,6 +5585,8 @@
                         {
                           "id": "Triquetrocapitate ligament.l",
                           "name": "Triquetrocapitate ligament.l",
+                          "structure": "triquetrocapitate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5038,6 +5604,8 @@
                         {
                           "id": "Triquetrocapitate ligament.r",
                           "name": "Triquetrocapitate ligament.r",
+                          "structure": "triquetrocapitate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5055,6 +5623,8 @@
                         {
                           "id": "Triquetrohamate ligament.l",
                           "name": "Triquetrohamate ligament.l",
+                          "structure": "triquetrohamate-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5072,6 +5642,8 @@
                         {
                           "id": "Triquetrohamate ligament.r",
                           "name": "Triquetrohamate ligament.r",
+                          "structure": "triquetrohamate-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5089,6 +5661,8 @@
                         {
                           "id": "Ulnar collateral ligament of wrist joint.r",
                           "name": "Ulnar collateral ligament of wrist joint.r",
+                          "structure": "ulnar-collateral-ligament-of-wrist-joint",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5116,11 +5690,14 @@
                     {
                       "id": "Intermetacarpal joints.g",
                       "name": "Intermetacarpal joints",
+                      "structure": "intermetacarpal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Dorsal metacarpal ligaments.l",
                           "name": "Dorsal metacarpal ligaments.l",
+                          "structure": "dorsal-metacarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5138,6 +5715,8 @@
                         {
                           "id": "Dorsal metacarpal ligaments.r",
                           "name": "Dorsal metacarpal ligaments.r",
+                          "structure": "dorsal-metacarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5155,6 +5734,8 @@
                         {
                           "id": "Interosseous metacarpal ligaments.l",
                           "name": "Interosseous metacarpal ligaments.l",
+                          "structure": "interosseous-metacarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5172,6 +5753,8 @@
                         {
                           "id": "Interosseous metacarpal ligaments.r",
                           "name": "Interosseous metacarpal ligaments.r",
+                          "structure": "interosseous-metacarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5189,6 +5772,8 @@
                         {
                           "id": "Palmar metacarpal ligaments.l",
                           "name": "Palmar metacarpal ligaments.l",
+                          "structure": "palmar-metacarpal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5206,6 +5791,8 @@
                         {
                           "id": "Palmar metacarpal ligaments.r",
                           "name": "Palmar metacarpal ligaments.r",
+                          "structure": "palmar-metacarpal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5233,11 +5820,14 @@
                     {
                       "id": "Interphalangeal joints of hand.g",
                       "name": "Interphalangeal joints of hand",
+                      "structure": "interphalangeal-joints-of-hand",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Articular capsules of distal interphalangeal joints.l",
                           "name": "Articular capsules of distal interphalangeal joints.l",
+                          "structure": "articular-capsules-of-distal-interphalangeal-joints",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5255,6 +5845,8 @@
                         {
                           "id": "Articular capsules of distal interphalangeal joints.r",
                           "name": "Articular capsules of distal interphalangeal joints.r",
+                          "structure": "articular-capsules-of-distal-interphalangeal-joints",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5272,6 +5864,8 @@
                         {
                           "id": "Articular capsules of proximal interphalangeal joints.l",
                           "name": "Articular capsules of proximal interphalangeal joints.l",
+                          "structure": "articular-capsules-of-proximal-interphalangeal-joints",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5289,6 +5883,8 @@
                         {
                           "id": "Articular capsules of proximal interphalangeal joints.r",
                           "name": "Articular capsules of proximal interphalangeal joints.r",
+                          "structure": "articular-capsules-of-proximal-interphalangeal-joints",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5306,6 +5902,8 @@
                         {
                           "id": "Collateral interphalangeal ligaments of hand.l",
                           "name": "Collateral interphalangeal ligaments of hand.l",
+                          "structure": "collateral-interphalangeal-ligaments-of-hand",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5323,6 +5921,8 @@
                         {
                           "id": "Collateral interphalangeal ligaments of hand.r",
                           "name": "Collateral interphalangeal ligaments of hand.r",
+                          "structure": "collateral-interphalangeal-ligaments-of-hand",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5340,6 +5940,8 @@
                         {
                           "id": "Palmar interphalangeal ligaments.l",
                           "name": "Palmar interphalangeal ligaments.l",
+                          "structure": "palmar-interphalangeal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5357,6 +5959,8 @@
                         {
                           "id": "Palmar interphalangeal ligaments.r",
                           "name": "Palmar interphalangeal ligaments.r",
+                          "structure": "palmar-interphalangeal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5384,11 +5988,14 @@
                     {
                       "id": "Metacarpophalangeal joints.g",
                       "name": "Metacarpophalangeal joints",
+                      "structure": "metacarpophalangeal-joints",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Articular capsules of metacarpophalangeal joints.l",
                           "name": "Articular capsules of metacarpophalangeal joints.l",
+                          "structure": "articular-capsules-of-metacarpophalangeal-joints",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5406,6 +6013,8 @@
                         {
                           "id": "Articular capsules of metacarpophalangeal joints.r",
                           "name": "Articular capsules of metacarpophalangeal joints.r",
+                          "structure": "articular-capsules-of-metacarpophalangeal-joints",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5423,6 +6032,8 @@
                         {
                           "id": "Collateral metacarpophalangeal ligaments.l",
                           "name": "Collateral metacarpophalangeal ligaments.l",
+                          "structure": "collateral-metacarpophalangeal-ligaments",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5440,6 +6051,8 @@
                         {
                           "id": "Collateral metacarpophalangeal ligaments.r",
                           "name": "Collateral metacarpophalangeal ligaments.r",
+                          "structure": "collateral-metacarpophalangeal-ligaments",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5457,6 +6070,8 @@
                         {
                           "id": "Deep transverse metacarpal ligament.l",
                           "name": "Deep transverse metacarpal ligament.l",
+                          "structure": "deep-transverse-metacarpal-ligament",
+                          "side": "left",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5474,6 +6089,8 @@
                         {
                           "id": "Deep transverse metacarpal ligament.r",
                           "name": "Deep transverse metacarpal ligament.r",
+                          "structure": "deep-transverse-metacarpal-ligament",
+                          "side": "right",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -5511,11 +6128,14 @@
                 {
                   "id": "Radiocarpal joint.g",
                   "name": "Radiocarpal joint",
+                  "structure": "radiocarpal-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Articular capsule of radiocarpal joint.l",
                       "name": "Articular capsule of radiocarpal joint.l",
+                      "structure": "articular-capsule-of-radiocarpal-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5533,6 +6153,8 @@
                     {
                       "id": "Articular capsule of radiocarpal joint.r",
                       "name": "Articular capsule of radiocarpal joint.r",
+                      "structure": "articular-capsule-of-radiocarpal-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5550,6 +6172,8 @@
                     {
                       "id": "Dorsal radiocarpal ligament.l",
                       "name": "Dorsal radiocarpal ligament.l",
+                      "structure": "dorsal-radiocarpal-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5567,6 +6191,8 @@
                     {
                       "id": "Dorsal radiocarpal ligament.r",
                       "name": "Dorsal radiocarpal ligament.r",
+                      "structure": "dorsal-radiocarpal-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5584,6 +6210,8 @@
                     {
                       "id": "Radial collateral ligament of wrist joint.l",
                       "name": "Radial collateral ligament of wrist joint.l",
+                      "structure": "radial-collateral-ligament-of-wrist-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5601,6 +6229,8 @@
                     {
                       "id": "Radioscaphocapitate ligament.l",
                       "name": "Radioscaphocapitate ligament.l",
+                      "structure": "radioscaphocapitate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5618,6 +6248,8 @@
                     {
                       "id": "Radioscaphocapitate ligament.r",
                       "name": "Radioscaphocapitate ligament.r",
+                      "structure": "radioscaphocapitate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5635,6 +6267,8 @@
                     {
                       "id": "Radiocapitate ligament.l",
                       "name": "Radiocapitate ligament.l",
+                      "structure": "radiocapitate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5652,6 +6286,8 @@
                     {
                       "id": "Radiocapitate ligament.r",
                       "name": "Radiocapitate ligament.r",
+                      "structure": "radiocapitate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5669,6 +6305,8 @@
                     {
                       "id": "Ulnar collateral ligament of wrist joint.l",
                       "name": "Ulnar collateral ligament of wrist joint.l",
+                      "structure": "ulnar-collateral-ligament-of-wrist-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5686,6 +6324,8 @@
                     {
                       "id": "Ulnocapitate ligament.l",
                       "name": "Ulnocapitate ligament.l",
+                      "structure": "ulnocapitate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5703,6 +6343,8 @@
                     {
                       "id": "Ulnocapitate ligament.r",
                       "name": "Ulnocapitate ligament.r",
+                      "structure": "ulnocapitate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5720,6 +6362,8 @@
                     {
                       "id": "Ulnolunate ligament.l",
                       "name": "Ulnolunate ligament.l",
+                      "structure": "ulnolunate-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5737,6 +6381,8 @@
                     {
                       "id": "Ulnolunate ligament.r",
                       "name": "Ulnolunate ligament.r",
+                      "structure": "ulnolunate-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5754,6 +6400,8 @@
                     {
                       "id": "Ulnopisiform ligament",
                       "name": "Ulnopisiform ligament",
+                      "structure": "ulnopisiform-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5771,6 +6419,8 @@
                     {
                       "id": "Ulnopisiform ligament.l",
                       "name": "Ulnopisiform ligament.l",
+                      "structure": "ulnopisiform-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5788,6 +6438,8 @@
                     {
                       "id": "Ulnotriquetral ligament.l",
                       "name": "Ulnotriquetral ligament.l",
+                      "structure": "ulnotriquetral-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5805,6 +6457,8 @@
                     {
                       "id": "Ulnotriquetral ligament.r",
                       "name": "Ulnotriquetral ligament.r",
+                      "structure": "ulnotriquetral-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -5852,16 +6506,20 @@
         {
           "id": "Joints of pectoral girdle.g",
           "name": "Joints of pectoral girdle",
+          "structure": "joints-of-pectoral-girdle",
           "type": "folder",
           "children": [
             {
               "id": "Fibrous joints of pectoral girdle.g",
               "name": "Fibrous joints of pectoral girdle",
+              "structure": "fibrous-joints-of-pectoral-girdle",
               "type": "folder",
               "children": [
                 {
                   "id": "Coraco-acromial ligament.l",
                   "name": "Coraco-acromial ligament.l",
+                  "structure": "coraco-acromial-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5879,6 +6537,8 @@
                 {
                   "id": "Coraco-acromial ligament.r",
                   "name": "Coraco-acromial ligament.r",
+                  "structure": "coraco-acromial-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5896,6 +6556,8 @@
                 {
                   "id": "Inferior transverse scapular ligament.l",
                   "name": "Inferior transverse scapular ligament.l",
+                  "structure": "inferior-transverse-scapular-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5913,6 +6575,8 @@
                 {
                   "id": "Inferior transverse scapular ligament.r",
                   "name": "Inferior transverse scapular ligament.r",
+                  "structure": "inferior-transverse-scapular-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5930,6 +6594,8 @@
                 {
                   "id": "Superior transverse scapular ligament.l",
                   "name": "Superior transverse scapular ligament.l",
+                  "structure": "superior-transverse-scapular-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5947,6 +6613,8 @@
                 {
                   "id": "Superior transverse scapular ligament.r",
                   "name": "Superior transverse scapular ligament.r",
+                  "structure": "superior-transverse-scapular-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -5974,16 +6642,20 @@
             {
               "id": "Synovial joints of pectoral girdle.g",
               "name": "Synovial joints of pectoral girdle",
+              "structure": "synovial-joints-of-pectoral-girdle",
               "type": "folder",
               "children": [
                 {
                   "id": "Acromioclavicular joint.g",
                   "name": "Acromioclavicular joint",
+                  "structure": "acromioclavicular-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Acromioclavicular ligament.l",
                       "name": "Acromioclavicular ligament.l",
+                      "structure": "acromioclavicular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6001,6 +6673,8 @@
                     {
                       "id": "Acromioclavicular ligament.r",
                       "name": "Acromioclavicular ligament.r",
+                      "structure": "acromioclavicular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6018,6 +6692,8 @@
                     {
                       "id": "Articular capsule of acromioclavicular joint.l",
                       "name": "Articular capsule of acromioclavicular joint.l",
+                      "structure": "articular-capsule-of-acromioclavicular-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6035,6 +6711,8 @@
                     {
                       "id": "Articular capsule of acromioclavicular joint.r",
                       "name": "Articular capsule of acromioclavicular joint.r",
+                      "structure": "articular-capsule-of-acromioclavicular-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6052,6 +6730,8 @@
                     {
                       "id": "Articular disc of acromioclavicular joint.l",
                       "name": "Articular disc of acromioclavicular joint.l",
+                      "structure": "articular-disc-of-acromioclavicular-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -6069,6 +6749,8 @@
                     {
                       "id": "Articular disc of acromioclavicular joint.r",
                       "name": "Articular disc of acromioclavicular joint.r",
+                      "structure": "articular-disc-of-acromioclavicular-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -6086,6 +6768,8 @@
                     {
                       "id": "Conoid ligament.l",
                       "name": "Conoid ligament.l",
+                      "structure": "conoid-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6103,6 +6787,8 @@
                     {
                       "id": "Conoid ligament.r",
                       "name": "Conoid ligament.r",
+                      "structure": "conoid-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6120,6 +6806,8 @@
                     {
                       "id": "Trapezoid ligament.l",
                       "name": "Trapezoid ligament.l",
+                      "structure": "trapezoid-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6137,6 +6825,8 @@
                     {
                       "id": "Trapezoid ligament.r",
                       "name": "Trapezoid ligament.r",
+                      "structure": "trapezoid-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6164,11 +6854,14 @@
                 {
                   "id": "Sternoclavicular joint.g",
                   "name": "Sternoclavicular joint",
+                  "structure": "sternoclavicular-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Anterior sternoclavicular ligament.l",
                       "name": "Anterior sternoclavicular ligament.l",
+                      "structure": "anterior-sternoclavicular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6186,6 +6879,8 @@
                     {
                       "id": "Anterior sternoclavicular ligament.r",
                       "name": "Anterior sternoclavicular ligament.r",
+                      "structure": "anterior-sternoclavicular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6203,6 +6898,8 @@
                     {
                       "id": "Articular capsule of sternoclavicular joint.l",
                       "name": "Articular capsule of sternoclavicular joint.l",
+                      "structure": "articular-capsule-of-sternoclavicular-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6220,6 +6917,8 @@
                     {
                       "id": "Articular capsule of sternoclavicular joint.r",
                       "name": "Articular capsule of sternoclavicular joint.r",
+                      "structure": "articular-capsule-of-sternoclavicular-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6237,6 +6936,8 @@
                     {
                       "id": "Articular disc of sternoclavicular joint.l",
                       "name": "Articular disc of sternoclavicular joint.l",
+                      "structure": "articular-disc-of-sternoclavicular-joint",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -6254,6 +6955,8 @@
                     {
                       "id": "Articular disc of sternoclavicular joint.r",
                       "name": "Articular disc of sternoclavicular joint.r",
+                      "structure": "articular-disc-of-sternoclavicular-joint",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -6271,6 +6974,8 @@
                     {
                       "id": "Costoclavicular ligament.l",
                       "name": "Costoclavicular ligament.l",
+                      "structure": "costoclavicular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6288,6 +6993,8 @@
                     {
                       "id": "Costoclavicular ligament.r",
                       "name": "Costoclavicular ligament.r",
+                      "structure": "costoclavicular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6305,6 +7012,8 @@
                     {
                       "id": "Interclavicular ligament.l",
                       "name": "Interclavicular ligament.l",
+                      "structure": "interclavicular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6322,6 +7031,8 @@
                     {
                       "id": "Interclavicular ligament.r",
                       "name": "Interclavicular ligament.r",
+                      "structure": "interclavicular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6339,6 +7050,8 @@
                     {
                       "id": "Posterior sternoclavicular ligament.l",
                       "name": "Posterior sternoclavicular ligament.l",
+                      "structure": "posterior-sternoclavicular-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6356,6 +7069,8 @@
                     {
                       "id": "Posterior sternoclavicular ligament.r",
                       "name": "Posterior sternoclavicular ligament.r",
+                      "structure": "posterior-sternoclavicular-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -6413,21 +7128,25 @@
     {
       "id": "Joints of vertebral column.g",
       "name": "Joints of vertebral column",
+      "structure": "joints-of-vertebral-column",
       "type": "folder",
       "children": [
         {
           "id": "Cartilaginous joints of vertebral column.g",
           "name": "Cartilaginous joints of vertebral column",
+          "structure": "cartilaginous-joints-of-vertebral-column",
           "type": "folder",
           "children": [
             {
               "id": "Intervertebral symphysis.g",
               "name": "Intervertebral symphysis",
+              "structure": "intervertebral-symphysis",
               "type": "folder",
               "children": [
                 {
                   "id": "Intervertebral disc C2-C3",
                   "name": "Intervertebral disc C2-C3",
+                  "structure": "intervertebral-disc-c2-c3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6445,6 +7164,7 @@
                 {
                   "id": "Intervertebral disc C3-C4",
                   "name": "Intervertebral disc C3-C4",
+                  "structure": "intervertebral-disc-c3-c4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6462,6 +7182,7 @@
                 {
                   "id": "Intervertebral disc C4-C5",
                   "name": "Intervertebral disc C4-C5",
+                  "structure": "intervertebral-disc-c4-c5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6479,6 +7200,7 @@
                 {
                   "id": "Intervertebral disc C5-C6",
                   "name": "Intervertebral disc C5-C6",
+                  "structure": "intervertebral-disc-c5-c6",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6496,6 +7218,7 @@
                 {
                   "id": "Intervertebral disc C6-C7",
                   "name": "Intervertebral disc C6-C7",
+                  "structure": "intervertebral-disc-c6-c7",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6513,6 +7236,7 @@
                 {
                   "id": "Intervertebral disc C7-T1",
                   "name": "Intervertebral disc C7-T1",
+                  "structure": "intervertebral-disc-c7-t1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6530,6 +7254,7 @@
                 {
                   "id": "Intervertebral disc L1-L2",
                   "name": "Intervertebral disc L1-L2",
+                  "structure": "intervertebral-disc-l1-l2",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6547,6 +7272,7 @@
                 {
                   "id": "Intervertebral disc L2-L3",
                   "name": "Intervertebral disc L2-L3",
+                  "structure": "intervertebral-disc-l2-l3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6564,6 +7290,7 @@
                 {
                   "id": "Intervertebral disc L3-L4",
                   "name": "Intervertebral disc L3-L4",
+                  "structure": "intervertebral-disc-l3-l4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6581,6 +7308,7 @@
                 {
                   "id": "Intervertebral disc L4-L5",
                   "name": "Intervertebral disc L4-L5",
+                  "structure": "intervertebral-disc-l4-l5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6598,6 +7326,7 @@
                 {
                   "id": "Intervertebral disc L5-S1",
                   "name": "Intervertebral disc L5-S1",
+                  "structure": "intervertebral-disc-l5-s1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6615,6 +7344,7 @@
                 {
                   "id": "Intervertebral disc T1-T2",
                   "name": "Intervertebral disc T1-T2",
+                  "structure": "intervertebral-disc-t1-t2",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6632,6 +7362,7 @@
                 {
                   "id": "Intervertebral disc T10-T11",
                   "name": "Intervertebral disc T10-T11",
+                  "structure": "intervertebral-disc-t10-t11",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6649,6 +7380,7 @@
                 {
                   "id": "Intervertebral disc T11-T12",
                   "name": "Intervertebral disc T11-T12",
+                  "structure": "intervertebral-disc-t11-t12",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6666,6 +7398,7 @@
                 {
                   "id": "Intervertebral disc T12-L1",
                   "name": "Intervertebral disc T12-L1",
+                  "structure": "intervertebral-disc-t12-l1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6683,6 +7416,7 @@
                 {
                   "id": "Intervertebral disc T2-T3",
                   "name": "Intervertebral disc T2-T3",
+                  "structure": "intervertebral-disc-t2-t3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6700,6 +7434,7 @@
                 {
                   "id": "Intervertebral disc T3-T4",
                   "name": "Intervertebral disc T3-T4",
+                  "structure": "intervertebral-disc-t3-t4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6717,6 +7452,7 @@
                 {
                   "id": "Intervertebral disc T4-T5",
                   "name": "Intervertebral disc T4-T5",
+                  "structure": "intervertebral-disc-t4-t5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6734,6 +7470,7 @@
                 {
                   "id": "Intervertebral disc T5-T6",
                   "name": "Intervertebral disc T5-T6",
+                  "structure": "intervertebral-disc-t5-t6",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6751,6 +7488,7 @@
                 {
                   "id": "Intervertebral disc T6-T7",
                   "name": "Intervertebral disc T6-T7",
+                  "structure": "intervertebral-disc-t6-t7",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6768,6 +7506,7 @@
                 {
                   "id": "Intervertebral disc T7-T8",
                   "name": "Intervertebral disc T7-T8",
+                  "structure": "intervertebral-disc-t7-t8",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6785,6 +7524,7 @@
                 {
                   "id": "Intervertebral disc T8-T9",
                   "name": "Intervertebral disc T8-T9",
+                  "structure": "intervertebral-disc-t8-t9",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6802,6 +7542,7 @@
                 {
                   "id": "Intervertebral disc T9-T10",
                   "name": "Intervertebral disc T9-T10",
+                  "structure": "intervertebral-disc-t9-t10",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6819,6 +7560,7 @@
                 {
                   "id": "Nucleus pulposus C2-C3",
                   "name": "Nucleus pulposus C2-C3",
+                  "structure": "nucleus-pulposus-c2-c3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6836,6 +7578,7 @@
                 {
                   "id": "Nucleus pulposus C3-C4",
                   "name": "Nucleus pulposus C3-C4",
+                  "structure": "nucleus-pulposus-c3-c4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6853,6 +7596,7 @@
                 {
                   "id": "Nucleus pulposus C4-C5",
                   "name": "Nucleus pulposus C4-C5",
+                  "structure": "nucleus-pulposus-c4-c5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6870,6 +7614,7 @@
                 {
                   "id": "Nucleus pulposus C5-C6",
                   "name": "Nucleus pulposus C5-C6",
+                  "structure": "nucleus-pulposus-c5-c6",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6887,6 +7632,7 @@
                 {
                   "id": "Nucleus pulposus C6-C7",
                   "name": "Nucleus pulposus C6-C7",
+                  "structure": "nucleus-pulposus-c6-c7",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6904,6 +7650,7 @@
                 {
                   "id": "Nucleus pulposus C7-T1",
                   "name": "Nucleus pulposus C7-T1",
+                  "structure": "nucleus-pulposus-c7-t1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6921,6 +7668,7 @@
                 {
                   "id": "Nucleus pulposus L1-L2",
                   "name": "Nucleus pulposus L1-L2",
+                  "structure": "nucleus-pulposus-l1-l2",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6938,6 +7686,7 @@
                 {
                   "id": "Nucleus pulposus L2-L3",
                   "name": "Nucleus pulposus L2-L3",
+                  "structure": "nucleus-pulposus-l2-l3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6955,6 +7704,7 @@
                 {
                   "id": "Nucleus pulposus L3-L4",
                   "name": "Nucleus pulposus L3-L4",
+                  "structure": "nucleus-pulposus-l3-l4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6972,6 +7722,7 @@
                 {
                   "id": "Nucleus pulposus L4-L5",
                   "name": "Nucleus pulposus L4-L5",
+                  "structure": "nucleus-pulposus-l4-l5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -6989,6 +7740,7 @@
                 {
                   "id": "Nucleus pulposus L5-S1",
                   "name": "Nucleus pulposus L5-S1",
+                  "structure": "nucleus-pulposus-l5-s1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7006,6 +7758,7 @@
                 {
                   "id": "Nucleus pulposus T1-T2",
                   "name": "Nucleus pulposus T1-T2",
+                  "structure": "nucleus-pulposus-t1-t2",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7023,6 +7776,7 @@
                 {
                   "id": "Nucleus pulposus T10-T11",
                   "name": "Nucleus pulposus T10-T11",
+                  "structure": "nucleus-pulposus-t10-t11",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7040,6 +7794,7 @@
                 {
                   "id": "Nucleus pulposus T11-T12",
                   "name": "Nucleus pulposus T11-T12",
+                  "structure": "nucleus-pulposus-t11-t12",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7057,6 +7812,7 @@
                 {
                   "id": "Nucleus pulposus T12-L1",
                   "name": "Nucleus pulposus T12-L1",
+                  "structure": "nucleus-pulposus-t12-l1",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7074,6 +7830,7 @@
                 {
                   "id": "Nucleus pulposus T2-T3",
                   "name": "Nucleus pulposus T2-T3",
+                  "structure": "nucleus-pulposus-t2-t3",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7091,6 +7848,7 @@
                 {
                   "id": "Nucleus pulposus T3-T4",
                   "name": "Nucleus pulposus T3-T4",
+                  "structure": "nucleus-pulposus-t3-t4",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7108,6 +7866,7 @@
                 {
                   "id": "Nucleus pulposus T4-T5",
                   "name": "Nucleus pulposus T4-T5",
+                  "structure": "nucleus-pulposus-t4-t5",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7125,6 +7884,7 @@
                 {
                   "id": "Nucleus pulposus T5-T6",
                   "name": "Nucleus pulposus T5-T6",
+                  "structure": "nucleus-pulposus-t5-t6",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7142,6 +7902,7 @@
                 {
                   "id": "Nucleus pulposus T6-T7",
                   "name": "Nucleus pulposus T6-T7",
+                  "structure": "nucleus-pulposus-t6-t7",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7159,6 +7920,7 @@
                 {
                   "id": "Nucleus pulposus T7-T8",
                   "name": "Nucleus pulposus T7-T8",
+                  "structure": "nucleus-pulposus-t7-t8",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7176,6 +7938,7 @@
                 {
                   "id": "Nucleus pulposus T8-T9",
                   "name": "Nucleus pulposus T8-T9",
+                  "structure": "nucleus-pulposus-t8-t9",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7193,6 +7956,7 @@
                 {
                   "id": "Nucleus pulposus T9-T10",
                   "name": "Nucleus pulposus T9-T10",
+                  "structure": "nucleus-pulposus-t9-t10",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7210,6 +7974,7 @@
                 {
                   "id": "Sacrococcygeal symphysis",
                   "name": "Sacrococcygeal symphysis",
+                  "structure": "sacrococcygeal-symphysis",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -7247,11 +8012,13 @@
         {
           "id": "Fibrous joints of vertebral column.g",
           "name": "Fibrous joints of vertebral column",
+          "structure": "fibrous-joints-of-vertebral-column",
           "type": "folder",
           "children": [
             {
               "id": "Anterior longitudinal ligament",
               "name": "Anterior longitudinal ligament",
+              "structure": "anterior-longitudinal-ligament",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7269,6 +8036,8 @@
             {
               "id": "Intercornual ligament.l",
               "name": "Intercornual ligament.l",
+              "structure": "intercornual-ligament",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7286,6 +8055,8 @@
             {
               "id": "Intercornual ligament.r",
               "name": "Intercornual ligament.r",
+              "structure": "intercornual-ligament",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7303,6 +8074,7 @@
             {
               "id": "Interspinous ligaments",
               "name": "Interspinous ligaments",
+              "structure": "interspinous-ligaments",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7320,6 +8092,7 @@
             {
               "id": "Ligamenta flava",
               "name": "Ligamenta flava",
+              "structure": "ligamenta-flava",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7337,6 +8110,7 @@
             {
               "id": "Nuchal ligament",
               "name": "Nuchal ligament",
+              "structure": "nuchal-ligament",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7354,6 +8128,7 @@
             {
               "id": "Posterior longitudinal ligament",
               "name": "Posterior longitudinal ligament",
+              "structure": "posterior-longitudinal-ligament",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7371,6 +8146,7 @@
             {
               "id": "Supraspinous ligament",
               "name": "Supraspinous ligament",
+              "structure": "supraspinous-ligament",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7408,21 +8184,26 @@
     {
       "id": "Laryngeal joints.g",
       "name": "Laryngeal joints",
+      "structure": "laryngeal-joints",
       "type": "folder",
       "children": [
         {
           "id": "Fibrous joints of larynx.g",
           "name": "Fibrous joints of larynx",
+          "structure": "fibrous-joints-of-larynx",
           "type": "folder",
           "children": [
             {
               "id": "Fibro-elastic membrane of larynx.g",
               "name": "Fibro-elastic membrane of larynx",
+              "structure": "fibro-elastic-membrane-of-larynx",
               "type": "folder",
               "children": [
                 {
                   "id": "Quadrangular membrane.l",
                   "name": "Quadrangular membrane.l",
+                  "structure": "quadrangular-membrane",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7440,6 +8221,8 @@
                 {
                   "id": "Quadrangular membrane.r",
                   "name": "Quadrangular membrane.r",
+                  "structure": "quadrangular-membrane",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7467,6 +8250,7 @@
             {
               "id": "Median cricothyroid ligament",
               "name": "Median cricothyroid ligament",
+              "structure": "median-cricothyroid-ligament",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -7484,11 +8268,14 @@
             {
               "id": "Thyrohyoid membrane.g",
               "name": "Thyrohyoid membrane",
+              "structure": "thyrohyoid-membrane",
               "type": "folder",
               "children": [
                 {
                   "id": "Lateral thyrohyoid ligament.l",
                   "name": "Lateral thyrohyoid ligament.l",
+                  "structure": "lateral-thyrohyoid-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7506,6 +8293,8 @@
                 {
                   "id": "Lateral thyrohyoid ligament.r",
                   "name": "Lateral thyrohyoid ligament.r",
+                  "structure": "lateral-thyrohyoid-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7523,6 +8312,7 @@
                 {
                   "id": "Median thyrohyoid ligament",
                   "name": "Median thyrohyoid ligament",
+                  "structure": "median-thyrohyoid-ligament",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7560,16 +8350,20 @@
         {
           "id": "Synovial joints of larynx.g",
           "name": "Synovial joints of larynx",
+          "structure": "synovial-joints-of-larynx",
           "type": "folder",
           "children": [
             {
               "id": "Crico-arytenoid joint.g",
               "name": "Crico-arytenoid joint",
+              "structure": "crico-arytenoid-joint",
               "type": "folder",
               "children": [
                 {
                   "id": "Cricopharyngeal ligament.l",
                   "name": "Cricopharyngeal ligament.l",
+                  "structure": "cricopharyngeal-ligament",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7587,6 +8381,8 @@
                 {
                   "id": "Cricopharyngeal ligament.r",
                   "name": "Cricopharyngeal ligament.r",
+                  "structure": "cricopharyngeal-ligament",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -7634,16 +8430,20 @@
     {
       "id": "Thoracic joints.g",
       "name": "Thoracic joints",
+      "structure": "thoracic-joints",
       "type": "folder",
       "children": [
         {
           "id": "Fibrous joints of thorax.g",
           "name": "Fibrous joints of thorax",
+          "structure": "fibrous-joints-of-thorax",
           "type": "folder",
           "children": [
             {
               "id": "External intercostal membrane.l",
               "name": "External intercostal membrane.l",
+              "structure": "external-intercostal-membrane",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -7661,6 +8461,8 @@
             {
               "id": "External intercostal membrane.r",
               "name": "External intercostal membrane.r",
+              "structure": "external-intercostal-membrane",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -7678,6 +8480,8 @@
             {
               "id": "Internal intercostal membrane.l",
               "name": "Internal intercostal membrane.l",
+              "structure": "internal-intercostal-membrane",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -7695,6 +8499,8 @@
             {
               "id": "Internal intercostal membrane.r",
               "name": "Internal intercostal membrane.r",
+              "structure": "internal-intercostal-membrane",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -7722,21 +8528,26 @@
         {
           "id": "Synovial joints of thorax.g",
           "name": "Synovial joints of thorax",
+          "structure": "synovial-joints-of-thorax",
           "type": "folder",
           "children": [
             {
               "id": "Costovertebral joints.g",
               "name": "Costovertebral joints",
+              "structure": "costovertebral-joints",
               "type": "folder",
               "children": [
                 {
                   "id": "Costotransverse joint.g",
                   "name": "Costotransverse joint",
+                  "structure": "costotransverse-joint",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Costotransverse ligament.l",
                       "name": "Costotransverse ligament.l",
+                      "structure": "costotransverse-ligament",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -7754,6 +8565,8 @@
                     {
                       "id": "Costotransverse ligament.r",
                       "name": "Costotransverse ligament.r",
+                      "structure": "costotransverse-ligament",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -7781,11 +8594,14 @@
                 {
                   "id": "Joint of head of rib.g",
                   "name": "Joint of head of rib",
+                  "structure": "joint-of-head-of-rib",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Intra-articular ligament of head of rib",
                       "name": "Intra-articular ligament of head of rib",
+                      "structure": "intra-articular-ligament-of-head-of-rib",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -7803,6 +8619,8 @@
                     {
                       "id": "Intra-articular ligament of head of rib.r",
                       "name": "Intra-articular ligament of head of rib.r",
+                      "structure": "intra-articular-ligament-of-head-of-rib",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -7820,6 +8638,8 @@
                     {
                       "id": "Radiate ligament of head of rib.l",
                       "name": "Radiate ligament of head of rib.l",
+                      "structure": "radiate-ligament-of-head-of-rib",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",
@@ -7837,6 +8657,8 @@
                     {
                       "id": "Radiate ligament of head of rib.r",
                       "name": "Radiate ligament of head of rib.r",
+                      "structure": "radiate-ligament-of-head-of-rib",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "detail",

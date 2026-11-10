@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { useCircuitsStore } from './circuitsStore'
-import { ControlGroup, Telemetry, Note } from '../../components/controls'
+import { Telemetry, Note } from '../../components/controls'
 import { useLayoutStore } from '../../store/layoutStore'
+import { hoverEntity } from '../../store/useStore'
 
 export function CircuitsInspectorCard({ entityId }: { entityId: string }) {
   const { circuit, selectCircuitNode, selectCircuitStep } = useCircuitsStore()
@@ -23,10 +24,15 @@ export function CircuitsInspectorCard({ entityId }: { entityId: string }) {
   if (!circuit || matchingNodes.length === 0) return null
 
   return (
-    <ControlGroup title={`Circuit Role · ${circuit.name}`}>
+    <div>
+      <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+        Loop: <strong style={{ color: 'var(--text-strong)' }}>{circuit.name}</strong>
+      </div>
       {matchingNodes.map(node => (
         <div
           key={node.id}
+          onMouseEnter={() => hoverEntity(node.entityIds?.[0] || node.hostEntityIds?.[0] || null)}
+          onMouseLeave={() => hoverEntity(null)}
           style={{
             padding: '6px 8px',
             borderRadius: 4,
@@ -75,6 +81,11 @@ export function CircuitsInspectorCard({ entityId }: { entityId: string }) {
             return (
               <div
                 key={step.id}
+                onMouseEnter={() => {
+                  const fromNode = circuit.nodes.find(n => n.id === step.from)
+                  hoverEntity(fromNode?.entityIds?.[0] || fromNode?.hostEntityIds?.[0] || null)
+                }}
+                onMouseLeave={() => hoverEntity(null)}
                 onClick={() => {
                   selectCircuitStep(step.id)
                   setActiveCanvasId('circuits-2d')
@@ -107,6 +118,6 @@ export function CircuitsInspectorCard({ entityId }: { entityId: string }) {
           })}
         </div>
       )}
-    </ControlGroup>
+    </div>
   )
 }

@@ -35,3 +35,11 @@ What becomes easier, what becomes harder, what is now enforced and where.
 | :--- | :--- | :--- |
 | [0001](0001-microkernel-and-blackboard.md) | Microkernel modules communicating through a blackboard | 2026-10-14 |
 | [0002](0002-properties-and-commands.md) | Modules expose properties and commands; placement is metadata | 2026-10-15 |
+| [0003](0003-structures-as-hub.md) | Structures are the hub; data files split by who writes them | 2026-11-07 |
+| [0004](0004-licences-for-pooled-contributions.md) | Licences chosen for pooled expert contributions | 2026-11-07 |
+| [0005](0005-self-documenting-pipeline-steps.md) | Pipeline steps document themselves | 2026-11-07 |
+| [0006](0006-datasets-are-bundles.md) | Datasets are bundles; pre-production is split from the live app | 2026-11-07 |
+| [0007](0007-modular-parts-core-layers-and-canvases.md) | Modular parts: core layers, extension roles, shared canvases | 2026-11-07 |
+| [0008](0008-superimposing-through-shared-references.md) | Superimposing data goes through shared references | 2026-11-07 |
+| [0009](0009-seed-with-best-established-items-in-absolute-units.md) | Seed each dataset with its best-established items, in absolute units | 2026-11-08 |
+| [0010](0010-friction-hints-and-opt-in-reporting.md) | Friction hints: local by default, reported only on purpose | 2026-11-08 |

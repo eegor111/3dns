@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, Compass, CornerUpRight, Database, Eye, Network, Route, Search, Zap } from 'lucide-react'
-import { useConnectomeStore, type NerveBundle, type StreamerDirection } from './connectomeStore'
+import { useConnectomeStore, nodeEntityIds, type NerveBundle, type StreamerDirection } from './connectomeStore'
 import { useStore } from '../../store/useStore'
 import { ActionButton, ActionGrid, Choice, ControlGroup, List, ListItem, Note, Slider, Telemetry, TextField, Toggle } from '../../components/controls'
 
@@ -95,7 +95,8 @@ export function ConnectomePanel() {
     const map = new Map<string, typeof nodes[0]>()
     nodes.forEach(n => {
       map.set(n.id, n)
-      if (n.mesh_id) map.set(n.mesh_id, n)
+      // Regions can share a mesh (e.g. caudal + rostral middle frontal): the first region keeps it
+      for (const id of nodeEntityIds(n)) if (!map.has(id)) map.set(id, n)
     })
     return map
   }, [nodes])

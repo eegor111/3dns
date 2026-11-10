@@ -4,6 +4,14 @@
   "name": "Arterial Baroreceptor Reflex",
   "kind": "loop",
   "controlledVariable": "Mean Arterial Blood Pressure (MAP)",
+  "topics": [
+    "wikidata:Q808725",
+    "mesh:D017704"
+  ],
+  "topicIds": {
+    "wikidata": "Q808725",
+    "mesh": "D017704"
+  },
   "setPoint": "~90–100 mmHg at rest (resets upward in exercise or acute stress)",
   "summary": "The body's fastest blood-pressure stabilizer. Mechanosensitive nerve endings in the carotid sinus and aortic arch monitor arterial wall stretch beat-by-beat. When blood pressure changes, brainstem nuclei adjust heart rate within 1–2 beats via the vagus nerve and vascular tone within seconds via the sympathetic chain.",
   "disturbances": [
@@ -18,7 +26,9 @@
           "label": "1. Disturbance: Arterial pressure drops",
           "timeLabel": "t = 0.0 s",
           "description": "Standing up pools blood in the legs; venous return and stroke volume fall, causing Mean Arterial Pressure (MAP) to drop.",
-          "activeNodeIds": ["var.arterial_bp"],
+          "activeNodeIds": [
+            "var.arterial_bp"
+          ],
           "activeStepIds": [],
           "nodeStates": {
             "var.arterial_bp": "down"
@@ -28,8 +38,18 @@
           "label": "2. Sensors unload: Carotid & aortic stretch falls",
           "timeLabel": "t = 0.1 s (beat-by-beat)",
           "description": "Lower arterial wall tension reduces PIEZO1/2 mechanoreceptor firing in the carotid sinus and aortic arch, decreasing afferent spike rate on CN IX and CN X.",
-          "activeNodeIds": ["sensor.carotid_sinus", "sensor.aortic_arch", "afferent.cn_ix", "afferent.cn_x"],
-          "activeStepIds": ["step.bp_to_carotid", "step.bp_to_aortic", "step.carotid_to_ix", "step.aortic_to_x"],
+          "activeNodeIds": [
+            "sensor.carotid_sinus",
+            "sensor.aortic_arch",
+            "afferent.cn_ix",
+            "afferent.cn_x"
+          ],
+          "activeStepIds": [
+            "step.bp_to_carotid",
+            "step.bp_to_aortic",
+            "step.carotid_to_ix",
+            "step.aortic_to_x"
+          ],
           "nodeStates": {
             "var.arterial_bp": "down",
             "sensor.carotid_sinus": "down",
@@ -42,8 +62,13 @@
           "label": "3. Brainstem integrator: NTS input drops",
           "timeLabel": "t = 0.2 s",
           "description": "Reduced glutamatergic input from CN IX and CN X lowers excitation of second-order barosensitive neurons in the Nucleus of the Solitary Tract (NTS).",
-          "activeNodeIds": ["integrator.nts"],
-          "activeStepIds": ["step.ix_to_nts", "step.x_to_nts"],
+          "activeNodeIds": [
+            "integrator.nts"
+          ],
+          "activeStepIds": [
+            "step.ix_to_nts",
+            "step.x_to_nts"
+          ],
           "nodeStates": {
             "var.arterial_bp": "down",
             "sensor.carotid_sinus": "down",
@@ -57,8 +82,18 @@
           "label": "4. Fast vagal withdrawal & RVLM disinhibition",
           "timeLabel": "t = 0.5–1.5 s (1–2 beats)",
           "description": "Less NTS drive reduces Nucleus Ambiguus cardiovagal output (withdrawing the vagal brake on the SA node). Simultaneously, less CVLM GABAergic inhibition disinhibits the RVLM.",
-          "activeNodeIds": ["efferent.vagal_nuclei", "efferent.vagus_cardiac", "relay.cvlm", "relay.rvlm"],
-          "activeStepIds": ["step.nts_to_vagal_nuclei", "step.vagal_nuclei_to_x", "step.nts_to_cvlm", "step.cvlm_to_rvlm"],
+          "activeNodeIds": [
+            "efferent.vagal_nuclei",
+            "efferent.vagus_cardiac",
+            "relay.cvlm",
+            "relay.rvlm"
+          ],
+          "activeStepIds": [
+            "step.nts_to_vagal_nuclei",
+            "step.vagal_nuclei_to_x",
+            "step.nts_to_cvlm",
+            "step.cvlm_to_rvlm"
+          ],
           "nodeStates": {
             "var.arterial_bp": "down",
             "integrator.nts": "down",
@@ -72,8 +107,19 @@
           "label": "5. Sympathetic surge & effector correction",
           "timeLabel": "t = 2–8 s",
           "description": "Disinhibited RVLM excites spinal IML and the sympathetic chain. Vagal withdrawal + β1 sympathetic drive raise heart rate & contractility; α1 sympathetic drive constricts resistance arterioles.",
-          "activeNodeIds": ["efferent.iml", "efferent.sympathetic_chain", "effector.heart", "effector.vessels"],
-          "activeStepIds": ["step.vagus_to_heart", "step.rvlm_to_iml", "step.iml_to_symp_chain", "step.symp_to_heart", "step.symp_to_vessels"],
+          "activeNodeIds": [
+            "efferent.iml",
+            "efferent.sympathetic_chain",
+            "effector.heart",
+            "effector.vessels"
+          ],
+          "activeStepIds": [
+            "step.vagus_to_heart",
+            "step.rvlm_to_iml",
+            "step.iml_to_symp_chain",
+            "step.symp_to_heart",
+            "step.symp_to_vessels"
+          ],
           "nodeStates": {
             "var.arterial_bp": "down",
             "relay.rvlm": "up",
@@ -88,8 +134,15 @@
           "label": "6. Negative feedback closes: Blood pressure restored",
           "timeLabel": "t = 8–15 s",
           "description": "Higher Cardiac Output (CO) and Total Peripheral Resistance (TPR) restore Mean Arterial Blood Pressure back toward its set point.",
-          "activeNodeIds": ["var.arterial_bp", "effector.heart", "effector.vessels"],
-          "activeStepIds": ["step.heart_to_bp", "step.vessels_to_bp"],
+          "activeNodeIds": [
+            "var.arterial_bp",
+            "effector.heart",
+            "effector.vessels"
+          ],
+          "activeStepIds": [
+            "step.heart_to_bp",
+            "step.vessels_to_bp"
+          ],
           "nodeStates": {
             "effector.heart": "up",
             "effector.vessels": "up",
@@ -109,7 +162,9 @@
           "label": "1. Disturbance: Arterial pressure rises",
           "timeLabel": "t = 0.0 s",
           "description": "Arterial blood pressure surges above set point, increasing wall tension in the carotid sinus and aortic arch.",
-          "activeNodeIds": ["var.arterial_bp"],
+          "activeNodeIds": [
+            "var.arterial_bp"
+          ],
           "activeStepIds": [],
           "nodeStates": {
             "var.arterial_bp": "up"
@@ -119,8 +174,18 @@
           "label": "2. Sensors fire: Carotid & aortic stretch increases",
           "timeLabel": "t = 0.1 s (beat-by-beat)",
           "description": "Increased arterial wall stretch raises baroreceptor firing rates along CN IX (carotid sinus nerve) and CN X (aortic depressor fibres).",
-          "activeNodeIds": ["sensor.carotid_sinus", "sensor.aortic_arch", "afferent.cn_ix", "afferent.cn_x"],
-          "activeStepIds": ["step.bp_to_carotid", "step.bp_to_aortic", "step.carotid_to_ix", "step.aortic_to_x"],
+          "activeNodeIds": [
+            "sensor.carotid_sinus",
+            "sensor.aortic_arch",
+            "afferent.cn_ix",
+            "afferent.cn_x"
+          ],
+          "activeStepIds": [
+            "step.bp_to_carotid",
+            "step.bp_to_aortic",
+            "step.carotid_to_ix",
+            "step.aortic_to_x"
+          ],
           "nodeStates": {
             "var.arterial_bp": "up",
             "sensor.carotid_sinus": "up",
@@ -133,8 +198,13 @@
           "label": "3. Brainstem integrator: NTS excited",
           "timeLabel": "t = 0.2 s",
           "description": "Baroreceptor afferents release glutamate in the Nucleus of the Solitary Tract (NTS), strongly exciting second-order neurons.",
-          "activeNodeIds": ["integrator.nts"],
-          "activeStepIds": ["step.ix_to_nts", "step.x_to_nts"],
+          "activeNodeIds": [
+            "integrator.nts"
+          ],
+          "activeStepIds": [
+            "step.ix_to_nts",
+            "step.x_to_nts"
+          ],
           "nodeStates": {
             "var.arterial_bp": "up",
             "sensor.carotid_sinus": "up",
@@ -148,8 +218,18 @@
           "label": "4. Fast vagal activation & CVLM inhibits RVLM",
           "timeLabel": "t = 0.5–1.5 s (1–2 beats)",
           "description": "NTS excites cardiovagal neurons in the Nucleus Ambiguus and excites GABAergic interneurons in the CVLM, which inhibit the tonic RVLM vasomotor drive.",
-          "activeNodeIds": ["efferent.vagal_nuclei", "efferent.vagus_cardiac", "relay.cvlm", "relay.rvlm"],
-          "activeStepIds": ["step.nts_to_vagal_nuclei", "step.vagal_nuclei_to_x", "step.nts_to_cvlm", "step.cvlm_to_rvlm"],
+          "activeNodeIds": [
+            "efferent.vagal_nuclei",
+            "efferent.vagus_cardiac",
+            "relay.cvlm",
+            "relay.rvlm"
+          ],
+          "activeStepIds": [
+            "step.nts_to_vagal_nuclei",
+            "step.vagal_nuclei_to_x",
+            "step.nts_to_cvlm",
+            "step.cvlm_to_rvlm"
+          ],
           "nodeStates": {
             "var.arterial_bp": "up",
             "integrator.nts": "up",
@@ -163,8 +243,19 @@
           "label": "5. Bradycardia & vasodilation",
           "timeLabel": "t = 2–8 s",
           "description": "Vagal ACh on cardiac M2 receptors slows the heart immediately; inhibited RVLM withdraws sympathetic vasoconstrictor tone, relaxing resistance vessels.",
-          "activeNodeIds": ["efferent.iml", "efferent.sympathetic_chain", "effector.heart", "effector.vessels"],
-          "activeStepIds": ["step.vagus_to_heart", "step.rvlm_to_iml", "step.iml_to_symp_chain", "step.symp_to_heart", "step.symp_to_vessels"],
+          "activeNodeIds": [
+            "efferent.iml",
+            "efferent.sympathetic_chain",
+            "effector.heart",
+            "effector.vessels"
+          ],
+          "activeStepIds": [
+            "step.vagus_to_heart",
+            "step.rvlm_to_iml",
+            "step.iml_to_symp_chain",
+            "step.symp_to_heart",
+            "step.symp_to_vessels"
+          ],
           "nodeStates": {
             "var.arterial_bp": "up",
             "efferent.vagus_cardiac": "up",
@@ -179,8 +270,15 @@
           "label": "6. Negative feedback closes: Blood pressure restored",
           "timeLabel": "t = 8–15 s",
           "description": "Lower Cardiac Output (CO) and Total Peripheral Resistance (TPR) bring Mean Arterial Blood Pressure back down to set point.",
-          "activeNodeIds": ["var.arterial_bp", "effector.heart", "effector.vessels"],
-          "activeStepIds": ["step.heart_to_bp", "step.vessels_to_bp"],
+          "activeNodeIds": [
+            "var.arterial_bp",
+            "effector.heart",
+            "effector.vessels"
+          ],
+          "activeStepIds": [
+            "step.heart_to_bp",
+            "step.vessels_to_bp"
+          ],
           "nodeStates": {
             "effector.heart": "down",
             "effector.vessels": "down",
@@ -197,7 +295,10 @@
       "shortLabel": "Arterial BP (MAP)",
       "role": "variable",
       "presence": "schematic",
-      "position2D": { "x": 0, "y": -280 },
+      "position2D": {
+        "x": 0,
+        "y": -280
+      },
       "description": "Controlled variable of the baroreflex ($MAP = CO \\times TPR$). Maintained near ~90–100 mmHg at rest."
     },
     {
@@ -207,13 +308,27 @@
       "shortLabel": "Carotid sinus",
       "role": "sensor",
       "presence": "marker",
-      "hostEntityIds": ["Internal carotid artery.l", "Internal carotid artery.r"],
+      "hostEntityIds": [
+        "Internal carotid artery.l",
+        "Internal carotid artery.r"
+      ],
       "markerPositions": [
-        [0.036, 1.505, -0.006],
-        [-0.036, 1.505, -0.006]
+        [
+          0.036,
+          1.505,
+          -0.006
+        ],
+        [
+          -0.036,
+          1.505,
+          -0.006
+        ]
       ],
       "markerNote": "Approximate position, schematic (origin of internal carotid artery above bifurcation)",
-      "position2D": { "x": -150, "y": -180 },
+      "position2D": {
+        "x": -150,
+        "y": -180
+      },
       "description": "Mechanosensitive nerve endings (PIEZO1/PIEZO2) in the wall of the internal carotid artery just above the common carotid bifurcation."
     },
     {
@@ -223,8 +338,13 @@
       "shortLabel": "Aortic arch",
       "role": "sensor",
       "presence": "mesh",
-      "entityIds": ["Aortic arch"],
-      "position2D": { "x": 150, "y": -180 },
+      "entityIds": [
+        "Aortic arch"
+      ],
+      "position2D": {
+        "x": 150,
+        "y": -180
+      },
       "description": "Mechanosensitive nerve endings embedded in the adventitia of the aortic arch wall."
     },
     {
@@ -234,8 +354,14 @@
       "shortLabel": "CN IX (Hering's n.)",
       "role": "afferent",
       "presence": "mesh",
-      "entityIds": ["Glossopharyngeal nerve (IX).l", "Glossopharyngeal nerve (IX).r"],
-      "position2D": { "x": -150, "y": -80 },
+      "entityIds": [
+        "Glossopharyngeal nerve (IX).l",
+        "Glossopharyngeal nerve (IX).r"
+      ],
+      "position2D": {
+        "x": -150,
+        "y": -80
+      },
       "description": "Carries carotid sinus stretch signals via the carotid sinus nerve (Hering's nerve, branch of CN IX) to the brainstem."
     },
     {
@@ -245,8 +371,14 @@
       "shortLabel": "CN X (afferent)",
       "role": "afferent",
       "presence": "mesh",
-      "entityIds": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
-      "position2D": { "x": 150, "y": -80 },
+      "entityIds": [
+        "Vagus nerve (X).l",
+        "Vagus nerve (X).r"
+      ],
+      "position2D": {
+        "x": 150,
+        "y": -80
+      },
       "description": "Sensory aortic depressor fibres traveling within the vagus nerve carry aortic arch baroreceptor signals to the brainstem."
     },
     {
@@ -256,13 +388,27 @@
       "shortLabel": "NTS (Medulla)",
       "role": "integrator",
       "presence": "marker",
-      "hostEntityIds": ["Medulla oblongata.l", "Medulla oblongata.r"],
+      "hostEntityIds": [
+        "Medulla oblongata.l",
+        "Medulla oblongata.r"
+      ],
       "markerPositions": [
-        [0.0025, 1.572, -0.021],
-        [-0.0025, 1.572, -0.021]
+        [
+          0.0025,
+          1.572,
+          -0.021
+        ],
+        [
+          -0.0025,
+          1.572,
+          -0.021
+        ]
       ],
       "markerNote": "Approximate position, schematic (dorsomedial medulla oblongata)",
-      "position2D": { "x": 0, "y": 10 },
+      "position2D": {
+        "x": 0,
+        "y": 10
+      },
       "description": "Primary visceral sensory integrator in the dorsal medulla oblongata. Receives monosynaptic glutamatergic input from carotid and aortic baroreceptors."
     },
     {
@@ -278,7 +424,10 @@
         "Posterior nucleus of vagus nerve.l",
         "Posterior nucleus of vagus nerve.r"
       ],
-      "position2D": { "x": -170, "y": 110 },
+      "position2D": {
+        "x": -170,
+        "y": 110
+      },
       "description": "Medullary parasympathetic preganglionic cardiovagal motor nuclei. In humans, fast beat-by-beat heart rate control arises primarily from the nucleus ambiguus."
     },
     {
@@ -288,8 +437,14 @@
       "shortLabel": "CN X (cardiac vagal)",
       "role": "efferent",
       "presence": "mesh",
-      "entityIds": ["Vagus nerve (X).l", "Vagus nerve (X).r"],
-      "position2D": { "x": -170, "y": 220 },
+      "entityIds": [
+        "Vagus nerve (X).l",
+        "Vagus nerve (X).r"
+      ],
+      "position2D": {
+        "x": -170,
+        "y": 220
+      },
       "description": "Parasympathetic cardiovagal efferent fibres projecting to intrinsic cardiac ganglia and the SA/AV nodes."
     },
     {
@@ -299,13 +454,27 @@
       "shortLabel": "CVLM (GABA relay)",
       "role": "relay",
       "presence": "marker",
-      "hostEntityIds": ["Medulla oblongata.l", "Medulla oblongata.r"],
+      "hostEntityIds": [
+        "Medulla oblongata.l",
+        "Medulla oblongata.r"
+      ],
       "markerPositions": [
-        [0.0042, 1.563, -0.016],
-        [-0.0042, 1.563, -0.016]
+        [
+          0.0042,
+          1.563,
+          -0.016
+        ],
+        [
+          -0.0042,
+          1.563,
+          -0.016
+        ]
       ],
       "markerNote": "Approximate position, schematic (caudal ventrolateral medulla)",
-      "position2D": { "x": 170, "y": 85 },
+      "position2D": {
+        "x": 170,
+        "y": 85
+      },
       "description": "Inhibitory GABAergic interneuron population in the caudal ventrolateral medulla that inverts the excitatory NTS signal to inhibit the RVLM."
     },
     {
@@ -315,13 +484,27 @@
       "shortLabel": "RVLM (vasomotor)",
       "role": "relay",
       "presence": "marker",
-      "hostEntityIds": ["Medulla oblongata.l", "Medulla oblongata.r"],
+      "hostEntityIds": [
+        "Medulla oblongata.l",
+        "Medulla oblongata.r"
+      ],
       "markerPositions": [
-        [0.0045, 1.570, -0.015],
-        [-0.0045, 1.570, -0.015]
+        [
+          0.0045,
+          1.57,
+          -0.015
+        ],
+        [
+          -0.0045,
+          1.57,
+          -0.015
+        ]
       ],
       "markerNote": "Approximate position, schematic (rostral ventrolateral medulla)",
-      "position2D": { "x": 170, "y": 165 },
+      "position2D": {
+        "x": 170,
+        "y": 165
+      },
       "description": "Primary tonic premotor driver of sympathetic vasomotor outflow. Sends descending excitatory bulbospinal fibres to the spinal cord."
     },
     {
@@ -331,8 +514,13 @@
       "shortLabel": "IML (T1–L2 spinal)",
       "role": "relay",
       "presence": "mesh",
-      "entityIds": ["Intermediolateral nucleus"],
-      "position2D": { "x": 170, "y": 245 },
+      "entityIds": [
+        "Intermediolateral nucleus"
+      ],
+      "position2D": {
+        "x": 170,
+        "y": 245
+      },
       "description": "Sympathetic preganglionic column in the lateral horn of the thoracic and upper lumbar spinal cord (T1–L2)."
     },
     {
@@ -350,7 +538,10 @@
         "Sympathetic nerves.l",
         "Sympathetic nerves.r"
       ],
-      "position2D": { "x": 170, "y": 325 },
+      "position2D": {
+        "x": 170,
+        "y": 325
+      },
       "description": "Paravertebral sympathetic ganglia and postganglionic noradrenergic nerves innervating the heart and systemic blood vessels."
     },
     {
@@ -360,8 +551,13 @@
       "shortLabel": "Heart (CO)",
       "role": "effector",
       "presence": "mesh",
-      "entityIds": ["Heart.g"],
-      "position2D": { "x": -90, "y": 395 },
+      "entityIds": [
+        "Heart.g"
+      ],
+      "position2D": {
+        "x": -90,
+        "y": 395
+      },
       "description": "Dual autonomic effector: vagal M2 input slows heart rate within 1–2 beats; sympathetic β1 input increases heart rate and contractility over seconds."
     },
     {
@@ -371,7 +567,10 @@
       "shortLabel": "Resistance vessels (TPR)",
       "role": "effector",
       "presence": "schematic",
-      "position2D": { "x": 170, "y": 395 },
+      "position2D": {
+        "x": 170,
+        "y": 395
+      },
       "description": "Smooth muscle in systemic arterioles sets Total Peripheral Resistance (TPR) in response to α1-adrenergic sympathetic vasoconstrictor tone."
     }
   ],
@@ -398,7 +597,11 @@
       },
       "construct": null,
       "justification": "Directly demonstrated in awake humans via neck chamber pressure manipulation and afferent nerve recordings.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors", "statpearls_carotid"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors",
+        "statpearls_carotid"
+      ],
       "reviewed_by": []
     },
     {
@@ -423,7 +626,10 @@
       },
       "construct": null,
       "justification": "Well-established in human cardiovascular physiology via selective vs. systemic pressure manipulation.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -447,7 +653,10 @@
       },
       "construct": null,
       "justification": "Anatomically and clinically proven in humans through surgical denervation, tumors, and electrical carotid baroreceptor stimulation.",
-      "sources": ["statpearls_carotid", "openstax_ap2e_20_4"],
+      "sources": [
+        "statpearls_carotid",
+        "openstax_ap2e_20_4"
+      ],
       "reviewed_by": []
     },
     {
@@ -471,7 +680,10 @@
       },
       "construct": null,
       "justification": "Standard anatomical and physiological pathway established across mammalian and human studies.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -497,7 +709,11 @@
       },
       "construct": null,
       "justification": "Human NTS lesions and coupled fMRI confirm the NTS as the obligatory primary relay; glutamatergic transmission is established via animal electrophysiology.",
-      "sources": ["dampney_2016", "macefield_2010", "statpearls_baroreceptors"],
+      "sources": [
+        "dampney_2016",
+        "macefield_2010",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -523,7 +739,10 @@
       },
       "construct": null,
       "justification": "Confirmed by human clinical neurology (baroreflex failure following solitary tract lesions) and mammalian tract tracing.",
-      "sources": ["dampney_2016", "statpearls_baroreceptors"],
+      "sources": [
+        "dampney_2016",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -549,7 +768,10 @@
       },
       "construct": null,
       "justification": "The short-latency human reflex and cytoarchitecture are directly established, while the exact monosynaptic/disynaptic glutamatergic micro-wiring from NTS to Nucleus Ambiguus is derived from rodent/rabbit tracing.",
-      "sources": ["dampney_2016", "aicher_2000"],
+      "sources": [
+        "dampney_2016",
+        "aicher_2000"
+      ],
       "reviewed_by": []
     },
     {
@@ -573,7 +795,10 @@
       },
       "construct": null,
       "justification": "Directly established in human neuroanatomy and clinical neurology.",
-      "sources": ["openstax_ap2e_20_4", "dampney_2016"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "dampney_2016"
+      ],
       "reviewed_by": []
     },
     {
@@ -599,7 +824,10 @@
       },
       "construct": null,
       "justification": "Proven directly in humans via pharmacological blockade (atropine), vagus nerve stimulation, and beat-to-beat baroreflex sensitivity testing.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -625,7 +853,11 @@
       },
       "construct": null,
       "justification": "Synaptic connectivity and glutamate transmission were mapped in rodents and rabbits; human functional homology is supported by brainstem fMRI coupled with microneurography.",
-      "sources": ["aicher_2000", "dampney_2016", "macefield_2010"],
+      "sources": [
+        "aicher_2000",
+        "dampney_2016",
+        "macefield_2010"
+      ],
       "reviewed_by": []
     },
     {
@@ -651,7 +883,11 @@
       },
       "construct": null,
       "justification": "The GABAergic synapse is proven in animal microinjection/tracing studies and strongly corroborated in awake humans via MSNA-coupled brainstem fMRI.",
-      "sources": ["aicher_2000", "dampney_2016", "macefield_2010"],
+      "sources": [
+        "aicher_2000",
+        "dampney_2016",
+        "macefield_2010"
+      ],
       "reviewed_by": []
     },
     {
@@ -677,7 +913,11 @@
       },
       "construct": null,
       "justification": "Directly demonstrated in human neurology (cervical spinal cord injury) and awake human RVLM-MSNA fMRI, with monosynaptic glutamatergic details from animal studies.",
-      "sources": ["dampney_2016", "macefield_2010", "statpearls_baroreceptors"],
+      "sources": [
+        "dampney_2016",
+        "macefield_2010",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -703,7 +943,10 @@
       },
       "construct": null,
       "justification": "Proven directly in humans via ganglionic blockers and intraneural microneurography recordings.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -729,7 +972,10 @@
       },
       "construct": null,
       "justification": "Directly established in human clinical pharmacology and cardiology.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     },
     {
@@ -755,7 +1001,11 @@
       },
       "construct": null,
       "justification": "Directly measured in awake humans via peroneal nerve microneurography (MSNA) and α1-adrenergic blockade.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors", "macefield_2010"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors",
+        "macefield_2010"
+      ],
       "reviewed_by": []
     },
     {
@@ -779,7 +1029,9 @@
       },
       "construct": null,
       "justification": "Direct physical and hemodynamic law verified continuously in clinical physiology.",
-      "sources": ["openstax_ap2e_20_4"],
+      "sources": [
+        "openstax_ap2e_20_4"
+      ],
       "reviewed_by": []
     },
     {
@@ -803,7 +1055,10 @@
       },
       "construct": null,
       "justification": "Direct physical and hemodynamic relationship verified in human orthostatic stress studies.",
-      "sources": ["openstax_ap2e_20_4", "statpearls_baroreceptors"],
+      "sources": [
+        "openstax_ap2e_20_4",
+        "statpearls_baroreceptors"
+      ],
       "reviewed_by": []
     }
   ],
@@ -816,7 +1071,15 @@
       "kind": "textbook",
       "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system",
       "license": "CC BY 4.0",
-      "excerpt": "Baroreceptors are specialized stretch receptors located within thin areas of blood vessels and heart chambers that respond to the degree of stretch caused by the presence of blood. They send impulses to the cardiovascular center to regulate blood pressure."
+      "excerpt": "Baroreceptors are specialized stretch receptors located within thin areas of blood vessels and heart chambers that respond to the degree of stretch caused by the presence of blood. They send impulses to the cardiovascular center to regulate blood pressure.",
+      "topics": [
+        "wikidata:Q808725",
+        "mesh:D017704"
+      ],
+      "topicIds": {
+        "wikidata": "Q808725",
+        "mesh": "D017704"
+      }
     },
     "statpearls_baroreceptors": {
       "id": "statpearls_baroreceptors",
@@ -825,7 +1088,17 @@
       "year": 2023,
       "kind": "clinical_review",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK538172/",
-      "license": "CC BY-NC-ND 4.0 (Link only)"
+      "license": "CC BY-NC-ND 4.0 (Link only)",
+      "topics": [
+        "wikidata:Q808725",
+        "wikidata:Q808732",
+        "mesh:D011311",
+        "mesh:D017704"
+      ],
+      "topicIds": {
+        "wikidata": "Q808725",
+        "mesh": "D017704"
+      }
     },
     "statpearls_carotid": {
       "id": "statpearls_carotid",
@@ -834,7 +1107,15 @@
       "year": 2023,
       "kind": "clinical_review",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK537223/",
-      "license": "CC BY-NC-ND 4.0 (Link only)"
+      "license": "CC BY-NC-ND 4.0 (Link only)",
+      "topics": [
+        "wikidata:Q808732",
+        "mesh:D002346"
+      ],
+      "topicIds": {
+        "wikidata": "Q808732",
+        "mesh": "D002346"
+      }
     },
     "aicher_2000": {
       "id": "aicher_2000",
@@ -842,7 +1123,15 @@
       "authors": "Aicher SA, Milner TA, Pickel VM, Reis DJ",
       "year": 2000,
       "kind": "review_article",
-      "url": "https://doi.org/10.1016/S0361-9230(99)00233-6"
+      "url": "https://doi.org/10.1016/S0361-9230(99)00233-6",
+      "topics": [
+        "wikidata:Q808725",
+        "mesh:D017704"
+      ],
+      "topicIds": {
+        "wikidata": "Q808725",
+        "mesh": "D017704"
+      }
     },
     "dampney_2016": {
       "id": "dampney_2016",
@@ -850,7 +1139,15 @@
       "authors": "Dampney RAL",
       "year": 2016,
       "kind": "review_article",
-      "url": "https://doi.org/10.1152/advan.00027.2016"
+      "url": "https://doi.org/10.1152/advan.00027.2016",
+      "topics": [
+        "wikidata:Q808725",
+        "mesh:D017704"
+      ],
+      "topicIds": {
+        "wikidata": "Q808725",
+        "mesh": "D017704"
+      }
     },
     "macefield_2010": {
       "id": "macefield_2010",
@@ -858,7 +1155,15 @@
       "authors": "Macefield VG, Henderson LA",
       "year": 2010,
       "kind": "primary_research",
-      "url": "https://doi.org/10.1002/hbm.20885"
+      "url": "https://doi.org/10.1002/hbm.20885",
+      "topics": [
+        "wikidata:Q808725",
+        "mesh:D017704"
+      ],
+      "topicIds": {
+        "wikidata": "Q808725",
+        "mesh": "D017704"
+      }
     }
   }
 }

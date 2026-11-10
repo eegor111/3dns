@@ -1,6 +1,7 @@
 {
   "id": "8: Visceral systems",
   "name": "Visceral systems",
+  "structure": "visceral-systems",
   "type": "collection",
   "lock": null,
   "locked": false,
@@ -8,16 +9,19 @@
     {
       "id": "Abdominopelvic cavity.g",
       "name": "Abdominopelvic cavity",
+      "structure": "abdominopelvic-cavity",
       "type": "folder",
       "children": [
         {
           "id": "Peritoneal structures.g",
           "name": "Peritoneal structures",
+          "structure": "peritoneal-structures",
           "type": "folder",
           "children": [
             {
               "id": "Greater omentum",
               "name": "Greater omentum",
+              "structure": "greater-omentum",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -35,6 +39,7 @@
             {
               "id": "Lesser omentum",
               "name": "Lesser omentum",
+              "structure": "lesser-omentum",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -52,11 +57,13 @@
             {
               "id": "Mesocolon",
               "name": "Mesocolon",
+              "structure": "mesocolon",
               "type": "mesh",
               "children": [
                 {
                   "id": "Meso-appendix",
                   "name": "Meso-appendix",
+                  "structure": "meso-appendix",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -107,26 +114,31 @@
     {
       "id": "Digestive system.g",
       "name": "Digestive system",
+      "structure": "digestive-system",
       "type": "folder",
       "children": [
         {
           "id": "Digestive canal.g",
           "name": "Digestive canal",
+          "structure": "digestive-canal",
           "type": "folder",
           "children": [
             {
               "id": "Large intestine.g",
               "name": "Large intestine",
+              "structure": "large-intestine",
               "type": "folder",
               "children": [
                 {
                   "id": "Colon.g",
                   "name": "Colon",
+                  "structure": "colon",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Ascending colon",
                       "name": "Ascending colon",
+                      "structure": "ascending-colon",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -144,6 +156,7 @@
                     {
                       "id": "Descending colon",
                       "name": "Descending colon",
+                      "structure": "descending-colon",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -161,6 +174,7 @@
                     {
                       "id": "Sigmoid colon",
                       "name": "Sigmoid colon",
+                      "structure": "sigmoid-colon",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -178,11 +192,13 @@
                     {
                       "id": "Taeniae coli.g",
                       "name": "Taeniae coli",
+                      "structure": "taeniae-coli",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Free taenia",
                           "name": "Free taenia",
+                          "structure": "free-taenia",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -200,6 +216,7 @@
                         {
                           "id": "Mesocolic taenia",
                           "name": "Mesocolic taenia",
+                          "structure": "mesocolic-taenia",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -217,6 +234,7 @@
                         {
                           "id": "Omental taenia",
                           "name": "Omental taenia",
+                          "structure": "omental-taenia",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -244,6 +262,7 @@
                     {
                       "id": "Transverse colon",
                       "name": "Transverse colon",
+                      "structure": "transverse-colon",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -261,6 +280,7 @@
                     {
                       "id": "Vermiform appendix",
                       "name": "Vermiform appendix",
+                      "structure": "vermiform-appendix",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -298,6 +318,7 @@
             {
               "id": "Oesophagus",
               "name": "Oesophagus",
+              "structure": "oesophagus",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -315,11 +336,13 @@
             {
               "id": "Small intestine.g",
               "name": "Small intestine",
+              "structure": "small-intestine",
               "type": "folder",
               "children": [
                 {
                   "id": "Duodenum",
                   "name": "Duodenum",
+                  "structure": "duodenum",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -337,6 +360,7 @@
                 {
                   "id": "Jejunum",
                   "name": "Jejunum",
+                  "structure": "jejunum",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -364,6 +388,7 @@
             {
               "id": "Stomach",
               "name": "Stomach",
+              "structure": "stomach",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -391,11 +416,13 @@
         {
           "id": "Extrahepatic bile ducts.g",
           "name": "Extrahepatic bile ducts",
+          "structure": "extrahepatic-bile-ducts",
           "type": "folder",
           "children": [
             {
               "id": "Bile duct",
               "name": "Bile duct",
+              "structure": "bile-duct",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -423,6 +450,7 @@
         {
           "id": "Gallbladder",
           "name": "Gallbladder",
+          "structure": "gallbladder",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -440,11 +468,13 @@
         {
           "id": "Liver",
           "name": "Liver",
+          "structure": "liver",
           "type": "mesh",
           "children": [
             {
               "id": "Anterior lateral segment of liver (VI)",
               "name": "Anterior lateral segment of liver (VI)",
+              "structure": "anterior-lateral-segment-of-liver-vi",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -462,6 +492,7 @@
             {
               "id": "Anterior medial segment of liver (V)",
               "name": "Anterior medial segment of liver (V)",
+              "structure": "anterior-medial-segment-of-liver-v",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -479,6 +510,7 @@
             {
               "id": "Left anterior lateral segment of liver (III)",
               "name": "Left anterior lateral segment of liver (III)",
+              "structure": "left-anterior-lateral-segment-of-liver-iii",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -496,6 +528,7 @@
             {
               "id": "Left medial segment of liver (IV)",
               "name": "Left medial segment of liver (IV)",
+              "structure": "left-medial-segment-of-liver-iv",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -513,6 +546,7 @@
             {
               "id": "Left posterior lateral segment of liver (II)",
               "name": "Left posterior lateral segment of liver (II)",
+              "structure": "left-posterior-lateral-segment-of-liver-ii",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -530,6 +564,7 @@
             {
               "id": "Posterior lateral segment of liver (VII)",
               "name": "Posterior lateral segment of liver (VII)",
+              "structure": "posterior-lateral-segment-of-liver-vii",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -547,6 +582,7 @@
             {
               "id": "Posterior medial segment of liver (VIII)",
               "name": "Posterior medial segment of liver (VIII)",
+              "structure": "posterior-medial-segment-of-liver-viii",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -564,6 +600,7 @@
             {
               "id": "Posterior segment of liver (I)",
               "name": "Posterior segment of liver (I)",
+              "structure": "posterior-segment-of-liver-i",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -594,11 +631,13 @@
         {
           "id": "Pharynx.g",
           "name": "Pharynx",
+          "structure": "pharynx",
           "type": "folder",
           "children": [
             {
               "id": "Laryngopharynx",
               "name": "Laryngopharynx",
+              "structure": "laryngopharynx",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -616,6 +655,7 @@
             {
               "id": "Nasopharynx",
               "name": "Nasopharynx",
+              "structure": "nasopharynx",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -633,6 +673,7 @@
             {
               "id": "Oropharynx",
               "name": "Oropharynx",
+              "structure": "oropharynx",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -660,11 +701,13 @@
         {
           "id": "Mouth.g",
           "name": "Mouth",
+          "structure": "mouth",
           "type": "folder",
           "children": [
             {
               "id": "Gingiva",
               "name": "Gingiva",
+              "structure": "gingiva",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -682,16 +725,20 @@
             {
               "id": "Salivary glands.g",
               "name": "Salivary glands",
+              "structure": "salivary-glands",
               "type": "folder",
               "children": [
                 {
                   "id": "Major salivary glands.g",
                   "name": "Major salivary glands",
+                  "structure": "major-salivary-glands",
                   "type": "folder",
                   "children": [
                     {
                       "id": "(Accessory parotid gland).l",
                       "name": "(Accessory parotid gland).l",
+                      "structure": "accessory-parotid-gland",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -709,6 +756,8 @@
                     {
                       "id": "(Accessory parotid gland).r",
                       "name": "(Accessory parotid gland).r",
+                      "structure": "accessory-parotid-gland",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -726,6 +775,8 @@
                     {
                       "id": "Parotid duct.l",
                       "name": "Parotid duct.l",
+                      "structure": "parotid-duct",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -743,6 +794,8 @@
                     {
                       "id": "Parotid duct.r",
                       "name": "Parotid duct.r",
+                      "structure": "parotid-duct",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -760,6 +813,8 @@
                     {
                       "id": "Parotid gland.l",
                       "name": "Parotid gland.l",
+                      "structure": "parotid-gland",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -777,6 +832,8 @@
                     {
                       "id": "Parotid gland.r",
                       "name": "Parotid gland.r",
+                      "structure": "parotid-gland",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -794,6 +851,8 @@
                     {
                       "id": "Sublingual gland.l",
                       "name": "Sublingual gland.l",
+                      "structure": "sublingual-gland",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -811,6 +870,8 @@
                     {
                       "id": "Sublingual gland.r",
                       "name": "Sublingual gland.r",
+                      "structure": "sublingual-gland",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -828,6 +889,8 @@
                     {
                       "id": "Submandibular duct.l",
                       "name": "Submandibular duct.l",
+                      "structure": "submandibular-duct",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -845,6 +908,8 @@
                     {
                       "id": "Submandibular duct.r",
                       "name": "Submandibular duct.r",
+                      "structure": "submandibular-duct",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -862,6 +927,8 @@
                     {
                       "id": "Submandibular gland.l",
                       "name": "Submandibular gland.l",
+                      "structure": "submandibular-gland",
+                      "side": "left",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -879,6 +946,8 @@
                     {
                       "id": "Submandibular gland.r",
                       "name": "Submandibular gland.r",
+                      "structure": "submandibular-gland",
+                      "side": "right",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -916,6 +985,7 @@
             {
               "id": "Soft palate",
               "name": "Soft palate",
+              "structure": "soft-palate",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -933,6 +1003,7 @@
             {
               "id": "Tongue",
               "name": "Tongue",
+              "structure": "tongue",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -950,6 +1021,7 @@
             {
               "id": "Uvula of palate",
               "name": "Uvula of palate",
+              "structure": "uvula-of-palate",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -977,16 +1049,18 @@
         {
           "id": "Pancreas",
           "name": "Pancreas",
+          "structure": "pancreas",
           "type": "mesh",
           "children": [
             {
               "id": "Accessory pancreatic duct",
               "name": "Accessory pancreatic duct",
+              "structure": "accessory-pancreatic-duct",
               "type": "mesh",
               "children": [],
               "chunk": "core",
-              "lock": null,
-              "locked": false,
+              "lock": "core",
+              "locked": true,
               "poly_count": 5688,
               "vert_count": 5688,
               "center": [
@@ -999,11 +1073,12 @@
             {
               "id": "Pancreatic duct",
               "name": "Pancreatic duct",
+              "structure": "pancreatic-duct",
               "type": "mesh",
               "children": [],
               "chunk": "core",
-              "lock": null,
-              "locked": false,
+              "lock": "core",
+              "locked": true,
               "poly_count": 27912,
               "vert_count": 27912,
               "center": [
@@ -1039,16 +1114,19 @@
     {
       "id": "Endocrine glands.g",
       "name": "Endocrine glands",
+      "structure": "endocrine-glands",
       "type": "folder",
       "children": [
         {
           "id": "Hypophysis.g",
           "name": "Hypophysis",
+          "structure": "hypophysis",
           "type": "folder",
           "children": [
             {
               "id": "Adenohypophysis",
               "name": "Adenohypophysis",
+              "structure": "adenohypophysis",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1066,6 +1144,7 @@
             {
               "id": "Neurohypophysis",
               "name": "Neurohypophysis",
+              "structure": "neurohypophysis",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1093,11 +1172,14 @@
         {
           "id": "Parathyroid glands.g",
           "name": "Parathyroid glands",
+          "structure": "parathyroid-glands",
           "type": "folder",
           "children": [
             {
               "id": "Inferior parathyroid gland.l",
               "name": "Inferior parathyroid gland.l",
+              "structure": "inferior-parathyroid-gland",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1115,6 +1197,8 @@
             {
               "id": "Inferior parathyroid gland.r",
               "name": "Inferior parathyroid gland.r",
+              "structure": "inferior-parathyroid-gland",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1132,6 +1216,8 @@
             {
               "id": "Superior parathyroid gland.l",
               "name": "Superior parathyroid gland.l",
+              "structure": "superior-parathyroid-gland",
+              "side": "left",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1149,6 +1235,8 @@
             {
               "id": "Superior parathyroid gland.r",
               "name": "Superior parathyroid gland.r",
+              "structure": "superior-parathyroid-gland",
+              "side": "right",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1176,6 +1264,7 @@
         {
           "id": "Pineal gland",
           "name": "Pineal gland",
+          "structure": "pineal-gland",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -1193,6 +1282,8 @@
         {
           "id": "Suprarenal gland.l",
           "name": "Suprarenal gland.l",
+          "structure": "suprarenal-gland",
+          "side": "left",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -1210,6 +1301,8 @@
         {
           "id": "Suprarenal gland.r",
           "name": "Suprarenal gland.r",
+          "structure": "suprarenal-gland",
+          "side": "right",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -1227,6 +1320,7 @@
         {
           "id": "Thyroid gland",
           "name": "Thyroid gland",
+          "structure": "thyroid-gland",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -1254,26 +1348,31 @@
     {
       "id": "Genital systems.g",
       "name": "Genital systems",
+      "structure": "genital-systems",
       "type": "folder",
       "children": [
         {
           "id": "Male genital system.g",
           "name": "Male genital system",
+          "structure": "male-genital-system",
           "type": "folder",
           "children": [
             {
               "id": "Male external genitalia.g",
               "name": "Male external genitalia",
+              "structure": "male-external-genitalia",
               "type": "folder",
               "children": [
                 {
                   "id": "Penis.g",
                   "name": "Penis",
+                  "structure": "penis",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Corpus cavernosum of penis",
                       "name": "Corpus cavernosum of penis",
+                      "structure": "corpus-cavernosum-of-penis",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -1291,6 +1390,7 @@
                     {
                       "id": "Corpus spongiosum of penis",
                       "name": "Corpus spongiosum of penis",
+                      "structure": "corpus-spongiosum-of-penis",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -1308,6 +1408,7 @@
                     {
                       "id": "Glans penis",
                       "name": "Glans penis",
+                      "structure": "glans-penis",
                       "type": "mesh",
                       "children": [],
                       "chunk": "core",
@@ -1345,11 +1446,14 @@
             {
               "id": "Male internal genitalia.g",
               "name": "Male internal genitalia",
+              "structure": "male-internal-genitalia",
               "type": "folder",
               "children": [
                 {
                   "id": "Ductus deferens.l",
                   "name": "Ductus deferens.l",
+                  "structure": "ductus-deferens",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1367,6 +1471,8 @@
                 {
                   "id": "Ductus deferens.r",
                   "name": "Ductus deferens.r",
+                  "structure": "ductus-deferens",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1384,6 +1490,8 @@
                 {
                   "id": "Ejaculatory duct.l",
                   "name": "Ejaculatory duct.l",
+                  "structure": "ejaculatory-duct",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1401,6 +1509,8 @@
                 {
                   "id": "Ejaculatory duct.r",
                   "name": "Ejaculatory duct.r",
+                  "structure": "ejaculatory-duct",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1418,6 +1528,8 @@
                 {
                   "id": "Epididymis.l",
                   "name": "Epididymis.l",
+                  "structure": "epididymis",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1435,6 +1547,8 @@
                 {
                   "id": "Epididymis.r",
                   "name": "Epididymis.r",
+                  "structure": "epididymis",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1452,6 +1566,7 @@
                 {
                   "id": "Prostate",
                   "name": "Prostate",
+                  "structure": "prostate",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1469,6 +1584,8 @@
                 {
                   "id": "Seminal gland.l",
                   "name": "Seminal gland.l",
+                  "structure": "seminal-gland",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1486,6 +1603,8 @@
                 {
                   "id": "Seminal gland.r",
                   "name": "Seminal gland.r",
+                  "structure": "seminal-gland",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1503,6 +1622,8 @@
                 {
                   "id": "Testis.l",
                   "name": "Testis.l",
+                  "structure": "testis",
+                  "side": "left",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1520,6 +1641,8 @@
                 {
                   "id": "Testis.r",
                   "name": "Testis.r",
+                  "structure": "testis",
+                  "side": "right",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1567,16 +1690,19 @@
     {
       "id": "Respiratory system.g",
       "name": "Respiratory system",
+      "structure": "respiratory-system",
       "type": "folder",
       "children": [
         {
           "id": "Larynx.g",
           "name": "Larynx",
+          "structure": "larynx",
           "type": "folder",
           "children": [
             {
               "id": "Epiglottis",
               "name": "Epiglottis",
+              "structure": "epiglottis",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -1604,16 +1730,19 @@
         {
           "id": "Lungs.g",
           "name": "Lungs",
+          "structure": "lungs",
           "type": "folder",
           "children": [
             {
               "id": "Left lung.g",
               "name": "Left lung",
+              "structure": "left-lung",
               "type": "folder",
               "children": [
                 {
                   "id": "Inferior lobe of left lung",
                   "name": "Inferior lobe of left lung",
+                  "structure": "inferior-lobe-of-left-lung",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1631,6 +1760,7 @@
                 {
                   "id": "Superior lobe of left lung",
                   "name": "Superior lobe of left lung",
+                  "structure": "superior-lobe-of-left-lung",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1658,11 +1788,13 @@
             {
               "id": "Right lung.g",
               "name": "Right lung",
+              "structure": "right-lung",
               "type": "folder",
               "children": [
                 {
                   "id": "Inferior lobe of right lung",
                   "name": "Inferior lobe of right lung",
+                  "structure": "inferior-lobe-of-right-lung",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1680,6 +1812,7 @@
                 {
                   "id": "Middle lobe of right lung",
                   "name": "Middle lobe of right lung",
+                  "structure": "middle-lobe-of-right-lung",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1697,6 +1830,7 @@
                 {
                   "id": "Superior lobe of right lung",
                   "name": "Superior lobe of right lung",
+                  "structure": "superior-lobe-of-right-lung",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -1734,11 +1868,13 @@
         {
           "id": "Nose.g",
           "name": "Nose",
+          "structure": "nose",
           "type": "folder",
           "children": [
             {
               "id": "Mucosa of nasal cavity",
               "name": "Mucosa of nasal cavity",
+              "structure": "mucosa-of-nasal-cavity",
               "type": "mesh",
               "children": [],
               "chunk": "detail",
@@ -1766,26 +1902,31 @@
         {
           "id": "Tracheobronchial tree.g",
           "name": "Tracheobronchial tree",
+          "structure": "tracheobronchial-tree",
           "type": "folder",
           "children": [
             {
               "id": "Bronchi.g",
               "name": "Bronchi",
+              "structure": "bronchi",
               "type": "folder",
               "children": [
                 {
                   "id": "Left main bronchus",
                   "name": "Left main bronchus",
+                  "structure": "left-main-bronchus",
                   "type": "mesh",
                   "children": [
                     {
                       "id": "Left inferior lobar bronchus",
                       "name": "Left inferior lobar bronchus",
+                      "structure": "left-inferior-lobar-bronchus",
                       "type": "mesh",
                       "children": [
                         {
                           "id": "(Anteromedial basal segmental bronchus of left lung)",
                           "name": "(Anteromedial basal segmental bronchus of left lung)",
+                          "structure": "anteromedial-basal-segmental-bronchus-of-left-lung",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1803,6 +1944,7 @@
                         {
                           "id": "Anterior basal segmental bronchus of left lung (BVIII)",
                           "name": "Anterior basal segmental bronchus of left lung (BVIII)",
+                          "structure": "anterior-basal-segmental-bronchus-of-left-lung-bviii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1820,6 +1962,7 @@
                         {
                           "id": "Lateral basal segmental bronchus of left lung (BIX)",
                           "name": "Lateral basal segmental bronchus of left lung (BIX)",
+                          "structure": "lateral-basal-segmental-bronchus-of-left-lung-bix",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1837,6 +1980,7 @@
                         {
                           "id": "Medial basal segmental bronchus of left lung (BVII)",
                           "name": "Medial basal segmental bronchus of left lung (BVII)",
+                          "structure": "medial-basal-segmental-bronchus-of-left-lung-bvii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1854,6 +1998,7 @@
                         {
                           "id": "Posterior basal segmental bronchus of left lung (BX)",
                           "name": "Posterior basal segmental bronchus of left lung (BX)",
+                          "structure": "posterior-basal-segmental-bronchus-of-left-lung-bx",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1871,6 +2016,7 @@
                         {
                           "id": "Superior segmental bronchus of left lung (BVI)",
                           "name": "Superior segmental bronchus of left lung (BVI)",
+                          "structure": "superior-segmental-bronchus-of-left-lung-bvi",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1887,8 +2033,8 @@
                         }
                       ],
                       "chunk": "core",
-                      "lock": null,
-                      "locked": false,
+                      "lock": "core",
+                      "locked": true,
                       "poly_count": 432,
                       "vert_count": 444,
                       "center": [
@@ -1901,11 +2047,13 @@
                     {
                       "id": "Left superior lobar bronchus",
                       "name": "Left superior lobar bronchus",
+                      "structure": "left-superior-lobar-bronchus",
                       "type": "mesh",
                       "children": [
                         {
                           "id": "Anterior segmental bronchus of left lung (BIII)",
                           "name": "Anterior segmental bronchus of left lung (BIII)",
+                          "structure": "anterior-segmental-bronchus-of-left-lung-biii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1923,6 +2071,7 @@
                         {
                           "id": "Apicoposterior segmental bronchus of left lung (BI+BII)",
                           "name": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+                          "structure": "apicoposterior-segmental-bronchus-of-left-lung-bi-bii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1940,6 +2089,7 @@
                         {
                           "id": "Inferior lingular segmental bronchus of left lung (BV)",
                           "name": "Inferior lingular segmental bronchus of left lung (BV)",
+                          "structure": "inferior-lingular-segmental-bronchus-of-left-lung-bv",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1957,6 +2107,7 @@
                         {
                           "id": "Superior lingular segmental bronchus of left lung (BIV)",
                           "name": "Superior lingular segmental bronchus of left lung (BIV)",
+                          "structure": "superior-lingular-segmental-bronchus-of-left-lung-biv",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -1973,8 +2124,8 @@
                         }
                       ],
                       "chunk": "core",
-                      "lock": null,
-                      "locked": false,
+                      "lock": "core",
+                      "locked": true,
                       "poly_count": 576,
                       "vert_count": 600,
                       "center": [
@@ -2000,21 +2151,27 @@
                 {
                   "id": "Right main bronchus",
                   "name": "Right main bronchus",
+                  "structure": "right-main-bronchus",
                   "type": "mesh",
                   "children": [
                     {
                       "id": "Intermediate bronchus.r",
                       "name": "Intermediate bronchus.r",
+                      "structure": "intermediate-bronchus",
+                      "side": "right",
                       "type": "mesh",
                       "children": [
                         {
                           "id": "Middle lobar bronchus.r",
                           "name": "Middle lobar bronchus.r",
+                          "structure": "middle-lobar-bronchus",
+                          "side": "right",
                           "type": "mesh",
                           "children": [
                             {
                               "id": "Lateral segmental bronchus of right lung (BIV)",
                               "name": "Lateral segmental bronchus of right lung (BIV)",
+                              "structure": "lateral-segmental-bronchus-of-right-lung-biv",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2032,6 +2189,7 @@
                             {
                               "id": "Medial segmental bronchus of right lung (BV)",
                               "name": "Medial segmental bronchus of right lung (BV)",
+                              "structure": "medial-segmental-bronchus-of-right-lung-bv",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2048,8 +2206,8 @@
                             }
                           ],
                           "chunk": "core",
-                          "lock": null,
-                          "locked": false,
+                          "lock": "core",
+                          "locked": true,
                           "poly_count": 144,
                           "vert_count": 156,
                           "center": [
@@ -2062,11 +2220,13 @@
                         {
                           "id": "Right inferior lobar bronchus",
                           "name": "Right inferior lobar bronchus",
+                          "structure": "right-inferior-lobar-bronchus",
                           "type": "mesh",
                           "children": [
                             {
                               "id": "Anterior basal segmental bronchus of right lung (BVIII)",
                               "name": "Anterior basal segmental bronchus of right lung (BVIII)",
+                              "structure": "anterior-basal-segmental-bronchus-of-right-lung-bviii",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2084,6 +2244,7 @@
                             {
                               "id": "Lateral basal segmental bronchus of right lung (BIX)",
                               "name": "Lateral basal segmental bronchus of right lung (BIX)",
+                              "structure": "lateral-basal-segmental-bronchus-of-right-lung-bix",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2101,6 +2262,7 @@
                             {
                               "id": "Medial basal segmental bronchus of right lung (BVII)",
                               "name": "Medial basal segmental bronchus of right lung (BVII)",
+                              "structure": "medial-basal-segmental-bronchus-of-right-lung-bvii",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2118,6 +2280,7 @@
                             {
                               "id": "Posterior basal segmental bronchus of right lung (BX)",
                               "name": "Posterior basal segmental bronchus of right lung (BX)",
+                              "structure": "posterior-basal-segmental-bronchus-of-right-lung-bx",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2135,6 +2298,7 @@
                             {
                               "id": "Superior segmental bronchus of right lung (BVI)",
                               "name": "Superior segmental bronchus of right lung (BVI)",
+                              "structure": "superior-segmental-bronchus-of-right-lung-bvi",
                               "type": "mesh",
                               "children": [],
                               "chunk": "detail",
@@ -2151,8 +2315,8 @@
                             }
                           ],
                           "chunk": "core",
-                          "lock": null,
-                          "locked": false,
+                          "lock": "core",
+                          "locked": true,
                           "poly_count": 576,
                           "vert_count": 588,
                           "center": [
@@ -2164,8 +2328,8 @@
                         }
                       ],
                       "chunk": "core",
-                      "lock": null,
-                      "locked": false,
+                      "lock": "core",
+                      "locked": true,
                       "poly_count": 144,
                       "vert_count": 156,
                       "center": [
@@ -2178,11 +2342,13 @@
                     {
                       "id": "Right superior lobar bronchus",
                       "name": "Right superior lobar bronchus",
+                      "structure": "right-superior-lobar-bronchus",
                       "type": "mesh",
                       "children": [
                         {
                           "id": "Anterior segmental bronchus of right lung (BIII)",
                           "name": "Anterior segmental bronchus of right lung (BIII)",
+                          "structure": "anterior-segmental-bronchus-of-right-lung-biii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2200,6 +2366,7 @@
                         {
                           "id": "Apical segmental bronchus of right lung (BI)",
                           "name": "Apical segmental bronchus of right lung (BI)",
+                          "structure": "apical-segmental-bronchus-of-right-lung-bi",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2217,6 +2384,7 @@
                         {
                           "id": "Posterior segmental bronchus of right lung (BII)",
                           "name": "Posterior segmental bronchus of right lung (BII)",
+                          "structure": "posterior-segmental-bronchus-of-right-lung-bii",
                           "type": "mesh",
                           "children": [],
                           "chunk": "detail",
@@ -2233,8 +2401,8 @@
                         }
                       ],
                       "chunk": "core",
-                      "lock": null,
-                      "locked": false,
+                      "lock": "core",
+                      "locked": true,
                       "poly_count": 144,
                       "vert_count": 156,
                       "center": [
@@ -2270,6 +2438,7 @@
             {
               "id": "Trachea",
               "name": "Trachea",
+              "structure": "trachea",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -2307,11 +2476,13 @@
     {
       "id": "Thoracic cavity.g",
       "name": "Thoracic cavity",
+      "structure": "thoracic-cavity",
       "type": "folder",
       "children": [
         {
           "id": "Pleura",
           "name": "Pleura",
+          "structure": "pleura",
           "type": "mesh",
           "children": [],
           "chunk": "detail",
@@ -2339,11 +2510,14 @@
     {
       "id": "Urinary system.g",
       "name": "Urinary system",
+      "structure": "urinary-system",
       "type": "folder",
       "children": [
         {
           "id": "Kidney.l",
           "name": "Kidney.l",
+          "structure": "kidney",
+          "side": "left",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2361,6 +2535,8 @@
         {
           "id": "Kidney.r",
           "name": "Kidney.r",
+          "structure": "kidney",
+          "side": "right",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2378,6 +2554,8 @@
         {
           "id": "Renal pelvis.l",
           "name": "Renal pelvis.l",
+          "structure": "renal-pelvis",
+          "side": "left",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2395,6 +2573,8 @@
         {
           "id": "Renal pelvis.r",
           "name": "Renal pelvis.r",
+          "structure": "renal-pelvis",
+          "side": "right",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2412,6 +2592,8 @@
         {
           "id": "Ureter.l",
           "name": "Ureter.l",
+          "structure": "ureter",
+          "side": "left",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2429,6 +2611,8 @@
         {
           "id": "Ureter.r",
           "name": "Ureter.r",
+          "structure": "ureter",
+          "side": "right",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2446,6 +2630,7 @@
         {
           "id": "Urethra",
           "name": "Urethra",
+          "structure": "urethra",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -2463,6 +2648,7 @@
         {
           "id": "Urinary bladder",
           "name": "Urinary bladder",
+          "structure": "urinary-bladder",
           "type": "mesh",
           "children": [],
           "chunk": "core",

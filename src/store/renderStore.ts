@@ -105,7 +105,7 @@ export const useRenderStore = create<RenderState>()(
       filterUnmapped: false, // Default false so all meshes are visible by default
       highlightUnmapped: false,
 
-      meshSide: 'front',
+      meshSide: 'double',
 
       cutawayEnabled: true,
       cutawayGhostOpacity: 0.15,
@@ -154,6 +154,13 @@ export const useRenderStore = create<RenderState>()(
     }),
     {
       name: '3dns:render',
+      // v1: inner walls (both faces) became the default; switch saved settings over once
+      version: 1,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<RenderState>
+        if (version < 1) state.meshSide = 'double'
+        return state as RenderState
+      },
       // Diagnostic overlays (wireframe, points, phantom highlight) reset on reload so a debug view never sticks
       partialize: (state) => ({
         filterUnmapped: state.filterUnmapped,

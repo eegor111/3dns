@@ -14,7 +14,9 @@ export const ExplorerModule: AppModule = {
       icon: ListTree,
       label: 'Explorer',
       component: ExplorerPanel,
-      defaultPosition: 'left'
+      defaultPosition: 'left',
+      pinned: true,
+      order: 0
     }
   ],
   commands: explorerCommands,

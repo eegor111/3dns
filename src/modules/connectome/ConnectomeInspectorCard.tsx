@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
-import { useStore } from '../../store/useStore';
+import { useStore, hoverEntity } from '../../store/useStore';
+import { useLayoutStore } from '../../store/layoutStore';
 import { hierarchyData } from '../../store/entityRegistry';
 import { findNodeAndPath } from '../../utils/treeUtils';
-import { useConnectomeStore } from './connectomeStore';
-import { Network, CornerUpRight, Activity } from 'lucide-react';
+import { useConnectomeStore, nodeEntityIds } from './connectomeStore';
+import { CornerUpRight, Activity } from 'lucide-react';
 import { ControlGroup, List, ListItem, Note, Telemetry } from '../../components/controls';
 
 /**
@@ -40,7 +41,7 @@ export const ConnectomeInspectorCard: React.FC<{ entityId: string }> = ({ entity
     if (!entityId) return null;
     const node = connectomeNodes.find(n => 
       n.id === entityId || 
-      n.mesh_id === entityId || 
+      nodeEntityIds(n).includes(entityId) || 
       (selectionInfo && n.label.toLowerCase() === selectionInfo.node.name.toLowerCase())
     );
     if (!node) return null;
@@ -77,26 +78,61 @@ export const ConnectomeInspectorCard: React.FC<{ entityId: string }> = ({ entity
 
       {/* 2. Brain connectome connectivity */}
       {matchedConnectome && (
-        <ControlGroup title="Connectome" icon={Network} aside={`${connectomeDensity.toFixed(0)}% cutoff`}>
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, fontSize: '12px', color: 'var(--text-secondary)' }}>
+            <span>Tract cutoff</span>
+            <span>{connectomeDensity.toFixed(0)}%</span>
+          </div>
           <Telemetry label="Parcellation" value={`${matchedConnectome.node.enigma_id} (${matchedConnectome.node.type})`} />
           <Telemetry label="Active connections" value={`${matchedConnectome.partners.length} tracts`} />
-          {matchedConnectome.partners.length > 0 && (
-            <List maxHeight={160}>
-              {matchedConnectome.partners.slice(0, 5).map(({ partner, weight }) => (
-                <ListItem
-                  key={partner.id}
-                  title={partner.label}
-                  hint="Select this region"
-                  trailing={<>{weight.toFixed(1)}<CornerUpRight size={12} /></>}
-                  onClick={() => {
-                    setSelectedNodeId(partner.mesh_id || partner.id);
-                    setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 });
-                  }}
-                />
-              ))}
-            </List>
+          {matchedConnectome.node.match && matchedConnectome.node.match !== 'exact' && (
+            <Note>
+              {matchedConnectome.node.match === 'broader'
+                ? `The 3D model has no separate part for ${matchedConnectome.node.label.replace(/\.[lr]$/, '')}; the highlighted structure is larger than this region.`
+                : `The 3D model divides the cortex differently; the highlighted structure only roughly covers ${matchedConnectome.node.label.replace(/\.[lr]$/, '')}.`}
+            </Note>
           )}
-        </ControlGroup>
+          {matchedConnectome.partners.length > 0 && (
+            <>
+              <List maxHeight={160}>
+                {matchedConnectome.partners.slice(0, 5).map(({ partner, weight }) => (
+                  <ListItem
+                    key={partner.id}
+                    title={partner.label}
+                    hint="Select this region"
+                    trailing={<>{weight.toFixed(1)}<CornerUpRight size={12} /></>}
+                    onClick={() => {
+                      setSelectedNodeId(partner.mesh_id || partner.id);
+                      setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 });
+                    }}
+                    onMouseEnter={() => hoverEntity(partner.mesh_id || partner.id)}
+                    onMouseLeave={() => hoverEntity(null)}
+                  />
+                ))}
+              </List>
+              {matchedConnectome.partners.length > 5 && (
+                <div style={{ paddingTop: '6px' }}>
+                  <button
+                    type="button"
+                    onClick={() => useLayoutStore.getState().openDestination('connectome')}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      cursor: 'pointer',
+                      color: 'var(--text-interactive)',
+                      fontSize: '12px'
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                    onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+                  >
+                    +{matchedConnectome.partners.length - 5} more in Connectome &rarr;
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       )}
     </>
   );

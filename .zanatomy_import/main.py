@@ -14,6 +14,8 @@ from modules.runners.menu import prompt_system_selection, prompt_chunk_selection
 from modules.runners.export_runner import run_extraction
 from modules.runners.optimize_runner import run_optimization
 from modules.runners.post_processor import run_post_processing
+from structures import run_structures
+from chunk_rules import run_chunk_rules
 
 # Load environment variables from .env
 ENV_FILE = os.path.join(CURRENT_DIR, ".env")
@@ -67,7 +69,13 @@ def main():
         output_dir=OUTPUT_JSON_DIR_ABS,
         log_dir=TEMP_DIR_ABS
     )
-    
+
+    # 3. Tag every node with its structure key, append new keys to structures.json (ADR 0003)
+    run_structures(OUTPUT_JSON_DIR_ABS, quiet=True)
+
+    # 4. Bake chunk rules (core vs detail) into anatomy JSONs (ADR 0003, ADR 0006)
+    run_chunk_rules(OUTPUT_JSON_DIR_ABS, quiet=True)
+
     # --- PHASE 2: INTERACTIVE SELECTION ---
     # Parse the generated JSONs to present a UI menu to the user
     selected_systems = prompt_system_selection(OUTPUT_JSON_DIR_ABS)

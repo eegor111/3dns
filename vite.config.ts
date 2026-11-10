@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { execFile } from 'child_process'
 
 // Custom plugin to serve pipeline data during development only
 const engineDataPlugin = () => ({
@@ -40,18 +41,40 @@ const engineDataPlugin = () => ({
         return
       }
 
-      // Handle saving anatomy JSON files
-      if (req.url === '/api/save-anatomy-json' && req.method === 'POST') {
+      // Handle getting chunk rules
+      if (req.url === '/api/chunk-rules' && req.method === 'GET') {
+        try {
+          const rulesPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.json')
+          const data = fs.readFileSync(rulesPath, 'utf-8')
+          res.setHeader('Content-Type', 'application/json')
+          res.end(data)
+        } catch (e) {
+          res.statusCode = 500
+          res.end(JSON.stringify({ error: String(e) }))
+        }
+        return
+      }
+
+      // Handle saving chunk rules (dev build only)
+      if ((req.url === '/api/save-chunk-rules' || req.url === '/api/chunk-rules') && req.method === 'POST') {
         let body = ''
-        req.on('data', (chunk: any) => { body += chunk })
+        req.on('data', (chunk: Buffer) => { body += chunk })
         req.on('end', () => {
           try {
-            const { filename, data } = JSON.parse(body)
-            if (!/^[a-zA-Z0-9_]+\.json$/.test(filename)) {
-              throw new Error("Invalid filename")
+            const payload = JSON.parse(body)
+            const rules = payload.rules || payload
+            const rulesPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.json')
+            fs.writeFileSync(rulesPath, JSON.stringify(rules, null, 2) + '\n', 'utf-8')
+
+            // Trigger background bake to keep public/data/anatomy/*.json in sync
+            const venvPython = path.join(import.meta.dirname, '.zanatomy_import', '.venv', 'Scripts', 'python.exe')
+            const scriptPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.py')
+            if (fs.existsSync(venvPython)) {
+              execFile(venvPython, [scriptPath], (err) => {
+                if (err) console.error('Failed to bake chunk rules:', err)
+              })
             }
-            const filePath = path.join(import.meta.dirname, 'public', 'data', 'anatomy', filename)
-            fs.writeFileSync(filePath, JSON.stringify(data, null, 2))
+
             res.setHeader('Content-Type', 'application/json')
             res.end(JSON.stringify({ success: true }))
           } catch (e) {

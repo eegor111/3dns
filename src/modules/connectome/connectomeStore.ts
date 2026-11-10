@@ -8,10 +8,21 @@ export interface ConnectomeNode {
   index: number
   type: 'cortical' | 'subcortical'
   hemisphere: 'left' | 'right' | 'midline'
+  /** First mesh of the region (single-entity hover); see entity_ids */
   mesh_id: string | null
+  /** Every mesh that shows the region (connectome_regions.json); older files lack it */
+  entity_ids?: string[]
+  /** Structure keys the region was mapped to */
+  structures?: string[]
+  /** How well the meshes cover the region */
+  match?: 'exact' | 'approximate' | 'broader' | 'none'
   center: [number, number, number]
   radius: number
 }
+
+/** Meshes that show a region (falls back to mesh_id for files made before entity_ids) */
+export const nodeEntityIds = (n: ConnectomeNode): string[] =>
+  n.entity_ids ?? (n.mesh_id ? [n.mesh_id] : [])
 
 export interface ConnectomeEdge {
   id: string
