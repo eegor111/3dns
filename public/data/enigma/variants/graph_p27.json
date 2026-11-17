@@ -3,7 +3,7 @@
     "title": "3DNS Human Connectome Graph",
     "source": "ENIGMA Toolbox (Human Connectome Project Normative Connectome)",
     "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
-    "generated_at": "2026-11-17T06:45:20.724952+00:00",
+    "generated_at": "2026-11-17T07:51:33.871268+00:00",
     "percentile": 27.0,
     "cutoff_weight": 5.6356,
     "optimal_percentile": 68.5,
@@ -14,7 +14,7 @@
     "density": 0.2614,
     "is_connected": true,
     "is_optimal": false,
-    "matched_3d_meshes": 78
+    "matched_3d_meshes": 80
   },
   "nodes": [
     {
@@ -1520,16 +1520,22 @@
       "index": 68,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": null,
-      "entity_ids": [],
-      "structures": [],
-      "match": "none",
-      "center": [
-        0.01,
-        1.609,
-        0.007
+      "mesh_id": "Caudate nucleus.l",
+      "entity_ids": [
+        "Caudate nucleus.l",
+        "Putamen.l"
       ],
-      "radius": 0.012
+      "structures": [
+        "S000258",
+        "S001485"
+      ],
+      "match": "broader",
+      "center": [
+        0.02161,
+        1.63021,
+        0.0059
+      ],
+      "radius": 0.04324
     },
     {
       "id": "lamyg_node",
@@ -1670,16 +1676,22 @@
       "index": 75,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": null,
-      "entity_ids": [],
-      "structures": [],
-      "match": "none",
-      "center": [
-        -0.01,
-        1.609,
-        0.007
+      "mesh_id": "Caudate nucleus.r",
+      "entity_ids": [
+        "Caudate nucleus.r",
+        "Putamen.r"
       ],
-      "radius": 0.012
+      "structures": [
+        "S000258",
+        "S001485"
+      ],
+      "match": "broader",
+      "center": [
+        -0.02161,
+        1.63021,
+        0.0059
+      ],
+      "radius": 0.04324
     },
     {
       "id": "ramyg_node",

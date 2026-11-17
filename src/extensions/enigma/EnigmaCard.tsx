@@ -44,14 +44,14 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             {shown.map(({ partner, weight }) => (
               <ListItem
                 key={partner.id}
-                title={partner.label.replace(/\.l$/, ' (left)').replace(/\.r$/, ' (right)')}
-                hint="Select this region"
-                trailing={<>{weight.toFixed(1)}<CornerUpRight size={12} /></>}
-                onClick={() => {
-                  setSelectedNodeId(partner.mesh_id || partner.id)
+                title={partner.label.replace(/\.l$/, ' (left)').replace(/\.r$/, ' (right)') + (partner.mesh_id ? '' : ' · not in the 3D model')}
+                hint={partner.mesh_id ? 'Select this region' : 'The 3D model has no part for this region'}
+                trailing={<>{weight.toFixed(1)}{partner.mesh_id && <CornerUpRight size={12} />}</>}
+                onClick={partner.mesh_id ? () => {
+                  setSelectedNodeId(partner.mesh_id!)
                   setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 })
-                }}
-                onMouseEnter={() => hoverEntity(partner.mesh_id || partner.id)}
+                } : () => { /* no 3D part to select */ }}
+                onMouseEnter={() => hoverEntity(partner.mesh_id)}
                 onMouseLeave={() => hoverEntity(null)}
               />
             ))}

@@ -1,0 +1,47 @@
+{
+  "regions": 68,
+  "by_network": {
+    "Visual": 12,
+    "Somatomotor": 9,
+    "Dorsal attention": 2,
+    "Salience / ventral attention": 10,
+    "Limbic": 12,
+    "Frontoparietal control (executive)": 3,
+    "Default mode": 20
+  },
+  "mixed_regions": [
+    "L_caudalanteriorcingulate",
+    "L_caudalmiddlefrontal",
+    "L_inferiorparietal",
+    "L_inferiortemporal",
+    "L_insula",
+    "L_lateralorbitofrontal",
+    "L_medialorbitofrontal",
+    "L_parsopercularis",
+    "L_parstriangularis",
+    "L_posteriorcingulate",
+    "L_precuneus",
+    "L_rostralmiddlefrontal",
+    "L_superiorfrontal",
+    "L_superiortemporal",
+    "L_supramarginal",
+    "R_bankssts",
+    "R_caudalanteriorcingulate",
+    "R_inferiorparietal",
+    "R_inferiortemporal",
+    "R_lateralorbitofrontal",
+    "R_medialorbitofrontal",
+    "R_parsopercularis",
+    "R_parsorbitalis",
+    "R_parstriangularis",
+    "R_posteriorcingulate",
+    "R_precuneus",
+    "R_superiorfrontal",
+    "R_superiortemporal",
+    "R_supramarginal"
+  ],
+  "regions_without_mesh": [
+    "L_rostralanteriorcingulate",
+    "R_rostralanteriorcingulate"
+  ]
+}

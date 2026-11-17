@@ -329,10 +329,16 @@
       "note": "Z-Anatomy's only insula mesh is named 'Insula (Subcentral gyrus and ant. and post. sulci*)'; check what it covers"
     },
     "accumb": {
-      "structures": [],
-      "names": [],
-      "match": "none",
-      "note": "No nucleus accumbens mesh in Z-Anatomy"
+      "structures": [
+        "S000258",
+        "S001485"
+      ],
+      "names": [
+        "Caudate nucleus",
+        "Putamen"
+      ],
+      "match": "broader",
+      "note": "No nucleus accumbens mesh in Z-Anatomy. It is the ventral striatum, where the head of the caudate and the putamen meet below; shown on those two (larger). 2026-11-17."
     },
     "amyg": {
       "structures": [

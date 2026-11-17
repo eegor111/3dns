@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Flag, X, Check, AlertTriangle } from 'lucide-react'
 import { useFlagRegistry } from '../store/flagRegistry'
 import type { FlagTargetType, IssueCategory, NewFlagInput } from '../types/flag'
@@ -35,7 +35,14 @@ export const FlagButton = ({
   const [submitted, setSubmitted] = useState(false)
 
   const addFlag = useFlagRegistry(s => s.addFlag)
-  const existingFlags = useFlagRegistry(s => s.getFlagsForTarget(targetId))
+  // Select the stable `flags` array, then filter. Selecting getFlagsForTarget(...) directly returned a
+  // new array on every render, which made React re-render forever ("Maximum update depth exceeded").
+  const flags = useFlagRegistry(s => s.flags)
+  const existingFlags = useMemo(
+    () => useFlagRegistry.getState().getFlagsForTarget(targetId),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- recompute when the flag list changes
+    [flags, targetId]
+  )
   const openFlagsCount = existingFlags.filter(f => f.status === 'open').length
 
   const handleSubmit = (e: React.FormEvent) => {

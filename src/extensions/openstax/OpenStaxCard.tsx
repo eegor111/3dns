@@ -2,13 +2,13 @@
  * OpenStax extension bundle — CC-BY-NC-SA-4.0
  * Adapts openstax/osbooks-anatomy-physiology (public/data/text/openstax/).
  */
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, BookOpen } from 'lucide-react'
 import { FlagButton } from '../../components/FlagDialog'
-import { Note } from '../../components/controls'
+import { List, ListItem, Note } from '../../components/controls'
 import { useLayoutStore } from '../../store/layoutStore'
 import { extractSnippetForSection, getStructureKeyForEntity } from './openstaxLinks'
-import { useOpenStaxStore } from './openstaxStore'
+import { flattenTocSections, useOpenStaxStore } from './openstaxStore'
 import { hierarchyData } from '../../store/entityRegistry'
 import { findNodeAndPath } from '../../utils/treeUtils'
 
@@ -37,6 +37,15 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const loadLinks = useOpenStaxStore(s => s.loadLinks)
   const loadSection = useOpenStaxStore(s => s.loadSection)
   const openPanel = useLayoutStore(s => s.openPanel)
+  const toc = useOpenStaxStore(s => s.toc)
+  const loadToc = useOpenStaxStore(s => s.loadToc)
+  // "Show all lessons" belongs to one entity; selecting another collapses it again
+  const [allLessonsFor, setAllLessonsFor] = useState<string | null>(null)
+  const tocById = useMemo(() => new Map(flattenTocSections(toc).map(sec => [sec.id, sec])), [toc])
+
+  useEffect(() => {
+    void loadToc()
+  }, [loadToc])
 
   useEffect(() => {
     void loadLinks()
@@ -155,6 +164,37 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
         />
       </div>
 
+      {matches.length > 1 && (
+        <div>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', margin: '2px 0 4px' }}>
+            Lessons mentioning {structureName} ({matches.length}) · best match first
+          </div>
+          <List maxHeight={allLessonsFor === entityId ? 320 : 160}>
+            {(allLessonsFor === entityId ? matches : matches.slice(0, 5)).map(m => {
+              const sec = tocById.get(m.sectionId)
+              const label = sec ? (sec.kind === 'preface' ? sec.title : `§${sec.number} ${sec.title}`) : m.sectionId
+              return (
+                <ListItem
+                  key={m.sectionId}
+                  title={label}
+                  hint="Open this lesson in the OpenStax reader"
+                  trailing={`${m.mentionCount}×`}
+                  onClick={() => openPanel('openstax', m.sectionId)}
+                />
+              )
+            })}
+          </List>
+          {matches.length > 5 && (
+            <button
+              type="button"
+              onClick={() => setAllLessonsFor(allLessonsFor === entityId ? null : entityId)}
+              style={{ background: 'none', border: 'none', padding: '6px 0 0', cursor: 'pointer', color: 'var(--text-interactive)', fontSize: '12px' }}
+            >
+              {allLessonsFor === entityId ? 'Show fewer' : `Show all ${matches.length} lessons`}
+            </button>
+          )}
+        </div>
+      )}
       <Note>
         Source:{' '}
         <a

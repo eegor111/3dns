@@ -323,6 +323,8 @@ export const useStore = create<AppState>()(
   name: '3dns-settings',
   partialize: (state) => ({ 
     visibleSystems: state.visibleSystems,
+    // Explorer eye toggles (mesh ids are stable). A solo's "restore" info isn't kept; Show all resets.
+    hiddenNodeIds: state.hiddenNodeIds,
     editChunkMode: state.editChunkMode,
     expandedNodeIds: state.expandedNodeIds,
     chunkMode: state.chunkMode,

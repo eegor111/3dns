@@ -13,6 +13,7 @@ import { LookExtension } from './extensions/look/index.ts'
 import { KnowledgeExtension } from './extensions/knowledge/index.ts'
 import { OpenStaxExtension } from './extensions/openstax/index.ts'
 import { EnigmaExtension } from './extensions/enigma/index.ts'
+import { YeoExtension } from './extensions/yeo/index.ts'
 
 // Auto-register core extensions on boot
 useExtensionStore.getState().registerExtension(ExplorerExtension)
@@ -26,6 +27,7 @@ useExtensionStore.getState().registerExtension(LookExtension)
 useExtensionStore.getState().registerExtension(KnowledgeExtension)
 useExtensionStore.getState().registerExtension(OpenStaxExtension)
 useExtensionStore.getState().registerExtension(EnigmaExtension)
+useExtensionStore.getState().registerExtension(YeoExtension)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

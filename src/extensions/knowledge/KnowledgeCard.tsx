@@ -38,7 +38,13 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
 
   const key = useMemo(() => findNodeAndPath(hierarchyData, entityId)?.node?.structure as string | undefined, [entityId])
   const row = key ? structures[key] : undefined
-  const topicHighlight = useTopicRegistry(s => s.getHighlightReasonForEntity(entityId))
+  // Select the stable `activeSearch`, then derive. Selecting getHighlightReasonForEntity(...) directly
+  // returned a new object on every render, which made React re-render forever ("Maximum update depth").
+  const activeSearch = useTopicRegistry(s => s.activeSearch)
+  const topicHighlight = useMemo(
+    () => (activeSearch ? useTopicRegistry.getState().getHighlightReasonForEntity(entityId) : undefined),
+    [activeSearch, entityId]
+  )
   const groupArticle = useMemo(() => findGroupArticle(entityId, structures, wikipedia), [entityId, structures, wikipedia])
 
   const relatedSources = useMemo(() => {
