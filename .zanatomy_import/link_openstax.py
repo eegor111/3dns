@@ -2,7 +2,8 @@
 Deterministic Pass A term linking (no AI) for OpenStax Anatomy and Physiology 2e (M3).
 
 Strictly offline: reads only existing repo datasets:
-- public/data/structures.json (names, short-code stripped forms, non-colliding
+- structure keys: data/keys/structures.tsv + bundles/wikipedia/maps/structures_links.tsv
+  (names, short-code stripped forms, non-colliding
   Wikipedia article titles and safe synonym redirects, hyphen/AE->E/plural variants)
 - public/data/substances.json (names and synonyms for hormones, neurotransmitters, ions, metabolites)
 - public/data/text/openstax/{toc.json,index.json,sections/*.json}
@@ -710,11 +711,37 @@ def iter_toc_sections(toc_doc):
                 yield s
 
 
+def load_structure_keys():
+    """{key: {"name", "wikipedia"}} from the key list and the Wikipedia bundle (2026-11-17).
+
+    Replaces public/data/structures.json: names come from data/keys/structures.tsv (active keys),
+    Wikipedia titles (used for synonym matching) from bundles/wikipedia/maps/structures_links.tsv.
+    """
+    import csv
+
+    def read_tsv(path):
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"))
+
+    rows = {r["key"]: {"name": r["name"]}
+            for r in read_tsv(os.path.join(ROOT_DIR, "data", "keys", "structures.tsv")) if r["status"] == "active"}
+    for r in read_tsv(os.path.join(ROOT_DIR, "bundles", "wikipedia", "maps", "structures_links.tsv")):
+        if r["key"] in rows:
+            link = {"title": r["title"], "kind": r["kind"]}
+            if r["section"]:
+                link["section"] = r["section"]
+            rows[r["key"]]["wikipedia"] = link
+    return rows
+
+
 def run_link(section_filter=None):
     """Run Pass A linking across all OpenStax sections (or inspect one section with --section)."""
-    structures_doc = load_json(STRUCTURES_PATH, None)
-    if not structures_doc:
-        ui.print_fatal("structures.json not found.", "Run `npm run structures` first.")
+    structures = load_structure_keys()
+    if not structures:
+        ui.print_fatal("Structure keys not found.",
+                       "Run bundles/zanatomy/scripts/map_nodes.py and bundles/wikipedia/scripts/build.py first.")
         return False
     toc_doc = load_json(TOC_PATH, None)
     index_doc = load_json(INDEX_PATH, None)
@@ -722,7 +749,6 @@ def run_link(section_filter=None):
         ui.print_fatal("OpenStax TOC/index not found.", "Run `npm run openstax` first.")
         return False
 
-    structures = structures_doc.get("structures", {})
     substances_doc = load_json(SUBSTANCES_PATH, {}) or {}
     substances = substances_doc.get("substances", {})
     index_terms = index_doc.get("terms", {})

@@ -15,6 +15,7 @@ Rules:
     - `sources` lists which bundles propose a key. A key no bundle proposes becomes
       status "retired" (never deleted); proposed again, it becomes "active" again.
     - `replaced_by` is for merges (duplicates found later); filled by hand, with a reason.
+    - The TSV is for people; public/data/keys/<kind>.json is the same list for the app.
 
 Caveats:
     - Untested idea (session dump 2026-11-16). Expect the rules to change once a second
@@ -23,11 +24,13 @@ Caveats:
 Usage: imported by bundle scripts (e.g. bundles/zanatomy/scripts/map_nodes.py).
 """
 import csv
+import json
 import os
 from datetime import date
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 KEYS_DIR = os.path.join(ROOT_DIR, "data", "keys")
+APP_DIR = os.path.join(ROOT_DIR, "public", "data", "keys")  # what the app reads
 FIELDS = ("key", "name", "status", "replaced_by", "sources", "added")
 KINDS = {"structures": "S"}
 DIGITS = 6
@@ -52,6 +55,20 @@ def write_tsv(path, fields, rows, header_lines=()):
         w = csv.DictWriter(f, fieldnames=fields, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+
+
+def write_app_json(kind, rows):
+    """{key: {name, status[, replaced_by]}} for the app. Retired keys stay, so old notes resolve."""
+    out = {}
+    for r in rows:
+        entry = {"name": r["name"], "status": r["status"]}
+        if r["replaced_by"]:
+            entry["replaced_by"] = r["replaced_by"]
+        out[r["key"]] = entry
+    os.makedirs(APP_DIR, exist_ok=True)
+    with open(os.path.join(APP_DIR, f"{kind}.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"about": f"{kind} key list (generated from data/keys/{kind}.tsv by pipeline/keys.py).",
+                   "licence": "CC0-1.0", "keys": out}, f, indent=2, ensure_ascii=False)
 
 
 def load(kind):
@@ -93,4 +110,5 @@ def sync(kind, source, names):
         f"{kind} key list. Append-only: keys are never renumbered or deleted. See pipeline/keys.py.",
         "Licence: CC0-1.0 (names of anatomical structures; keys are original).",
     ))
+    write_app_json(kind, rows)
     return {name: by_name[name]["key"] for name in proposed}

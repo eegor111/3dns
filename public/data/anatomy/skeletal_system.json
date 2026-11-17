@@ -1,7 +1,7 @@
 {
   "id": "1: Skeletal system",
   "name": "Skeletal system",
-  "structure": "skeletal-system",
+  "structure": "S001629",
   "type": "collection",
   "lock": null,
   "locked": false,
@@ -9,13 +9,13 @@
     {
       "id": "Auditory ossicles.g",
       "name": "Auditory ossicles",
-      "structure": "auditory-ossicles",
+      "structure": "S000186",
       "type": "folder",
       "children": [
         {
           "id": "Incus.l",
           "name": "Incus.l",
-          "structure": "incus",
+          "structure": "S000658",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -34,7 +34,7 @@
         {
           "id": "Incus.r",
           "name": "Incus.r",
-          "structure": "incus",
+          "structure": "S000658",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -53,7 +53,7 @@
         {
           "id": "Malleus.l",
           "name": "Malleus.l",
-          "structure": "malleus",
+          "structure": "S001018",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -72,7 +72,7 @@
         {
           "id": "Malleus.r",
           "name": "Malleus.r",
-          "structure": "malleus",
+          "structure": "S001018",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -91,7 +91,7 @@
         {
           "id": "Stapes.l",
           "name": "Stapes.l",
-          "structure": "stapes",
+          "structure": "S001655",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -110,7 +110,7 @@
         {
           "id": "Stapes.r",
           "name": "Stapes.r",
-          "structure": "stapes",
+          "structure": "S001655",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -139,31 +139,31 @@
     {
       "id": "Bones of lower limb.g",
       "name": "Bones of lower limb",
-      "structure": "bones-of-lower-limb",
+      "structure": "S000210",
       "type": "folder",
       "children": [
         {
           "id": "Bones of free part of lower limb.g",
           "name": "Bones of free part of lower limb",
-          "structure": "bones-of-free-part-of-lower-limb",
+          "structure": "S000208",
           "type": "folder",
           "children": [
             {
               "id": "Bones of foot.g",
               "name": "Bones of foot",
-              "structure": "bones-of-foot",
+              "structure": "S000207",
               "type": "folder",
               "children": [
                 {
                   "id": "Metatarsal bones.g",
                   "name": "Metatarsal bones",
-                  "structure": "metatarsal-bones",
+                  "structure": "S001090",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Fifth metatarsal bone.l",
                       "name": "Fifth metatarsal bone.l",
-                      "structure": "fifth-metatarsal-bone",
+                      "structure": "S000555",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -182,7 +182,7 @@
                     {
                       "id": "Fifth metatarsal bone.r",
                       "name": "Fifth metatarsal bone.r",
-                      "structure": "fifth-metatarsal-bone",
+                      "structure": "S000555",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -201,7 +201,7 @@
                     {
                       "id": "First metatarsal bone.l",
                       "name": "First metatarsal bone.l",
-                      "structure": "first-metatarsal-bone",
+                      "structure": "S000558",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -220,7 +220,7 @@
                     {
                       "id": "First metatarsal bone.r",
                       "name": "First metatarsal bone.r",
-                      "structure": "first-metatarsal-bone",
+                      "structure": "S000558",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -239,7 +239,7 @@
                     {
                       "id": "Fourth metatarsal bone.l",
                       "name": "Fourth metatarsal bone.l",
-                      "structure": "fourth-metatarsal-bone",
+                      "structure": "S000577",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -258,7 +258,7 @@
                     {
                       "id": "Fourth metatarsal bone.r",
                       "name": "Fourth metatarsal bone.r",
-                      "structure": "fourth-metatarsal-bone",
+                      "structure": "S000577",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -277,7 +277,7 @@
                     {
                       "id": "Second metatarsal bone.r",
                       "name": "Second metatarsal bone.r",
-                      "structure": "second-metatarsal-bone",
+                      "structure": "S001594",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -296,7 +296,7 @@
                     {
                       "id": "Second metatarsal bone.l",
                       "name": "Second metatarsal bone.l",
-                      "structure": "second-metatarsal-bone",
+                      "structure": "S001594",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -315,7 +315,7 @@
                     {
                       "id": "Third metatarsal bone.l",
                       "name": "Third metatarsal bone.l",
-                      "structure": "third-metatarsal-bone",
+                      "structure": "S001884",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -334,7 +334,7 @@
                     {
                       "id": "Third metatarsal bone.r",
                       "name": "Third metatarsal bone.r",
-                      "structure": "third-metatarsal-bone",
+                      "structure": "S001884",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -363,7 +363,7 @@
                 {
                   "id": "Sesamoid bones of foot.r",
                   "name": "Sesamoid bones of foot.r",
-                  "structure": "sesamoid-bones-of-foot",
+                  "structure": "S001616",
                   "side": "right",
                   "type": "mesh",
                   "children": [],
@@ -382,13 +382,13 @@
                 {
                   "id": "Phalanges of foot.g",
                   "name": "Phalanges of foot",
-                  "structure": "phalanges-of-foot",
+                  "structure": "S001315",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Distal phalanx of fifth finger of foot.l",
                       "name": "Distal phalanx of fifth finger of foot.l",
-                      "structure": "distal-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S000421",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -407,7 +407,7 @@
                     {
                       "id": "Distal phalanx of fifth finger of foot.r",
                       "name": "Distal phalanx of fifth finger of foot.r",
-                      "structure": "distal-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S000421",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -426,7 +426,7 @@
                     {
                       "id": "Distal phalanx of first finger of foot.l",
                       "name": "Distal phalanx of first finger of foot.l",
-                      "structure": "distal-phalanx-of-first-finger-of-foot",
+                      "structure": "S000423",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -445,7 +445,7 @@
                     {
                       "id": "Distal phalanx of first finger of foot.r",
                       "name": "Distal phalanx of first finger of foot.r",
-                      "structure": "distal-phalanx-of-first-finger-of-foot",
+                      "structure": "S000423",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -464,7 +464,7 @@
                     {
                       "id": "Distal phalanx of fourth finger of foot.l",
                       "name": "Distal phalanx of fourth finger of foot.l",
-                      "structure": "distal-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S000425",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -483,7 +483,7 @@
                     {
                       "id": "Distal phalanx of fourth finger of foot.r",
                       "name": "Distal phalanx of fourth finger of foot.r",
-                      "structure": "distal-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S000425",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -502,7 +502,7 @@
                     {
                       "id": "Distal phalanx of second finger of foot.l",
                       "name": "Distal phalanx of second finger of foot.l",
-                      "structure": "distal-phalanx-of-second-finger-of-foot",
+                      "structure": "S000427",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -521,7 +521,7 @@
                     {
                       "id": "Distal phalanx of second finger of foot.r",
                       "name": "Distal phalanx of second finger of foot.r",
-                      "structure": "distal-phalanx-of-second-finger-of-foot",
+                      "structure": "S000427",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -540,7 +540,7 @@
                     {
                       "id": "Distal phalanx of third finger of foot.l",
                       "name": "Distal phalanx of third finger of foot.l",
-                      "structure": "distal-phalanx-of-third-finger-of-foot",
+                      "structure": "S000429",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -559,7 +559,7 @@
                     {
                       "id": "Distal phalanx of third finger of foot.r",
                       "name": "Distal phalanx of third finger of foot.r",
-                      "structure": "distal-phalanx-of-third-finger-of-foot",
+                      "structure": "S000429",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -578,7 +578,7 @@
                     {
                       "id": "Middle phalanx of fifth finger of foot.l",
                       "name": "Middle phalanx of fifth finger of foot.l",
-                      "structure": "middle-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S001111",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -597,7 +597,7 @@
                     {
                       "id": "Middle phalanx of fifth finger of foot.r",
                       "name": "Middle phalanx of fifth finger of foot.r",
-                      "structure": "middle-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S001111",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -616,7 +616,7 @@
                     {
                       "id": "Middle phalanx of fourth finger of foot.l",
                       "name": "Middle phalanx of fourth finger of foot.l",
-                      "structure": "middle-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S001113",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -635,7 +635,7 @@
                     {
                       "id": "Middle phalanx of fourth finger of foot.r",
                       "name": "Middle phalanx of fourth finger of foot.r",
-                      "structure": "middle-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S001113",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -654,7 +654,7 @@
                     {
                       "id": "Middle phalanx of second finger of foot.l",
                       "name": "Middle phalanx of second finger of foot.l",
-                      "structure": "middle-phalanx-of-second-finger-of-foot",
+                      "structure": "S001115",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -673,7 +673,7 @@
                     {
                       "id": "Middle phalanx of second finger of foot.r",
                       "name": "Middle phalanx of second finger of foot.r",
-                      "structure": "middle-phalanx-of-second-finger-of-foot",
+                      "structure": "S001115",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -692,7 +692,7 @@
                     {
                       "id": "Middle phalanx of third finger of foot.l",
                       "name": "Middle phalanx of third finger of foot.l",
-                      "structure": "middle-phalanx-of-third-finger-of-foot",
+                      "structure": "S001117",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -711,7 +711,7 @@
                     {
                       "id": "Middle phalanx of third finger of foot.r",
                       "name": "Middle phalanx of third finger of foot.r",
-                      "structure": "middle-phalanx-of-third-finger-of-foot",
+                      "structure": "S001117",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -730,7 +730,7 @@
                     {
                       "id": "Proximal phalanx of fifth finger of foot.l",
                       "name": "Proximal phalanx of fifth finger of foot.l",
-                      "structure": "proximal-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S001463",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -749,7 +749,7 @@
                     {
                       "id": "Proximal phalanx of fifth finger of foot.r",
                       "name": "Proximal phalanx of fifth finger of foot.r",
-                      "structure": "proximal-phalanx-of-fifth-finger-of-foot",
+                      "structure": "S001463",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -768,7 +768,7 @@
                     {
                       "id": "Proximal phalanx of first finger of foot.l",
                       "name": "Proximal phalanx of first finger of foot.l",
-                      "structure": "proximal-phalanx-of-first-finger-of-foot",
+                      "structure": "S001465",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -787,7 +787,7 @@
                     {
                       "id": "Proximal phalanx of first finger of foot.r",
                       "name": "Proximal phalanx of first finger of foot.r",
-                      "structure": "proximal-phalanx-of-first-finger-of-foot",
+                      "structure": "S001465",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -806,7 +806,7 @@
                     {
                       "id": "Proximal phalanx of fourth finger of foot.l",
                       "name": "Proximal phalanx of fourth finger of foot.l",
-                      "structure": "proximal-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S001467",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -825,7 +825,7 @@
                     {
                       "id": "Proximal phalanx of fourth finger of foot.r",
                       "name": "Proximal phalanx of fourth finger of foot.r",
-                      "structure": "proximal-phalanx-of-fourth-finger-of-foot",
+                      "structure": "S001467",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -844,7 +844,7 @@
                     {
                       "id": "Proximal phalanx of second finger of foot.l",
                       "name": "Proximal phalanx of second finger of foot.l",
-                      "structure": "proximal-phalanx-of-second-finger-of-foot",
+                      "structure": "S001469",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -863,7 +863,7 @@
                     {
                       "id": "Proximal phalanx of second finger of foot.r",
                       "name": "Proximal phalanx of second finger of foot.r",
-                      "structure": "proximal-phalanx-of-second-finger-of-foot",
+                      "structure": "S001469",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -882,7 +882,7 @@
                     {
                       "id": "Proximal phalanx of third finger of foot.l",
                       "name": "Proximal phalanx of third finger of foot.l",
-                      "structure": "proximal-phalanx-of-third-finger-of-foot",
+                      "structure": "S001471",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -901,7 +901,7 @@
                     {
                       "id": "Proximal phalanx of third finger of foot.r",
                       "name": "Proximal phalanx of third finger of foot.r",
-                      "structure": "proximal-phalanx-of-third-finger-of-foot",
+                      "structure": "S001471",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -930,7 +930,7 @@
                 {
                   "id": "Sesamoid bones of foot.l",
                   "name": "Sesamoid bones of foot.l",
-                  "structure": "sesamoid-bones-of-foot",
+                  "structure": "S001616",
                   "side": "left",
                   "type": "mesh",
                   "children": [],
@@ -949,13 +949,13 @@
                 {
                   "id": "Tarsal bones.g",
                   "name": "Tarsal bones",
-                  "structure": "tarsal-bones",
+                  "structure": "S001846",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Calcaneus.l",
                       "name": "Calcaneus.l",
-                      "structure": "calcaneus",
+                      "structure": "S000246",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -974,7 +974,7 @@
                     {
                       "id": "Calcaneus.r",
                       "name": "Calcaneus.r",
-                      "structure": "calcaneus",
+                      "structure": "S000246",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -993,7 +993,7 @@
                     {
                       "id": "Cuboid bone.l",
                       "name": "Cuboid bone.l",
-                      "structure": "cuboid-bone",
+                      "structure": "S000367",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1012,7 +1012,7 @@
                     {
                       "id": "Cuboid bone.r",
                       "name": "Cuboid bone.r",
-                      "structure": "cuboid-bone",
+                      "structure": "S000367",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1031,7 +1031,7 @@
                     {
                       "id": "Intermediate cuneiform bone.l",
                       "name": "Intermediate cuneiform bone.l",
-                      "structure": "intermediate-cuneiform-bone",
+                      "structure": "S000752",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1050,7 +1050,7 @@
                     {
                       "id": "Intermediate cuneiform bone.r",
                       "name": "Intermediate cuneiform bone.r",
-                      "structure": "intermediate-cuneiform-bone",
+                      "structure": "S000752",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1069,7 +1069,7 @@
                     {
                       "id": "Lateral cuneiform bone.l",
                       "name": "Lateral cuneiform bone.l",
-                      "structure": "lateral-cuneiform-bone",
+                      "structure": "S000876",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1088,7 +1088,7 @@
                     {
                       "id": "Lateral cuneiform bone.r",
                       "name": "Lateral cuneiform bone.r",
-                      "structure": "lateral-cuneiform-bone",
+                      "structure": "S000876",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1107,7 +1107,7 @@
                     {
                       "id": "Medial cuneiform bone.l",
                       "name": "Medial cuneiform bone.l",
-                      "structure": "medial-cuneiform-bone",
+                      "structure": "S001044",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1126,7 +1126,7 @@
                     {
                       "id": "Medial cuneiform bone.r",
                       "name": "Medial cuneiform bone.r",
-                      "structure": "medial-cuneiform-bone",
+                      "structure": "S001044",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1145,7 +1145,7 @@
                     {
                       "id": "Navicular bone.l",
                       "name": "Navicular bone.l",
-                      "structure": "navicular-bone",
+                      "structure": "S001161",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1164,7 +1164,7 @@
                     {
                       "id": "Navicular bone.r",
                       "name": "Navicular bone.r",
-                      "structure": "navicular-bone",
+                      "structure": "S001161",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1183,7 +1183,7 @@
                     {
                       "id": "Talus.l",
                       "name": "Talus.l",
-                      "structure": "talus",
+                      "structure": "S001845",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -1202,7 +1202,7 @@
                     {
                       "id": "Talus.r",
                       "name": "Talus.r",
-                      "structure": "talus",
+                      "structure": "S001845",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -1241,7 +1241,7 @@
             {
               "id": "Femur.l",
               "name": "Femur.l",
-              "structure": "femur",
+              "structure": "S000537",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1260,7 +1260,7 @@
             {
               "id": "Femur.r",
               "name": "Femur.r",
-              "structure": "femur",
+              "structure": "S000537",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1279,7 +1279,7 @@
             {
               "id": "Fibula.l",
               "name": "Fibula.l",
-              "structure": "fibula",
+              "structure": "S000546",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1298,7 +1298,7 @@
             {
               "id": "Fibula.r",
               "name": "Fibula.r",
-              "structure": "fibula",
+              "structure": "S000546",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1317,7 +1317,7 @@
             {
               "id": "Patella.l",
               "name": "Patella.l",
-              "structure": "patella",
+              "structure": "S001296",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1336,7 +1336,7 @@
             {
               "id": "Patella.r",
               "name": "Patella.r",
-              "structure": "patella",
+              "structure": "S001296",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1355,7 +1355,7 @@
             {
               "id": "Tibia.l",
               "name": "Tibia.l",
-              "structure": "tibia",
+              "structure": "S001909",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1374,7 +1374,7 @@
             {
               "id": "Tibia.r",
               "name": "Tibia.r",
-              "structure": "tibia",
+              "structure": "S001909",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1403,13 +1403,13 @@
         {
           "id": "Bones of pelvic girdle.g",
           "name": "Bones of pelvic girdle",
-          "structure": "bones-of-pelvic-girdle",
+          "structure": "S000212",
           "type": "folder",
           "children": [
             {
               "id": "Hip bone.l",
               "name": "Hip bone.l",
-              "structure": "hip-bone",
+              "structure": "S000625",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1428,7 +1428,7 @@
             {
               "id": "Hip bone.r",
               "name": "Hip bone.r",
-              "structure": "hip-bone",
+              "structure": "S000625",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1467,19 +1467,19 @@
     {
       "id": "Bones of upper limb.g",
       "name": "Bones of upper limb",
-      "structure": "bones-of-upper-limb",
+      "structure": "S000214",
       "type": "folder",
       "children": [
         {
           "id": "Bones of free part of upper limb.g",
           "name": "Bones of free part of upper limb",
-          "structure": "bones-of-free-part-of-upper-limb",
+          "structure": "S000209",
           "type": "folder",
           "children": [
             {
               "id": "Capitate bone.l",
               "name": "Capitate bone.l",
-              "structure": "capitate-bone",
+              "structure": "S000249",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1498,7 +1498,7 @@
             {
               "id": "Capitate bone.r",
               "name": "Capitate bone.r",
-              "structure": "capitate-bone",
+              "structure": "S000249",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1517,7 +1517,7 @@
             {
               "id": "Distal phalanx of fifth finger of hand.l",
               "name": "Distal phalanx of fifth finger of hand.l",
-              "structure": "distal-phalanx-of-fifth-finger-of-hand",
+              "structure": "S000422",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1536,7 +1536,7 @@
             {
               "id": "Distal phalanx of fifth finger of hand.r",
               "name": "Distal phalanx of fifth finger of hand.r",
-              "structure": "distal-phalanx-of-fifth-finger-of-hand",
+              "structure": "S000422",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1555,7 +1555,7 @@
             {
               "id": "Distal phalanx of first finger of hand.l",
               "name": "Distal phalanx of first finger of hand.l",
-              "structure": "distal-phalanx-of-first-finger-of-hand",
+              "structure": "S000424",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1574,7 +1574,7 @@
             {
               "id": "Distal phalanx of first finger of hand.r",
               "name": "Distal phalanx of first finger of hand.r",
-              "structure": "distal-phalanx-of-first-finger-of-hand",
+              "structure": "S000424",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1593,7 +1593,7 @@
             {
               "id": "Distal phalanx of fourth finger of hand.l",
               "name": "Distal phalanx of fourth finger of hand.l",
-              "structure": "distal-phalanx-of-fourth-finger-of-hand",
+              "structure": "S000426",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1612,7 +1612,7 @@
             {
               "id": "Distal phalanx of fourth finger of hand.r",
               "name": "Distal phalanx of fourth finger of hand.r",
-              "structure": "distal-phalanx-of-fourth-finger-of-hand",
+              "structure": "S000426",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1631,7 +1631,7 @@
             {
               "id": "Distal phalanx of second finger of hand.l",
               "name": "Distal phalanx of second finger of hand.l",
-              "structure": "distal-phalanx-of-second-finger-of-hand",
+              "structure": "S000428",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1650,7 +1650,7 @@
             {
               "id": "Distal phalanx of second finger of hand.r",
               "name": "Distal phalanx of second finger of hand.r",
-              "structure": "distal-phalanx-of-second-finger-of-hand",
+              "structure": "S000428",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1669,7 +1669,7 @@
             {
               "id": "Distal phalanx of third finger of hand.l",
               "name": "Distal phalanx of third finger of hand.l",
-              "structure": "distal-phalanx-of-third-finger-of-hand",
+              "structure": "S000430",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1688,7 +1688,7 @@
             {
               "id": "Distal phalanx of third finger of hand.r",
               "name": "Distal phalanx of third finger of hand.r",
-              "structure": "distal-phalanx-of-third-finger-of-hand",
+              "structure": "S000430",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1707,7 +1707,7 @@
             {
               "id": "Fifth metacarpal bone.l",
               "name": "Fifth metacarpal bone.l",
-              "structure": "fifth-metacarpal-bone",
+              "structure": "S000554",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1726,7 +1726,7 @@
             {
               "id": "Fifth metacarpal bone.r",
               "name": "Fifth metacarpal bone.r",
-              "structure": "fifth-metacarpal-bone",
+              "structure": "S000554",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1745,7 +1745,7 @@
             {
               "id": "First metacarpal bone.l",
               "name": "First metacarpal bone.l",
-              "structure": "first-metacarpal-bone",
+              "structure": "S000557",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1764,7 +1764,7 @@
             {
               "id": "First metacarpal bone.r",
               "name": "First metacarpal bone.r",
-              "structure": "first-metacarpal-bone",
+              "structure": "S000557",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1783,7 +1783,7 @@
             {
               "id": "Fourth metacarpal bone.l",
               "name": "Fourth metacarpal bone.l",
-              "structure": "fourth-metacarpal-bone",
+              "structure": "S000576",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1802,7 +1802,7 @@
             {
               "id": "Fourth metacarpal bone.r",
               "name": "Fourth metacarpal bone.r",
-              "structure": "fourth-metacarpal-bone",
+              "structure": "S000576",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1821,7 +1821,7 @@
             {
               "id": "Hamate bone.l",
               "name": "Hamate bone.l",
-              "structure": "hamate-bone",
+              "structure": "S000619",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1840,7 +1840,7 @@
             {
               "id": "Hamate bone.r",
               "name": "Hamate bone.r",
-              "structure": "hamate-bone",
+              "structure": "S000619",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1859,7 +1859,7 @@
             {
               "id": "Humerus.l",
               "name": "Humerus.l",
-              "structure": "humerus",
+              "structure": "S000632",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1878,7 +1878,7 @@
             {
               "id": "Humerus.r",
               "name": "Humerus.r",
-              "structure": "humerus",
+              "structure": "S000632",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1897,7 +1897,7 @@
             {
               "id": "Lunate bone.l",
               "name": "Lunate bone.l",
-              "structure": "lunate-bone",
+              "structure": "S001003",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1916,7 +1916,7 @@
             {
               "id": "Lunate bone.r",
               "name": "Lunate bone.r",
-              "structure": "lunate-bone",
+              "structure": "S001003",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1935,7 +1935,7 @@
             {
               "id": "Middle phalanx of fifth finger of hand.l",
               "name": "Middle phalanx of fifth finger of hand.l",
-              "structure": "middle-phalanx-of-fifth-finger-of-hand",
+              "structure": "S001112",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1954,7 +1954,7 @@
             {
               "id": "Middle phalanx of fifth finger of hand.r",
               "name": "Middle phalanx of fifth finger of hand.r",
-              "structure": "middle-phalanx-of-fifth-finger-of-hand",
+              "structure": "S001112",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -1973,7 +1973,7 @@
             {
               "id": "Middle phalanx of fourth finger of hand.l",
               "name": "Middle phalanx of fourth finger of hand.l",
-              "structure": "middle-phalanx-of-fourth-finger-of-hand",
+              "structure": "S001114",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -1992,7 +1992,7 @@
             {
               "id": "Middle phalanx of fourth finger of hand.r",
               "name": "Middle phalanx of fourth finger of hand.r",
-              "structure": "middle-phalanx-of-fourth-finger-of-hand",
+              "structure": "S001114",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2011,7 +2011,7 @@
             {
               "id": "Middle phalanx of second finger of hand.l",
               "name": "Middle phalanx of second finger of hand.l",
-              "structure": "middle-phalanx-of-second-finger-of-hand",
+              "structure": "S001116",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2030,7 +2030,7 @@
             {
               "id": "Middle phalanx of second finger of hand.r",
               "name": "Middle phalanx of second finger of hand.r",
-              "structure": "middle-phalanx-of-second-finger-of-hand",
+              "structure": "S001116",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2049,7 +2049,7 @@
             {
               "id": "Middle phalanx of third finger of hand.l",
               "name": "Middle phalanx of third finger of hand.l",
-              "structure": "middle-phalanx-of-third-finger-of-hand",
+              "structure": "S001118",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2068,7 +2068,7 @@
             {
               "id": "Middle phalanx of third finger of hand.r",
               "name": "Middle phalanx of third finger of hand.r",
-              "structure": "middle-phalanx-of-third-finger-of-hand",
+              "structure": "S001118",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2087,7 +2087,7 @@
             {
               "id": "Pisiform bone.l",
               "name": "Pisiform bone.l",
-              "structure": "pisiform-bone",
+              "structure": "S001323",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2106,7 +2106,7 @@
             {
               "id": "Pisiform bone.r",
               "name": "Pisiform bone.r",
-              "structure": "pisiform-bone",
+              "structure": "S001323",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2125,7 +2125,7 @@
             {
               "id": "Scaphoid bone.r",
               "name": "Scaphoid bone.r",
-              "structure": "scaphoid-bone",
+              "structure": "S001583",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2144,7 +2144,7 @@
             {
               "id": "Proximal phalanx of fifth finger of hand.l",
               "name": "Proximal phalanx of fifth finger of hand.l",
-              "structure": "proximal-phalanx-of-fifth-finger-of-hand",
+              "structure": "S001464",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2163,7 +2163,7 @@
             {
               "id": "Proximal phalanx of fifth finger of hand.r",
               "name": "Proximal phalanx of fifth finger of hand.r",
-              "structure": "proximal-phalanx-of-fifth-finger-of-hand",
+              "structure": "S001464",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2182,7 +2182,7 @@
             {
               "id": "Proximal phalanx of first finger of hand.l",
               "name": "Proximal phalanx of first finger of hand.l",
-              "structure": "proximal-phalanx-of-first-finger-of-hand",
+              "structure": "S001466",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2201,7 +2201,7 @@
             {
               "id": "Proximal phalanx of first finger of hand.r",
               "name": "Proximal phalanx of first finger of hand.r",
-              "structure": "proximal-phalanx-of-first-finger-of-hand",
+              "structure": "S001466",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2220,7 +2220,7 @@
             {
               "id": "Proximal phalanx of fourth finger of hand.l",
               "name": "Proximal phalanx of fourth finger of hand.l",
-              "structure": "proximal-phalanx-of-fourth-finger-of-hand",
+              "structure": "S001468",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2239,7 +2239,7 @@
             {
               "id": "Proximal phalanx of fourth finger of hand.r",
               "name": "Proximal phalanx of fourth finger of hand.r",
-              "structure": "proximal-phalanx-of-fourth-finger-of-hand",
+              "structure": "S001468",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2258,7 +2258,7 @@
             {
               "id": "Proximal phalanx of second finger of hand.l",
               "name": "Proximal phalanx of second finger of hand.l",
-              "structure": "proximal-phalanx-of-second-finger-of-hand",
+              "structure": "S001470",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2277,7 +2277,7 @@
             {
               "id": "Proximal phalanx of second finger of hand.r",
               "name": "Proximal phalanx of second finger of hand.r",
-              "structure": "proximal-phalanx-of-second-finger-of-hand",
+              "structure": "S001470",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2296,7 +2296,7 @@
             {
               "id": "Proximal phalanx of third finger of hand.l",
               "name": "Proximal phalanx of third finger of hand.l",
-              "structure": "proximal-phalanx-of-third-finger-of-hand",
+              "structure": "S001472",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2315,7 +2315,7 @@
             {
               "id": "Proximal phalanx of third finger of hand.r",
               "name": "Proximal phalanx of third finger of hand.r",
-              "structure": "proximal-phalanx-of-third-finger-of-hand",
+              "structure": "S001472",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2334,7 +2334,7 @@
             {
               "id": "Radius.l",
               "name": "Radius.l",
-              "structure": "radius",
+              "structure": "S001508",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2353,7 +2353,7 @@
             {
               "id": "Radius.r",
               "name": "Radius.r",
-              "structure": "radius",
+              "structure": "S001508",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2372,7 +2372,7 @@
             {
               "id": "Scaphoid bone.l",
               "name": "Scaphoid bone.l",
-              "structure": "scaphoid-bone",
+              "structure": "S001583",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2391,7 +2391,7 @@
             {
               "id": "Second metacarpal bone.l",
               "name": "Second metacarpal bone.l",
-              "structure": "second-metacarpal-bone",
+              "structure": "S001593",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2410,7 +2410,7 @@
             {
               "id": "Second metacarpal bone.r",
               "name": "Second metacarpal bone.r",
-              "structure": "second-metacarpal-bone",
+              "structure": "S001593",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2429,7 +2429,7 @@
             {
               "id": "Third metacarpal bone.l",
               "name": "Third metacarpal bone.l",
-              "structure": "third-metacarpal-bone",
+              "structure": "S001883",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2448,7 +2448,7 @@
             {
               "id": "Third metacarpal bone.r",
               "name": "Third metacarpal bone.r",
-              "structure": "third-metacarpal-bone",
+              "structure": "S001883",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2467,7 +2467,7 @@
             {
               "id": "Trapezium bone.l",
               "name": "Trapezium bone.l",
-              "structure": "trapezium-bone",
+              "structure": "S001943",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2486,7 +2486,7 @@
             {
               "id": "Trapezium bone.r",
               "name": "Trapezium bone.r",
-              "structure": "trapezium-bone",
+              "structure": "S001943",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2505,7 +2505,7 @@
             {
               "id": "Trapezoid bone.l",
               "name": "Trapezoid bone.l",
-              "structure": "trapezoid-bone",
+              "structure": "S001945",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2524,7 +2524,7 @@
             {
               "id": "Trapezoid bone.r",
               "name": "Trapezoid bone.r",
-              "structure": "trapezoid-bone",
+              "structure": "S001945",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2543,7 +2543,7 @@
             {
               "id": "Triquetrum bone.l",
               "name": "Triquetrum bone.l",
-              "structure": "triquetrum-bone",
+              "structure": "S001954",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2562,7 +2562,7 @@
             {
               "id": "Triquetrum bone.r",
               "name": "Triquetrum bone.r",
-              "structure": "triquetrum-bone",
+              "structure": "S001954",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2581,7 +2581,7 @@
             {
               "id": "Ulna.l",
               "name": "Ulna.l",
-              "structure": "ulna",
+              "structure": "S001965",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2600,7 +2600,7 @@
             {
               "id": "Ulna.r",
               "name": "Ulna.r",
-              "structure": "ulna",
+              "structure": "S001965",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2629,13 +2629,13 @@
         {
           "id": "Bones of pectoral girdle.g",
           "name": "Bones of pectoral girdle",
-          "structure": "bones-of-pectoral-girdle",
+          "structure": "S000211",
           "type": "folder",
           "children": [
             {
               "id": "Clavicle.l",
               "name": "Clavicle.l",
-              "structure": "clavicle",
+              "structure": "S000289",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2654,7 +2654,7 @@
             {
               "id": "Clavicle.r",
               "name": "Clavicle.r",
-              "structure": "clavicle",
+              "structure": "S000289",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2673,7 +2673,7 @@
             {
               "id": "Scapula.l",
               "name": "Scapula.l",
-              "structure": "scapula",
+              "structure": "S001586",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2692,7 +2692,7 @@
             {
               "id": "Scapula.r",
               "name": "Scapula.r",
-              "structure": "scapula",
+              "structure": "S001586",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2731,25 +2731,25 @@
     {
       "id": "Cranium.g",
       "name": "Cranium",
-      "structure": "cranium",
+      "structure": "S000360",
       "type": "folder",
       "children": [
         {
           "id": "Bones of cranium.g",
           "name": "Bones of cranium",
-          "structure": "bones-of-cranium",
+          "structure": "S000206",
           "type": "folder",
           "children": [
             {
               "id": "Ethmoid bone",
               "name": "Ethmoid bone",
-              "structure": "ethmoid-bone",
+              "structure": "S000489",
               "type": "mesh",
               "children": [
                 {
                   "id": "Anterior cells of ethmoid bone.l",
                   "name": "Anterior cells of ethmoid bone.l",
-                  "structure": "anterior-cells-of-ethmoid-bone",
+                  "structure": "S000065",
                   "side": "left",
                   "type": "mesh",
                   "children": [],
@@ -2768,7 +2768,7 @@
                 {
                   "id": "Anterior cells of ethmoid bone.r",
                   "name": "Anterior cells of ethmoid bone.r",
-                  "structure": "anterior-cells-of-ethmoid-bone",
+                  "structure": "S000065",
                   "side": "right",
                   "type": "mesh",
                   "children": [],
@@ -2787,7 +2787,7 @@
                 {
                   "id": "Middle cells of ethmoid bone.l",
                   "name": "Middle cells of ethmoid bone.l",
-                  "structure": "middle-cells-of-ethmoid-bone",
+                  "structure": "S001095",
                   "side": "left",
                   "type": "mesh",
                   "children": [],
@@ -2806,7 +2806,7 @@
                 {
                   "id": "Middle cells of ethmoid bone.r",
                   "name": "Middle cells of ethmoid bone.r",
-                  "structure": "middle-cells-of-ethmoid-bone",
+                  "structure": "S001095",
                   "side": "right",
                   "type": "mesh",
                   "children": [],
@@ -2825,7 +2825,7 @@
                 {
                   "id": "Posterior cells of ethmoid bone.l",
                   "name": "Posterior cells of ethmoid bone.l",
-                  "structure": "posterior-cells-of-ethmoid-bone",
+                  "structure": "S001369",
                   "side": "left",
                   "type": "mesh",
                   "children": [],
@@ -2844,7 +2844,7 @@
                 {
                   "id": "Posterior cells of ethmoid bone.r",
                   "name": "Posterior cells of ethmoid bone.r",
-                  "structure": "posterior-cells-of-ethmoid-bone",
+                  "structure": "S001369",
                   "side": "right",
                   "type": "mesh",
                   "children": [],
@@ -2876,13 +2876,13 @@
             {
               "id": "Frontal bone",
               "name": "Frontal bone",
-              "structure": "frontal-bone",
+              "structure": "S000582",
               "type": "mesh",
               "children": [
                 {
                   "id": "Sinus of frontal bone",
                   "name": "Sinus of frontal bone",
-                  "structure": "sinus-of-frontal-bone",
+                  "structure": "S001626",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -2913,7 +2913,7 @@
             {
               "id": "Inferior nasal concha bone.l",
               "name": "Inferior nasal concha bone.l",
-              "structure": "inferior-nasal-concha-bone",
+              "structure": "S000694",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2932,7 +2932,7 @@
             {
               "id": "Inferior nasal concha bone.r",
               "name": "Inferior nasal concha bone.r",
-              "structure": "inferior-nasal-concha-bone",
+              "structure": "S000694",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2951,7 +2951,7 @@
             {
               "id": "Lacrimal bone.l",
               "name": "Lacrimal bone.l",
-              "structure": "lacrimal-bone",
+              "structure": "S000847",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -2970,7 +2970,7 @@
             {
               "id": "Lacrimal bone.r",
               "name": "Lacrimal bone.r",
-              "structure": "lacrimal-bone",
+              "structure": "S000847",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -2989,7 +2989,7 @@
             {
               "id": "Maxilla.l",
               "name": "Maxilla.l",
-              "structure": "maxilla",
+              "structure": "S001028",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3008,7 +3008,7 @@
             {
               "id": "Maxilla.r",
               "name": "Maxilla.r",
-              "structure": "maxilla",
+              "structure": "S001028",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3027,7 +3027,7 @@
             {
               "id": "Nasal bone.l",
               "name": "Nasal bone.l",
-              "structure": "nasal-bone",
+              "structure": "S001154",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3046,7 +3046,7 @@
             {
               "id": "Nasal bone.r",
               "name": "Nasal bone.r",
-              "structure": "nasal-bone",
+              "structure": "S001154",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3065,7 +3065,7 @@
             {
               "id": "Occipital bone",
               "name": "Occipital bone",
-              "structure": "occipital-bone",
+              "structure": "S001218",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -3083,7 +3083,7 @@
             {
               "id": "Palatine bone.l",
               "name": "Palatine bone.l",
-              "structure": "palatine-bone",
+              "structure": "S001252",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3102,7 +3102,7 @@
             {
               "id": "Palatine bone.r",
               "name": "Palatine bone.r",
-              "structure": "palatine-bone",
+              "structure": "S001252",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3121,7 +3121,7 @@
             {
               "id": "Parietal bone.l",
               "name": "Parietal bone.l",
-              "structure": "parietal-bone",
+              "structure": "S001287",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3140,7 +3140,7 @@
             {
               "id": "Parietal bone.r",
               "name": "Parietal bone.r",
-              "structure": "parietal-bone",
+              "structure": "S001287",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3159,13 +3159,13 @@
             {
               "id": "Sphenoid bone",
               "name": "Sphenoid bone",
-              "structure": "sphenoid-bone",
+              "structure": "S001634",
               "type": "mesh",
               "children": [
                 {
                   "id": "Sinus of sphenoid bone",
                   "name": "Sinus of sphenoid bone",
-                  "structure": "sinus-of-sphenoid-bone",
+                  "structure": "S001627",
                   "type": "mesh",
                   "children": [],
                   "chunk": "detail",
@@ -3196,7 +3196,7 @@
             {
               "id": "Temporal bone.l",
               "name": "Temporal bone.l",
-              "structure": "temporal-bone",
+              "structure": "S001854",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3215,7 +3215,7 @@
             {
               "id": "Temporal bone.r",
               "name": "Temporal bone.r",
-              "structure": "temporal-bone",
+              "structure": "S001854",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3234,7 +3234,7 @@
             {
               "id": "Vomer",
               "name": "Vomer",
-              "structure": "vomer",
+              "structure": "S002031",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -3252,7 +3252,7 @@
             {
               "id": "Zygomatic bone.l",
               "name": "Zygomatic bone.l",
-              "structure": "zygomatic-bone",
+              "structure": "S002039",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3271,7 +3271,7 @@
             {
               "id": "Zygomatic bone.r",
               "name": "Zygomatic bone.r",
-              "structure": "zygomatic-bone",
+              "structure": "S002039",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3310,13 +3310,13 @@
     {
       "id": "Extracranial bones of head.g",
       "name": "Extracranial bones of head",
-      "structure": "extracranial-bones-of-head",
+      "structure": "S000515",
       "type": "folder",
       "children": [
         {
           "id": "Hyoid bone",
           "name": "Hyoid bone",
-          "structure": "hyoid-bone",
+          "structure": "S000634",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -3334,7 +3334,7 @@
         {
           "id": "Mandible",
           "name": "Mandible",
-          "structure": "mandible",
+          "structure": "S001020",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -3362,13 +3362,13 @@
     {
       "id": "Laryngeal cartilages.g",
       "name": "Laryngeal cartilages",
-      "structure": "laryngeal-cartilages",
+      "structure": "S000852",
       "type": "folder",
       "children": [
         {
           "id": "Arytenoid cartilage.r",
           "name": "Arytenoid cartilage.r",
-          "structure": "arytenoid-cartilage",
+          "structure": "S000179",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -3387,7 +3387,7 @@
         {
           "id": "Arytenoid cartilage.l",
           "name": "Arytenoid cartilage.l",
-          "structure": "arytenoid-cartilage",
+          "structure": "S000179",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -3406,7 +3406,7 @@
         {
           "id": "Corniculate cartilage.r",
           "name": "Corniculate cartilage.r",
-          "structure": "corniculate-cartilage",
+          "structure": "S000330",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -3425,7 +3425,7 @@
         {
           "id": "Corniculate cartilage.l",
           "name": "Corniculate cartilage.l",
-          "structure": "corniculate-cartilage",
+          "structure": "S000330",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -3444,7 +3444,7 @@
         {
           "id": "Cricoid cartilage",
           "name": "Cricoid cartilage",
-          "structure": "cricoid-cartilage",
+          "structure": "S000362",
           "type": "mesh",
           "children": [],
           "chunk": "detail",
@@ -3462,7 +3462,7 @@
         {
           "id": "Thyroid cartilage",
           "name": "Thyroid cartilage",
-          "structure": "thyroid-cartilage",
+          "structure": "S001906",
           "type": "mesh",
           "children": [],
           "chunk": "detail",
@@ -3490,13 +3490,13 @@
     {
       "id": "Nasal cartilages.g",
       "name": "Nasal cartilages",
-      "structure": "nasal-cartilages",
+      "structure": "S001155",
       "type": "folder",
       "children": [
         {
           "id": "Lateral process of nasal septal cartilage.l",
           "name": "Lateral process of nasal septal cartilage.l",
-          "structure": "lateral-process-of-nasal-septal-cartilage",
+          "structure": "S000899",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -3515,7 +3515,7 @@
         {
           "id": "Lateral process of nasal septal cartilage.r",
           "name": "Lateral process of nasal septal cartilage.r",
-          "structure": "lateral-process-of-nasal-septal-cartilage",
+          "structure": "S000899",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -3534,7 +3534,7 @@
         {
           "id": "Major alar cartilage.l",
           "name": "Major alar cartilage.l",
-          "structure": "major-alar-cartilage",
+          "structure": "S001013",
           "side": "left",
           "type": "mesh",
           "children": [],
@@ -3553,7 +3553,7 @@
         {
           "id": "Major alar cartilage.r",
           "name": "Major alar cartilage.r",
-          "structure": "major-alar-cartilage",
+          "structure": "S001013",
           "side": "right",
           "type": "mesh",
           "children": [],
@@ -3572,7 +3572,7 @@
         {
           "id": "Nasal septal cartilage",
           "name": "Nasal septal cartilage",
-          "structure": "nasal-septal-cartilage",
+          "structure": "S001156",
           "type": "mesh",
           "children": [],
           "chunk": "detail",
@@ -3600,19 +3600,19 @@
     {
       "id": "Teeth.g",
       "name": "Teeth",
-      "structure": "teeth",
+      "structure": "S001850",
       "type": "folder",
       "children": [
         {
           "id": "Anterior teeth.g",
           "name": "Anterior teeth",
-          "structure": "anterior-teeth",
+          "structure": "S000128",
           "type": "folder",
           "children": [
             {
               "id": "Lower canine.l",
               "name": "Lower canine.l",
-              "structure": "lower-canine",
+              "structure": "S000987",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3631,7 +3631,7 @@
             {
               "id": "Lower canine.r",
               "name": "Lower canine.r",
-              "structure": "lower-canine",
+              "structure": "S000987",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3650,7 +3650,7 @@
             {
               "id": "Lower lateral incisor.l",
               "name": "Lower lateral incisor.l",
-              "structure": "lower-lateral-incisor",
+              "structure": "S000990",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3669,7 +3669,7 @@
             {
               "id": "Lower lateral incisor.r",
               "name": "Lower lateral incisor.r",
-              "structure": "lower-lateral-incisor",
+              "structure": "S000990",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3688,7 +3688,7 @@
             {
               "id": "Lower medial incisor.r",
               "name": "Lower medial incisor.r",
-              "structure": "lower-medial-incisor",
+              "structure": "S000991",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3707,7 +3707,7 @@
             {
               "id": "Lower medial incisor.l",
               "name": "Lower medial incisor.l",
-              "structure": "lower-medial-incisor",
+              "structure": "S000991",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3726,7 +3726,7 @@
             {
               "id": "Upper canine.l",
               "name": "Upper canine.l",
-              "structure": "upper-canine",
+              "structure": "S001977",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3745,7 +3745,7 @@
             {
               "id": "Upper canine.r",
               "name": "Upper canine.r",
-              "structure": "upper-canine",
+              "structure": "S001977",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3764,7 +3764,7 @@
             {
               "id": "Upper lateral incisor.l",
               "name": "Upper lateral incisor.l",
-              "structure": "upper-lateral-incisor",
+              "structure": "S001980",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3783,7 +3783,7 @@
             {
               "id": "Upper lateral incisor.r",
               "name": "Upper lateral incisor.r",
-              "structure": "upper-lateral-incisor",
+              "structure": "S001980",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3802,7 +3802,7 @@
             {
               "id": "Upper medial incisor.l",
               "name": "Upper medial incisor.l",
-              "structure": "upper-medial-incisor",
+              "structure": "S001981",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3821,7 +3821,7 @@
             {
               "id": "Upper medial incisor.r",
               "name": "Upper medial incisor.r",
-              "structure": "upper-medial-incisor",
+              "structure": "S001981",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3850,13 +3850,13 @@
         {
           "id": "Posterior teeth.g",
           "name": "Posterior teeth",
-          "structure": "posterior-teeth",
+          "structure": "S001427",
           "type": "folder",
           "children": [
             {
               "id": "Lower first molar tooth.l",
               "name": "Lower first molar tooth.l",
-              "structure": "lower-first-molar-tooth",
+              "structure": "S000988",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3875,7 +3875,7 @@
             {
               "id": "Lower first molar tooth.r",
               "name": "Lower first molar tooth.r",
-              "structure": "lower-first-molar-tooth",
+              "structure": "S000988",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3894,7 +3894,7 @@
             {
               "id": "Lower first premolar.l",
               "name": "Lower first premolar.l",
-              "structure": "lower-first-premolar",
+              "structure": "S000989",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3913,7 +3913,7 @@
             {
               "id": "Lower first premolar.r",
               "name": "Lower first premolar.r",
-              "structure": "lower-first-premolar",
+              "structure": "S000989",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3932,7 +3932,7 @@
             {
               "id": "Lower second molar tooth.l",
               "name": "Lower second molar tooth.l",
-              "structure": "lower-second-molar-tooth",
+              "structure": "S000992",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3951,7 +3951,7 @@
             {
               "id": "Lower second molar tooth.r",
               "name": "Lower second molar tooth.r",
-              "structure": "lower-second-molar-tooth",
+              "structure": "S000992",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -3970,7 +3970,7 @@
             {
               "id": "Lower second premolar.l",
               "name": "Lower second premolar.l",
-              "structure": "lower-second-premolar",
+              "structure": "S000993",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -3989,7 +3989,7 @@
             {
               "id": "Lower second premolar.r",
               "name": "Lower second premolar.r",
-              "structure": "lower-second-premolar",
+              "structure": "S000993",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4008,7 +4008,7 @@
             {
               "id": "Upper first molar tooth.l",
               "name": "Upper first molar tooth.l",
-              "structure": "upper-first-molar-tooth",
+              "structure": "S001978",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4027,7 +4027,7 @@
             {
               "id": "Upper first molar tooth.r",
               "name": "Upper first molar tooth.r",
-              "structure": "upper-first-molar-tooth",
+              "structure": "S001978",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4046,7 +4046,7 @@
             {
               "id": "Upper first premolar.l",
               "name": "Upper first premolar.l",
-              "structure": "upper-first-premolar",
+              "structure": "S001979",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4065,7 +4065,7 @@
             {
               "id": "Upper first premolar.r",
               "name": "Upper first premolar.r",
-              "structure": "upper-first-premolar",
+              "structure": "S001979",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4084,7 +4084,7 @@
             {
               "id": "Upper second molar tooth.l",
               "name": "Upper second molar tooth.l",
-              "structure": "upper-second-molar-tooth",
+              "structure": "S001982",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4103,7 +4103,7 @@
             {
               "id": "Upper second molar tooth.r",
               "name": "Upper second molar tooth.r",
-              "structure": "upper-second-molar-tooth",
+              "structure": "S001982",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4122,7 +4122,7 @@
             {
               "id": "Upper second premolar.l",
               "name": "Upper second premolar.l",
-              "structure": "upper-second-premolar",
+              "structure": "S001983",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4141,7 +4141,7 @@
             {
               "id": "Upper second premolar.r",
               "name": "Upper second premolar.r",
-              "structure": "upper-second-premolar",
+              "structure": "S001983",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4180,31 +4180,31 @@
     {
       "id": "Thoracic skeleton.g",
       "name": "Thoracic skeleton",
-      "structure": "thoracic-skeleton",
+      "structure": "S001893",
       "type": "folder",
       "children": [
         {
           "id": "Bones of thorax.g",
           "name": "Bones of thorax",
-          "structure": "bones-of-thorax",
+          "structure": "S000213",
           "type": "folder",
           "children": [
             {
               "id": "Ribs.g",
               "name": "Ribs",
-              "structure": "ribs",
+              "structure": "S001527",
               "type": "folder",
               "children": [
                 {
                   "id": "False ribs.g",
                   "name": "False ribs",
-                  "structure": "false-ribs",
+                  "structure": "S000524",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Eighth rib.l",
                       "name": "Eighth rib.l",
-                      "structure": "eighth-rib",
+                      "structure": "S000477",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4223,7 +4223,7 @@
                     {
                       "id": "Eighth rib.r",
                       "name": "Eighth rib.r",
-                      "structure": "eighth-rib",
+                      "structure": "S000477",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4242,13 +4242,13 @@
                     {
                       "id": "Floating ribs.g",
                       "name": "Floating ribs",
-                      "structure": "floating-ribs",
+                      "structure": "S000572",
                       "type": "folder",
                       "children": [
                         {
                           "id": "Eleventh rib.l",
                           "name": "Eleventh rib.l",
-                          "structure": "eleventh-rib",
+                          "structure": "S000480",
                           "side": "left",
                           "type": "mesh",
                           "children": [],
@@ -4267,7 +4267,7 @@
                         {
                           "id": "Eleventh rib.r",
                           "name": "Eleventh rib.r",
-                          "structure": "eleventh-rib",
+                          "structure": "S000480",
                           "side": "right",
                           "type": "mesh",
                           "children": [],
@@ -4286,7 +4286,7 @@
                         {
                           "id": "Twelfth rib.l",
                           "name": "Twelfth rib.l",
-                          "structure": "twelfth-rib",
+                          "structure": "S001963",
                           "side": "left",
                           "type": "mesh",
                           "children": [],
@@ -4305,7 +4305,7 @@
                         {
                           "id": "Twelfth rib.r",
                           "name": "Twelfth rib.r",
-                          "structure": "twelfth-rib",
+                          "structure": "S001963",
                           "side": "right",
                           "type": "mesh",
                           "children": [],
@@ -4334,7 +4334,7 @@
                     {
                       "id": "Ninth rib.l",
                       "name": "Ninth rib.l",
-                      "structure": "ninth-rib",
+                      "structure": "S001167",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4353,7 +4353,7 @@
                     {
                       "id": "Ninth rib.r",
                       "name": "Ninth rib.r",
-                      "structure": "ninth-rib",
+                      "structure": "S001167",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4372,7 +4372,7 @@
                     {
                       "id": "Tenth rib.l",
                       "name": "Tenth rib.l",
-                      "structure": "tenth-rib",
+                      "structure": "S001877",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4391,7 +4391,7 @@
                     {
                       "id": "Tenth rib.r",
                       "name": "Tenth rib.r",
-                      "structure": "tenth-rib",
+                      "structure": "S001877",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4420,13 +4420,13 @@
                 {
                   "id": "True ribs.g",
                   "name": "True ribs",
-                  "structure": "true-ribs",
+                  "structure": "S001961",
                   "type": "folder",
                   "children": [
                     {
                       "id": "Fifth rib.l",
                       "name": "Fifth rib.l",
-                      "structure": "fifth-rib",
+                      "structure": "S000556",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4445,7 +4445,7 @@
                     {
                       "id": "Fifth rib.r",
                       "name": "Fifth rib.r",
-                      "structure": "fifth-rib",
+                      "structure": "S000556",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4464,7 +4464,7 @@
                     {
                       "id": "First rib.l",
                       "name": "First rib.l",
-                      "structure": "first-rib",
+                      "structure": "S000560",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4483,7 +4483,7 @@
                     {
                       "id": "First rib.r",
                       "name": "First rib.r",
-                      "structure": "first-rib",
+                      "structure": "S000560",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4502,7 +4502,7 @@
                     {
                       "id": "Fourth rib.l",
                       "name": "Fourth rib.l",
-                      "structure": "fourth-rib",
+                      "structure": "S000578",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4521,7 +4521,7 @@
                     {
                       "id": "Fourth rib.r",
                       "name": "Fourth rib.r",
-                      "structure": "fourth-rib",
+                      "structure": "S000578",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4540,7 +4540,7 @@
                     {
                       "id": "Second rib.r",
                       "name": "Second rib.r",
-                      "structure": "second-rib",
+                      "structure": "S001596",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4559,7 +4559,7 @@
                     {
                       "id": "Second rib.l",
                       "name": "Second rib.l",
-                      "structure": "second-rib",
+                      "structure": "S001596",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4578,7 +4578,7 @@
                     {
                       "id": "Seventh rib.l",
                       "name": "Seventh rib.l",
-                      "structure": "seventh-rib",
+                      "structure": "S001617",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4597,7 +4597,7 @@
                     {
                       "id": "Seventh rib.r",
                       "name": "Seventh rib.r",
-                      "structure": "seventh-rib",
+                      "structure": "S001617",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4616,7 +4616,7 @@
                     {
                       "id": "Sixth rib.l",
                       "name": "Sixth rib.l",
-                      "structure": "sixth-rib",
+                      "structure": "S001628",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4635,7 +4635,7 @@
                     {
                       "id": "Sixth rib.r",
                       "name": "Sixth rib.r",
-                      "structure": "sixth-rib",
+                      "structure": "S001628",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4654,7 +4654,7 @@
                     {
                       "id": "Third rib.l",
                       "name": "Third rib.l",
-                      "structure": "third-rib",
+                      "structure": "S001885",
                       "side": "left",
                       "type": "mesh",
                       "children": [],
@@ -4673,7 +4673,7 @@
                     {
                       "id": "Third rib.r",
                       "name": "Third rib.r",
-                      "structure": "third-rib",
+                      "structure": "S001885",
                       "side": "right",
                       "type": "mesh",
                       "children": [],
@@ -4712,13 +4712,13 @@
             {
               "id": "Sternum.g",
               "name": "Sternum",
-              "structure": "sternum",
+              "structure": "S001661",
               "type": "folder",
               "children": [
                 {
                   "id": "Body of sternum",
                   "name": "Body of sternum",
-                  "structure": "body-of-sternum",
+                  "structure": "S000205",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -4736,7 +4736,7 @@
                 {
                   "id": "Manubrium of sternum",
                   "name": "Manubrium of sternum",
-                  "structure": "manubrium-of-sternum",
+                  "structure": "S001023",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -4754,7 +4754,7 @@
                 {
                   "id": "Xiphoid process",
                   "name": "Xiphoid process",
-                  "structure": "xiphoid-process",
+                  "structure": "S002037",
                   "type": "mesh",
                   "children": [],
                   "chunk": "core",
@@ -4792,13 +4792,13 @@
         {
           "id": "Costal cartilages.g",
           "name": "Costal cartilages",
-          "structure": "costal-cartilages",
+          "structure": "S000347",
           "type": "folder",
           "children": [
             {
               "id": "Costal cartilage of eighth rib.l",
               "name": "Costal cartilage of eighth rib.l",
-              "structure": "costal-cartilage-of-eighth-rib",
+              "structure": "S000337",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4817,7 +4817,7 @@
             {
               "id": "Costal cartilage of eighth rib.r",
               "name": "Costal cartilage of eighth rib.r",
-              "structure": "costal-cartilage-of-eighth-rib",
+              "structure": "S000337",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4836,7 +4836,7 @@
             {
               "id": "Costal cartilage of fifth rib.l",
               "name": "Costal cartilage of fifth rib.l",
-              "structure": "costal-cartilage-of-fifth-rib",
+              "structure": "S000338",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4855,7 +4855,7 @@
             {
               "id": "Costal cartilage of fifth rib.r",
               "name": "Costal cartilage of fifth rib.r",
-              "structure": "costal-cartilage-of-fifth-rib",
+              "structure": "S000338",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4874,7 +4874,7 @@
             {
               "id": "Costal cartilage of first rib.l",
               "name": "Costal cartilage of first rib.l",
-              "structure": "costal-cartilage-of-first-rib",
+              "structure": "S000339",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4893,7 +4893,7 @@
             {
               "id": "Costal cartilage of first rib.r",
               "name": "Costal cartilage of first rib.r",
-              "structure": "costal-cartilage-of-first-rib",
+              "structure": "S000339",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4912,7 +4912,7 @@
             {
               "id": "Costal cartilage of fourth rib.l",
               "name": "Costal cartilage of fourth rib.l",
-              "structure": "costal-cartilage-of-fourth-rib",
+              "structure": "S000340",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4931,7 +4931,7 @@
             {
               "id": "Costal cartilage of fourth rib.r",
               "name": "Costal cartilage of fourth rib.r",
-              "structure": "costal-cartilage-of-fourth-rib",
+              "structure": "S000340",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4950,7 +4950,7 @@
             {
               "id": "Costal cartilage of ninth rib.l",
               "name": "Costal cartilage of ninth rib.l",
-              "structure": "costal-cartilage-of-ninth-rib",
+              "structure": "S000341",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -4969,7 +4969,7 @@
             {
               "id": "Costal cartilage of ninth rib.r",
               "name": "Costal cartilage of ninth rib.r",
-              "structure": "costal-cartilage-of-ninth-rib",
+              "structure": "S000341",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -4988,7 +4988,7 @@
             {
               "id": "Costal cartilage of second rib.l",
               "name": "Costal cartilage of second rib.l",
-              "structure": "costal-cartilage-of-second-rib",
+              "structure": "S000342",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -5007,7 +5007,7 @@
             {
               "id": "Costal cartilage of second rib.r",
               "name": "Costal cartilage of second rib.r",
-              "structure": "costal-cartilage-of-second-rib",
+              "structure": "S000342",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -5026,7 +5026,7 @@
             {
               "id": "Costal cartilage of seventh rib.l",
               "name": "Costal cartilage of seventh rib.l",
-              "structure": "costal-cartilage-of-seventh-rib",
+              "structure": "S000343",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -5045,7 +5045,7 @@
             {
               "id": "Costal cartilage of seventh rib.r",
               "name": "Costal cartilage of seventh rib.r",
-              "structure": "costal-cartilage-of-seventh-rib",
+              "structure": "S000343",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -5064,7 +5064,7 @@
             {
               "id": "Costal cartilage of sixth rib.l",
               "name": "Costal cartilage of sixth rib.l",
-              "structure": "costal-cartilage-of-sixth-rib",
+              "structure": "S000344",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -5083,7 +5083,7 @@
             {
               "id": "Costal cartilage of sixth rib.r",
               "name": "Costal cartilage of sixth rib.r",
-              "structure": "costal-cartilage-of-sixth-rib",
+              "structure": "S000344",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -5102,7 +5102,7 @@
             {
               "id": "Costal cartilage of tenth rib.l",
               "name": "Costal cartilage of tenth rib.l",
-              "structure": "costal-cartilage-of-tenth-rib",
+              "structure": "S000345",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -5121,7 +5121,7 @@
             {
               "id": "Costal cartilage of tenth rib.r",
               "name": "Costal cartilage of tenth rib.r",
-              "structure": "costal-cartilage-of-tenth-rib",
+              "structure": "S000345",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -5140,7 +5140,7 @@
             {
               "id": "Costal cartilage of third rib.l",
               "name": "Costal cartilage of third rib.l",
-              "structure": "costal-cartilage-of-third-rib",
+              "structure": "S000346",
               "side": "left",
               "type": "mesh",
               "children": [],
@@ -5159,7 +5159,7 @@
             {
               "id": "Costal cartilage of third rib.r",
               "name": "Costal cartilage of third rib.r",
-              "structure": "costal-cartilage-of-third-rib",
+              "structure": "S000346",
               "side": "right",
               "type": "mesh",
               "children": [],
@@ -5198,19 +5198,19 @@
     {
       "id": "Vertebral column.g",
       "name": "Vertebral column",
-      "structure": "vertebral-column",
+      "structure": "S002021",
       "type": "folder",
       "children": [
         {
           "id": "Cervical vertebrae.g",
           "name": "Cervical vertebrae",
-          "structure": "cervical-vertebrae",
+          "structure": "S000277",
           "type": "folder",
           "children": [
             {
               "id": "Atlas (C1)",
               "name": "Atlas (C1)",
-              "structure": "atlas-c1",
+              "structure": "S000185",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5228,7 +5228,7 @@
             {
               "id": "Axis (C2)",
               "name": "Axis (C2)",
-              "structure": "axis-c2",
+              "structure": "S000193",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5246,7 +5246,7 @@
             {
               "id": "Vertebra C3",
               "name": "Vertebra C3",
-              "structure": "vertebra-c3",
+              "structure": "S001998",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5264,7 +5264,7 @@
             {
               "id": "Vertebra C4",
               "name": "Vertebra C4",
-              "structure": "vertebra-c4",
+              "structure": "S001999",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5282,7 +5282,7 @@
             {
               "id": "Vertebra C5",
               "name": "Vertebra C5",
-              "structure": "vertebra-c5",
+              "structure": "S002000",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5300,7 +5300,7 @@
             {
               "id": "Vertebra C6",
               "name": "Vertebra C6",
-              "structure": "vertebra-c6",
+              "structure": "S002001",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5318,7 +5318,7 @@
             {
               "id": "Vertebra C7",
               "name": "Vertebra C7",
-              "structure": "vertebra-c7",
+              "structure": "S002002",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5346,7 +5346,7 @@
         {
           "id": "Coccyx",
           "name": "Coccyx",
-          "structure": "coccyx",
+          "structure": "S000294",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -5364,13 +5364,13 @@
         {
           "id": "Lumbar vertebrae.g",
           "name": "Lumbar vertebrae",
-          "structure": "lumbar-vertebrae",
+          "structure": "S000999",
           "type": "folder",
           "children": [
             {
               "id": "Vertebra L1",
               "name": "Vertebra L1",
-              "structure": "vertebra-l1",
+              "structure": "S002003",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5388,7 +5388,7 @@
             {
               "id": "Vertebra L2",
               "name": "Vertebra L2",
-              "structure": "vertebra-l2",
+              "structure": "S002004",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5406,7 +5406,7 @@
             {
               "id": "Vertebra L3",
               "name": "Vertebra L3",
-              "structure": "vertebra-l3",
+              "structure": "S002005",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5424,7 +5424,7 @@
             {
               "id": "Vertebra L4",
               "name": "Vertebra L4",
-              "structure": "vertebra-l4",
+              "structure": "S002006",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5442,7 +5442,7 @@
             {
               "id": "Vertebra L5",
               "name": "Vertebra L5",
-              "structure": "vertebra-l5",
+              "structure": "S002007",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5470,7 +5470,7 @@
         {
           "id": "Sacrum",
           "name": "Sacrum",
-          "structure": "sacrum",
+          "structure": "S001575",
           "type": "mesh",
           "children": [],
           "chunk": "core",
@@ -5488,13 +5488,13 @@
         {
           "id": "Thoracic vertebrae.g",
           "name": "Thoracic vertebrae",
-          "structure": "thoracic-vertebrae",
+          "structure": "S001894",
           "type": "folder",
           "children": [
             {
               "id": "Vertebra T1",
               "name": "Vertebra T1",
-              "structure": "vertebra-t1",
+              "structure": "S002008",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5512,7 +5512,7 @@
             {
               "id": "Vertebra T10",
               "name": "Vertebra T10",
-              "structure": "vertebra-t10",
+              "structure": "S002009",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5530,7 +5530,7 @@
             {
               "id": "Vertebra T11",
               "name": "Vertebra T11",
-              "structure": "vertebra-t11",
+              "structure": "S002010",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5548,7 +5548,7 @@
             {
               "id": "Vertebra T12",
               "name": "Vertebra T12",
-              "structure": "vertebra-t12",
+              "structure": "S002011",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5566,7 +5566,7 @@
             {
               "id": "Vertebra T2",
               "name": "Vertebra T2",
-              "structure": "vertebra-t2",
+              "structure": "S002012",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5584,7 +5584,7 @@
             {
               "id": "Vertebra T3",
               "name": "Vertebra T3",
-              "structure": "vertebra-t3",
+              "structure": "S002013",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5602,7 +5602,7 @@
             {
               "id": "Vertebra T4",
               "name": "Vertebra T4",
-              "structure": "vertebra-t4",
+              "structure": "S002014",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5620,7 +5620,7 @@
             {
               "id": "Vertebra T5",
               "name": "Vertebra T5",
-              "structure": "vertebra-t5",
+              "structure": "S002015",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5638,7 +5638,7 @@
             {
               "id": "Vertebra T6",
               "name": "Vertebra T6",
-              "structure": "vertebra-t6",
+              "structure": "S002016",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5656,7 +5656,7 @@
             {
               "id": "Vertebra T7",
               "name": "Vertebra T7",
-              "structure": "vertebra-t7",
+              "structure": "S002017",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5674,7 +5674,7 @@
             {
               "id": "Vertebra T8",
               "name": "Vertebra T8",
-              "structure": "vertebra-t8",
+              "structure": "S002018",
               "type": "mesh",
               "children": [],
               "chunk": "core",
@@ -5692,7 +5692,7 @@
             {
               "id": "Vertebra T9",
               "name": "Vertebra T9",
-              "structure": "vertebra-t9",
+              "structure": "S002019",
               "type": "mesh",
               "children": [],
               "chunk": "core",

@@ -3,9 +3,12 @@ import { useTopicRegistry } from '../../store/topicRegistry'
 import type { TopicTag } from '../../types/topic'
 
 /**
- * Knowledge layer data (ADR 0003), loaded on first use, not at boot:
- * - structures.json: one row per structure (IDs, links, review status). CC0.
- * - text/wikipedia.json: Wikipedia lead sections keyed by article title. CC BY-SA 4.0.
+ * Knowledge layer data, loaded on first use, not at boot. Each file comes from one bundle
+ * (scripts in bundles/<name>/); they are combined here, on screen, through structure keys:
+ * - keys/structures.json: key -> name (pipeline/keys.py). CC0.
+ * - wikidata/structures.json: key -> Wikidata item, anatomy IDs, short description. CC0.
+ * - wikipedia/links.json: key -> Wikipedia article (article / redirect / section). CC0.
+ * - wikipedia/texts.json: Wikipedia lead sections keyed by article title. CC BY-SA 4.0.
  */
 
 export interface StructureRow {
@@ -48,17 +51,35 @@ export const useKnowledgeStore = create<KnowledgeState>((set, get) => ({
     if (get().status !== 'idle') return
     set({ status: 'loading' })
     try {
-      const [structures, wikipedia] = await Promise.all([
-        fetch(dataUrl('structures.json')).then(r => (r.ok ? r.json() : Promise.reject(r.status))),
-        // The text file is optional: links and IDs still work without it
-        fetch(dataUrl('text/wikipedia.json')).then(r => (r.ok ? r.json() : null)).catch(() => null)
+      const json = (path: string) => fetch(dataUrl(path)).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      // Only the key list is required; each source file is optional, so a build without
+      // the Wikidata or Wikipedia bundle still shows what it has.
+      const optional = (path: string) => json(path).catch(() => null)
+      const [keyList, wikidata, wikiLinks, wikipedia] = await Promise.all([
+        json('keys/structures.json'),
+        optional('wikidata/structures.json'),
+        optional('wikipedia/links.json'),
+        optional('wikipedia/texts.json')
       ])
 
       const wikiTexts: Record<string, WikipediaText> = wikipedia?.texts ?? {}
+      const rows: Record<string, StructureRow> = {}
+      for (const [key, entry] of Object.entries<{ name: string; status: string }>(keyList.keys ?? {})) {
+        if (entry.status !== 'active') continue
+        const wd = wikidata?.structures?.[key]
+        const wiki = wikiLinks?.links?.[key]
+        rows[key] = {
+          name: entry.name,
+          review: 'unreviewed',
+          match: wd?.match ?? (wiki ? `wikipedia-${wiki.kind}` : 'none'),
+          ...(wd && { wikidata: wd.wikidata, ids: wd.ids, description: wd.description }),
+          ...(wiki && { wikipedia: wiki })
+        }
+      }
 
       set({
         status: 'ready',
-        structures: structures.structures ?? {},
+        structures: rows,
         wikipedia: wikiTexts,
         wikipediaLicence: wikipedia ? { licence: 'CC BY-SA 4.0', url: wikipedia.licence_url } : null
       })
@@ -75,9 +96,8 @@ export const useKnowledgeStore = create<KnowledgeState>((set, get) => ({
       }))
       useTopicRegistry.getState().registerSources(wikiSources, 'knowledge')
 
-      // Register topics and structure associations from structures.json
-      const structRecords: Record<string, StructureRow> = structures.structures ?? {}
-      for (const [key, row] of Object.entries(structRecords)) {
+      // Register topics and structure associations
+      for (const [key, row] of Object.entries(rows)) {
         if (!row.wikidata) continue
         const topicId = `wikidata:${row.wikidata}`
         useTopicRegistry.getState().registerEntityAssociations(

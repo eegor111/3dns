@@ -1,0 +1,2683 @@
+{
+  "metadata": {
+    "title": "3DNS Human Connectome Graph",
+    "source": "ENIGMA Toolbox (Human Connectome Project Normative Connectome)",
+    "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
+    "generated_at": "2026-11-17T06:45:26.592517+00:00",
+    "percentile": 92.0,
+    "cutoff_weight": 10.1408,
+    "optimal_percentile": 68.5,
+    "percolation_percentile": 75.8,
+    "persistence_metric": "survival_count_0_to_100",
+    "node_count": 82,
+    "edge_count": 96,
+    "density": 0.0289,
+    "is_connected": false,
+    "is_optimal": false,
+    "matched_3d_meshes": 78
+  },
+  "nodes": [
+    {
+      "id": "l_bankssts_node",
+      "label": "Banks of superior temporal sulcus.l",
+      "enigma_id": "L_bankssts",
+      "index": 0,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Superior temporal sulcus.l",
+      "entity_ids": [
+        "Superior temporal sulcus.l"
+      ],
+      "structures": [
+        "S001799"
+      ],
+      "match": "approximate",
+      "center": [
+        0.04703,
+        1.63028,
+        -0.0324
+      ],
+      "radius": 0.05845
+    },
+    {
+      "id": "l_caudalanteriorcingulate_node",
+      "label": "Caudal anterior cingulate cortex.l",
+      "enigma_id": "L_caudalanteriorcingulate",
+      "index": 1,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "entity_ids": [
+        "Cingulate gyrus and sulcus (Middle anterior part).l"
+      ],
+      "structures": [
+        "S000281"
+      ],
+      "match": "approximate",
+      "center": [
+        0.00728,
+        1.66158,
+        0.0171
+      ],
+      "radius": 0.02447
+    },
+    {
+      "id": "l_caudalmiddlefrontal_node",
+      "label": "Caudal middle frontal gyrus.l",
+      "enigma_id": "L_caudalmiddlefrontal",
+      "index": 2,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Middle frontal gyrus.l",
+      "entity_ids": [
+        "Middle frontal gyrus.l"
+      ],
+      "structures": [
+        "S001103"
+      ],
+      "match": "broader",
+      "center": [
+        0.03182,
+        1.65966,
+        0.03349
+      ],
+      "radius": 0.05832
+    },
+    {
+      "id": "l_cuneus_node",
+      "label": "Cuneus cortex.l",
+      "enigma_id": "L_cuneus",
+      "index": 3,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Cuneus.l",
+      "entity_ids": [
+        "Cuneus.l"
+      ],
+      "structures": [
+        "S000372"
+      ],
+      "match": "exact",
+      "center": [
+        0.00976,
+        1.63029,
+        -0.07427
+      ],
+      "radius": 0.03102
+    },
+    {
+      "id": "l_entorhinal_node",
+      "label": "Entorhinal cortex.l",
+      "enigma_id": "L_entorhinal",
+      "index": 4,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "entity_ids": [
+        "Medial occipitotemporal gyrus (Parahippocampal*).l"
+      ],
+      "structures": [
+        "S001055"
+      ],
+      "match": "broader",
+      "center": [
+        0.02714,
+        1.60162,
+        -0.01023
+      ],
+      "radius": 0.03881
+    },
+    {
+      "id": "l_fusiform_node",
+      "label": "Fusiform gyrus.l",
+      "enigma_id": "L_fusiform",
+      "index": 5,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Lateral occipitotemporal gyrus.l",
+      "entity_ids": [
+        "Lateral occipitotemporal gyrus.l"
+      ],
+      "structures": [
+        "S000891"
+      ],
+      "match": "exact",
+      "center": [
+        0.03666,
+        1.60014,
+        -0.03526
+      ],
+      "radius": 0.03548
+    },
+    {
+      "id": "l_inferiorparietal_node",
+      "label": "Inferior parietal lobule.l",
+      "enigma_id": "L_inferiorparietal",
+      "index": 6,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Angular gyrus.l",
+      "entity_ids": [
+        "Angular gyrus.l"
+      ],
+      "structures": [
+        "S000050"
+      ],
+      "match": "approximate",
+      "center": [
+        0.03713,
+        1.6532,
+        -0.06515
+      ],
+      "radius": 0.04121
+    },
+    {
+      "id": "l_inferiortemporal_node",
+      "label": "Inferior temporal gyrus.l",
+      "enigma_id": "L_inferiortemporal",
+      "index": 7,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Inferior temporal gyrus.l",
+      "entity_ids": [
+        "Inferior temporal gyrus.l"
+      ],
+      "structures": [
+        "S000716"
+      ],
+      "match": "exact",
+      "center": [
+        0.05117,
+        1.60455,
+        -0.02592
+      ],
+      "radius": 0.05158
+    },
+    {
+      "id": "l_isthmuscingulate_node",
+      "label": "Isthmus of cingulate gyrus.l",
+      "enigma_id": "L_isthmuscingulate",
+      "index": 8,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Cingulate gyrus (Posteroventral part*).l",
+      "entity_ids": [
+        "Cingulate gyrus (Posteroventral part*).l"
+      ],
+      "structures": [
+        "S000280"
+      ],
+      "match": "approximate",
+      "center": [
+        0.00867,
+        1.62535,
+        -0.03957
+      ],
+      "radius": 0.01836
+    },
+    {
+      "id": "l_lateraloccipital_node",
+      "label": "Lateral occipital cortex.l",
+      "enigma_id": "L_lateraloccipital",
+      "index": 9,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "entity_ids": [
+        "Lateral occipital gyrus (Middle occipital gyrus*).l",
+        "Inferior occipital gyrus and sulcus*.l"
+      ],
+      "structures": [
+        "S000890",
+        "S000696"
+      ],
+      "match": "approximate",
+      "center": [
+        0.03495,
+        1.61267,
+        -0.0742
+      ],
+      "radius": 0.0404
+    },
+    {
+      "id": "l_lateralorbitofrontal_node",
+      "label": "Lateral orbitofrontal cortex.l",
+      "enigma_id": "L_lateralorbitofrontal",
+      "index": 10,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Orbital gyri.l",
+      "entity_ids": [
+        "Orbital gyri.l"
+      ],
+      "structures": [
+        "S001243"
+      ],
+      "match": "approximate",
+      "center": [
+        0.02824,
+        1.62075,
+        0.04716
+      ],
+      "radius": 0.04149
+    },
+    {
+      "id": "l_lingual_node",
+      "label": "Lingual gyrus.l",
+      "enigma_id": "L_lingual",
+      "index": 11,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Lingual gyrus.l",
+      "entity_ids": [
+        "Lingual gyrus.l"
+      ],
+      "structures": [
+        "S000969"
+      ],
+      "match": "exact",
+      "center": [
+        0.01692,
+        1.60991,
+        -0.06588
+      ],
+      "radius": 0.0382
+    },
+    {
+      "id": "l_medialorbitofrontal_node",
+      "label": "Medial orbitofrontal cortex.l",
+      "enigma_id": "L_medialorbitofrontal",
+      "index": 12,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Straight gyrus (Gyrus rectus).l",
+      "entity_ids": [
+        "Straight gyrus (Gyrus rectus).l"
+      ],
+      "structures": [
+        "S001663"
+      ],
+      "match": "approximate",
+      "center": [
+        0.00629,
+        1.622,
+        0.04891
+      ],
+      "radius": 0.03474
+    },
+    {
+      "id": "l_middletemporal_node",
+      "label": "Middle temporal gyrus.l",
+      "enigma_id": "L_middletemporal",
+      "index": 13,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Middle temporal gyrus.l",
+      "entity_ids": [
+        "Middle temporal gyrus.l"
+      ],
+      "structures": [
+        "S001120"
+      ],
+      "match": "exact",
+      "center": [
+        0.05312,
+        1.61474,
+        -0.02304
+      ],
+      "radius": 0.05682
+    },
+    {
+      "id": "l_parahippocampal_node",
+      "label": "Parahippocampal gyrus.l",
+      "enigma_id": "L_parahippocampal",
+      "index": 14,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "entity_ids": [
+        "Medial occipitotemporal gyrus (Parahippocampal*).l"
+      ],
+      "structures": [
+        "S001055"
+      ],
+      "match": "exact",
+      "center": [
+        0.02714,
+        1.60162,
+        -0.01023
+      ],
+      "radius": 0.03881
+    },
+    {
+      "id": "l_paracentral_node",
+      "label": "Paracentral lobule.l",
+      "enigma_id": "L_paracentral",
+      "index": 15,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Paracentral gyrus and sulcus*.l",
+      "entity_ids": [
+        "Paracentral gyrus and sulcus*.l"
+      ],
+      "structures": [
+        "S001277"
+      ],
+      "match": "exact",
+      "center": [
+        0.01204,
+        1.68086,
+        -0.03365
+      ],
+      "radius": 0.0286
+    },
+    {
+      "id": "l_parsopercularis_node",
+      "label": "Pars opercularis (Inferior frontal gyrus).l",
+      "enigma_id": "L_parsopercularis",
+      "index": 16,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Opercular part of inferior frontal gyrus.l",
+      "entity_ids": [
+        "Opercular part of inferior frontal gyrus.l"
+      ],
+      "structures": [
+        "S001234"
+      ],
+      "match": "exact",
+      "center": [
+        0.04691,
+        1.64435,
+        0.02195
+      ],
+      "radius": 0.03018
+    },
+    {
+      "id": "l_parsorbitalis_node",
+      "label": "Pars orbitalis (Inferior frontal gyrus).l",
+      "enigma_id": "L_parsorbitalis",
+      "index": 17,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Orbital part of  inferior frontal gyrus.l",
+      "entity_ids": [
+        "Orbital part of  inferior frontal gyrus.l"
+      ],
+      "structures": [
+        "S001245"
+      ],
+      "match": "exact",
+      "center": [
+        0.04463,
+        1.62683,
+        0.03736
+      ],
+      "radius": 0.0163
+    },
+    {
+      "id": "l_parstriangularis_node",
+      "label": "Pars triangularis (Inferior frontal gyrus).l",
+      "enigma_id": "L_parstriangularis",
+      "index": 18,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Triangular part of inferior frontal gyrus.l",
+      "entity_ids": [
+        "Triangular part of inferior frontal gyrus.l"
+      ],
+      "structures": [
+        "S001948"
+      ],
+      "match": "exact",
+      "center": [
+        0.04785,
+        1.64341,
+        0.03622
+      ],
+      "radius": 0.0233
+    },
+    {
+      "id": "l_pericalcarine_node",
+      "label": "Pericalcarine cortex.l",
+      "enigma_id": "L_pericalcarine",
+      "index": 19,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Calcarine sulcus.l",
+      "entity_ids": [
+        "Calcarine sulcus.l"
+      ],
+      "structures": [
+        "S000247"
+      ],
+      "match": "approximate",
+      "center": [
+        0.01274,
+        1.61817,
+        -0.06536
+      ],
+      "radius": 0.03377
+    },
+    {
+      "id": "l_postcentral_node",
+      "label": "Postcentral gyrus.l",
+      "enigma_id": "L_postcentral",
+      "index": 20,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Postcentral gyrus.l",
+      "entity_ids": [
+        "Postcentral gyrus.l"
+      ],
+      "structures": [
+        "S001356"
+      ],
+      "match": "exact",
+      "center": [
+        0.03932,
+        1.6683,
+        -0.01877
+      ],
+      "radius": 0.04624
+    },
+    {
+      "id": "l_posteriorcingulate_node",
+      "label": "Posterior cingulate cortex.l",
+      "enigma_id": "L_posteriorcingulate",
+      "index": 21,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "entity_ids": [
+        "Cingulate gyrus and sulcus (Middle posterior part).l",
+        "Cingulate gyrus and sulcus (Posterior dorsal part).l"
+      ],
+      "structures": [
+        "S000282",
+        "S000283"
+      ],
+      "match": "approximate",
+      "center": [
+        0.00781,
+        1.65747,
+        -0.02426
+      ],
+      "radius": 0.03802
+    },
+    {
+      "id": "l_precentral_node",
+      "label": "Precentral gyrus.l",
+      "enigma_id": "L_precentral",
+      "index": 22,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Precentral gyrus.l",
+      "entity_ids": [
+        "Precentral gyrus.l"
+      ],
+      "structures": [
+        "S001441"
+      ],
+      "match": "exact",
+      "center": [
+        0.03578,
+        1.66794,
+        -0.00564
+      ],
+      "radius": 0.04798
+    },
+    {
+      "id": "l_precuneus_node",
+      "label": "Precuneus cortex.l",
+      "enigma_id": "L_precuneus",
+      "index": 23,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Precuneus.l",
+      "entity_ids": [
+        "Precuneus.l"
+      ],
+      "structures": [
+        "S001444"
+      ],
+      "match": "exact",
+      "center": [
+        0.00823,
+        1.6575,
+        -0.06032
+      ],
+      "radius": 0.04409
+    },
+    {
+      "id": "l_rostralanteriorcingulate_node",
+      "label": "Rostral anterior cingulate cortex.l",
+      "enigma_id": "L_rostralanteriorcingulate",
+      "index": 24,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": null,
+      "entity_ids": [],
+      "structures": [],
+      "match": "none",
+      "center": [
+        0.007,
+        1.624,
+        0.031
+      ],
+      "radius": 0.022
+    },
+    {
+      "id": "l_rostralmiddlefrontal_node",
+      "label": "Rostral middle frontal gyrus.l",
+      "enigma_id": "L_rostralmiddlefrontal",
+      "index": 25,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Middle frontal gyrus.l",
+      "entity_ids": [
+        "Middle frontal gyrus.l"
+      ],
+      "structures": [
+        "S001103"
+      ],
+      "match": "broader",
+      "center": [
+        0.03182,
+        1.65966,
+        0.03349
+      ],
+      "radius": 0.05832
+    },
+    {
+      "id": "l_superiorfrontal_node",
+      "label": "Superior frontal gyrus.l",
+      "enigma_id": "L_superiorfrontal",
+      "index": 26,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Superior frontal gyrus.l",
+      "entity_ids": [
+        "Superior frontal gyrus.l"
+      ],
+      "structures": [
+        "S001753"
+      ],
+      "match": "exact",
+      "center": [
+        0.0141,
+        1.66362,
+        0.02426
+      ],
+      "radius": 0.06887
+    },
+    {
+      "id": "l_superiorparietal_node",
+      "label": "Superior parietal lobule.l",
+      "enigma_id": "L_superiorparietal",
+      "index": 27,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Superior parietal lobule.l",
+      "entity_ids": [
+        "Superior parietal lobule.l"
+      ],
+      "structures": [
+        "S001783"
+      ],
+      "match": "exact",
+      "center": [
+        0.02049,
+        1.67055,
+        -0.06483
+      ],
+      "radius": 0.03564
+    },
+    {
+      "id": "l_superiortemporal_node",
+      "label": "Superior temporal gyrus.l",
+      "enigma_id": "L_superiortemporal",
+      "index": 28,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Superior temporal gyrus (Lateral part).l",
+      "entity_ids": [
+        "Superior temporal gyrus (Lateral part).l"
+      ],
+      "structures": [
+        "S001798"
+      ],
+      "match": "approximate",
+      "center": [
+        0.05618,
+        1.62234,
+        -0.00651
+      ],
+      "radius": 0.04812
+    },
+    {
+      "id": "l_supramarginal_node",
+      "label": "Supramarginal gyrus.l",
+      "enigma_id": "L_supramarginal",
+      "index": 29,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Supramarginal gyrus.l",
+      "entity_ids": [
+        "Supramarginal gyrus.l"
+      ],
+      "structures": [
+        "S001817"
+      ],
+      "match": "exact",
+      "center": [
+        0.05301,
+        1.65552,
+        -0.03502
+      ],
+      "radius": 0.03622
+    },
+    {
+      "id": "l_frontalpole_node",
+      "label": "Frontal pole.l",
+      "enigma_id": "L_frontalpole",
+      "index": 30,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Transverse frontopolar gyrus and sulcus*.l",
+      "entity_ids": [
+        "Transverse frontopolar gyrus and sulcus*.l"
+      ],
+      "structures": [
+        "S001927"
+      ],
+      "match": "approximate",
+      "center": [
+        0.0136,
+        1.64072,
+        0.07289
+      ],
+      "radius": 0.01649
+    },
+    {
+      "id": "l_temporalpole_node",
+      "label": "Temporal pole.l",
+      "enigma_id": "L_temporalpole",
+      "index": 31,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Temporal pole.l",
+      "entity_ids": [
+        "Temporal pole.l"
+      ],
+      "structures": [
+        "S001858"
+      ],
+      "match": "exact",
+      "center": [
+        0.037,
+        1.59651,
+        0.01617
+      ],
+      "radius": 0.02916
+    },
+    {
+      "id": "l_transversetemporal_node",
+      "label": "Transverse temporal cortex (Heschl).l",
+      "enigma_id": "L_transversetemporal",
+      "index": 32,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Transverse temporal gyri.l",
+      "entity_ids": [
+        "Transverse temporal gyri.l"
+      ],
+      "structures": [
+        "S001937"
+      ],
+      "match": "exact",
+      "center": [
+        0.04623,
+        1.63277,
+        -0.01119
+      ],
+      "radius": 0.01808
+    },
+    {
+      "id": "l_insula_node",
+      "label": "Insular cortex.l",
+      "enigma_id": "L_insula",
+      "index": 33,
+      "type": "cortical",
+      "hemisphere": "left",
+      "mesh_id": "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "entity_ids": [
+        "Insula (Subcentral gyrus and ant. and post. sulci*).l"
+      ],
+      "structures": [
+        "S000738"
+      ],
+      "match": "approximate",
+      "center": [
+        0.05408,
+        1.63718,
+        -0.00187
+      ],
+      "radius": 0.02594
+    },
+    {
+      "id": "r_bankssts_node",
+      "label": "Banks of superior temporal sulcus.r",
+      "enigma_id": "R_bankssts",
+      "index": 34,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Superior temporal sulcus.r",
+      "entity_ids": [
+        "Superior temporal sulcus.r"
+      ],
+      "structures": [
+        "S001799"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.04703,
+        1.63028,
+        -0.0324
+      ],
+      "radius": 0.05845
+    },
+    {
+      "id": "r_caudalanteriorcingulate_node",
+      "label": "Caudal anterior cingulate cortex.r",
+      "enigma_id": "R_caudalanteriorcingulate",
+      "index": 35,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Cingulate gyrus and sulcus (Middle anterior part).r",
+      "entity_ids": [
+        "Cingulate gyrus and sulcus (Middle anterior part).r"
+      ],
+      "structures": [
+        "S000281"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.00728,
+        1.66158,
+        0.0171
+      ],
+      "radius": 0.02447
+    },
+    {
+      "id": "r_caudalmiddlefrontal_node",
+      "label": "Caudal middle frontal gyrus.r",
+      "enigma_id": "R_caudalmiddlefrontal",
+      "index": 36,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Middle frontal gyrus.r",
+      "entity_ids": [
+        "Middle frontal gyrus.r"
+      ],
+      "structures": [
+        "S001103"
+      ],
+      "match": "broader",
+      "center": [
+        -0.03182,
+        1.65966,
+        0.03349
+      ],
+      "radius": 0.05832
+    },
+    {
+      "id": "r_cuneus_node",
+      "label": "Cuneus cortex.r",
+      "enigma_id": "R_cuneus",
+      "index": 37,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Cuneus.r",
+      "entity_ids": [
+        "Cuneus.r"
+      ],
+      "structures": [
+        "S000372"
+      ],
+      "match": "exact",
+      "center": [
+        -0.00976,
+        1.63029,
+        -0.07427
+      ],
+      "radius": 0.03102
+    },
+    {
+      "id": "r_entorhinal_node",
+      "label": "Entorhinal cortex.r",
+      "enigma_id": "R_entorhinal",
+      "index": 38,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).r",
+      "entity_ids": [
+        "Medial occipitotemporal gyrus (Parahippocampal*).r"
+      ],
+      "structures": [
+        "S001055"
+      ],
+      "match": "broader",
+      "center": [
+        -0.02714,
+        1.60162,
+        -0.01023
+      ],
+      "radius": 0.03881
+    },
+    {
+      "id": "r_fusiform_node",
+      "label": "Fusiform gyrus.r",
+      "enigma_id": "R_fusiform",
+      "index": 39,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Lateral occipitotemporal gyrus.r",
+      "entity_ids": [
+        "Lateral occipitotemporal gyrus.r"
+      ],
+      "structures": [
+        "S000891"
+      ],
+      "match": "exact",
+      "center": [
+        -0.03666,
+        1.60014,
+        -0.03526
+      ],
+      "radius": 0.03548
+    },
+    {
+      "id": "r_inferiorparietal_node",
+      "label": "Inferior parietal lobule.r",
+      "enigma_id": "R_inferiorparietal",
+      "index": 40,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Angular gyrus.r",
+      "entity_ids": [
+        "Angular gyrus.r"
+      ],
+      "structures": [
+        "S000050"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.03713,
+        1.6532,
+        -0.06515
+      ],
+      "radius": 0.04121
+    },
+    {
+      "id": "r_inferiortemporal_node",
+      "label": "Inferior temporal gyrus.r",
+      "enigma_id": "R_inferiortemporal",
+      "index": 41,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Inferior temporal gyrus.r",
+      "entity_ids": [
+        "Inferior temporal gyrus.r"
+      ],
+      "structures": [
+        "S000716"
+      ],
+      "match": "exact",
+      "center": [
+        -0.05117,
+        1.60455,
+        -0.02592
+      ],
+      "radius": 0.05158
+    },
+    {
+      "id": "r_isthmuscingulate_node",
+      "label": "Isthmus of cingulate gyrus.r",
+      "enigma_id": "R_isthmuscingulate",
+      "index": 42,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Cingulate gyrus (Posteroventral part*).r",
+      "entity_ids": [
+        "Cingulate gyrus (Posteroventral part*).r"
+      ],
+      "structures": [
+        "S000280"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.00867,
+        1.62535,
+        -0.03957
+      ],
+      "radius": 0.01836
+    },
+    {
+      "id": "r_lateraloccipital_node",
+      "label": "Lateral occipital cortex.r",
+      "enigma_id": "R_lateraloccipital",
+      "index": 43,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Lateral occipital gyrus (Middle occipital gyrus*).r",
+      "entity_ids": [
+        "Lateral occipital gyrus (Middle occipital gyrus*).r",
+        "Inferior occipital gyrus and sulcus*.r"
+      ],
+      "structures": [
+        "S000890",
+        "S000696"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.03495,
+        1.61267,
+        -0.0742
+      ],
+      "radius": 0.0404
+    },
+    {
+      "id": "r_lateralorbitofrontal_node",
+      "label": "Lateral orbitofrontal cortex.r",
+      "enigma_id": "R_lateralorbitofrontal",
+      "index": 44,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Orbital gyri.r",
+      "entity_ids": [
+        "Orbital gyri.r"
+      ],
+      "structures": [
+        "S001243"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.02824,
+        1.62075,
+        0.04716
+      ],
+      "radius": 0.04149
+    },
+    {
+      "id": "r_lingual_node",
+      "label": "Lingual gyrus.r",
+      "enigma_id": "R_lingual",
+      "index": 45,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Lingual gyrus.r",
+      "entity_ids": [
+        "Lingual gyrus.r"
+      ],
+      "structures": [
+        "S000969"
+      ],
+      "match": "exact",
+      "center": [
+        -0.01692,
+        1.60991,
+        -0.06588
+      ],
+      "radius": 0.0382
+    },
+    {
+      "id": "r_medialorbitofrontal_node",
+      "label": "Medial orbitofrontal cortex.r",
+      "enigma_id": "R_medialorbitofrontal",
+      "index": 46,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Straight gyrus (Gyrus rectus).r",
+      "entity_ids": [
+        "Straight gyrus (Gyrus rectus).r"
+      ],
+      "structures": [
+        "S001663"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.00629,
+        1.622,
+        0.04891
+      ],
+      "radius": 0.03474
+    },
+    {
+      "id": "r_middletemporal_node",
+      "label": "Middle temporal gyrus.r",
+      "enigma_id": "R_middletemporal",
+      "index": 47,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Middle temporal gyrus.r",
+      "entity_ids": [
+        "Middle temporal gyrus.r"
+      ],
+      "structures": [
+        "S001120"
+      ],
+      "match": "exact",
+      "center": [
+        -0.05312,
+        1.61474,
+        -0.02304
+      ],
+      "radius": 0.05682
+    },
+    {
+      "id": "r_parahippocampal_node",
+      "label": "Parahippocampal gyrus.r",
+      "enigma_id": "R_parahippocampal",
+      "index": 48,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).r",
+      "entity_ids": [
+        "Medial occipitotemporal gyrus (Parahippocampal*).r"
+      ],
+      "structures": [
+        "S001055"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02714,
+        1.60162,
+        -0.01023
+      ],
+      "radius": 0.03881
+    },
+    {
+      "id": "r_paracentral_node",
+      "label": "Paracentral lobule.r",
+      "enigma_id": "R_paracentral",
+      "index": 49,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Paracentral gyrus and sulcus*.r",
+      "entity_ids": [
+        "Paracentral gyrus and sulcus*.r"
+      ],
+      "structures": [
+        "S001277"
+      ],
+      "match": "exact",
+      "center": [
+        -0.01204,
+        1.68086,
+        -0.03365
+      ],
+      "radius": 0.0286
+    },
+    {
+      "id": "r_parsopercularis_node",
+      "label": "Pars opercularis (Inferior frontal gyrus).r",
+      "enigma_id": "R_parsopercularis",
+      "index": 50,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Opercular part of inferior frontal gyrus.r",
+      "entity_ids": [
+        "Opercular part of inferior frontal gyrus.r"
+      ],
+      "structures": [
+        "S001234"
+      ],
+      "match": "exact",
+      "center": [
+        -0.04691,
+        1.64435,
+        0.02195
+      ],
+      "radius": 0.03018
+    },
+    {
+      "id": "r_parsorbitalis_node",
+      "label": "Pars orbitalis (Inferior frontal gyrus).r",
+      "enigma_id": "R_parsorbitalis",
+      "index": 51,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Orbital part of  inferior frontal gyrus.r",
+      "entity_ids": [
+        "Orbital part of  inferior frontal gyrus.r"
+      ],
+      "structures": [
+        "S001245"
+      ],
+      "match": "exact",
+      "center": [
+        -0.04463,
+        1.62683,
+        0.03736
+      ],
+      "radius": 0.0163
+    },
+    {
+      "id": "r_parstriangularis_node",
+      "label": "Pars triangularis (Inferior frontal gyrus).r",
+      "enigma_id": "R_parstriangularis",
+      "index": 52,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Triangular part of inferior frontal gyrus.r",
+      "entity_ids": [
+        "Triangular part of inferior frontal gyrus.r"
+      ],
+      "structures": [
+        "S001948"
+      ],
+      "match": "exact",
+      "center": [
+        -0.04785,
+        1.64341,
+        0.03622
+      ],
+      "radius": 0.0233
+    },
+    {
+      "id": "r_pericalcarine_node",
+      "label": "Pericalcarine cortex.r",
+      "enigma_id": "R_pericalcarine",
+      "index": 53,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Calcarine sulcus.r",
+      "entity_ids": [
+        "Calcarine sulcus.r"
+      ],
+      "structures": [
+        "S000247"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.01274,
+        1.61817,
+        -0.06536
+      ],
+      "radius": 0.03377
+    },
+    {
+      "id": "r_postcentral_node",
+      "label": "Postcentral gyrus.r",
+      "enigma_id": "R_postcentral",
+      "index": 54,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Postcentral gyrus.r",
+      "entity_ids": [
+        "Postcentral gyrus.r"
+      ],
+      "structures": [
+        "S001356"
+      ],
+      "match": "exact",
+      "center": [
+        -0.03932,
+        1.6683,
+        -0.01877
+      ],
+      "radius": 0.04624
+    },
+    {
+      "id": "r_posteriorcingulate_node",
+      "label": "Posterior cingulate cortex.r",
+      "enigma_id": "R_posteriorcingulate",
+      "index": 55,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Cingulate gyrus and sulcus (Middle posterior part).r",
+      "entity_ids": [
+        "Cingulate gyrus and sulcus (Middle posterior part).r",
+        "Cingulate gyrus and sulcus (Posterior dorsal part).r"
+      ],
+      "structures": [
+        "S000282",
+        "S000283"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.00781,
+        1.65747,
+        -0.02426
+      ],
+      "radius": 0.03802
+    },
+    {
+      "id": "r_precentral_node",
+      "label": "Precentral gyrus.r",
+      "enigma_id": "R_precentral",
+      "index": 56,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Precentral gyrus.r",
+      "entity_ids": [
+        "Precentral gyrus.r"
+      ],
+      "structures": [
+        "S001441"
+      ],
+      "match": "exact",
+      "center": [
+        -0.03578,
+        1.66794,
+        -0.00564
+      ],
+      "radius": 0.04798
+    },
+    {
+      "id": "r_precuneus_node",
+      "label": "Precuneus cortex.r",
+      "enigma_id": "R_precuneus",
+      "index": 57,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Precuneus.r",
+      "entity_ids": [
+        "Precuneus.r"
+      ],
+      "structures": [
+        "S001444"
+      ],
+      "match": "exact",
+      "center": [
+        -0.00823,
+        1.6575,
+        -0.06032
+      ],
+      "radius": 0.04409
+    },
+    {
+      "id": "r_rostralanteriorcingulate_node",
+      "label": "Rostral anterior cingulate cortex.r",
+      "enigma_id": "R_rostralanteriorcingulate",
+      "index": 58,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": null,
+      "entity_ids": [],
+      "structures": [],
+      "match": "none",
+      "center": [
+        -0.007,
+        1.624,
+        0.031
+      ],
+      "radius": 0.022
+    },
+    {
+      "id": "r_rostralmiddlefrontal_node",
+      "label": "Rostral middle frontal gyrus.r",
+      "enigma_id": "R_rostralmiddlefrontal",
+      "index": 59,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Middle frontal gyrus.r",
+      "entity_ids": [
+        "Middle frontal gyrus.r"
+      ],
+      "structures": [
+        "S001103"
+      ],
+      "match": "broader",
+      "center": [
+        -0.03182,
+        1.65966,
+        0.03349
+      ],
+      "radius": 0.05832
+    },
+    {
+      "id": "r_superiorfrontal_node",
+      "label": "Superior frontal gyrus.r",
+      "enigma_id": "R_superiorfrontal",
+      "index": 60,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Superior frontal gyrus.r",
+      "entity_ids": [
+        "Superior frontal gyrus.r"
+      ],
+      "structures": [
+        "S001753"
+      ],
+      "match": "exact",
+      "center": [
+        -0.0141,
+        1.66362,
+        0.02426
+      ],
+      "radius": 0.06887
+    },
+    {
+      "id": "r_superiorparietal_node",
+      "label": "Superior parietal lobule.r",
+      "enigma_id": "R_superiorparietal",
+      "index": 61,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Superior parietal lobule.r",
+      "entity_ids": [
+        "Superior parietal lobule.r"
+      ],
+      "structures": [
+        "S001783"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02049,
+        1.67055,
+        -0.06483
+      ],
+      "radius": 0.03564
+    },
+    {
+      "id": "r_superiortemporal_node",
+      "label": "Superior temporal gyrus.r",
+      "enigma_id": "R_superiortemporal",
+      "index": 62,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Superior temporal gyrus (Lateral part).r",
+      "entity_ids": [
+        "Superior temporal gyrus (Lateral part).r"
+      ],
+      "structures": [
+        "S001798"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.05618,
+        1.62234,
+        -0.00651
+      ],
+      "radius": 0.04812
+    },
+    {
+      "id": "r_supramarginal_node",
+      "label": "Supramarginal gyrus.r",
+      "enigma_id": "R_supramarginal",
+      "index": 63,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Supramarginal gyrus.r",
+      "entity_ids": [
+        "Supramarginal gyrus.r"
+      ],
+      "structures": [
+        "S001817"
+      ],
+      "match": "exact",
+      "center": [
+        -0.05301,
+        1.65552,
+        -0.03502
+      ],
+      "radius": 0.03622
+    },
+    {
+      "id": "r_frontalpole_node",
+      "label": "Frontal pole.r",
+      "enigma_id": "R_frontalpole",
+      "index": 64,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Transverse frontopolar gyrus and sulcus*.r",
+      "entity_ids": [
+        "Transverse frontopolar gyrus and sulcus*.r"
+      ],
+      "structures": [
+        "S001927"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.0136,
+        1.64072,
+        0.07289
+      ],
+      "radius": 0.01649
+    },
+    {
+      "id": "r_temporalpole_node",
+      "label": "Temporal pole.r",
+      "enigma_id": "R_temporalpole",
+      "index": 65,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Temporal pole.r",
+      "entity_ids": [
+        "Temporal pole.r"
+      ],
+      "structures": [
+        "S001858"
+      ],
+      "match": "exact",
+      "center": [
+        -0.037,
+        1.59651,
+        0.01617
+      ],
+      "radius": 0.02916
+    },
+    {
+      "id": "r_transversetemporal_node",
+      "label": "Transverse temporal cortex (Heschl).r",
+      "enigma_id": "R_transversetemporal",
+      "index": 66,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Transverse temporal gyri.r",
+      "entity_ids": [
+        "Transverse temporal gyri.r"
+      ],
+      "structures": [
+        "S001937"
+      ],
+      "match": "exact",
+      "center": [
+        -0.04623,
+        1.63277,
+        -0.01119
+      ],
+      "radius": 0.01808
+    },
+    {
+      "id": "r_insula_node",
+      "label": "Insular cortex.r",
+      "enigma_id": "R_insula",
+      "index": 67,
+      "type": "cortical",
+      "hemisphere": "right",
+      "mesh_id": "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+      "entity_ids": [
+        "Insula (Subcentral gyrus and ant. and post. sulci*).r"
+      ],
+      "structures": [
+        "S000738"
+      ],
+      "match": "approximate",
+      "center": [
+        -0.05408,
+        1.63718,
+        -0.00187
+      ],
+      "radius": 0.02594
+    },
+    {
+      "id": "laccumb_node",
+      "label": "Nucleus accumbens.l",
+      "enigma_id": "Laccumb",
+      "index": 68,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": null,
+      "entity_ids": [],
+      "structures": [],
+      "match": "none",
+      "center": [
+        0.01,
+        1.609,
+        0.007
+      ],
+      "radius": 0.012
+    },
+    {
+      "id": "lamyg_node",
+      "label": "Amygdala.l",
+      "enigma_id": "Lamyg",
+      "index": 69,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Amygdaloid body.l",
+      "entity_ids": [
+        "Amygdaloid body.l"
+      ],
+      "structures": [
+        "S000047"
+      ],
+      "match": "exact",
+      "center": [
+        0.02474,
+        1.61045,
+        0.00958
+      ],
+      "radius": 0.01365
+    },
+    {
+      "id": "lcaud_node",
+      "label": "Caudate nucleus.l",
+      "enigma_id": "Lcaud",
+      "index": 70,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Caudate nucleus.l",
+      "entity_ids": [
+        "Caudate nucleus.l"
+      ],
+      "structures": [
+        "S000258"
+      ],
+      "match": "exact",
+      "center": [
+        0.01795,
+        1.63035,
+        0.00359
+      ],
+      "radius": 0.03891
+    },
+    {
+      "id": "lhippo_node",
+      "label": "Hippocampus.l",
+      "enigma_id": "Lhippo",
+      "index": 71,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Hippocampus.l",
+      "entity_ids": [
+        "Hippocampus.l"
+      ],
+      "structures": [
+        "S000628"
+      ],
+      "match": "exact",
+      "center": [
+        0.02649,
+        1.61234,
+        -0.00729
+      ],
+      "radius": 0.02531
+    },
+    {
+      "id": "lpal_node",
+      "label": "Globus pallidus.l",
+      "enigma_id": "Lpal",
+      "index": 72,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Globus pallidus.l",
+      "entity_ids": [
+        "Globus pallidus.l"
+      ],
+      "structures": [
+        "S000601"
+      ],
+      "match": "exact",
+      "center": [
+        0.02072,
+        1.62661,
+        0.00622
+      ],
+      "radius": 0.01839
+    },
+    {
+      "id": "lput_node",
+      "label": "Putamen.l",
+      "enigma_id": "Lput",
+      "index": 73,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Putamen.l",
+      "entity_ids": [
+        "Putamen.l"
+      ],
+      "structures": [
+        "S001485"
+      ],
+      "match": "exact",
+      "center": [
+        0.02527,
+        1.63007,
+        0.00821
+      ],
+      "radius": 0.02589
+    },
+    {
+      "id": "lthal_node",
+      "label": "Thalamus.l",
+      "enigma_id": "Lthal",
+      "index": 74,
+      "type": "subcortical",
+      "hemisphere": "left",
+      "mesh_id": "Thalamus.l",
+      "entity_ids": [
+        "Thalamus.l"
+      ],
+      "structures": [
+        "S001882"
+      ],
+      "match": "exact",
+      "center": [
+        0.01195,
+        1.6256,
+        -0.00809
+      ],
+      "radius": 0.02395
+    },
+    {
+      "id": "raccumb_node",
+      "label": "Nucleus accumbens.r",
+      "enigma_id": "Raccumb",
+      "index": 75,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": null,
+      "entity_ids": [],
+      "structures": [],
+      "match": "none",
+      "center": [
+        -0.01,
+        1.609,
+        0.007
+      ],
+      "radius": 0.012
+    },
+    {
+      "id": "ramyg_node",
+      "label": "Amygdala.r",
+      "enigma_id": "Ramyg",
+      "index": 76,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Amygdaloid body.r",
+      "entity_ids": [
+        "Amygdaloid body.r"
+      ],
+      "structures": [
+        "S000047"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02474,
+        1.61045,
+        0.00958
+      ],
+      "radius": 0.01365
+    },
+    {
+      "id": "rcaud_node",
+      "label": "Caudate nucleus.r",
+      "enigma_id": "Rcaud",
+      "index": 77,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Caudate nucleus.r",
+      "entity_ids": [
+        "Caudate nucleus.r"
+      ],
+      "structures": [
+        "S000258"
+      ],
+      "match": "exact",
+      "center": [
+        -0.01795,
+        1.63035,
+        0.00359
+      ],
+      "radius": 0.03891
+    },
+    {
+      "id": "rhippo_node",
+      "label": "Hippocampus.r",
+      "enigma_id": "Rhippo",
+      "index": 78,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Hippocampus.r",
+      "entity_ids": [
+        "Hippocampus.r"
+      ],
+      "structures": [
+        "S000628"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02649,
+        1.61234,
+        -0.00729
+      ],
+      "radius": 0.02531
+    },
+    {
+      "id": "rpal_node",
+      "label": "Globus pallidus.r",
+      "enigma_id": "Rpal",
+      "index": 79,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Globus pallidus.r",
+      "entity_ids": [
+        "Globus pallidus.r"
+      ],
+      "structures": [
+        "S000601"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02072,
+        1.62661,
+        0.00622
+      ],
+      "radius": 0.01839
+    },
+    {
+      "id": "rput_node",
+      "label": "Putamen.r",
+      "enigma_id": "Rput",
+      "index": 80,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Putamen.r",
+      "entity_ids": [
+        "Putamen.r"
+      ],
+      "structures": [
+        "S001485"
+      ],
+      "match": "exact",
+      "center": [
+        -0.02527,
+        1.63007,
+        0.00821
+      ],
+      "radius": 0.02589
+    },
+    {
+      "id": "rthal_node",
+      "label": "Thalamus.r",
+      "enigma_id": "Rthal",
+      "index": 81,
+      "type": "subcortical",
+      "hemisphere": "right",
+      "mesh_id": "Thalamus.r",
+      "entity_ids": [
+        "Thalamus.r"
+      ],
+      "structures": [
+        "S001882"
+      ],
+      "match": "exact",
+      "center": [
+        -0.01195,
+        1.6256,
+        -0.00809
+      ],
+      "radius": 0.02395
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_L_caudalanteriorcingulate_L_superiorfrontal",
+      "source": "l_caudalanteriorcingulate_node",
+      "target": "l_superiorfrontal_node",
+      "structural_weight": 10.272,
+      "functional_weight": 0.3647,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_caudalmiddlefrontal_L_parsopercularis",
+      "source": "l_caudalmiddlefrontal_node",
+      "target": "l_parsopercularis_node",
+      "structural_weight": 10.383,
+      "functional_weight": 0.5431,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_caudalmiddlefrontal_L_precentral",
+      "source": "l_caudalmiddlefrontal_node",
+      "target": "l_precentral_node",
+      "structural_weight": 11.09,
+      "functional_weight": 0.3676,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_caudalmiddlefrontal_L_rostralmiddlefrontal",
+      "source": "l_caudalmiddlefrontal_node",
+      "target": "l_rostralmiddlefrontal_node",
+      "structural_weight": 10.448,
+      "functional_weight": 0.7449,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_caudalmiddlefrontal_L_superiorfrontal",
+      "source": "l_caudalmiddlefrontal_node",
+      "target": "l_superiorfrontal_node",
+      "structural_weight": 11.119,
+      "functional_weight": 0.7686,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_cuneus_L_pericalcarine",
+      "source": "l_cuneus_node",
+      "target": "l_pericalcarine_node",
+      "structural_weight": 11.193,
+      "functional_weight": 0.9666,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_entorhinal_Lhippo",
+      "source": "l_entorhinal_node",
+      "target": "lhippo_node",
+      "structural_weight": 10.141,
+      "functional_weight": 0.0987,
+      "persistence": 93,
+      "type": "structural"
+    },
+    {
+      "id": "e_L_fusiform_L_inferiortemporal",
+      "source": "l_fusiform_node",
+      "target": "l_inferiortemporal_node",
+      "structural_weight": 10.609,
+      "functional_weight": 0.5667,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_fusiform_L_lateraloccipital",
+      "source": "l_fusiform_node",
+      "target": "l_lateraloccipital_node",
+      "structural_weight": 10.823,
+      "functional_weight": 0.6792,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_fusiform_L_lingual",
+      "source": "l_fusiform_node",
+      "target": "l_lingual_node",
+      "structural_weight": 10.375,
+      "functional_weight": 0.6603,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_inferiorparietal_L_lateraloccipital",
+      "source": "l_inferiorparietal_node",
+      "target": "l_lateraloccipital_node",
+      "structural_weight": 10.665,
+      "functional_weight": 0.4279,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_inferiorparietal_L_middletemporal",
+      "source": "l_inferiorparietal_node",
+      "target": "l_middletemporal_node",
+      "structural_weight": 10.84,
+      "functional_weight": 0.8965,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_inferiorparietal_L_superiorparietal",
+      "source": "l_inferiorparietal_node",
+      "target": "l_superiorparietal_node",
+      "structural_weight": 11.84,
+      "functional_weight": 0.5096,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_inferiorparietal_L_supramarginal",
+      "source": "l_inferiorparietal_node",
+      "target": "l_supramarginal_node",
+      "structural_weight": 10.335,
+      "functional_weight": 0.5703,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_inferiortemporal_L_middletemporal",
+      "source": "l_inferiortemporal_node",
+      "target": "l_middletemporal_node",
+      "structural_weight": 10.741,
+      "functional_weight": 0.521,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_isthmuscingulate_L_precuneus",
+      "source": "l_isthmuscingulate_node",
+      "target": "l_precuneus_node",
+      "structural_weight": 10.738,
+      "functional_weight": 0.7545,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_lateraloccipital_L_superiorparietal",
+      "source": "l_lateraloccipital_node",
+      "target": "l_superiorparietal_node",
+      "structural_weight": 10.315,
+      "functional_weight": 0.6625,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_lateralorbitofrontal_L_medialorbitofrontal",
+      "source": "l_lateralorbitofrontal_node",
+      "target": "l_medialorbitofrontal_node",
+      "structural_weight": 10.234,
+      "functional_weight": 0.2304,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_lateralorbitofrontal_L_insula",
+      "source": "l_lateralorbitofrontal_node",
+      "target": "l_insula_node",
+      "structural_weight": 10.329,
+      "functional_weight": 0.3299,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_lingual_L_pericalcarine",
+      "source": "l_lingual_node",
+      "target": "l_pericalcarine_node",
+      "structural_weight": 10.444,
+      "functional_weight": 1.0476,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_medialorbitofrontal_L_rostralanteriorcingulate",
+      "source": "l_medialorbitofrontal_node",
+      "target": "l_rostralanteriorcingulate_node",
+      "structural_weight": 10.234,
+      "functional_weight": 0.3363,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_middletemporal_L_superiortemporal",
+      "source": "l_middletemporal_node",
+      "target": "l_superiortemporal_node",
+      "structural_weight": 10.375,
+      "functional_weight": 0.5287,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_paracentral_R_paracentral",
+      "source": "l_paracentral_node",
+      "target": "r_paracentral_node",
+      "structural_weight": 10.731,
+      "functional_weight": 0.7417,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_parsopercularis_Lcaud",
+      "source": "l_parsopercularis_node",
+      "target": "lcaud_node",
+      "structural_weight": 10.462,
+      "functional_weight": 0.19,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_postcentral_L_precentral",
+      "source": "l_postcentral_node",
+      "target": "l_precentral_node",
+      "structural_weight": 11.622,
+      "functional_weight": 1.1081,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_postcentral_L_superiorparietal",
+      "source": "l_postcentral_node",
+      "target": "l_superiorparietal_node",
+      "structural_weight": 10.207,
+      "functional_weight": 0.641,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_postcentral_L_supramarginal",
+      "source": "l_postcentral_node",
+      "target": "l_supramarginal_node",
+      "structural_weight": 10.987,
+      "functional_weight": 0.5938,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_postcentral_L_insula",
+      "source": "l_postcentral_node",
+      "target": "l_insula_node",
+      "structural_weight": 10.354,
+      "functional_weight": 0.59,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_postcentral_Lput",
+      "source": "l_postcentral_node",
+      "target": "lput_node",
+      "structural_weight": 10.669,
+      "functional_weight": 0.1476,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_precentral_L_superiorfrontal",
+      "source": "l_precentral_node",
+      "target": "l_superiorfrontal_node",
+      "structural_weight": 10.75,
+      "functional_weight": 0.5727,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_precentral_R_precentral",
+      "source": "l_precentral_node",
+      "target": "r_precentral_node",
+      "structural_weight": 10.277,
+      "functional_weight": 1.1559,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_precentral_Lcaud",
+      "source": "l_precentral_node",
+      "target": "lcaud_node",
+      "structural_weight": 11.163,
+      "functional_weight": 0.1381,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_precentral_Lpal",
+      "source": "l_precentral_node",
+      "target": "lpal_node",
+      "structural_weight": 10.454,
+      "functional_weight": 0.0545,
+      "persistence": 96,
+      "type": "structural"
+    },
+    {
+      "id": "e_L_precentral_Lput",
+      "source": "l_precentral_node",
+      "target": "lput_node",
+      "structural_weight": 10.364,
+      "functional_weight": 0.2134,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_rostralmiddlefrontal_L_superiorfrontal",
+      "source": "l_rostralmiddlefrontal_node",
+      "target": "l_superiorfrontal_node",
+      "structural_weight": 10.74,
+      "functional_weight": 0.6804,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_rostralmiddlefrontal_R_rostralmiddlefrontal",
+      "source": "l_rostralmiddlefrontal_node",
+      "target": "r_rostralmiddlefrontal_node",
+      "structural_weight": 10.292,
+      "functional_weight": 0.7927,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_rostralmiddlefrontal_R_superiorfrontal",
+      "source": "l_rostralmiddlefrontal_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 10.344,
+      "functional_weight": 0.579,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_rostralmiddlefrontal_Lcaud",
+      "source": "l_rostralmiddlefrontal_node",
+      "target": "lcaud_node",
+      "structural_weight": 10.619,
+      "functional_weight": 0.2569,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiorfrontal_R_superiorfrontal",
+      "source": "l_superiorfrontal_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 12.615,
+      "functional_weight": 0.7836,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiorfrontal_Lput",
+      "source": "l_superiorfrontal_node",
+      "target": "lput_node",
+      "structural_weight": 10.648,
+      "functional_weight": 0.1945,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiorfrontal_Lthal",
+      "source": "l_superiorfrontal_node",
+      "target": "lthal_node",
+      "structural_weight": 10.146,
+      "functional_weight": 0.2405,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiorparietal_L_supramarginal",
+      "source": "l_superiorparietal_node",
+      "target": "l_supramarginal_node",
+      "structural_weight": 10.905,
+      "functional_weight": 0.8228,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiorparietal_R_superiorparietal",
+      "source": "l_superiorparietal_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 10.364,
+      "functional_weight": 1.4272,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiortemporal_L_supramarginal",
+      "source": "l_superiortemporal_node",
+      "target": "l_supramarginal_node",
+      "structural_weight": 10.38,
+      "functional_weight": 0.5529,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_L_superiortemporal_L_insula",
+      "source": "l_superiortemporal_node",
+      "target": "l_insula_node",
+      "structural_weight": 10.261,
+      "functional_weight": 0.5598,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_caudalanteriorcingulate_R_superiorfrontal",
+      "source": "r_caudalanteriorcingulate_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 10.648,
+      "functional_weight": 0.4039,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_caudalmiddlefrontal_R_parsopercularis",
+      "source": "r_caudalmiddlefrontal_node",
+      "target": "r_parsopercularis_node",
+      "structural_weight": 10.244,
+      "functional_weight": 0.4655,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_caudalmiddlefrontal_R_precentral",
+      "source": "r_caudalmiddlefrontal_node",
+      "target": "r_precentral_node",
+      "structural_weight": 10.882,
+      "functional_weight": 0.2939,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_caudalmiddlefrontal_R_rostralmiddlefrontal",
+      "source": "r_caudalmiddlefrontal_node",
+      "target": "r_rostralmiddlefrontal_node",
+      "structural_weight": 10.416,
+      "functional_weight": 0.8203,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_caudalmiddlefrontal_R_superiorfrontal",
+      "source": "r_caudalmiddlefrontal_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 11.157,
+      "functional_weight": 0.7017,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_cuneus_R_pericalcarine",
+      "source": "r_cuneus_node",
+      "target": "r_pericalcarine_node",
+      "structural_weight": 11.341,
+      "functional_weight": 0.9384,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_cuneus_R_superiorparietal",
+      "source": "r_cuneus_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 10.203,
+      "functional_weight": 0.7642,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_entorhinal_Rhippo",
+      "source": "r_entorhinal_node",
+      "target": "rhippo_node",
+      "structural_weight": 10.184,
+      "functional_weight": 0.0918,
+      "persistence": 93,
+      "type": "structural"
+    },
+    {
+      "id": "e_R_fusiform_R_inferiortemporal",
+      "source": "r_fusiform_node",
+      "target": "r_inferiortemporal_node",
+      "structural_weight": 10.61,
+      "functional_weight": 0.5638,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_fusiform_R_lateraloccipital",
+      "source": "r_fusiform_node",
+      "target": "r_lateraloccipital_node",
+      "structural_weight": 10.836,
+      "functional_weight": 0.6663,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_inferiorparietal_R_lateraloccipital",
+      "source": "r_inferiorparietal_node",
+      "target": "r_lateraloccipital_node",
+      "structural_weight": 10.437,
+      "functional_weight": 0.4295,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_inferiorparietal_R_middletemporal",
+      "source": "r_inferiorparietal_node",
+      "target": "r_middletemporal_node",
+      "structural_weight": 10.981,
+      "functional_weight": 0.9026,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_inferiorparietal_R_superiorparietal",
+      "source": "r_inferiorparietal_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 11.707,
+      "functional_weight": 0.5451,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_inferiorparietal_R_supramarginal",
+      "source": "r_inferiorparietal_node",
+      "target": "r_supramarginal_node",
+      "structural_weight": 10.685,
+      "functional_weight": 0.504,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_inferiortemporal_R_middletemporal",
+      "source": "r_inferiortemporal_node",
+      "target": "r_middletemporal_node",
+      "structural_weight": 10.802,
+      "functional_weight": 0.5485,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_isthmuscingulate_R_precuneus",
+      "source": "r_isthmuscingulate_node",
+      "target": "r_precuneus_node",
+      "structural_weight": 10.771,
+      "functional_weight": 0.6838,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_lateraloccipital_R_lingual",
+      "source": "r_lateraloccipital_node",
+      "target": "r_lingual_node",
+      "structural_weight": 10.206,
+      "functional_weight": 0.6347,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_lateraloccipital_R_superiorparietal",
+      "source": "r_lateraloccipital_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 10.506,
+      "functional_weight": 0.7047,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_lateralorbitofrontal_R_medialorbitofrontal",
+      "source": "r_lateralorbitofrontal_node",
+      "target": "r_medialorbitofrontal_node",
+      "structural_weight": 10.155,
+      "functional_weight": 0.234,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_lateralorbitofrontal_R_insula",
+      "source": "r_lateralorbitofrontal_node",
+      "target": "r_insula_node",
+      "structural_weight": 10.564,
+      "functional_weight": 0.3255,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_lingual_R_pericalcarine",
+      "source": "r_lingual_node",
+      "target": "r_pericalcarine_node",
+      "structural_weight": 10.801,
+      "functional_weight": 0.997,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_middletemporal_R_superiortemporal",
+      "source": "r_middletemporal_node",
+      "target": "r_superiortemporal_node",
+      "structural_weight": 10.207,
+      "functional_weight": 0.5044,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_paracentral_R_posteriorcingulate",
+      "source": "r_paracentral_node",
+      "target": "r_posteriorcingulate_node",
+      "structural_weight": 10.304,
+      "functional_weight": 0.3435,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_parsopercularis_Rcaud",
+      "source": "r_parsopercularis_node",
+      "target": "rcaud_node",
+      "structural_weight": 10.288,
+      "functional_weight": 0.1643,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_parstriangularis_R_rostralmiddlefrontal",
+      "source": "r_parstriangularis_node",
+      "target": "r_rostralmiddlefrontal_node",
+      "structural_weight": 10.232,
+      "functional_weight": 0.5098,
+      "persistence": 93,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_postcentral_R_precentral",
+      "source": "r_postcentral_node",
+      "target": "r_precentral_node",
+      "structural_weight": 11.543,
+      "functional_weight": 1.1041,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_postcentral_R_superiorparietal",
+      "source": "r_postcentral_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 10.465,
+      "functional_weight": 0.6297,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_postcentral_R_supramarginal",
+      "source": "r_postcentral_node",
+      "target": "r_supramarginal_node",
+      "structural_weight": 10.742,
+      "functional_weight": 0.627,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_postcentral_R_insula",
+      "source": "r_postcentral_node",
+      "target": "r_insula_node",
+      "structural_weight": 10.42,
+      "functional_weight": 0.5627,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_postcentral_Rput",
+      "source": "r_postcentral_node",
+      "target": "rput_node",
+      "structural_weight": 10.479,
+      "functional_weight": 0.1399,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_precentral_R_superiorfrontal",
+      "source": "r_precentral_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 10.752,
+      "functional_weight": 0.5201,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_precentral_Rcaud",
+      "source": "r_precentral_node",
+      "target": "rcaud_node",
+      "structural_weight": 11.039,
+      "functional_weight": 0.1123,
+      "persistence": 99,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_precentral_Rpal",
+      "source": "r_precentral_node",
+      "target": "rpal_node",
+      "structural_weight": 10.71,
+      "functional_weight": 0.0642,
+      "persistence": 97,
+      "type": "structural"
+    },
+    {
+      "id": "e_R_precentral_Rput",
+      "source": "r_precentral_node",
+      "target": "rput_node",
+      "structural_weight": 10.389,
+      "functional_weight": 0.2073,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_precuneus_R_superiorparietal",
+      "source": "r_precuneus_node",
+      "target": "r_superiorparietal_node",
+      "structural_weight": 10.343,
+      "functional_weight": 0.5302,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_rostralmiddlefrontal_R_superiorfrontal",
+      "source": "r_rostralmiddlefrontal_node",
+      "target": "r_superiorfrontal_node",
+      "structural_weight": 10.713,
+      "functional_weight": 0.71,
+      "persistence": 97,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_rostralmiddlefrontal_Rcaud",
+      "source": "r_rostralmiddlefrontal_node",
+      "target": "rcaud_node",
+      "structural_weight": 10.754,
+      "functional_weight": 0.2397,
+      "persistence": 98,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_superiorfrontal_Rput",
+      "source": "r_superiorfrontal_node",
+      "target": "rput_node",
+      "structural_weight": 10.397,
+      "functional_weight": 0.2162,
+      "persistence": 95,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_superiorparietal_R_supramarginal",
+      "source": "r_superiorparietal_node",
+      "target": "r_supramarginal_node",
+      "structural_weight": 10.427,
+      "functional_weight": 0.8739,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_superiortemporal_R_insula",
+      "source": "r_superiortemporal_node",
+      "target": "r_insula_node",
+      "structural_weight": 10.305,
+      "functional_weight": 0.5272,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_R_temporalpole_R_insula",
+      "source": "r_temporalpole_node",
+      "target": "r_insula_node",
+      "structural_weight": 10.254,
+      "functional_weight": 0.0904,
+      "persistence": 94,
+      "type": "structural"
+    },
+    {
+      "id": "e_Lcaud_Lpal",
+      "source": "lcaud_node",
+      "target": "lpal_node",
+      "structural_weight": 10.405,
+      "functional_weight": 0.0603,
+      "persistence": 95,
+      "type": "structural"
+    },
+    {
+      "id": "e_Lcaud_Lput",
+      "source": "lcaud_node",
+      "target": "lput_node",
+      "structural_weight": 11.608,
+      "functional_weight": 0.2845,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Lcaud_Lthal",
+      "source": "lcaud_node",
+      "target": "lthal_node",
+      "structural_weight": 11.618,
+      "functional_weight": 0.252,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Lhippo_Lthal",
+      "source": "lhippo_node",
+      "target": "lthal_node",
+      "structural_weight": 10.489,
+      "functional_weight": 0.1372,
+      "persistence": 96,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Lpal_Lput",
+      "source": "lpal_node",
+      "target": "lput_node",
+      "structural_weight": 10.929,
+      "functional_weight": 0.088,
+      "persistence": 99,
+      "type": "structural"
+    },
+    {
+      "id": "e_Rcaud_Rpal",
+      "source": "rcaud_node",
+      "target": "rpal_node",
+      "structural_weight": 10.476,
+      "functional_weight": 0.0644,
+      "persistence": 96,
+      "type": "structural"
+    },
+    {
+      "id": "e_Rcaud_Rput",
+      "source": "rcaud_node",
+      "target": "rput_node",
+      "structural_weight": 11.585,
+      "functional_weight": 0.2913,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Rcaud_Rthal",
+      "source": "rcaud_node",
+      "target": "rthal_node",
+      "structural_weight": 11.649,
+      "functional_weight": 0.2459,
+      "persistence": 100,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Rhippo_Rthal",
+      "source": "rhippo_node",
+      "target": "rthal_node",
+      "structural_weight": 10.325,
+      "functional_weight": 0.1374,
+      "persistence": 94,
+      "type": "structural_and_functional"
+    },
+    {
+      "id": "e_Rpal_Rput",
+      "source": "rpal_node",
+      "target": "rput_node",
+      "structural_weight": 10.874,
+      "functional_weight": 0.0949,
+      "persistence": 99,
+      "type": "structural"
+    }
+  ]
+}

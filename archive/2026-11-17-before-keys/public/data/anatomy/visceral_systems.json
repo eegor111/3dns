@@ -1,0 +1,2683 @@
+{
+  "id": "8: Visceral systems",
+  "name": "Visceral systems",
+  "structure": "visceral-systems",
+  "type": "collection",
+  "lock": null,
+  "locked": false,
+  "children": [
+    {
+      "id": "Abdominopelvic cavity.g",
+      "name": "Abdominopelvic cavity",
+      "structure": "abdominopelvic-cavity",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Peritoneal structures.g",
+          "name": "Peritoneal structures",
+          "structure": "peritoneal-structures",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Greater omentum",
+              "name": "Greater omentum",
+              "structure": "greater-omentum",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 1212,
+              "vert_count": 1259,
+              "center": [
+                0.00335,
+                1.02119,
+                0.05334
+              ],
+              "radius": 0.18024
+            },
+            {
+              "id": "Lesser omentum",
+              "name": "Lesser omentum",
+              "structure": "lesser-omentum",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 70,
+              "vert_count": 89,
+              "center": [
+                -0.00457,
+                1.17099,
+                0.0487
+              ],
+              "radius": 0.05259
+            },
+            {
+              "id": "Mesocolon",
+              "name": "Mesocolon",
+              "structure": "mesocolon",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Meso-appendix",
+                  "name": "Meso-appendix",
+                  "structure": "meso-appendix",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 190,
+                  "vert_count": 118,
+                  "center": [
+                    -0.04727,
+                    0.96868,
+                    0.00358
+                  ],
+                  "radius": 0.03698
+                }
+              ],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 239,
+              "vert_count": 271,
+              "center": [
+                0.01395,
+                1.04696,
+                0.03698
+              ],
+              "radius": 0.14119
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.00335,
+            1.03978,
+            0.0376
+          ],
+          "radius": 0.1986
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.00335,
+        1.03978,
+        0.0376
+      ],
+      "radius": 0.1986
+    },
+    {
+      "id": "Digestive system.g",
+      "name": "Digestive system",
+      "structure": "digestive-system",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Digestive canal.g",
+          "name": "Digestive canal",
+          "structure": "digestive-canal",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Large intestine.g",
+              "name": "Large intestine",
+              "structure": "large-intestine",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Colon.g",
+                  "name": "Colon",
+                  "structure": "colon",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Ascending colon",
+                      "name": "Ascending colon",
+                      "structure": "ascending-colon",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 275,
+                      "vert_count": 276,
+                      "center": [
+                        -0.08808,
+                        1.0183,
+                        0.01493
+                      ],
+                      "radius": 0.10345
+                    },
+                    {
+                      "id": "Descending colon",
+                      "name": "Descending colon",
+                      "structure": "descending-colon",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 385,
+                      "vert_count": 394,
+                      "center": [
+                        0.04802,
+                        1.00285,
+                        -0.01113
+                      ],
+                      "radius": 0.15462
+                    },
+                    {
+                      "id": "Sigmoid colon",
+                      "name": "Sigmoid colon",
+                      "structure": "sigmoid-colon",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 1663,
+                      "vert_count": 858,
+                      "center": [
+                        0.00457,
+                        0.86506,
+                        -0.04706
+                      ],
+                      "radius": 0.07292
+                    },
+                    {
+                      "id": "Taeniae coli.g",
+                      "name": "Taeniae coli",
+                      "structure": "taeniae-coli",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Free taenia",
+                          "name": "Free taenia",
+                          "structure": "free-taenia",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 84,
+                          "vert_count": 169,
+                          "center": [
+                            0.00199,
+                            1.01922,
+                            0.00578
+                          ],
+                          "radius": 0.13461
+                        },
+                        {
+                          "id": "Mesocolic taenia",
+                          "name": "Mesocolic taenia",
+                          "structure": "mesocolic-taenia",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 85,
+                          "vert_count": 171,
+                          "center": [
+                            -0.00227,
+                            1.00853,
+                            0.01366
+                          ],
+                          "radius": 0.1809
+                        },
+                        {
+                          "id": "Omental taenia",
+                          "name": "Omental taenia",
+                          "structure": "omental-taenia",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 78,
+                          "vert_count": 157,
+                          "center": [
+                            0.00819,
+                            0.98252,
+                            0.01988
+                          ],
+                          "radius": 0.14177
+                        }
+                      ],
+                      "lock": null,
+                      "locked": false,
+                      "center": [
+                        -0.00227,
+                        1.00647,
+                        0.01366
+                      ],
+                      "radius": 0.18231
+                    },
+                    {
+                      "id": "Transverse colon",
+                      "name": "Transverse colon",
+                      "structure": "transverse-colon",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 258,
+                      "vert_count": 267,
+                      "center": [
+                        0.00593,
+                        1.10096,
+                        0.04364
+                      ],
+                      "radius": 0.10619
+                    },
+                    {
+                      "id": "Vermiform appendix",
+                      "name": "Vermiform appendix",
+                      "structure": "vermiform-appendix",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 442,
+                      "vert_count": 223,
+                      "center": [
+                        -0.05364,
+                        0.9494,
+                        0.00314
+                      ],
+                      "radius": 0.04089
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    -0.00031,
+                    0.96944,
+                    0.00526
+                  ],
+                  "radius": 0.21568
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                -0.00031,
+                0.96944,
+                0.00526
+              ],
+              "radius": 0.21568
+            },
+            {
+              "id": "Oesophagus",
+              "name": "Oesophagus",
+              "structure": "oesophagus",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 8160,
+              "vert_count": 8160,
+              "center": [
+                0.00466,
+                1.3348,
+                -0.00769
+              ],
+              "radius": 0.14378
+            },
+            {
+              "id": "Small intestine.g",
+              "name": "Small intestine",
+              "structure": "small-intestine",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Duodenum",
+                  "name": "Duodenum",
+                  "structure": "duodenum",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 1737,
+                  "vert_count": 887,
+                  "center": [
+                    -0.01665,
+                    1.09407,
+                    0.03156
+                  ],
+                  "radius": 0.07406
+                },
+                {
+                  "id": "Jejunum",
+                  "name": "Jejunum",
+                  "structure": "jejunum",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 13824,
+                  "vert_count": 13836,
+                  "center": [
+                    0.00888,
+                    0.98542,
+                    0.04993
+                  ],
+                  "radius": 0.14221
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.00888,
+                1.01216,
+                0.04336
+              ],
+              "radius": 0.16423
+            },
+            {
+              "id": "Stomach",
+              "name": "Stomach",
+              "structure": "stomach",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1574,
+              "vert_count": 827,
+              "center": [
+                0.03832,
+                1.16632,
+                0.0362
+              ],
+              "radius": 0.10621
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            -0.00031,
+            1.13964,
+            0.00865
+          ],
+          "radius": 0.3639
+        },
+        {
+          "id": "Extrahepatic bile ducts.g",
+          "name": "Extrahepatic bile ducts",
+          "structure": "extrahepatic-bile-ducts",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Bile duct",
+              "name": "Bile duct",
+              "structure": "bile-duct",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1008,
+              "vert_count": 1020,
+              "center": [
+                -0.03579,
+                1.126,
+                0.03452
+              ],
+              "radius": 0.04354
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            -0.03579,
+            1.126,
+            0.03452
+          ],
+          "radius": 0.04354
+        },
+        {
+          "id": "Gallbladder",
+          "name": "Gallbladder",
+          "structure": "gallbladder",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 368,
+          "vert_count": 363,
+          "center": [
+            -0.04517,
+            1.13714,
+            0.05625
+          ],
+          "radius": 0.03719
+        },
+        {
+          "id": "Liver",
+          "name": "Liver",
+          "structure": "liver",
+          "type": "mesh",
+          "children": [
+            {
+              "id": "Anterior lateral segment of liver (VI)",
+              "name": "Anterior lateral segment of liver (VI)",
+              "structure": "anterior-lateral-segment-of-liver-vi",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 421,
+              "vert_count": 419,
+              "center": [
+                -0.06793,
+                1.13504,
+                0.00659
+              ],
+              "radius": 0.08766
+            },
+            {
+              "id": "Anterior medial segment of liver (V)",
+              "name": "Anterior medial segment of liver (V)",
+              "structure": "anterior-medial-segment-of-liver-v",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 444,
+              "vert_count": 443,
+              "center": [
+                -0.0657,
+                1.14809,
+                0.05256
+              ],
+              "radius": 0.06814
+            },
+            {
+              "id": "Left anterior lateral segment of liver (III)",
+              "name": "Left anterior lateral segment of liver (III)",
+              "structure": "left-anterior-lateral-segment-of-liver-iii",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 433,
+              "vert_count": 430,
+              "center": [
+                0.03557,
+                1.18986,
+                0.06101
+              ],
+              "radius": 0.06496
+            },
+            {
+              "id": "Left medial segment of liver (IV)",
+              "name": "Left medial segment of liver (IV)",
+              "structure": "left-medial-segment-of-liver-iv",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 604,
+              "vert_count": 600,
+              "center": [
+                -0.01776,
+                1.18974,
+                0.061
+              ],
+              "radius": 0.07943
+            },
+            {
+              "id": "Left posterior lateral segment of liver (II)",
+              "name": "Left posterior lateral segment of liver (II)",
+              "structure": "left-posterior-lateral-segment-of-liver-ii",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 419,
+              "vert_count": 412,
+              "center": [
+                0.04639,
+                1.21822,
+                0.04672
+              ],
+              "radius": 0.07515
+            },
+            {
+              "id": "Posterior lateral segment of liver (VII)",
+              "name": "Posterior lateral segment of liver (VII)",
+              "structure": "posterior-lateral-segment-of-liver-vii",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 300,
+              "vert_count": 299,
+              "center": [
+                -0.06766,
+                1.20311,
+                -0.00034
+              ],
+              "radius": 0.08477
+            },
+            {
+              "id": "Posterior medial segment of liver (VIII)",
+              "name": "Posterior medial segment of liver (VIII)",
+              "structure": "posterior-medial-segment-of-liver-viii",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 447,
+              "vert_count": 445,
+              "center": [
+                -0.0632,
+                1.21732,
+                0.03518
+              ],
+              "radius": 0.08623
+            },
+            {
+              "id": "Posterior segment of liver (I)",
+              "name": "Posterior segment of liver (I)",
+              "structure": "posterior-segment-of-liver-i",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 328,
+              "vert_count": 326,
+              "center": [
+                -0.01144,
+                1.20207,
+                0.02374
+              ],
+              "radius": 0.04869
+            }
+          ],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1573,
+          "vert_count": 1550,
+          "center": [
+            -0.01091,
+            1.1741,
+            0.02265
+          ],
+          "radius": 0.15436
+        },
+        {
+          "id": "Pharynx.g",
+          "name": "Pharynx",
+          "structure": "pharynx",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Laryngopharynx",
+              "name": "Laryngopharynx",
+              "structure": "laryngopharynx",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 72,
+              "vert_count": 91,
+              "center": [
+                0.0,
+                1.4834,
+                0.01635
+              ],
+              "radius": 0.03492
+            },
+            {
+              "id": "Nasopharynx",
+              "name": "Nasopharynx",
+              "structure": "nasopharynx",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 56,
+              "vert_count": 73,
+              "center": [
+                0.0,
+                1.57069,
+                0.02746
+              ],
+              "radius": 0.0324
+            },
+            {
+              "id": "Oropharynx",
+              "name": "Oropharynx",
+              "structure": "oropharynx",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 72,
+              "vert_count": 92,
+              "center": [
+                0.0,
+                1.53038,
+                0.04204
+              ],
+              "radius": 0.05181
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.52381,
+            0.03752
+          ],
+          "radius": 0.08405
+        },
+        {
+          "id": "Mouth.g",
+          "name": "Mouth",
+          "structure": "mouth",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Gingiva",
+              "name": "Gingiva",
+              "structure": "gingiva",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 4065,
+              "vert_count": 2090,
+              "center": [
+                0.0,
+                1.53077,
+                0.06203
+              ],
+              "radius": 0.05214
+            },
+            {
+              "id": "Salivary glands.g",
+              "name": "Salivary glands",
+              "structure": "salivary-glands",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Major salivary glands.g",
+                  "name": "Major salivary glands",
+                  "structure": "major-salivary-glands",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "(Accessory parotid gland).l",
+                      "name": "(Accessory parotid gland).l",
+                      "structure": "accessory-parotid-gland",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8,
+                      "vert_count": 14,
+                      "center": [
+                        0.05709,
+                        1.55599,
+                        0.04448
+                      ],
+                      "radius": 0.00993
+                    },
+                    {
+                      "id": "(Accessory parotid gland).r",
+                      "name": "(Accessory parotid gland).r",
+                      "structure": "accessory-parotid-gland",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8,
+                      "vert_count": 14,
+                      "center": [
+                        -0.05709,
+                        1.55599,
+                        0.04448
+                      ],
+                      "radius": 0.00993
+                    },
+                    {
+                      "id": "Parotid duct.l",
+                      "name": "Parotid duct.l",
+                      "structure": "parotid-duct",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 576,
+                      "vert_count": 588,
+                      "center": [
+                        0.04749,
+                        1.54844,
+                        0.04382
+                      ],
+                      "radius": 0.02059
+                    },
+                    {
+                      "id": "Parotid duct.r",
+                      "name": "Parotid duct.r",
+                      "structure": "parotid-duct",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 576,
+                      "vert_count": 588,
+                      "center": [
+                        -0.04749,
+                        1.54844,
+                        0.04382
+                      ],
+                      "radius": 0.02059
+                    },
+                    {
+                      "id": "Parotid gland.l",
+                      "name": "Parotid gland.l",
+                      "structure": "parotid-gland",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 94,
+                      "vert_count": 103,
+                      "center": [
+                        0.04882,
+                        1.55235,
+                        0.01937
+                      ],
+                      "radius": 0.03454
+                    },
+                    {
+                      "id": "Parotid gland.r",
+                      "name": "Parotid gland.r",
+                      "structure": "parotid-gland",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 94,
+                      "vert_count": 103,
+                      "center": [
+                        -0.04882,
+                        1.55235,
+                        0.01937
+                      ],
+                      "radius": 0.03454
+                    },
+                    {
+                      "id": "Sublingual gland.l",
+                      "name": "Sublingual gland.l",
+                      "structure": "sublingual-gland",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 324,
+                      "vert_count": 164,
+                      "center": [
+                        0.01157,
+                        1.51233,
+                        0.05959
+                      ],
+                      "radius": 0.01701
+                    },
+                    {
+                      "id": "Sublingual gland.r",
+                      "name": "Sublingual gland.r",
+                      "structure": "sublingual-gland",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 324,
+                      "vert_count": 164,
+                      "center": [
+                        -0.01158,
+                        1.51229,
+                        0.05958
+                      ],
+                      "radius": 0.01691
+                    },
+                    {
+                      "id": "Submandibular duct.l",
+                      "name": "Submandibular duct.l",
+                      "structure": "submandibular-duct",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 576,
+                      "vert_count": 588,
+                      "center": [
+                        0.01482,
+                        1.51227,
+                        0.05116
+                      ],
+                      "radius": 0.01872
+                    },
+                    {
+                      "id": "Submandibular duct.r",
+                      "name": "Submandibular duct.r",
+                      "structure": "submandibular-duct",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 576,
+                      "vert_count": 588,
+                      "center": [
+                        -0.01482,
+                        1.51227,
+                        0.05116
+                      ],
+                      "radius": 0.01872
+                    },
+                    {
+                      "id": "Submandibular gland.l",
+                      "name": "Submandibular gland.l",
+                      "structure": "submandibular-gland",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 392,
+                      "vert_count": 198,
+                      "center": [
+                        0.02383,
+                        1.51537,
+                        0.04147
+                      ],
+                      "radius": 0.01751
+                    },
+                    {
+                      "id": "Submandibular gland.r",
+                      "name": "Submandibular gland.r",
+                      "structure": "submandibular-gland",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 392,
+                      "vert_count": 198,
+                      "center": [
+                        -0.02383,
+                        1.51537,
+                        0.04147
+                      ],
+                      "radius": 0.01751
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.0,
+                    1.54055,
+                    0.03716
+                  ],
+                  "radius": 0.08282
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.0,
+                1.54055,
+                0.03716
+              ],
+              "radius": 0.08282
+            },
+            {
+              "id": "Soft palate",
+              "name": "Soft palate",
+              "structure": "soft-palate",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 111,
+              "vert_count": 133,
+              "center": [
+                0.0,
+                1.54978,
+                0.03529
+              ],
+              "radius": 0.02738
+            },
+            {
+              "id": "Tongue",
+              "name": "Tongue",
+              "structure": "tongue",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 602,
+              "vert_count": 343,
+              "center": [
+                0.0,
+                1.51825,
+                0.05005
+              ],
+              "radius": 0.03914
+            },
+            {
+              "id": "Uvula of palate",
+              "name": "Uvula of palate",
+              "structure": "uvula-of-palate",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1502,
+              "vert_count": 753,
+              "center": [
+                -3e-05,
+                1.5455,
+                0.01563
+              ],
+              "radius": 0.00574
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.53698,
+            0.04669
+          ],
+          "radius": 0.08886
+        },
+        {
+          "id": "Pancreas",
+          "name": "Pancreas",
+          "structure": "pancreas",
+          "type": "mesh",
+          "children": [
+            {
+              "id": "Accessory pancreatic duct",
+              "name": "Accessory pancreatic duct",
+              "structure": "accessory-pancreatic-duct",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 5688,
+              "vert_count": 5688,
+              "center": [
+                -0.03509,
+                1.10832,
+                0.03578
+              ],
+              "radius": 0.02179
+            },
+            {
+              "id": "Pancreatic duct",
+              "name": "Pancreatic duct",
+              "structure": "pancreatic-duct",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 27912,
+              "vert_count": 27912,
+              "center": [
+                0.00616,
+                1.11785,
+                0.02135
+              ],
+              "radius": 0.06946
+            }
+          ],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 5056,
+          "vert_count": 2613,
+          "center": [
+            0.0096,
+            1.116,
+            0.02155
+          ],
+          "radius": 0.07778
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        -0.00041,
+        1.19749,
+        0.01395
+      ],
+      "radius": 0.41897
+    },
+    {
+      "id": "Endocrine glands.g",
+      "name": "Endocrine glands",
+      "structure": "endocrine-glands",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Hypophysis.g",
+          "name": "Hypophysis",
+          "structure": "hypophysis",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Adenohypophysis",
+              "name": "Adenohypophysis",
+              "structure": "adenohypophysis",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 678,
+              "vert_count": 369,
+              "center": [
+                0.0,
+                1.60171,
+                0.0174
+              ],
+              "radius": 0.00939
+            },
+            {
+              "id": "Neurohypophysis",
+              "name": "Neurohypophysis",
+              "structure": "neurohypophysis",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 592,
+              "vert_count": 325,
+              "center": [
+                0.0,
+                1.60124,
+                0.01521
+              ],
+              "radius": 0.00892
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.60146,
+            0.01688
+          ],
+          "radius": 0.00979
+        },
+        {
+          "id": "Parathyroid glands.g",
+          "name": "Parathyroid glands",
+          "structure": "parathyroid-glands",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Inferior parathyroid gland.l",
+              "name": "Inferior parathyroid gland.l",
+              "structure": "inferior-parathyroid-gland",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4,
+              "vert_count": 9,
+              "center": [
+                0.01088,
+                1.46036,
+                -0.00129
+              ],
+              "radius": 0.00327
+            },
+            {
+              "id": "Inferior parathyroid gland.r",
+              "name": "Inferior parathyroid gland.r",
+              "structure": "inferior-parathyroid-gland",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4,
+              "vert_count": 9,
+              "center": [
+                -0.01088,
+                1.46036,
+                -0.00129
+              ],
+              "radius": 0.00327
+            },
+            {
+              "id": "Superior parathyroid gland.l",
+              "name": "Superior parathyroid gland.l",
+              "structure": "superior-parathyroid-gland",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4,
+              "vert_count": 9,
+              "center": [
+                0.01629,
+                1.48012,
+                -0.00324
+              ],
+              "radius": 0.00366
+            },
+            {
+              "id": "Superior parathyroid gland.r",
+              "name": "Superior parathyroid gland.r",
+              "structure": "superior-parathyroid-gland",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4,
+              "vert_count": 9,
+              "center": [
+                -0.01629,
+                1.48012,
+                -0.00324
+              ],
+              "radius": 0.00366
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.47033,
+            -0.0019
+          ],
+          "radius": 0.02243
+        },
+        {
+          "id": "Pineal gland",
+          "name": "Pineal gland",
+          "structure": "pineal-gland",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 592,
+          "vert_count": 319,
+          "center": [
+            0.0,
+            1.61599,
+            -0.02289
+          ],
+          "radius": 0.00739
+        },
+        {
+          "id": "Suprarenal gland.l",
+          "name": "Suprarenal gland.l",
+          "structure": "suprarenal-gland",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 3996,
+          "vert_count": 2000,
+          "center": [
+            0.0514,
+            1.16056,
+            -0.02494
+          ],
+          "radius": 0.03443
+        },
+        {
+          "id": "Suprarenal gland.r",
+          "name": "Suprarenal gland.r",
+          "structure": "suprarenal-gland",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 2294,
+          "vert_count": 1149,
+          "center": [
+            -0.04658,
+            1.14144,
+            -0.00942
+          ],
+          "radius": 0.02978
+        },
+        {
+          "id": "Thyroid gland",
+          "name": "Thyroid gland",
+          "structure": "thyroid-gland",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 68,
+          "vert_count": 84,
+          "center": [
+            0.0,
+            1.47144,
+            0.0164
+          ],
+          "radius": 0.03737
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.00648,
+        1.37001,
+        0.00141
+      ],
+      "radius": 0.26161
+    },
+    {
+      "id": "Genital systems.g",
+      "name": "Genital systems",
+      "structure": "genital-systems",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Male genital system.g",
+          "name": "Male genital system",
+          "structure": "male-genital-system",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Male external genitalia.g",
+              "name": "Male external genitalia",
+              "structure": "male-external-genitalia",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Penis.g",
+                  "name": "Penis",
+                  "structure": "penis",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Corpus cavernosum of penis",
+                      "name": "Corpus cavernosum of penis",
+                      "structure": "corpus-cavernosum-of-penis",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 1288,
+                      "vert_count": 646,
+                      "center": [
+                        0.00011,
+                        0.78676,
+                        0.03327
+                      ],
+                      "radius": 0.08593
+                    },
+                    {
+                      "id": "Corpus spongiosum of penis",
+                      "name": "Corpus spongiosum of penis",
+                      "structure": "corpus-spongiosum-of-penis",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 560,
+                      "vert_count": 282,
+                      "center": [
+                        -0.00065,
+                        0.78308,
+                        0.03293
+                      ],
+                      "radius": 0.06728
+                    },
+                    {
+                      "id": "Glans penis",
+                      "name": "Glans penis",
+                      "structure": "glans-penis",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 1391,
+                      "vert_count": 694,
+                      "center": [
+                        -6e-05,
+                        0.76017,
+                        0.0936
+                      ],
+                      "radius": 0.02549
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.00011,
+                    0.78636,
+                    0.03597
+                  ],
+                  "radius": 0.08827
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.00011,
+                0.78636,
+                0.03597
+              ],
+              "radius": 0.08827
+            },
+            {
+              "id": "Male internal genitalia.g",
+              "name": "Male internal genitalia",
+              "structure": "male-internal-genitalia",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Ductus deferens.l",
+                  "name": "Ductus deferens.l",
+                  "structure": "ductus-deferens",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 2448,
+                  "vert_count": 2460,
+                  "center": [
+                    0.03676,
+                    0.81253,
+                    0.01171
+                  ],
+                  "radius": 0.09368
+                },
+                {
+                  "id": "Ductus deferens.r",
+                  "name": "Ductus deferens.r",
+                  "structure": "ductus-deferens",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 2448,
+                  "vert_count": 2460,
+                  "center": [
+                    -0.03676,
+                    0.81253,
+                    0.01171
+                  ],
+                  "radius": 0.09368
+                },
+                {
+                  "id": "Ejaculatory duct.l",
+                  "name": "Ejaculatory duct.l",
+                  "structure": "ejaculatory-duct",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": null,
+                  "locked": false,
+                  "poly_count": 432,
+                  "vert_count": 444,
+                  "center": [
+                    0.00383,
+                    0.83116,
+                    -0.02684
+                  ],
+                  "radius": 0.01283
+                },
+                {
+                  "id": "Ejaculatory duct.r",
+                  "name": "Ejaculatory duct.r",
+                  "structure": "ejaculatory-duct",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": null,
+                  "locked": false,
+                  "poly_count": 432,
+                  "vert_count": 444,
+                  "center": [
+                    -0.00383,
+                    0.83116,
+                    -0.02684
+                  ],
+                  "radius": 0.01283
+                },
+                {
+                  "id": "Epididymis.l",
+                  "name": "Epididymis.l",
+                  "structure": "epididymis",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 72,
+                  "vert_count": 38,
+                  "center": [
+                    0.02147,
+                    0.74988,
+                    0.0536
+                  ],
+                  "radius": 0.01679
+                },
+                {
+                  "id": "Epididymis.r",
+                  "name": "Epididymis.r",
+                  "structure": "epididymis",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 72,
+                  "vert_count": 38,
+                  "center": [
+                    -0.02147,
+                    0.74988,
+                    0.0536
+                  ],
+                  "radius": 0.01679
+                },
+                {
+                  "id": "Prostate",
+                  "name": "Prostate",
+                  "structure": "prostate",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 468,
+                  "vert_count": 236,
+                  "center": [
+                    -6e-05,
+                    0.82072,
+                    -0.01532
+                  ],
+                  "radius": 0.02691
+                },
+                {
+                  "id": "Seminal gland.l",
+                  "name": "Seminal gland.l",
+                  "structure": "seminal-gland",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 360,
+                  "vert_count": 182,
+                  "center": [
+                    0.01951,
+                    0.84355,
+                    -0.03404
+                  ],
+                  "radius": 0.02478
+                },
+                {
+                  "id": "Seminal gland.r",
+                  "name": "Seminal gland.r",
+                  "structure": "seminal-gland",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 360,
+                  "vert_count": 182,
+                  "center": [
+                    -0.01951,
+                    0.84355,
+                    -0.03404
+                  ],
+                  "radius": 0.02478
+                },
+                {
+                  "id": "Testis.l",
+                  "name": "Testis.l",
+                  "structure": "testis",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 226,
+                  "vert_count": 115,
+                  "center": [
+                    0.02068,
+                    0.74135,
+                    0.05613
+                  ],
+                  "radius": 0.02172
+                },
+                {
+                  "id": "Testis.r",
+                  "name": "Testis.r",
+                  "structure": "testis",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 226,
+                  "vert_count": 115,
+                  "center": [
+                    -0.02068,
+                    0.74135,
+                    0.05613
+                  ],
+                  "radius": 0.02172
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.0,
+                0.80926,
+                0.01162
+              ],
+              "radius": 0.11473
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            0.80926,
+            0.03095
+          ],
+          "radius": 0.12534
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        0.80926,
+        0.03095
+      ],
+      "radius": 0.12534
+    },
+    {
+      "id": "Respiratory system.g",
+      "name": "Respiratory system",
+      "structure": "respiratory-system",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Larynx.g",
+          "name": "Larynx",
+          "structure": "larynx",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Epiglottis",
+              "name": "Epiglottis",
+              "structure": "epiglottis",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3326,
+              "vert_count": 1650,
+              "center": [
+                0.0,
+                1.49574,
+                0.02326
+              ],
+              "radius": 0.01714
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.49574,
+            0.02326
+          ],
+          "radius": 0.01714
+        },
+        {
+          "id": "Lungs.g",
+          "name": "Lungs",
+          "structure": "lungs",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Left lung.g",
+              "name": "Left lung",
+              "structure": "left-lung",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Inferior lobe of left lung",
+                  "name": "Inferior lobe of left lung",
+                  "structure": "inferior-lobe-of-left-lung",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 1177,
+                  "vert_count": 1142,
+                  "center": [
+                    0.07363,
+                    1.26478,
+                    0.00929
+                  ],
+                  "radius": 0.14653
+                },
+                {
+                  "id": "Superior lobe of left lung",
+                  "name": "Superior lobe of left lung",
+                  "structure": "superior-lobe-of-left-lung",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 1190,
+                  "vert_count": 1141,
+                  "center": [
+                    0.06542,
+                    1.32546,
+                    0.01553
+                  ],
+                  "radius": 0.14931
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.06865,
+                1.29909,
+                0.00958
+              ],
+              "radius": 0.17339
+            },
+            {
+              "id": "Right lung.g",
+              "name": "Right lung",
+              "structure": "right-lung",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Inferior lobe of right lung",
+                  "name": "Inferior lobe of right lung",
+                  "structure": "inferior-lobe-of-right-lung",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 1076,
+                  "vert_count": 1040,
+                  "center": [
+                    -0.06659,
+                    1.26143,
+                    0.00545
+                  ],
+                  "radius": 0.14367
+                },
+                {
+                  "id": "Middle lobe of right lung",
+                  "name": "Middle lobe of right lung",
+                  "structure": "middle-lobe-of-right-lung",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 940,
+                  "vert_count": 914,
+                  "center": [
+                    -0.06488,
+                    1.2663,
+                    0.02731
+                  ],
+                  "radius": 0.10989
+                },
+                {
+                  "id": "Superior lobe of right lung",
+                  "name": "Superior lobe of right lung",
+                  "structure": "superior-lobe-of-right-lung",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 982,
+                  "vert_count": 968,
+                  "center": [
+                    -0.06296,
+                    1.36106,
+                    0.0065
+                  ],
+                  "radius": 0.11966
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                -0.06659,
+                1.30019,
+                0.00942
+              ],
+              "radius": 0.17317
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            -0.00075,
+            1.29909,
+            0.00942
+          ],
+          "radius": 0.20864
+        },
+        {
+          "id": "Nose.g",
+          "name": "Nose",
+          "structure": "nose",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Mucosa of nasal cavity",
+              "name": "Mucosa of nasal cavity",
+              "structure": "mucosa-of-nasal-cavity",
+              "type": "mesh",
+              "children": [],
+              "chunk": "detail",
+              "lock": "detail",
+              "locked": true,
+              "poly_count": 308,
+              "vert_count": 318,
+              "center": [
+                0.0,
+                1.5736,
+                0.07513
+              ],
+              "radius": 0.04299
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.5736,
+            0.07513
+          ],
+          "radius": 0.04299
+        },
+        {
+          "id": "Tracheobronchial tree.g",
+          "name": "Tracheobronchial tree",
+          "structure": "tracheobronchial-tree",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Bronchi.g",
+              "name": "Bronchi",
+              "structure": "bronchi",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Left main bronchus",
+                  "name": "Left main bronchus",
+                  "structure": "left-main-bronchus",
+                  "type": "mesh",
+                  "children": [
+                    {
+                      "id": "Left inferior lobar bronchus",
+                      "name": "Left inferior lobar bronchus",
+                      "structure": "left-inferior-lobar-bronchus",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "(Anteromedial basal segmental bronchus of left lung)",
+                          "name": "(Anteromedial basal segmental bronchus of left lung)",
+                          "structure": "anteromedial-basal-segmental-bronchus-of-left-lung",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 1440,
+                          "vert_count": 1476,
+                          "center": [
+                            0.10053,
+                            1.23912,
+                            0.01184
+                          ],
+                          "radius": 0.0647
+                        },
+                        {
+                          "id": "Anterior basal segmental bronchus of left lung (BVIII)",
+                          "name": "Anterior basal segmental bronchus of left lung (BVIII)",
+                          "structure": "anterior-basal-segmental-bronchus-of-left-lung-bviii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 720,
+                          "vert_count": 744,
+                          "center": [
+                            0.10183,
+                            1.25595,
+                            0.02128
+                          ],
+                          "radius": 0.04991
+                        },
+                        {
+                          "id": "Lateral basal segmental bronchus of left lung (BIX)",
+                          "name": "Lateral basal segmental bronchus of left lung (BIX)",
+                          "structure": "lateral-basal-segmental-bronchus-of-left-lung-bix",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 1152,
+                          "vert_count": 1176,
+                          "center": [
+                            0.09748,
+                            1.23251,
+                            -0.02796
+                          ],
+                          "radius": 0.06469
+                        },
+                        {
+                          "id": "Medial basal segmental bronchus of left lung (BVII)",
+                          "name": "Medial basal segmental bronchus of left lung (BVII)",
+                          "structure": "medial-basal-segmental-bronchus-of-left-lung-bvii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 2880,
+                          "vert_count": 2940,
+                          "center": [
+                            0.04848,
+                            1.24176,
+                            -0.04533
+                          ],
+                          "radius": 0.06802
+                        },
+                        {
+                          "id": "Posterior basal segmental bronchus of left lung (BX)",
+                          "name": "Posterior basal segmental bronchus of left lung (BX)",
+                          "structure": "posterior-basal-segmental-bronchus-of-left-lung-bx",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 576,
+                          "vert_count": 588,
+                          "center": [
+                            0.08592,
+                            1.22833,
+                            -0.0426
+                          ],
+                          "radius": 0.04538
+                        },
+                        {
+                          "id": "Superior segmental bronchus of left lung (BVI)",
+                          "name": "Superior segmental bronchus of left lung (BVI)",
+                          "structure": "superior-segmental-bronchus-of-left-lung-bvi",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 2160,
+                          "vert_count": 2232,
+                          "center": [
+                            0.06695,
+                            1.3081,
+                            -0.04739
+                          ],
+                          "radius": 0.05632
+                        }
+                      ],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 432,
+                      "vert_count": 444,
+                      "center": [
+                        0.0761,
+                        1.26157,
+                        -0.01012
+                      ],
+                      "radius": 0.11856
+                    },
+                    {
+                      "id": "Left superior lobar bronchus",
+                      "name": "Left superior lobar bronchus",
+                      "structure": "left-superior-lobar-bronchus",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Anterior segmental bronchus of left lung (BIII)",
+                          "name": "Anterior segmental bronchus of left lung (BIII)",
+                          "structure": "anterior-segmental-bronchus-of-left-lung-biii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 1728,
+                          "vert_count": 1788,
+                          "center": [
+                            0.06416,
+                            1.34731,
+                            0.0244
+                          ],
+                          "radius": 0.05484
+                        },
+                        {
+                          "id": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+                          "name": "Apicoposterior segmental bronchus of left lung (BI+BII)",
+                          "structure": "apicoposterior-segmental-bronchus-of-left-lung-bi-bii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 3744,
+                          "vert_count": 3852,
+                          "center": [
+                            0.06147,
+                            1.38431,
+                            -0.03106
+                          ],
+                          "radius": 0.05976
+                        },
+                        {
+                          "id": "Inferior lingular segmental bronchus of left lung (BV)",
+                          "name": "Inferior lingular segmental bronchus of left lung (BV)",
+                          "structure": "inferior-lingular-segmental-bronchus-of-left-lung-bv",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 1008,
+                          "vert_count": 1044,
+                          "center": [
+                            0.09376,
+                            1.2811,
+                            0.04281
+                          ],
+                          "radius": 0.05659
+                        },
+                        {
+                          "id": "Superior lingular segmental bronchus of left lung (BIV)",
+                          "name": "Superior lingular segmental bronchus of left lung (BIV)",
+                          "structure": "superior-lingular-segmental-bronchus-of-left-lung-biv",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 1008,
+                          "vert_count": 1044,
+                          "center": [
+                            0.08866,
+                            1.30001,
+                            0.03086
+                          ],
+                          "radius": 0.05388
+                        }
+                      ],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 576,
+                      "vert_count": 600,
+                      "center": [
+                        0.07003,
+                        1.33584,
+                        0.01207
+                      ],
+                      "radius": 0.12244
+                    }
+                  ],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 288,
+                  "vert_count": 300,
+                  "center": [
+                    0.06025,
+                    1.30144,
+                    0.00501
+                  ],
+                  "radius": 0.16266
+                },
+                {
+                  "id": "Right main bronchus",
+                  "name": "Right main bronchus",
+                  "structure": "right-main-bronchus",
+                  "type": "mesh",
+                  "children": [
+                    {
+                      "id": "Intermediate bronchus.r",
+                      "name": "Intermediate bronchus.r",
+                      "structure": "intermediate-bronchus",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Middle lobar bronchus.r",
+                          "name": "Middle lobar bronchus.r",
+                          "structure": "middle-lobar-bronchus",
+                          "side": "right",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "Lateral segmental bronchus of right lung (BIV)",
+                              "name": "Lateral segmental bronchus of right lung (BIV)",
+                              "structure": "lateral-segmental-bronchus-of-right-lung-biv",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 1584,
+                              "vert_count": 1632,
+                              "center": [
+                                -0.07966,
+                                1.28381,
+                                0.02045
+                              ],
+                              "radius": 0.05171
+                            },
+                            {
+                              "id": "Medial segmental bronchus of right lung (BV)",
+                              "name": "Medial segmental bronchus of right lung (BV)",
+                              "structure": "medial-segmental-bronchus-of-right-lung-bv",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 1584,
+                              "vert_count": 1632,
+                              "center": [
+                                -0.05814,
+                                1.2848,
+                                0.03769
+                              ],
+                              "radius": 0.04855
+                            }
+                          ],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 144,
+                          "vert_count": 156,
+                          "center": [
+                            -0.07325,
+                            1.29153,
+                            0.0258
+                          ],
+                          "radius": 0.0755
+                        },
+                        {
+                          "id": "Right inferior lobar bronchus",
+                          "name": "Right inferior lobar bronchus",
+                          "structure": "right-inferior-lobar-bronchus",
+                          "type": "mesh",
+                          "children": [
+                            {
+                              "id": "Anterior basal segmental bronchus of right lung (BVIII)",
+                              "name": "Anterior basal segmental bronchus of right lung (BVIII)",
+                              "structure": "anterior-basal-segmental-bronchus-of-right-lung-bviii",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 1440,
+                              "vert_count": 1476,
+                              "center": [
+                                -0.07999,
+                                1.26903,
+                                -0.01262
+                              ],
+                              "radius": 0.05286
+                            },
+                            {
+                              "id": "Lateral basal segmental bronchus of right lung (BIX)",
+                              "name": "Lateral basal segmental bronchus of right lung (BIX)",
+                              "structure": "lateral-basal-segmental-bronchus-of-right-lung-bix",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 2304,
+                              "vert_count": 2352,
+                              "center": [
+                                -0.08402,
+                                1.2385,
+                                -0.03013
+                              ],
+                              "radius": 0.06573
+                            },
+                            {
+                              "id": "Medial basal segmental bronchus of right lung (BVII)",
+                              "name": "Medial basal segmental bronchus of right lung (BVII)",
+                              "structure": "medial-basal-segmental-bronchus-of-right-lung-bvii",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 864,
+                              "vert_count": 888,
+                              "center": [
+                                -0.03307,
+                                1.27951,
+                                -0.0218
+                              ],
+                              "radius": 0.03254
+                            },
+                            {
+                              "id": "Posterior basal segmental bronchus of right lung (BX)",
+                              "name": "Posterior basal segmental bronchus of right lung (BX)",
+                              "structure": "posterior-basal-segmental-bronchus-of-right-lung-bx",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 2160,
+                              "vert_count": 2208,
+                              "center": [
+                                -0.05276,
+                                1.22073,
+                                -0.05727
+                              ],
+                              "radius": 0.04635
+                            },
+                            {
+                              "id": "Superior segmental bronchus of right lung (BVI)",
+                              "name": "Superior segmental bronchus of right lung (BVI)",
+                              "structure": "superior-segmental-bronchus-of-right-lung-bvi",
+                              "type": "mesh",
+                              "children": [],
+                              "chunk": "detail",
+                              "lock": "detail",
+                              "locked": true,
+                              "poly_count": 4464,
+                              "vert_count": 4572,
+                              "center": [
+                                -0.06376,
+                                1.30633,
+                                -0.04693
+                              ],
+                              "radius": 0.05953
+                            }
+                          ],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 576,
+                          "vert_count": 588,
+                          "center": [
+                            -0.07419,
+                            1.26284,
+                            -0.03576
+                          ],
+                          "radius": 0.10326
+                        }
+                      ],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 144,
+                      "vert_count": 156,
+                      "center": [
+                        -0.06543,
+                        1.26693,
+                        0.00027
+                      ],
+                      "radius": 0.12833
+                    },
+                    {
+                      "id": "Right superior lobar bronchus",
+                      "name": "Right superior lobar bronchus",
+                      "structure": "right-superior-lobar-bronchus",
+                      "type": "mesh",
+                      "children": [
+                        {
+                          "id": "Anterior segmental bronchus of right lung (BIII)",
+                          "name": "Anterior segmental bronchus of right lung (BIII)",
+                          "structure": "anterior-segmental-bronchus-of-right-lung-biii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 2448,
+                          "vert_count": 2532,
+                          "center": [
+                            -0.04898,
+                            1.34551,
+                            0.0207
+                          ],
+                          "radius": 0.05886
+                        },
+                        {
+                          "id": "Apical segmental bronchus of right lung (BI)",
+                          "name": "Apical segmental bronchus of right lung (BI)",
+                          "structure": "apical-segmental-bronchus-of-right-lung-bi",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 3312,
+                          "vert_count": 3408,
+                          "center": [
+                            -0.03844,
+                            1.38968,
+                            -0.00743
+                          ],
+                          "radius": 0.05164
+                        },
+                        {
+                          "id": "Posterior segmental bronchus of right lung (BII)",
+                          "name": "Posterior segmental bronchus of right lung (BII)",
+                          "structure": "posterior-segmental-bronchus-of-right-lung-bii",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "detail",
+                          "lock": "detail",
+                          "locked": true,
+                          "poly_count": 2448,
+                          "vert_count": 2520,
+                          "center": [
+                            -0.06468,
+                            1.36355,
+                            -0.03938
+                          ],
+                          "radius": 0.05548
+                        }
+                      ],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 144,
+                      "vert_count": 156,
+                      "center": [
+                        -0.05672,
+                        1.3753,
+                        -0.00368
+                      ],
+                      "radius": 0.09437
+                    }
+                  ],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 144,
+                  "vert_count": 156,
+                  "center": [
+                    -0.05852,
+                    1.30494,
+                    0.00027
+                  ],
+                  "radius": 0.15896
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.00231,
+                1.30301,
+                0.00493
+              ],
+              "radius": 0.19513
+            },
+            {
+              "id": "Trachea",
+              "name": "Trachea",
+              "structure": "trachea",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4516,
+              "vert_count": 2400,
+              "center": [
+                -0.00025,
+                1.40788,
+                -0.00182
+              ],
+              "radius": 0.05779
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.00231,
+            1.31903,
+            0.00493
+          ],
+          "radius": 0.2058
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        -0.00075,
+        1.38183,
+        0.01212
+      ],
+      "radius": 0.26999
+    },
+    {
+      "id": "Thoracic cavity.g",
+      "name": "Thoracic cavity",
+      "structure": "thoracic-cavity",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Pleura",
+          "name": "Pleura",
+          "structure": "pleura",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": null,
+          "locked": false,
+          "poly_count": 3580,
+          "vert_count": 3442,
+          "center": [
+            -0.00061,
+            1.30026,
+            0.00962
+          ],
+          "radius": 0.20885
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        -0.00061,
+        1.30026,
+        0.00962
+      ],
+      "radius": 0.20885
+    },
+    {
+      "id": "Urinary system.g",
+      "name": "Urinary system",
+      "structure": "urinary-system",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Kidney.l",
+          "name": "Kidney.l",
+          "structure": "kidney",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 2982,
+          "vert_count": 1493,
+          "center": [
+            0.06161,
+            1.11224,
+            -0.01826
+          ],
+          "radius": 0.06361
+        },
+        {
+          "id": "Kidney.r",
+          "name": "Kidney.r",
+          "structure": "kidney",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 2319,
+          "vert_count": 1163,
+          "center": [
+            -0.059,
+            1.09381,
+            -0.00987
+          ],
+          "radius": 0.06402
+        },
+        {
+          "id": "Renal pelvis.l",
+          "name": "Renal pelvis.l",
+          "structure": "renal-pelvis",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1450,
+          "vert_count": 732,
+          "center": [
+            0.05781,
+            1.11013,
+            -0.01857
+          ],
+          "radius": 0.04445
+        },
+        {
+          "id": "Renal pelvis.r",
+          "name": "Renal pelvis.r",
+          "structure": "renal-pelvis",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1262,
+          "vert_count": 638,
+          "center": [
+            -0.05117,
+            1.09452,
+            -0.00821
+          ],
+          "radius": 0.04438
+        },
+        {
+          "id": "Ureter.l",
+          "name": "Ureter.l",
+          "structure": "ureter",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1440,
+          "vert_count": 1452,
+          "center": [
+            0.03442,
+            0.99184,
+            -0.00708
+          ],
+          "radius": 0.12257
+        },
+        {
+          "id": "Ureter.r",
+          "name": "Ureter.r",
+          "structure": "ureter",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1584,
+          "vert_count": 1596,
+          "center": [
+            -0.0254,
+            0.98118,
+            -0.00467
+          ],
+          "radius": 0.11498
+        },
+        {
+          "id": "Urethra",
+          "name": "Urethra",
+          "structure": "urethra",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1440,
+          "vert_count": 1452,
+          "center": [
+            0.0,
+            0.78784,
+            0.03489
+          ],
+          "radius": 0.06812
+        },
+        {
+          "id": "Urinary bladder",
+          "name": "Urinary bladder",
+          "structure": "urinary-bladder",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 506,
+          "vert_count": 255,
+          "center": [
+            0.00039,
+            0.85547,
+            -6e-05
+          ],
+          "radius": 0.06243
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0014,
+        0.95507,
+        0.02288
+      ],
+      "radius": 0.23725
+    }
+  ],
+  "center": [
+    -0.00061,
+    1.17307,
+    0.0118
+  ],
+  "radius": 0.47549
+}

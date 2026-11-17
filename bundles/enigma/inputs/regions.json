@@ -1,0 +1,392 @@
+{
+  "_comment": [
+    "Hand-made map: ENIGMA region (Desikan-Killiany cortex + 7 subcortical) -> Z-Anatomy structure keys (structures.json).",
+    "Z-Anatomy's cortex follows a different parcellation (Destrieux-style gyri and sulci), so many regions only overlap.",
+    "match: exact = same region; approximate = overlapping region, different boundaries;",
+    "broader = the structure is larger than the region (several regions share it); none = no mesh in the model.",
+    "Side is taken from the region (L_/R_); a structure without sides resolves to its descendant meshes on that side.",
+    "Unreviewed: made by reading both parcellations' region names, not by comparing the surfaces.",
+    "2026-11-17: structure slugs converted one-to-one to keys from data/keys/structures.tsv (old file: archive/2026-11-17-before-keys/connectome_regions.json).",
+    "`names` is only for reading: the script uses `structures` (keys)."
+  ],
+  "regions": {
+    "bankssts": {
+      "structures": [
+        "S001799"
+      ],
+      "names": [
+        "Superior temporal sulcus"
+      ],
+      "match": "approximate",
+      "note": "DK covers only the posterior banks of the sulcus"
+    },
+    "caudalanteriorcingulate": {
+      "structures": [
+        "S000281"
+      ],
+      "names": [
+        "Cingulate gyrus and sulcus (Middle anterior part)"
+      ],
+      "match": "approximate"
+    },
+    "caudalmiddlefrontal": {
+      "structures": [
+        "S001103"
+      ],
+      "names": [
+        "Middle frontal gyrus"
+      ],
+      "match": "broader",
+      "note": "Z-Anatomy has one middle frontal gyrus; DK splits it into caudal and rostral"
+    },
+    "cuneus": {
+      "structures": [
+        "S000372"
+      ],
+      "names": [
+        "Cuneus"
+      ],
+      "match": "exact"
+    },
+    "entorhinal": {
+      "structures": [
+        "S001055"
+      ],
+      "names": [
+        "Medial occipitotemporal gyrus (Parahippocampal*)"
+      ],
+      "match": "broader",
+      "note": "Entorhinal cortex is the anterior part of the parahippocampal gyrus; no separate mesh"
+    },
+    "fusiform": {
+      "structures": [
+        "S000891"
+      ],
+      "names": [
+        "Lateral occipitotemporal gyrus"
+      ],
+      "match": "exact",
+      "note": "Fusiform gyrus = lateral occipitotemporal gyrus"
+    },
+    "inferiorparietal": {
+      "structures": [
+        "S000050"
+      ],
+      "names": [
+        "Angular gyrus"
+      ],
+      "match": "approximate",
+      "note": "DK inferior parietal is mostly the angular gyrus; the supramarginal gyrus is its own DK region"
+    },
+    "inferiortemporal": {
+      "structures": [
+        "S000716"
+      ],
+      "names": [
+        "Inferior temporal gyrus"
+      ],
+      "match": "exact"
+    },
+    "isthmuscingulate": {
+      "structures": [
+        "S000280"
+      ],
+      "names": [
+        "Cingulate gyrus (Posteroventral part*)"
+      ],
+      "match": "approximate"
+    },
+    "lateraloccipital": {
+      "structures": [
+        "S000890",
+        "S000696"
+      ],
+      "names": [
+        "Lateral occipital gyrus (Middle occipital gyrus*)",
+        "Inferior occipital gyrus and sulcus*"
+      ],
+      "match": "approximate"
+    },
+    "lateralorbitofrontal": {
+      "structures": [
+        "S001243"
+      ],
+      "names": [
+        "Orbital gyri"
+      ],
+      "match": "approximate"
+    },
+    "lingual": {
+      "structures": [
+        "S000969"
+      ],
+      "names": [
+        "Lingual gyrus"
+      ],
+      "match": "exact"
+    },
+    "medialorbitofrontal": {
+      "structures": [
+        "S001663"
+      ],
+      "names": [
+        "Straight gyrus (Gyrus rectus)"
+      ],
+      "match": "approximate",
+      "note": "DK medial orbitofrontal is mostly the gyrus rectus"
+    },
+    "middletemporal": {
+      "structures": [
+        "S001120"
+      ],
+      "names": [
+        "Middle temporal gyrus"
+      ],
+      "match": "exact"
+    },
+    "parahippocampal": {
+      "structures": [
+        "S001055"
+      ],
+      "names": [
+        "Medial occipitotemporal gyrus (Parahippocampal*)"
+      ],
+      "match": "exact"
+    },
+    "paracentral": {
+      "structures": [
+        "S001277"
+      ],
+      "names": [
+        "Paracentral gyrus and sulcus*"
+      ],
+      "match": "exact"
+    },
+    "parsopercularis": {
+      "structures": [
+        "S001234"
+      ],
+      "names": [
+        "Opercular part of inferior frontal gyrus"
+      ],
+      "match": "exact"
+    },
+    "parsorbitalis": {
+      "structures": [
+        "S001245"
+      ],
+      "names": [
+        "Orbital part of  inferior frontal gyrus"
+      ],
+      "match": "exact"
+    },
+    "parstriangularis": {
+      "structures": [
+        "S001948"
+      ],
+      "names": [
+        "Triangular part of inferior frontal gyrus"
+      ],
+      "match": "exact"
+    },
+    "pericalcarine": {
+      "structures": [
+        "S000247"
+      ],
+      "names": [
+        "Calcarine sulcus"
+      ],
+      "match": "approximate",
+      "note": "DK pericalcarine is the cortex lining the calcarine sulcus"
+    },
+    "postcentral": {
+      "structures": [
+        "S001356"
+      ],
+      "names": [
+        "Postcentral gyrus"
+      ],
+      "match": "exact"
+    },
+    "posteriorcingulate": {
+      "structures": [
+        "S000282",
+        "S000283"
+      ],
+      "names": [
+        "Cingulate gyrus and sulcus (Middle posterior part)",
+        "Cingulate gyrus and sulcus (Posterior dorsal part)"
+      ],
+      "match": "approximate"
+    },
+    "precentral": {
+      "structures": [
+        "S001441"
+      ],
+      "names": [
+        "Precentral gyrus"
+      ],
+      "match": "exact"
+    },
+    "precuneus": {
+      "structures": [
+        "S001444"
+      ],
+      "names": [
+        "Precuneus"
+      ],
+      "match": "exact"
+    },
+    "rostralanteriorcingulate": {
+      "structures": [],
+      "names": [],
+      "match": "none",
+      "note": "Z-Anatomy has no anterior cingulate mesh (only middle and posterior parts)"
+    },
+    "rostralmiddlefrontal": {
+      "structures": [
+        "S001103"
+      ],
+      "names": [
+        "Middle frontal gyrus"
+      ],
+      "match": "broader",
+      "note": "Z-Anatomy has one middle frontal gyrus; DK splits it into caudal and rostral"
+    },
+    "superiorfrontal": {
+      "structures": [
+        "S001753"
+      ],
+      "names": [
+        "Superior frontal gyrus"
+      ],
+      "match": "exact"
+    },
+    "superiorparietal": {
+      "structures": [
+        "S001783"
+      ],
+      "names": [
+        "Superior parietal lobule"
+      ],
+      "match": "exact"
+    },
+    "superiortemporal": {
+      "structures": [
+        "S001798"
+      ],
+      "names": [
+        "Superior temporal gyrus (Lateral part)"
+      ],
+      "match": "approximate",
+      "note": "Only the lateral part has a mesh"
+    },
+    "supramarginal": {
+      "structures": [
+        "S001817"
+      ],
+      "names": [
+        "Supramarginal gyrus"
+      ],
+      "match": "exact"
+    },
+    "frontalpole": {
+      "structures": [
+        "S001927"
+      ],
+      "names": [
+        "Transverse frontopolar gyrus and sulcus*"
+      ],
+      "match": "approximate"
+    },
+    "temporalpole": {
+      "structures": [
+        "S001858"
+      ],
+      "names": [
+        "Temporal pole"
+      ],
+      "match": "exact"
+    },
+    "transversetemporal": {
+      "structures": [
+        "S001937"
+      ],
+      "names": [
+        "Transverse temporal gyri"
+      ],
+      "match": "exact",
+      "note": "Heschl's gyri"
+    },
+    "insula": {
+      "structures": [
+        "S000738"
+      ],
+      "names": [
+        "Insula"
+      ],
+      "match": "approximate",
+      "note": "Z-Anatomy's only insula mesh is named 'Insula (Subcentral gyrus and ant. and post. sulci*)'; check what it covers"
+    },
+    "accumb": {
+      "structures": [],
+      "names": [],
+      "match": "none",
+      "note": "No nucleus accumbens mesh in Z-Anatomy"
+    },
+    "amyg": {
+      "structures": [
+        "S000047"
+      ],
+      "names": [
+        "Amygdaloid body"
+      ],
+      "match": "exact"
+    },
+    "caud": {
+      "structures": [
+        "S000258"
+      ],
+      "names": [
+        "Caudate nucleus"
+      ],
+      "match": "exact"
+    },
+    "hippo": {
+      "structures": [
+        "S000628"
+      ],
+      "names": [
+        "Hippocampus"
+      ],
+      "match": "exact"
+    },
+    "pal": {
+      "structures": [
+        "S000601"
+      ],
+      "names": [
+        "Globus pallidus"
+      ],
+      "match": "exact"
+    },
+    "put": {
+      "structures": [
+        "S001485"
+      ],
+      "names": [
+        "Putamen"
+      ],
+      "match": "exact"
+    },
+    "thal": {
+      "structures": [
+        "S001882"
+      ],
+      "names": [
+        "Thalamus"
+      ],
+      "match": "exact"
+    }
+  }
+}

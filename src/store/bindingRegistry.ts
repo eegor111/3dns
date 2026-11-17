@@ -14,7 +14,7 @@ export interface SimulationBinding {
   id: string
   /** Variable ID registered in variableRegistry */
   variableId: string
-  /** Structure key from structures.json (e.g. 'heart', 'vagus-nerve-x') */
+  /** Structure key from data/keys/structures.tsv (e.g. 'S000620' = Heart) */
   structureKey: string
   /** Optional side filter; omit to target all meshes of the structure key */
   side?: 'left' | 'right'

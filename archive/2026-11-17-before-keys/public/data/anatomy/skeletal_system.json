@@ -1,0 +1,5737 @@
+{
+  "id": "1: Skeletal system",
+  "name": "Skeletal system",
+  "structure": "skeletal-system",
+  "type": "collection",
+  "lock": null,
+  "locked": false,
+  "children": [
+    {
+      "id": "Auditory ossicles.g",
+      "name": "Auditory ossicles",
+      "structure": "auditory-ossicles",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Incus.l",
+          "name": "Incus.l",
+          "structure": "incus",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 1277,
+          "vert_count": 1268,
+          "center": [
+            0.04708,
+            1.58269,
+            -0.0072
+          ],
+          "radius": 0.00449
+        },
+        {
+          "id": "Incus.r",
+          "name": "Incus.r",
+          "structure": "incus",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 1277,
+          "vert_count": 1268,
+          "center": [
+            -0.04708,
+            1.58269,
+            -0.0072
+          ],
+          "radius": 0.00449
+        },
+        {
+          "id": "Malleus.l",
+          "name": "Malleus.l",
+          "structure": "malleus",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 1998,
+          "vert_count": 1993,
+          "center": [
+            0.04819,
+            1.58214,
+            -0.00393
+          ],
+          "radius": 0.0047
+        },
+        {
+          "id": "Malleus.r",
+          "name": "Malleus.r",
+          "structure": "malleus",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 1998,
+          "vert_count": 1993,
+          "center": [
+            -0.04819,
+            1.58214,
+            -0.00393
+          ],
+          "radius": 0.0047
+        },
+        {
+          "id": "Stapes.l",
+          "name": "Stapes.l",
+          "structure": "stapes",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 2180,
+          "vert_count": 2171,
+          "center": [
+            0.04298,
+            1.58105,
+            -0.00444
+          ],
+          "radius": 0.00281
+        },
+        {
+          "id": "Stapes.r",
+          "name": "Stapes.r",
+          "structure": "stapes",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 2180,
+          "vert_count": 2171,
+          "center": [
+            -0.04298,
+            1.58105,
+            -0.00444
+          ],
+          "radius": 0.00281
+        }
+      ],
+      "lock": "detail",
+      "locked": true,
+      "center": [
+        0.0,
+        1.58214,
+        -0.00607
+      ],
+      "radius": 0.0503
+    },
+    {
+      "id": "Bones of lower limb.g",
+      "name": "Bones of lower limb",
+      "structure": "bones-of-lower-limb",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Bones of free part of lower limb.g",
+          "name": "Bones of free part of lower limb",
+          "structure": "bones-of-free-part-of-lower-limb",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Bones of foot.g",
+              "name": "Bones of foot",
+              "structure": "bones-of-foot",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Metatarsal bones.g",
+                  "name": "Metatarsal bones",
+                  "structure": "metatarsal-bones",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Fifth metatarsal bone.l",
+                      "name": "Fifth metatarsal bone.l",
+                      "structure": "fifth-metatarsal-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 894,
+                      "vert_count": 449,
+                      "center": [
+                        0.11945,
+                        0.02547,
+                        0.02283
+                      ],
+                      "radius": 0.0441
+                    },
+                    {
+                      "id": "Fifth metatarsal bone.r",
+                      "name": "Fifth metatarsal bone.r",
+                      "structure": "fifth-metatarsal-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 894,
+                      "vert_count": 449,
+                      "center": [
+                        -0.11945,
+                        0.02547,
+                        0.02283
+                      ],
+                      "radius": 0.0441
+                    },
+                    {
+                      "id": "First metatarsal bone.l",
+                      "name": "First metatarsal bone.l",
+                      "structure": "first-metatarsal-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1087,
+                      "vert_count": 546,
+                      "center": [
+                        0.07124,
+                        0.03709,
+                        0.05262
+                      ],
+                      "radius": 0.04042
+                    },
+                    {
+                      "id": "First metatarsal bone.r",
+                      "name": "First metatarsal bone.r",
+                      "structure": "first-metatarsal-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1087,
+                      "vert_count": 546,
+                      "center": [
+                        -0.07124,
+                        0.03709,
+                        0.05262
+                      ],
+                      "radius": 0.04042
+                    },
+                    {
+                      "id": "Fourth metatarsal bone.l",
+                      "name": "Fourth metatarsal bone.l",
+                      "structure": "fourth-metatarsal-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 732,
+                      "vert_count": 419,
+                      "center": [
+                        0.10929,
+                        0.0309,
+                        0.03793
+                      ],
+                      "radius": 0.0417
+                    },
+                    {
+                      "id": "Fourth metatarsal bone.r",
+                      "name": "Fourth metatarsal bone.r",
+                      "structure": "fourth-metatarsal-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 732,
+                      "vert_count": 419,
+                      "center": [
+                        -0.10929,
+                        0.0309,
+                        0.03793
+                      ],
+                      "radius": 0.0417
+                    },
+                    {
+                      "id": "Second metatarsal bone.r",
+                      "name": "Second metatarsal bone.r",
+                      "structure": "second-metatarsal-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 690,
+                      "vert_count": 347,
+                      "center": [
+                        -0.08944,
+                        0.03848,
+                        0.04993
+                      ],
+                      "radius": 0.04404
+                    },
+                    {
+                      "id": "Second metatarsal bone.l",
+                      "name": "Second metatarsal bone.l",
+                      "structure": "second-metatarsal-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 690,
+                      "vert_count": 347,
+                      "center": [
+                        0.08944,
+                        0.03848,
+                        0.04993
+                      ],
+                      "radius": 0.04404
+                    },
+                    {
+                      "id": "Third metatarsal bone.l",
+                      "name": "Third metatarsal bone.l",
+                      "structure": "third-metatarsal-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 804,
+                      "vert_count": 409,
+                      "center": [
+                        0.10068,
+                        0.03564,
+                        0.04743
+                      ],
+                      "radius": 0.04213
+                    },
+                    {
+                      "id": "Third metatarsal bone.r",
+                      "name": "Third metatarsal bone.r",
+                      "structure": "third-metatarsal-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 804,
+                      "vert_count": 409,
+                      "center": [
+                        -0.10068,
+                        0.03564,
+                        0.04743
+                      ],
+                      "radius": 0.04213
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    -0.0,
+                    0.03666,
+                    0.03556
+                  ],
+                  "radius": 0.14903
+                },
+                {
+                  "id": "Sesamoid bones of foot.r",
+                  "name": "Sesamoid bones of foot.r",
+                  "structure": "sesamoid-bones-of-foot",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": null,
+                  "locked": false,
+                  "poly_count": 290,
+                  "vert_count": 149,
+                  "center": [
+                    -0.0717,
+                    0.01465,
+                    0.07045
+                  ],
+                  "radius": 0.01174
+                },
+                {
+                  "id": "Phalanges of foot.g",
+                  "name": "Phalanges of foot",
+                  "structure": "phalanges-of-foot",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Distal phalanx of fifth finger of foot.l",
+                      "name": "Distal phalanx of fifth finger of foot.l",
+                      "structure": "distal-phalanx-of-fifth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 222,
+                      "vert_count": 120,
+                      "center": [
+                        0.14247,
+                        0.01202,
+                        0.09105
+                      ],
+                      "radius": 0.0073
+                    },
+                    {
+                      "id": "Distal phalanx of fifth finger of foot.r",
+                      "name": "Distal phalanx of fifth finger of foot.r",
+                      "structure": "distal-phalanx-of-fifth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 222,
+                      "vert_count": 120,
+                      "center": [
+                        -0.14247,
+                        0.01202,
+                        0.09105
+                      ],
+                      "radius": 0.0073
+                    },
+                    {
+                      "id": "Distal phalanx of first finger of foot.l",
+                      "name": "Distal phalanx of first finger of foot.l",
+                      "structure": "distal-phalanx-of-first-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 466,
+                      "vert_count": 235,
+                      "center": [
+                        0.08009,
+                        0.01568,
+                        0.12117
+                      ],
+                      "radius": 0.01791
+                    },
+                    {
+                      "id": "Distal phalanx of first finger of foot.r",
+                      "name": "Distal phalanx of first finger of foot.r",
+                      "structure": "distal-phalanx-of-first-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 466,
+                      "vert_count": 235,
+                      "center": [
+                        -0.08009,
+                        0.01568,
+                        0.12117
+                      ],
+                      "radius": 0.01791
+                    },
+                    {
+                      "id": "Distal phalanx of fourth finger of foot.l",
+                      "name": "Distal phalanx of fourth finger of foot.l",
+                      "structure": "distal-phalanx-of-fourth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 278,
+                      "vert_count": 141,
+                      "center": [
+                        0.13218,
+                        0.01291,
+                        0.10957
+                      ],
+                      "radius": 0.00818
+                    },
+                    {
+                      "id": "Distal phalanx of fourth finger of foot.r",
+                      "name": "Distal phalanx of fourth finger of foot.r",
+                      "structure": "distal-phalanx-of-fourth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 278,
+                      "vert_count": 141,
+                      "center": [
+                        -0.13218,
+                        0.01291,
+                        0.10957
+                      ],
+                      "radius": 0.00818
+                    },
+                    {
+                      "id": "Distal phalanx of second finger of foot.l",
+                      "name": "Distal phalanx of second finger of foot.l",
+                      "structure": "distal-phalanx-of-second-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 236,
+                      "vert_count": 120,
+                      "center": [
+                        0.1038,
+                        0.01325,
+                        0.13047
+                      ],
+                      "radius": 0.00933
+                    },
+                    {
+                      "id": "Distal phalanx of second finger of foot.r",
+                      "name": "Distal phalanx of second finger of foot.r",
+                      "structure": "distal-phalanx-of-second-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 236,
+                      "vert_count": 120,
+                      "center": [
+                        -0.1038,
+                        0.01325,
+                        0.13047
+                      ],
+                      "radius": 0.00933
+                    },
+                    {
+                      "id": "Distal phalanx of third finger of foot.l",
+                      "name": "Distal phalanx of third finger of foot.l",
+                      "structure": "distal-phalanx-of-third-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 318,
+                      "vert_count": 161,
+                      "center": [
+                        0.1188,
+                        0.01256,
+                        0.12428
+                      ],
+                      "radius": 0.00806
+                    },
+                    {
+                      "id": "Distal phalanx of third finger of foot.r",
+                      "name": "Distal phalanx of third finger of foot.r",
+                      "structure": "distal-phalanx-of-third-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 318,
+                      "vert_count": 161,
+                      "center": [
+                        -0.1188,
+                        0.01256,
+                        0.12428
+                      ],
+                      "radius": 0.00806
+                    },
+                    {
+                      "id": "Middle phalanx of fifth finger of foot.l",
+                      "name": "Middle phalanx of fifth finger of foot.l",
+                      "structure": "middle-phalanx-of-fifth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 216,
+                      "vert_count": 110,
+                      "center": [
+                        0.14113,
+                        0.01288,
+                        0.08367
+                      ],
+                      "radius": 0.00667
+                    },
+                    {
+                      "id": "Middle phalanx of fifth finger of foot.r",
+                      "name": "Middle phalanx of fifth finger of foot.r",
+                      "structure": "middle-phalanx-of-fifth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 216,
+                      "vert_count": 110,
+                      "center": [
+                        -0.14113,
+                        0.01288,
+                        0.08367
+                      ],
+                      "radius": 0.00667
+                    },
+                    {
+                      "id": "Middle phalanx of fourth finger of foot.l",
+                      "name": "Middle phalanx of fourth finger of foot.l",
+                      "structure": "middle-phalanx-of-fourth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 404,
+                      "vert_count": 226,
+                      "center": [
+                        0.12989,
+                        0.01399,
+                        0.09931
+                      ],
+                      "radius": 0.00989
+                    },
+                    {
+                      "id": "Middle phalanx of fourth finger of foot.r",
+                      "name": "Middle phalanx of fourth finger of foot.r",
+                      "structure": "middle-phalanx-of-fourth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 404,
+                      "vert_count": 226,
+                      "center": [
+                        -0.12989,
+                        0.01399,
+                        0.09931
+                      ],
+                      "radius": 0.00989
+                    },
+                    {
+                      "id": "Middle phalanx of second finger of foot.l",
+                      "name": "Middle phalanx of second finger of foot.l",
+                      "structure": "middle-phalanx-of-second-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 326,
+                      "vert_count": 193,
+                      "center": [
+                        0.101,
+                        0.01638,
+                        0.11776
+                      ],
+                      "radius": 0.01167
+                    },
+                    {
+                      "id": "Middle phalanx of second finger of foot.r",
+                      "name": "Middle phalanx of second finger of foot.r",
+                      "structure": "middle-phalanx-of-second-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 326,
+                      "vert_count": 193,
+                      "center": [
+                        -0.101,
+                        0.01638,
+                        0.11776
+                      ],
+                      "radius": 0.01167
+                    },
+                    {
+                      "id": "Middle phalanx of third finger of foot.l",
+                      "name": "Middle phalanx of third finger of foot.l",
+                      "structure": "middle-phalanx-of-third-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 359,
+                      "vert_count": 202,
+                      "center": [
+                        0.1161,
+                        0.01512,
+                        0.11212
+                      ],
+                      "radius": 0.01114
+                    },
+                    {
+                      "id": "Middle phalanx of third finger of foot.r",
+                      "name": "Middle phalanx of third finger of foot.r",
+                      "structure": "middle-phalanx-of-third-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 359,
+                      "vert_count": 202,
+                      "center": [
+                        -0.1161,
+                        0.01512,
+                        0.11212
+                      ],
+                      "radius": 0.01114
+                    },
+                    {
+                      "id": "Proximal phalanx of fifth finger of foot.l",
+                      "name": "Proximal phalanx of fifth finger of foot.l",
+                      "structure": "proximal-phalanx-of-fifth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 516,
+                      "vert_count": 260,
+                      "center": [
+                        0.13547,
+                        0.01492,
+                        0.06841
+                      ],
+                      "radius": 0.01705
+                    },
+                    {
+                      "id": "Proximal phalanx of fifth finger of foot.r",
+                      "name": "Proximal phalanx of fifth finger of foot.r",
+                      "structure": "proximal-phalanx-of-fifth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 516,
+                      "vert_count": 260,
+                      "center": [
+                        -0.13547,
+                        0.01492,
+                        0.06841
+                      ],
+                      "radius": 0.01705
+                    },
+                    {
+                      "id": "Proximal phalanx of first finger of foot.l",
+                      "name": "Proximal phalanx of first finger of foot.l",
+                      "structure": "proximal-phalanx-of-first-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 517,
+                      "vert_count": 268,
+                      "center": [
+                        0.07396,
+                        0.02019,
+                        0.09718
+                      ],
+                      "radius": 0.0234
+                    },
+                    {
+                      "id": "Proximal phalanx of first finger of foot.r",
+                      "name": "Proximal phalanx of first finger of foot.r",
+                      "structure": "proximal-phalanx-of-first-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 517,
+                      "vert_count": 268,
+                      "center": [
+                        -0.07396,
+                        0.02019,
+                        0.09718
+                      ],
+                      "radius": 0.0234
+                    },
+                    {
+                      "id": "Proximal phalanx of fourth finger of foot.l",
+                      "name": "Proximal phalanx of fourth finger of foot.l",
+                      "structure": "proximal-phalanx-of-fourth-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 460,
+                      "vert_count": 232,
+                      "center": [
+                        0.12316,
+                        0.01684,
+                        0.08146
+                      ],
+                      "radius": 0.01727
+                    },
+                    {
+                      "id": "Proximal phalanx of fourth finger of foot.r",
+                      "name": "Proximal phalanx of fourth finger of foot.r",
+                      "structure": "proximal-phalanx-of-fourth-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 460,
+                      "vert_count": 232,
+                      "center": [
+                        -0.12316,
+                        0.01684,
+                        0.08146
+                      ],
+                      "radius": 0.01727
+                    },
+                    {
+                      "id": "Proximal phalanx of second finger of foot.l",
+                      "name": "Proximal phalanx of second finger of foot.l",
+                      "structure": "proximal-phalanx-of-second-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 424,
+                      "vert_count": 215,
+                      "center": [
+                        0.09554,
+                        0.01951,
+                        0.09714
+                      ],
+                      "radius": 0.01837
+                    },
+                    {
+                      "id": "Proximal phalanx of second finger of foot.r",
+                      "name": "Proximal phalanx of second finger of foot.r",
+                      "structure": "proximal-phalanx-of-second-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 424,
+                      "vert_count": 215,
+                      "center": [
+                        -0.09554,
+                        0.01951,
+                        0.09714
+                      ],
+                      "radius": 0.01837
+                    },
+                    {
+                      "id": "Proximal phalanx of third finger of foot.l",
+                      "name": "Proximal phalanx of third finger of foot.l",
+                      "structure": "proximal-phalanx-of-third-finger-of-foot",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 458,
+                      "vert_count": 232,
+                      "center": [
+                        0.11061,
+                        0.01815,
+                        0.09119
+                      ],
+                      "radius": 0.0182
+                    },
+                    {
+                      "id": "Proximal phalanx of third finger of foot.r",
+                      "name": "Proximal phalanx of third finger of foot.r",
+                      "structure": "proximal-phalanx-of-third-finger-of-foot",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 458,
+                      "vert_count": 232,
+                      "center": [
+                        -0.11061,
+                        0.01815,
+                        0.09119
+                      ],
+                      "radius": 0.0182
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.0,
+                    0.01913,
+                    0.09616
+                  ],
+                  "radius": 0.15241
+                },
+                {
+                  "id": "Sesamoid bones of foot.l",
+                  "name": "Sesamoid bones of foot.l",
+                  "structure": "sesamoid-bones-of-foot",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": null,
+                  "locked": false,
+                  "poly_count": 290,
+                  "vert_count": 149,
+                  "center": [
+                    0.0717,
+                    0.01465,
+                    0.07045
+                  ],
+                  "radius": 0.01174
+                },
+                {
+                  "id": "Tarsal bones.g",
+                  "name": "Tarsal bones",
+                  "structure": "tarsal-bones",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Calcaneus.l",
+                      "name": "Calcaneus.l",
+                      "structure": "calcaneus",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1432,
+                      "vert_count": 726,
+                      "center": [
+                        0.07847,
+                        0.03698,
+                        -0.05371
+                      ],
+                      "radius": 0.05159
+                    },
+                    {
+                      "id": "Calcaneus.r",
+                      "name": "Calcaneus.r",
+                      "structure": "calcaneus",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1432,
+                      "vert_count": 726,
+                      "center": [
+                        -0.07847,
+                        0.03698,
+                        -0.05371
+                      ],
+                      "radius": 0.05159
+                    },
+                    {
+                      "id": "Cuboid bone.l",
+                      "name": "Cuboid bone.l",
+                      "structure": "cuboid-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 994,
+                      "vert_count": 501,
+                      "center": [
+                        0.09564,
+                        0.04433,
+                        -0.00638
+                      ],
+                      "radius": 0.02811
+                    },
+                    {
+                      "id": "Cuboid bone.r",
+                      "name": "Cuboid bone.r",
+                      "structure": "cuboid-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 994,
+                      "vert_count": 501,
+                      "center": [
+                        -0.09564,
+                        0.04433,
+                        -0.00638
+                      ],
+                      "radius": 0.02811
+                    },
+                    {
+                      "id": "Intermediate cuneiform bone.l",
+                      "name": "Intermediate cuneiform bone.l",
+                      "structure": "intermediate-cuneiform-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 444,
+                      "vert_count": 224,
+                      "center": [
+                        0.08361,
+                        0.05869,
+                        0.01126
+                      ],
+                      "radius": 0.01927
+                    },
+                    {
+                      "id": "Intermediate cuneiform bone.r",
+                      "name": "Intermediate cuneiform bone.r",
+                      "structure": "intermediate-cuneiform-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 444,
+                      "vert_count": 224,
+                      "center": [
+                        -0.08361,
+                        0.05869,
+                        0.01126
+                      ],
+                      "radius": 0.01927
+                    },
+                    {
+                      "id": "Lateral cuneiform bone.l",
+                      "name": "Lateral cuneiform bone.l",
+                      "structure": "lateral-cuneiform-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 632,
+                      "vert_count": 321,
+                      "center": [
+                        0.09343,
+                        0.05365,
+                        0.00703
+                      ],
+                      "radius": 0.02241
+                    },
+                    {
+                      "id": "Lateral cuneiform bone.r",
+                      "name": "Lateral cuneiform bone.r",
+                      "structure": "lateral-cuneiform-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 632,
+                      "vert_count": 321,
+                      "center": [
+                        -0.09343,
+                        0.05365,
+                        0.00703
+                      ],
+                      "radius": 0.02241
+                    },
+                    {
+                      "id": "Medial cuneiform bone.l",
+                      "name": "Medial cuneiform bone.l",
+                      "structure": "medial-cuneiform-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 968,
+                      "vert_count": 498,
+                      "center": [
+                        0.07061,
+                        0.05159,
+                        0.01548
+                      ],
+                      "radius": 0.02626
+                    },
+                    {
+                      "id": "Medial cuneiform bone.r",
+                      "name": "Medial cuneiform bone.r",
+                      "structure": "medial-cuneiform-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 968,
+                      "vert_count": 498,
+                      "center": [
+                        -0.07061,
+                        0.05159,
+                        0.01548
+                      ],
+                      "radius": 0.02626
+                    },
+                    {
+                      "id": "Navicular bone.l",
+                      "name": "Navicular bone.l",
+                      "structure": "navicular-bone",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 731,
+                      "vert_count": 368,
+                      "center": [
+                        0.07303,
+                        0.06222,
+                        -0.00309
+                      ],
+                      "radius": 0.02734
+                    },
+                    {
+                      "id": "Navicular bone.r",
+                      "name": "Navicular bone.r",
+                      "structure": "navicular-bone",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 731,
+                      "vert_count": 368,
+                      "center": [
+                        -0.07303,
+                        0.06222,
+                        -0.00309
+                      ],
+                      "radius": 0.02734
+                    },
+                    {
+                      "id": "Talus.l",
+                      "name": "Talus.l",
+                      "structure": "talus",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1325,
+                      "vert_count": 677,
+                      "center": [
+                        0.0747,
+                        0.06767,
+                        -0.03657
+                      ],
+                      "radius": 0.0404
+                    },
+                    {
+                      "id": "Talus.r",
+                      "name": "Talus.r",
+                      "structure": "talus",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": null,
+                      "locked": false,
+                      "poly_count": 1325,
+                      "vert_count": 677,
+                      "center": [
+                        -0.0747,
+                        0.06767,
+                        -0.03657
+                      ],
+                      "radius": 0.0404
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.0,
+                    0.04838,
+                    -0.0298
+                  ],
+                  "radius": 0.13296
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.0,
+                0.04734,
+                0.02288
+              ],
+              "radius": 0.1897
+            },
+            {
+              "id": "Femur.l",
+              "name": "Femur.l",
+              "structure": "femur",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3786,
+              "vert_count": 1899,
+              "center": [
+                0.09023,
+                0.65709,
+                -0.0203
+              ],
+              "radius": 0.23781
+            },
+            {
+              "id": "Femur.r",
+              "name": "Femur.r",
+              "structure": "femur",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3786,
+              "vert_count": 1899,
+              "center": [
+                -0.09023,
+                0.65709,
+                -0.0203
+              ],
+              "radius": 0.23781
+            },
+            {
+              "id": "Fibula.l",
+              "name": "Fibula.l",
+              "structure": "fibula",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1264,
+              "vert_count": 653,
+              "center": [
+                0.10674,
+                0.23646,
+                -0.04322
+              ],
+              "radius": 0.18289
+            },
+            {
+              "id": "Fibula.r",
+              "name": "Fibula.r",
+              "structure": "fibula",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1264,
+              "vert_count": 653,
+              "center": [
+                -0.10674,
+                0.23646,
+                -0.04322
+              ],
+              "radius": 0.18289
+            },
+            {
+              "id": "Patella.l",
+              "name": "Patella.l",
+              "structure": "patella",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 274,
+              "vert_count": 140,
+              "center": [
+                0.08443,
+                0.44428,
+                0.00729
+              ],
+              "radius": 0.03198
+            },
+            {
+              "id": "Patella.r",
+              "name": "Patella.r",
+              "structure": "patella",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 274,
+              "vert_count": 140,
+              "center": [
+                -0.08443,
+                0.44428,
+                0.00729
+              ],
+              "radius": 0.03198
+            },
+            {
+              "id": "Tibia.l",
+              "name": "Tibia.l",
+              "structure": "tibia",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1613,
+              "vert_count": 837,
+              "center": [
+                0.07657,
+                0.2542,
+                -0.02895
+              ],
+              "radius": 0.18636
+            },
+            {
+              "id": "Tibia.r",
+              "name": "Tibia.r",
+              "structure": "tibia",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1613,
+              "vert_count": 837,
+              "center": [
+                -0.07657,
+                0.2542,
+                -0.02895
+              ],
+              "radius": 0.18636
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            0.44675,
+            0.02288
+          ],
+          "radius": 0.47603
+        },
+        {
+          "id": "Bones of pelvic girdle.g",
+          "name": "Bones of pelvic girdle",
+          "structure": "bones-of-pelvic-girdle",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Hip bone.l",
+              "name": "Hip bone.l",
+              "structure": "hip-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3608,
+              "vert_count": 1894,
+              "center": [
+                0.06892,
+                0.90464,
+                -0.01536
+              ],
+              "radius": 0.1448
+            },
+            {
+              "id": "Hip bone.r",
+              "name": "Hip bone.r",
+              "structure": "hip-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3608,
+              "vert_count": 1894,
+              "center": [
+                -0.06892,
+                0.90464,
+                -0.01536
+              ],
+              "radius": 0.1448
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            0.90464,
+            -0.01536
+          ],
+          "radius": 0.18658
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        0.51057,
+        0.02288
+      ],
+      "radius": 0.53528
+    },
+    {
+      "id": "Bones of upper limb.g",
+      "name": "Bones of upper limb",
+      "structure": "bones-of-upper-limb",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Bones of free part of upper limb.g",
+          "name": "Bones of free part of upper limb",
+          "structure": "bones-of-free-part-of-upper-limb",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Capitate bone.l",
+              "name": "Capitate bone.l",
+              "structure": "capitate-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 470,
+              "vert_count": 238,
+              "center": [
+                0.26485,
+                0.84358,
+                0.01796
+              ],
+              "radius": 0.01693
+            },
+            {
+              "id": "Capitate bone.r",
+              "name": "Capitate bone.r",
+              "structure": "capitate-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 470,
+              "vert_count": 238,
+              "center": [
+                -0.26485,
+                0.84358,
+                0.01796
+              ],
+              "radius": 0.01693
+            },
+            {
+              "id": "Distal phalanx of fifth finger of hand.l",
+              "name": "Distal phalanx of fifth finger of hand.l",
+              "structure": "distal-phalanx-of-fifth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 192,
+              "vert_count": 98,
+              "center": [
+                0.23038,
+                0.72952,
+                0.07616
+              ],
+              "radius": 0.01078
+            },
+            {
+              "id": "Distal phalanx of fifth finger of hand.r",
+              "name": "Distal phalanx of fifth finger of hand.r",
+              "structure": "distal-phalanx-of-fifth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 192,
+              "vert_count": 98,
+              "center": [
+                -0.23038,
+                0.72952,
+                0.07616
+              ],
+              "radius": 0.01078
+            },
+            {
+              "id": "Distal phalanx of first finger of hand.l",
+              "name": "Distal phalanx of first finger of hand.l",
+              "structure": "distal-phalanx-of-first-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 222,
+              "vert_count": 113,
+              "center": [
+                0.32762,
+                0.77892,
+                0.06576
+              ],
+              "radius": 0.01627
+            },
+            {
+              "id": "Distal phalanx of first finger of hand.r",
+              "name": "Distal phalanx of first finger of hand.r",
+              "structure": "distal-phalanx-of-first-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 222,
+              "vert_count": 113,
+              "center": [
+                -0.32762,
+                0.77892,
+                0.06576
+              ],
+              "radius": 0.01627
+            },
+            {
+              "id": "Distal phalanx of fourth finger of hand.l",
+              "name": "Distal phalanx of fourth finger of hand.l",
+              "structure": "distal-phalanx-of-fourth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 134,
+              "vert_count": 69,
+              "center": [
+                0.25764,
+                0.71556,
+                0.08776
+              ],
+              "radius": 0.01035
+            },
+            {
+              "id": "Distal phalanx of fourth finger of hand.r",
+              "name": "Distal phalanx of fourth finger of hand.r",
+              "structure": "distal-phalanx-of-fourth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 134,
+              "vert_count": 69,
+              "center": [
+                -0.25764,
+                0.71556,
+                0.08776
+              ],
+              "radius": 0.01035
+            },
+            {
+              "id": "Distal phalanx of second finger of hand.l",
+              "name": "Distal phalanx of second finger of hand.l",
+              "structure": "distal-phalanx-of-second-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 250,
+              "vert_count": 127,
+              "center": [
+                0.31636,
+                0.71494,
+                0.07911
+              ],
+              "radius": 0.0125
+            },
+            {
+              "id": "Distal phalanx of second finger of hand.r",
+              "name": "Distal phalanx of second finger of hand.r",
+              "structure": "distal-phalanx-of-second-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 250,
+              "vert_count": 127,
+              "center": [
+                -0.31636,
+                0.71494,
+                0.07911
+              ],
+              "radius": 0.0125
+            },
+            {
+              "id": "Distal phalanx of third finger of hand.l",
+              "name": "Distal phalanx of third finger of hand.l",
+              "structure": "distal-phalanx-of-third-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 192,
+              "vert_count": 98,
+              "center": [
+                0.28518,
+                0.70564,
+                0.08808
+              ],
+              "radius": 0.01236
+            },
+            {
+              "id": "Distal phalanx of third finger of hand.r",
+              "name": "Distal phalanx of third finger of hand.r",
+              "structure": "distal-phalanx-of-third-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 192,
+              "vert_count": 98,
+              "center": [
+                -0.28518,
+                0.70564,
+                0.08808
+              ],
+              "radius": 0.01236
+            },
+            {
+              "id": "Fifth metacarpal bone.l",
+              "name": "Fifth metacarpal bone.l",
+              "structure": "fifth-metacarpal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 503,
+              "vert_count": 258,
+              "center": [
+                0.24298,
+                0.80861,
+                0.03169
+              ],
+              "radius": 0.03291
+            },
+            {
+              "id": "Fifth metacarpal bone.r",
+              "name": "Fifth metacarpal bone.r",
+              "structure": "fifth-metacarpal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 503,
+              "vert_count": 258,
+              "center": [
+                -0.24298,
+                0.80861,
+                0.03169
+              ],
+              "radius": 0.03291
+            },
+            {
+              "id": "First metacarpal bone.l",
+              "name": "First metacarpal bone.l",
+              "structure": "first-metacarpal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 682,
+              "vert_count": 343,
+              "center": [
+                0.30051,
+                0.82856,
+                0.0383
+              ],
+              "radius": 0.03146
+            },
+            {
+              "id": "First metacarpal bone.r",
+              "name": "First metacarpal bone.r",
+              "structure": "first-metacarpal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 682,
+              "vert_count": 343,
+              "center": [
+                -0.30051,
+                0.82856,
+                0.0383
+              ],
+              "radius": 0.03146
+            },
+            {
+              "id": "Fourth metacarpal bone.l",
+              "name": "Fourth metacarpal bone.l",
+              "structure": "fourth-metacarpal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 642,
+              "vert_count": 323,
+              "center": [
+                0.25573,
+                0.80416,
+                0.02831
+              ],
+              "radius": 0.0345
+            },
+            {
+              "id": "Fourth metacarpal bone.r",
+              "name": "Fourth metacarpal bone.r",
+              "structure": "fourth-metacarpal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 642,
+              "vert_count": 323,
+              "center": [
+                -0.25573,
+                0.80416,
+                0.02831
+              ],
+              "radius": 0.0345
+            },
+            {
+              "id": "Hamate bone.l",
+              "name": "Hamate bone.l",
+              "structure": "hamate-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 536,
+              "vert_count": 270,
+              "center": [
+                0.25228,
+                0.84104,
+                0.02176
+              ],
+              "radius": 0.01743
+            },
+            {
+              "id": "Hamate bone.r",
+              "name": "Hamate bone.r",
+              "structure": "hamate-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 536,
+              "vert_count": 270,
+              "center": [
+                -0.25228,
+                0.84104,
+                0.02176
+              ],
+              "radius": 0.01743
+            },
+            {
+              "id": "Humerus.l",
+              "name": "Humerus.l",
+              "structure": "humerus",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4280,
+              "vert_count": 2143,
+              "center": [
+                0.19672,
+                1.24581,
+                -0.02744
+              ],
+              "radius": 0.16916
+            },
+            {
+              "id": "Humerus.r",
+              "name": "Humerus.r",
+              "structure": "humerus",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4280,
+              "vert_count": 2143,
+              "center": [
+                -0.19672,
+                1.24581,
+                -0.02744
+              ],
+              "radius": 0.16916
+            },
+            {
+              "id": "Lunate bone.l",
+              "name": "Lunate bone.l",
+              "structure": "lunate-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 348,
+              "vert_count": 176,
+              "center": [
+                0.25256,
+                0.8542,
+                0.0178
+              ],
+              "radius": 0.01384
+            },
+            {
+              "id": "Lunate bone.r",
+              "name": "Lunate bone.r",
+              "structure": "lunate-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 348,
+              "vert_count": 176,
+              "center": [
+                -0.25256,
+                0.8542,
+                0.0178
+              ],
+              "radius": 0.01384
+            },
+            {
+              "id": "Middle phalanx of fifth finger of hand.l",
+              "name": "Middle phalanx of fifth finger of hand.l",
+              "structure": "middle-phalanx-of-fifth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 292,
+              "vert_count": 148,
+              "center": [
+                0.2321,
+                0.74442,
+                0.06357
+              ],
+              "radius": 0.01468
+            },
+            {
+              "id": "Middle phalanx of fifth finger of hand.r",
+              "name": "Middle phalanx of fifth finger of hand.r",
+              "structure": "middle-phalanx-of-fifth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 292,
+              "vert_count": 148,
+              "center": [
+                -0.2321,
+                0.74442,
+                0.06357
+              ],
+              "radius": 0.01468
+            },
+            {
+              "id": "Middle phalanx of fourth finger of hand.l",
+              "name": "Middle phalanx of fourth finger of hand.l",
+              "structure": "middle-phalanx-of-fourth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 446,
+              "vert_count": 225,
+              "center": [
+                0.25679,
+                0.72828,
+                0.06916
+              ],
+              "radius": 0.01873
+            },
+            {
+              "id": "Middle phalanx of fourth finger of hand.r",
+              "name": "Middle phalanx of fourth finger of hand.r",
+              "structure": "middle-phalanx-of-fourth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 446,
+              "vert_count": 225,
+              "center": [
+                -0.25679,
+                0.72828,
+                0.06916
+              ],
+              "radius": 0.01873
+            },
+            {
+              "id": "Middle phalanx of second finger of hand.l",
+              "name": "Middle phalanx of second finger of hand.l",
+              "structure": "middle-phalanx-of-second-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 314,
+              "vert_count": 159,
+              "center": [
+                0.31161,
+                0.72772,
+                0.06204
+              ],
+              "radius": 0.01696
+            },
+            {
+              "id": "Middle phalanx of second finger of hand.r",
+              "name": "Middle phalanx of second finger of hand.r",
+              "structure": "middle-phalanx-of-second-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 314,
+              "vert_count": 159,
+              "center": [
+                -0.31161,
+                0.72772,
+                0.06204
+              ],
+              "radius": 0.01696
+            },
+            {
+              "id": "Middle phalanx of third finger of hand.l",
+              "name": "Middle phalanx of third finger of hand.l",
+              "structure": "middle-phalanx-of-third-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 360,
+              "vert_count": 182,
+              "center": [
+                0.28237,
+                0.72138,
+                0.06993
+              ],
+              "radius": 0.0191
+            },
+            {
+              "id": "Middle phalanx of third finger of hand.r",
+              "name": "Middle phalanx of third finger of hand.r",
+              "structure": "middle-phalanx-of-third-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 360,
+              "vert_count": 182,
+              "center": [
+                -0.28237,
+                0.72138,
+                0.06993
+              ],
+              "radius": 0.0191
+            },
+            {
+              "id": "Pisiform bone.l",
+              "name": "Pisiform bone.l",
+              "structure": "pisiform-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 278,
+              "vert_count": 141,
+              "center": [
+                0.24377,
+                0.84584,
+                0.03193
+              ],
+              "radius": 0.00926
+            },
+            {
+              "id": "Pisiform bone.r",
+              "name": "Pisiform bone.r",
+              "structure": "pisiform-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 278,
+              "vert_count": 141,
+              "center": [
+                -0.24377,
+                0.84584,
+                0.03193
+              ],
+              "radius": 0.00926
+            },
+            {
+              "id": "Scaphoid bone.r",
+              "name": "Scaphoid bone.r",
+              "structure": "scaphoid-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 390,
+              "vert_count": 197,
+              "center": [
+                -0.26981,
+                0.8546,
+                0.01807
+              ],
+              "radius": 0.01672
+            },
+            {
+              "id": "Proximal phalanx of fifth finger of hand.l",
+              "name": "Proximal phalanx of fifth finger of hand.l",
+              "structure": "proximal-phalanx-of-fifth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 560,
+              "vert_count": 282,
+              "center": [
+                0.2368,
+                0.76744,
+                0.04903
+              ],
+              "radius": 0.0214
+            },
+            {
+              "id": "Proximal phalanx of fifth finger of hand.r",
+              "name": "Proximal phalanx of fifth finger of hand.r",
+              "structure": "proximal-phalanx-of-fifth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 560,
+              "vert_count": 282,
+              "center": [
+                -0.2368,
+                0.76744,
+                0.04903
+              ],
+              "radius": 0.0214
+            },
+            {
+              "id": "Proximal phalanx of first finger of hand.l",
+              "name": "Proximal phalanx of first finger of hand.l",
+              "structure": "proximal-phalanx-of-first-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 328,
+              "vert_count": 166,
+              "center": [
+                0.31882,
+                0.80021,
+                0.05385
+              ],
+              "radius": 0.02251
+            },
+            {
+              "id": "Proximal phalanx of first finger of hand.r",
+              "name": "Proximal phalanx of first finger of hand.r",
+              "structure": "proximal-phalanx-of-first-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 328,
+              "vert_count": 166,
+              "center": [
+                -0.31882,
+                0.80021,
+                0.05385
+              ],
+              "radius": 0.02251
+            },
+            {
+              "id": "Proximal phalanx of fourth finger of hand.l",
+              "name": "Proximal phalanx of fourth finger of hand.l",
+              "structure": "proximal-phalanx-of-fourth-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 368,
+              "vert_count": 186,
+              "center": [
+                0.2552,
+                0.75691,
+                0.04874
+              ],
+              "radius": 0.02536
+            },
+            {
+              "id": "Proximal phalanx of fourth finger of hand.r",
+              "name": "Proximal phalanx of fourth finger of hand.r",
+              "structure": "proximal-phalanx-of-fourth-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 368,
+              "vert_count": 186,
+              "center": [
+                -0.2552,
+                0.75691,
+                0.04874
+              ],
+              "radius": 0.02536
+            },
+            {
+              "id": "Proximal phalanx of second finger of hand.l",
+              "name": "Proximal phalanx of second finger of hand.l",
+              "structure": "proximal-phalanx-of-second-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 414,
+              "vert_count": 209,
+              "center": [
+                0.30135,
+                0.75184,
+                0.04532
+              ],
+              "radius": 0.02546
+            },
+            {
+              "id": "Proximal phalanx of second finger of hand.r",
+              "name": "Proximal phalanx of second finger of hand.r",
+              "structure": "proximal-phalanx-of-second-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 414,
+              "vert_count": 209,
+              "center": [
+                -0.30135,
+                0.75184,
+                0.04532
+              ],
+              "radius": 0.02546
+            },
+            {
+              "id": "Proximal phalanx of third finger of hand.l",
+              "name": "Proximal phalanx of third finger of hand.l",
+              "structure": "proximal-phalanx-of-third-finger-of-hand",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 439,
+              "vert_count": 222,
+              "center": [
+                0.27713,
+                0.75192,
+                0.04967
+              ],
+              "radius": 0.0276
+            },
+            {
+              "id": "Proximal phalanx of third finger of hand.r",
+              "name": "Proximal phalanx of third finger of hand.r",
+              "structure": "proximal-phalanx-of-third-finger-of-hand",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 439,
+              "vert_count": 222,
+              "center": [
+                -0.27713,
+                0.75192,
+                0.04967
+              ],
+              "radius": 0.0276
+            },
+            {
+              "id": "Radius.l",
+              "name": "Radius.l",
+              "structure": "radius",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 719,
+              "vert_count": 394,
+              "center": [
+                0.25777,
+                0.97483,
+                -0.00761
+              ],
+              "radius": 0.12719
+            },
+            {
+              "id": "Radius.r",
+              "name": "Radius.r",
+              "structure": "radius",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 719,
+              "vert_count": 394,
+              "center": [
+                -0.25777,
+                0.97483,
+                -0.00761
+              ],
+              "radius": 0.12719
+            },
+            {
+              "id": "Scaphoid bone.l",
+              "name": "Scaphoid bone.l",
+              "structure": "scaphoid-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 390,
+              "vert_count": 197,
+              "center": [
+                0.26981,
+                0.8546,
+                0.01807
+              ],
+              "radius": 0.01672
+            },
+            {
+              "id": "Second metacarpal bone.l",
+              "name": "Second metacarpal bone.l",
+              "structure": "second-metacarpal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 764,
+              "vert_count": 384,
+              "center": [
+                0.28631,
+                0.80181,
+                0.02928
+              ],
+              "radius": 0.04098
+            },
+            {
+              "id": "Second metacarpal bone.r",
+              "name": "Second metacarpal bone.r",
+              "structure": "second-metacarpal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 764,
+              "vert_count": 384,
+              "center": [
+                -0.28631,
+                0.80181,
+                0.02928
+              ],
+              "radius": 0.04098
+            },
+            {
+              "id": "Third metacarpal bone.l",
+              "name": "Third metacarpal bone.l",
+              "structure": "third-metacarpal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 708,
+              "vert_count": 356,
+              "center": [
+                0.27102,
+                0.80193,
+                0.02686
+              ],
+              "radius": 0.03836
+            },
+            {
+              "id": "Third metacarpal bone.r",
+              "name": "Third metacarpal bone.r",
+              "structure": "third-metacarpal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 708,
+              "vert_count": 356,
+              "center": [
+                -0.27102,
+                0.80193,
+                0.02686
+              ],
+              "radius": 0.03836
+            },
+            {
+              "id": "Trapezium bone.l",
+              "name": "Trapezium bone.l",
+              "structure": "trapezium-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 500,
+              "vert_count": 252,
+              "center": [
+                0.28222,
+                0.84608,
+                0.02544
+              ],
+              "radius": 0.01622
+            },
+            {
+              "id": "Trapezium bone.r",
+              "name": "Trapezium bone.r",
+              "structure": "trapezium-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 500,
+              "vert_count": 252,
+              "center": [
+                -0.28222,
+                0.84608,
+                0.02544
+              ],
+              "radius": 0.01622
+            },
+            {
+              "id": "Trapezoid bone.l",
+              "name": "Trapezoid bone.l",
+              "structure": "trapezoid-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 364,
+              "vert_count": 184,
+              "center": [
+                0.27651,
+                0.83912,
+                0.02005
+              ],
+              "radius": 0.01174
+            },
+            {
+              "id": "Trapezoid bone.r",
+              "name": "Trapezoid bone.r",
+              "structure": "trapezoid-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 364,
+              "vert_count": 184,
+              "center": [
+                -0.27651,
+                0.83912,
+                0.02005
+              ],
+              "radius": 0.01174
+            },
+            {
+              "id": "Triquetrum bone.l",
+              "name": "Triquetrum bone.l",
+              "structure": "triquetrum-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 176,
+              "vert_count": 90,
+              "center": [
+                0.24524,
+                0.84601,
+                0.0214
+              ],
+              "radius": 0.01205
+            },
+            {
+              "id": "Triquetrum bone.r",
+              "name": "Triquetrum bone.r",
+              "structure": "triquetrum-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 176,
+              "vert_count": 90,
+              "center": [
+                -0.24524,
+                0.84601,
+                0.0214
+              ],
+              "radius": 0.01205
+            },
+            {
+              "id": "Ulna.l",
+              "name": "Ulna.l",
+              "structure": "ulna",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 875,
+              "vert_count": 454,
+              "center": [
+                0.22943,
+                0.9833,
+                -0.01877
+              ],
+              "radius": 0.13686
+            },
+            {
+              "id": "Ulna.r",
+              "name": "Ulna.r",
+              "structure": "ulna",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 875,
+              "vert_count": 454,
+              "center": [
+                -0.22943,
+                0.9833,
+                -0.01877
+              ],
+              "radius": 0.13686
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.05165,
+            0.01832
+          ],
+          "radius": 0.4927
+        },
+        {
+          "id": "Bones of pectoral girdle.g",
+          "name": "Bones of pectoral girdle",
+          "structure": "bones-of-pectoral-girdle",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Clavicle.l",
+              "name": "Clavicle.l",
+              "structure": "clavicle",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1548,
+              "vert_count": 789,
+              "center": [
+                0.08277,
+                1.40716,
+                -0.00088
+              ],
+              "radius": 0.08993
+            },
+            {
+              "id": "Clavicle.r",
+              "name": "Clavicle.r",
+              "structure": "clavicle",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1548,
+              "vert_count": 789,
+              "center": [
+                -0.08277,
+                1.40716,
+                -0.00088
+              ],
+              "radius": 0.08993
+            },
+            {
+              "id": "Scapula.l",
+              "name": "Scapula.l",
+              "structure": "scapula",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 25255,
+              "vert_count": 12690,
+              "center": [
+                0.11709,
+                1.33606,
+                -0.05577
+              ],
+              "radius": 0.11459
+            },
+            {
+              "id": "Scapula.r",
+              "name": "Scapula.r",
+              "structure": "scapula",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 25255,
+              "vert_count": 12690,
+              "center": [
+                -0.11709,
+                1.33606,
+                -0.05577
+              ],
+              "radius": 0.11459
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.33975,
+            -0.03115
+          ],
+          "radius": 0.21
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.06195,
+        -0.00789
+      ],
+      "radius": 0.50492
+    },
+    {
+      "id": "Cranium.g",
+      "name": "Cranium",
+      "structure": "cranium",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Bones of cranium.g",
+          "name": "Bones of cranium",
+          "structure": "bones-of-cranium",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Ethmoid bone",
+              "name": "Ethmoid bone",
+              "structure": "ethmoid-bone",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Anterior cells of ethmoid bone.l",
+                  "name": "Anterior cells of ethmoid bone.l",
+                  "structure": "anterior-cells-of-ethmoid-bone",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 116,
+                  "vert_count": 72,
+                  "center": [
+                    0.00911,
+                    1.58819,
+                    0.05879
+                  ],
+                  "radius": 0.00965
+                },
+                {
+                  "id": "Anterior cells of ethmoid bone.r",
+                  "name": "Anterior cells of ethmoid bone.r",
+                  "structure": "anterior-cells-of-ethmoid-bone",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 116,
+                  "vert_count": 72,
+                  "center": [
+                    -0.00911,
+                    1.58819,
+                    0.05879
+                  ],
+                  "radius": 0.00965
+                },
+                {
+                  "id": "Middle cells of ethmoid bone.l",
+                  "name": "Middle cells of ethmoid bone.l",
+                  "structure": "middle-cells-of-ethmoid-bone",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 160,
+                  "vert_count": 84,
+                  "center": [
+                    0.0098,
+                    1.58766,
+                    0.0516
+                  ],
+                  "radius": 0.00962
+                },
+                {
+                  "id": "Middle cells of ethmoid bone.r",
+                  "name": "Middle cells of ethmoid bone.r",
+                  "structure": "middle-cells-of-ethmoid-bone",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 160,
+                  "vert_count": 84,
+                  "center": [
+                    -0.0098,
+                    1.58766,
+                    0.0516
+                  ],
+                  "radius": 0.00962
+                },
+                {
+                  "id": "Posterior cells of ethmoid bone.l",
+                  "name": "Posterior cells of ethmoid bone.l",
+                  "structure": "posterior-cells-of-ethmoid-bone",
+                  "side": "left",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 196,
+                  "vert_count": 114,
+                  "center": [
+                    0.00895,
+                    1.58846,
+                    0.04438
+                  ],
+                  "radius": 0.0119
+                },
+                {
+                  "id": "Posterior cells of ethmoid bone.r",
+                  "name": "Posterior cells of ethmoid bone.r",
+                  "structure": "posterior-cells-of-ethmoid-bone",
+                  "side": "right",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 196,
+                  "vert_count": 114,
+                  "center": [
+                    -0.00895,
+                    1.58846,
+                    0.04438
+                  ],
+                  "radius": 0.0119
+                }
+              ],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 3775,
+              "vert_count": 2108,
+              "center": [
+                -0.0,
+                1.58559,
+                0.05368
+              ],
+              "radius": 0.03515
+            },
+            {
+              "id": "Frontal bone",
+              "name": "Frontal bone",
+              "structure": "frontal-bone",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Sinus of frontal bone",
+                  "name": "Sinus of frontal bone",
+                  "structure": "sinus-of-frontal-bone",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 752,
+                  "vert_count": 770,
+                  "center": [
+                    -0.0,
+                    1.617,
+                    0.08025
+                  ],
+                  "radius": 0.03021
+                }
+              ],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 7754,
+              "vert_count": 3902,
+              "center": [
+                -0.0,
+                1.6459,
+                0.05256
+              ],
+              "radius": 0.08819
+            },
+            {
+              "id": "Inferior nasal concha bone.l",
+              "name": "Inferior nasal concha bone.l",
+              "structure": "inferior-nasal-concha-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 476,
+              "vert_count": 238,
+              "center": [
+                0.00965,
+                1.56336,
+                0.05811
+              ],
+              "radius": 0.02131
+            },
+            {
+              "id": "Inferior nasal concha bone.r",
+              "name": "Inferior nasal concha bone.r",
+              "structure": "inferior-nasal-concha-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 476,
+              "vert_count": 238,
+              "center": [
+                -0.00965,
+                1.56336,
+                0.05811
+              ],
+              "radius": 0.02131
+            },
+            {
+              "id": "Lacrimal bone.l",
+              "name": "Lacrimal bone.l",
+              "structure": "lacrimal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 588,
+              "vert_count": 296,
+              "center": [
+                0.01179,
+                1.58567,
+                0.06887
+              ],
+              "radius": 0.01549
+            },
+            {
+              "id": "Lacrimal bone.r",
+              "name": "Lacrimal bone.r",
+              "structure": "lacrimal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 588,
+              "vert_count": 296,
+              "center": [
+                -0.01179,
+                1.58567,
+                0.06887
+              ],
+              "radius": 0.01549
+            },
+            {
+              "id": "Maxilla.l",
+              "name": "Maxilla.l",
+              "structure": "maxilla",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 4798,
+              "vert_count": 2399,
+              "center": [
+                0.02291,
+                1.57133,
+                0.06697
+              ],
+              "radius": 0.04906
+            },
+            {
+              "id": "Maxilla.r",
+              "name": "Maxilla.r",
+              "structure": "maxilla",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 4798,
+              "vert_count": 2399,
+              "center": [
+                -0.02291,
+                1.57133,
+                0.06697
+              ],
+              "radius": 0.04906
+            },
+            {
+              "id": "Nasal bone.l",
+              "name": "Nasal bone.l",
+              "structure": "nasal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 292,
+              "vert_count": 148,
+              "center": [
+                0.0042,
+                1.58939,
+                0.0898
+              ],
+              "radius": 0.01932
+            },
+            {
+              "id": "Nasal bone.r",
+              "name": "Nasal bone.r",
+              "structure": "nasal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 292,
+              "vert_count": 148,
+              "center": [
+                -0.0042,
+                1.58939,
+                0.0898
+              ],
+              "radius": 0.01932
+            },
+            {
+              "id": "Occipital bone",
+              "name": "Occipital bone",
+              "structure": "occipital-bone",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 7493,
+              "vert_count": 3757,
+              "center": [
+                -0.0,
+                1.60296,
+                -0.04545
+              ],
+              "radius": 0.09818
+            },
+            {
+              "id": "Palatine bone.l",
+              "name": "Palatine bone.l",
+              "structure": "palatine-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 1460,
+              "vert_count": 732,
+              "center": [
+                0.01391,
+                1.56405,
+                0.04239
+              ],
+              "radius": 0.02976
+            },
+            {
+              "id": "Palatine bone.r",
+              "name": "Palatine bone.r",
+              "structure": "palatine-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 1460,
+              "vert_count": 732,
+              "center": [
+                -0.01391,
+                1.56405,
+                0.04239
+              ],
+              "radius": 0.02976
+            },
+            {
+              "id": "Parietal bone.l",
+              "name": "Parietal bone.l",
+              "structure": "parietal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 6886,
+              "vert_count": 3443,
+              "center": [
+                0.03343,
+                1.64753,
+                -0.02891
+              ],
+              "radius": 0.10074
+            },
+            {
+              "id": "Parietal bone.r",
+              "name": "Parietal bone.r",
+              "structure": "parietal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 6713,
+              "vert_count": 3386,
+              "center": [
+                -0.03439,
+                1.64764,
+                -0.03062
+              ],
+              "radius": 0.09899
+            },
+            {
+              "id": "Sphenoid bone",
+              "name": "Sphenoid bone",
+              "structure": "sphenoid-bone",
+              "type": "mesh",
+              "children": [
+                {
+                  "id": "Sinus of sphenoid bone",
+                  "name": "Sinus of sphenoid bone",
+                  "structure": "sinus-of-sphenoid-bone",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "detail",
+                  "lock": "detail",
+                  "locked": true,
+                  "poly_count": 384,
+                  "vert_count": 210,
+                  "center": [
+                    -0.0,
+                    1.59415,
+                    0.03091
+                  ],
+                  "radius": 0.01986
+                }
+              ],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 7308,
+              "vert_count": 3650,
+              "center": [
+                -0.0,
+                1.58528,
+                0.02885
+              ],
+              "radius": 0.06994
+            },
+            {
+              "id": "Temporal bone.l",
+              "name": "Temporal bone.l",
+              "structure": "temporal-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 14094,
+              "vert_count": 7051,
+              "center": [
+                0.04103,
+                1.58594,
+                -0.00339
+              ],
+              "radius": 0.06849
+            },
+            {
+              "id": "Temporal bone.r",
+              "name": "Temporal bone.r",
+              "structure": "temporal-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 14094,
+              "vert_count": 7051,
+              "center": [
+                -0.04103,
+                1.58594,
+                -0.00339
+              ],
+              "radius": 0.06849
+            },
+            {
+              "id": "Vomer",
+              "name": "Vomer",
+              "structure": "vomer",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 946,
+              "vert_count": 514,
+              "center": [
+                0.0,
+                1.56888,
+                0.05153
+              ],
+              "radius": 0.03305
+            },
+            {
+              "id": "Zygomatic bone.l",
+              "name": "Zygomatic bone.l",
+              "structure": "zygomatic-bone",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 1328,
+              "vert_count": 666,
+              "center": [
+                0.04697,
+                1.58109,
+                0.05219
+              ],
+              "radius": 0.03694
+            },
+            {
+              "id": "Zygomatic bone.r",
+              "name": "Zygomatic bone.r",
+              "structure": "zygomatic-bone",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 1328,
+              "vert_count": 666,
+              "center": [
+                -0.04697,
+                1.58109,
+                0.05219
+              ],
+              "radius": 0.03694
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            -5e-05,
+            1.62145,
+            -0.00155
+          ],
+          "radius": 0.1515
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        -5e-05,
+        1.62145,
+        -0.00155
+      ],
+      "radius": 0.1515
+    },
+    {
+      "id": "Extracranial bones of head.g",
+      "name": "Extracranial bones of head",
+      "structure": "extracranial-bones-of-head",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Hyoid bone",
+          "name": "Hyoid bone",
+          "structure": "hyoid-bone",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1310,
+          "vert_count": 664,
+          "center": [
+            0.0,
+            1.50127,
+            0.02101
+          ],
+          "radius": 0.03059
+        },
+        {
+          "id": "Mandible",
+          "name": "Mandible",
+          "structure": "mandible",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 18838,
+          "vert_count": 9388,
+          "center": [
+            0.0,
+            1.53747,
+            0.04275
+          ],
+          "radius": 0.07773
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.53508,
+        0.04275
+      ],
+      "radius": 0.07902
+    },
+    {
+      "id": "Laryngeal cartilages.g",
+      "name": "Laryngeal cartilages",
+      "structure": "laryngeal-cartilages",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Arytenoid cartilage.r",
+          "name": "Arytenoid cartilage.r",
+          "structure": "arytenoid-cartilage",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 625,
+          "vert_count": 322,
+          "center": [
+            -0.00527,
+            1.47713,
+            0.00726
+          ],
+          "radius": 0.00611
+        },
+        {
+          "id": "Arytenoid cartilage.l",
+          "name": "Arytenoid cartilage.l",
+          "structure": "arytenoid-cartilage",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 625,
+          "vert_count": 322,
+          "center": [
+            0.00527,
+            1.47713,
+            0.00726
+          ],
+          "radius": 0.00611
+        },
+        {
+          "id": "Corniculate cartilage.r",
+          "name": "Corniculate cartilage.r",
+          "structure": "corniculate-cartilage",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 136,
+          "vert_count": 70,
+          "center": [
+            -0.00363,
+            1.4814,
+            0.0041
+          ],
+          "radius": 0.00134
+        },
+        {
+          "id": "Corniculate cartilage.l",
+          "name": "Corniculate cartilage.l",
+          "structure": "corniculate-cartilage",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 136,
+          "vert_count": 70,
+          "center": [
+            0.00363,
+            1.4814,
+            0.0041
+          ],
+          "radius": 0.00134
+        },
+        {
+          "id": "Cricoid cartilage",
+          "name": "Cricoid cartilage",
+          "structure": "cricoid-cartilage",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 1806,
+          "vert_count": 941,
+          "center": [
+            0.0,
+            1.46563,
+            0.01085
+          ],
+          "radius": 0.01771
+        },
+        {
+          "id": "Thyroid cartilage",
+          "name": "Thyroid cartilage",
+          "structure": "thyroid-cartilage",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 4482,
+          "vert_count": 2247,
+          "center": [
+            0.0,
+            1.47995,
+            0.01622
+          ],
+          "radius": 0.03208
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.47786,
+        0.01622
+      ],
+      "radius": 0.03335
+    },
+    {
+      "id": "Nasal cartilages.g",
+      "name": "Nasal cartilages",
+      "structure": "nasal-cartilages",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Lateral process of nasal septal cartilage.l",
+          "name": "Lateral process of nasal septal cartilage.l",
+          "structure": "lateral-process-of-nasal-septal-cartilage",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 347,
+          "vert_count": 174,
+          "center": [
+            0.00657,
+            1.57025,
+            0.09887
+          ],
+          "radius": 0.02443
+        },
+        {
+          "id": "Lateral process of nasal septal cartilage.r",
+          "name": "Lateral process of nasal septal cartilage.r",
+          "structure": "lateral-process-of-nasal-septal-cartilage",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 347,
+          "vert_count": 174,
+          "center": [
+            -0.00657,
+            1.57025,
+            0.09887
+          ],
+          "radius": 0.02443
+        },
+        {
+          "id": "Major alar cartilage.l",
+          "name": "Major alar cartilage.l",
+          "structure": "major-alar-cartilage",
+          "side": "left",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 344,
+          "vert_count": 174,
+          "center": [
+            0.00746,
+            1.55522,
+            0.10072
+          ],
+          "radius": 0.0171
+        },
+        {
+          "id": "Major alar cartilage.r",
+          "name": "Major alar cartilage.r",
+          "structure": "major-alar-cartilage",
+          "side": "right",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 344,
+          "vert_count": 174,
+          "center": [
+            -0.00746,
+            1.55522,
+            0.10072
+          ],
+          "radius": 0.0171
+        },
+        {
+          "id": "Nasal septal cartilage",
+          "name": "Nasal septal cartilage",
+          "structure": "nasal-septal-cartilage",
+          "type": "mesh",
+          "children": [],
+          "chunk": "detail",
+          "lock": "detail",
+          "locked": true,
+          "poly_count": 360,
+          "vert_count": 182,
+          "center": [
+            -4e-05,
+            1.56826,
+            0.09463
+          ],
+          "radius": 0.02736
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.56744,
+        0.09463
+      ],
+      "radius": 0.03225
+    },
+    {
+      "id": "Teeth.g",
+      "name": "Teeth",
+      "structure": "teeth",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Anterior teeth.g",
+          "name": "Anterior teeth",
+          "structure": "anterior-teeth",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Lower canine.l",
+              "name": "Lower canine.l",
+              "structure": "lower-canine",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1276,
+              "vert_count": 640,
+              "center": [
+                0.01285,
+                1.51474,
+                0.07631
+              ],
+              "radius": 0.01562
+            },
+            {
+              "id": "Lower canine.r",
+              "name": "Lower canine.r",
+              "structure": "lower-canine",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1276,
+              "vert_count": 640,
+              "center": [
+                -0.01285,
+                1.51474,
+                0.07631
+              ],
+              "radius": 0.01562
+            },
+            {
+              "id": "Lower lateral incisor.l",
+              "name": "Lower lateral incisor.l",
+              "structure": "lower-lateral-incisor",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1033,
+              "vert_count": 522,
+              "center": [
+                0.00806,
+                1.51516,
+                0.07957
+              ],
+              "radius": 0.01526
+            },
+            {
+              "id": "Lower lateral incisor.r",
+              "name": "Lower lateral incisor.r",
+              "structure": "lower-lateral-incisor",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1033,
+              "vert_count": 522,
+              "center": [
+                -0.00806,
+                1.51516,
+                0.07957
+              ],
+              "radius": 0.01526
+            },
+            {
+              "id": "Lower medial incisor.r",
+              "name": "Lower medial incisor.r",
+              "structure": "lower-medial-incisor",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 984,
+              "vert_count": 494,
+              "center": [
+                -0.00322,
+                1.51505,
+                0.07961
+              ],
+              "radius": 0.01557
+            },
+            {
+              "id": "Lower medial incisor.l",
+              "name": "Lower medial incisor.l",
+              "structure": "lower-medial-incisor",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 984,
+              "vert_count": 494,
+              "center": [
+                0.00322,
+                1.51505,
+                0.07961
+              ],
+              "radius": 0.01557
+            },
+            {
+              "id": "Upper canine.l",
+              "name": "Upper canine.l",
+              "structure": "upper-canine",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1434,
+              "vert_count": 737,
+              "center": [
+                0.01708,
+                1.54241,
+                0.08141
+              ],
+              "radius": 0.0166
+            },
+            {
+              "id": "Upper canine.r",
+              "name": "Upper canine.r",
+              "structure": "upper-canine",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1434,
+              "vert_count": 737,
+              "center": [
+                -0.01708,
+                1.54241,
+                0.08141
+              ],
+              "radius": 0.0166
+            },
+            {
+              "id": "Upper lateral incisor.l",
+              "name": "Upper lateral incisor.l",
+              "structure": "upper-lateral-incisor",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1412,
+              "vert_count": 729,
+              "center": [
+                0.01119,
+                1.53969,
+                0.08463
+              ],
+              "radius": 0.01585
+            },
+            {
+              "id": "Upper lateral incisor.r",
+              "name": "Upper lateral incisor.r",
+              "structure": "upper-lateral-incisor",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1412,
+              "vert_count": 729,
+              "center": [
+                -0.01119,
+                1.53969,
+                0.08463
+              ],
+              "radius": 0.01585
+            },
+            {
+              "id": "Upper medial incisor.l",
+              "name": "Upper medial incisor.l",
+              "structure": "upper-medial-incisor",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1368,
+              "vert_count": 686,
+              "center": [
+                0.00445,
+                1.53917,
+                0.08691
+              ],
+              "radius": 0.01499
+            },
+            {
+              "id": "Upper medial incisor.r",
+              "name": "Upper medial incisor.r",
+              "structure": "upper-medial-incisor",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1368,
+              "vert_count": 686,
+              "center": [
+                -0.00445,
+                1.53917,
+                0.08691
+              ],
+              "radius": 0.01499
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.52968,
+            0.08096
+          ],
+          "radius": 0.03745
+        },
+        {
+          "id": "Posterior teeth.g",
+          "name": "Posterior teeth",
+          "structure": "posterior-teeth",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Lower first molar tooth.l",
+              "name": "Lower first molar tooth.l",
+              "structure": "lower-first-molar-tooth",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4475,
+              "vert_count": 2260,
+              "center": [
+                0.0228,
+                1.52305,
+                0.05729
+              ],
+              "radius": 0.01354
+            },
+            {
+              "id": "Lower first molar tooth.r",
+              "name": "Lower first molar tooth.r",
+              "structure": "lower-first-molar-tooth",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 4475,
+              "vert_count": 2260,
+              "center": [
+                -0.0228,
+                1.52305,
+                0.05729
+              ],
+              "radius": 0.01354
+            },
+            {
+              "id": "Lower first premolar.l",
+              "name": "Lower first premolar.l",
+              "structure": "lower-first-premolar",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1207,
+              "vert_count": 613,
+              "center": [
+                0.01687,
+                1.51747,
+                0.07086
+              ],
+              "radius": 0.01355
+            },
+            {
+              "id": "Lower first premolar.r",
+              "name": "Lower first premolar.r",
+              "structure": "lower-first-premolar",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1207,
+              "vert_count": 613,
+              "center": [
+                -0.01687,
+                1.51747,
+                0.07086
+              ],
+              "radius": 0.01355
+            },
+            {
+              "id": "Lower second molar tooth.l",
+              "name": "Lower second molar tooth.l",
+              "structure": "lower-second-molar-tooth",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1655,
+              "vert_count": 840,
+              "center": [
+                0.02623,
+                1.52772,
+                0.0457
+              ],
+              "radius": 0.01354
+            },
+            {
+              "id": "Lower second molar tooth.r",
+              "name": "Lower second molar tooth.r",
+              "structure": "lower-second-molar-tooth",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1655,
+              "vert_count": 840,
+              "center": [
+                -0.02623,
+                1.52772,
+                0.0457
+              ],
+              "radius": 0.01354
+            },
+            {
+              "id": "Lower second premolar.l",
+              "name": "Lower second premolar.l",
+              "structure": "lower-second-premolar",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1180,
+              "vert_count": 592,
+              "center": [
+                0.01993,
+                1.5184,
+                0.06456
+              ],
+              "radius": 0.01372
+            },
+            {
+              "id": "Lower second premolar.r",
+              "name": "Lower second premolar.r",
+              "structure": "lower-second-premolar",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1180,
+              "vert_count": 592,
+              "center": [
+                -0.01993,
+                1.5184,
+                0.06456
+              ],
+              "radius": 0.01372
+            },
+            {
+              "id": "Upper first molar tooth.l",
+              "name": "Upper first molar tooth.l",
+              "structure": "upper-first-molar-tooth",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2168,
+              "vert_count": 1090,
+              "center": [
+                0.02416,
+                1.54369,
+                0.05914
+              ],
+              "radius": 0.0144
+            },
+            {
+              "id": "Upper first molar tooth.r",
+              "name": "Upper first molar tooth.r",
+              "structure": "upper-first-molar-tooth",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2168,
+              "vert_count": 1090,
+              "center": [
+                -0.02416,
+                1.54369,
+                0.05914
+              ],
+              "radius": 0.0144
+            },
+            {
+              "id": "Upper first premolar.l",
+              "name": "Upper first premolar.l",
+              "structure": "upper-first-premolar",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1651,
+              "vert_count": 844,
+              "center": [
+                0.02006,
+                1.54258,
+                0.07384
+              ],
+              "radius": 0.01515
+            },
+            {
+              "id": "Upper first premolar.r",
+              "name": "Upper first premolar.r",
+              "structure": "upper-first-premolar",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1651,
+              "vert_count": 844,
+              "center": [
+                -0.02006,
+                1.54258,
+                0.07384
+              ],
+              "radius": 0.01515
+            },
+            {
+              "id": "Upper second molar tooth.l",
+              "name": "Upper second molar tooth.l",
+              "structure": "upper-second-molar-tooth",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1843,
+              "vert_count": 924,
+              "center": [
+                0.02368,
+                1.54625,
+                0.05068
+              ],
+              "radius": 0.01339
+            },
+            {
+              "id": "Upper second molar tooth.r",
+              "name": "Upper second molar tooth.r",
+              "structure": "upper-second-molar-tooth",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1843,
+              "vert_count": 924,
+              "center": [
+                -0.02368,
+                1.54625,
+                0.05068
+              ],
+              "radius": 0.01339
+            },
+            {
+              "id": "Upper second premolar.l",
+              "name": "Upper second premolar.l",
+              "structure": "upper-second-premolar",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1511,
+              "vert_count": 779,
+              "center": [
+                0.02308,
+                1.54234,
+                0.06785
+              ],
+              "radius": 0.01395
+            },
+            {
+              "id": "Upper second premolar.r",
+              "name": "Upper second premolar.r",
+              "structure": "upper-second-premolar",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1511,
+              "vert_count": 779,
+              "center": [
+                -0.02308,
+                1.54234,
+                0.06785
+              ],
+              "radius": 0.01395
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.5319,
+            0.0577
+          ],
+          "radius": 0.04562
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.52968,
+        0.06542
+      ],
+      "radius": 0.0509
+    },
+    {
+      "id": "Thoracic skeleton.g",
+      "name": "Thoracic skeleton",
+      "structure": "thoracic-skeleton",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Bones of thorax.g",
+          "name": "Bones of thorax",
+          "structure": "bones-of-thorax",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Ribs.g",
+              "name": "Ribs",
+              "structure": "ribs",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "False ribs.g",
+                  "name": "False ribs",
+                  "structure": "false-ribs",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Eighth rib.l",
+                      "name": "Eighth rib.l",
+                      "structure": "eighth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8257,
+                      "vert_count": 4137,
+                      "center": [
+                        0.07635,
+                        1.21106,
+                        -0.01467
+                      ],
+                      "radius": 0.12606
+                    },
+                    {
+                      "id": "Eighth rib.r",
+                      "name": "Eighth rib.r",
+                      "structure": "eighth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8257,
+                      "vert_count": 4137,
+                      "center": [
+                        -0.07635,
+                        1.21106,
+                        -0.01467
+                      ],
+                      "radius": 0.12606
+                    },
+                    {
+                      "id": "Floating ribs.g",
+                      "name": "Floating ribs",
+                      "structure": "floating-ribs",
+                      "type": "folder",
+                      "children": [
+                        {
+                          "id": "Eleventh rib.l",
+                          "name": "Eleventh rib.l",
+                          "structure": "eleventh-rib",
+                          "side": "left",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 5032,
+                          "vert_count": 2519,
+                          "center": [
+                            0.0698,
+                            1.12507,
+                            -0.03766
+                          ],
+                          "radius": 0.09218
+                        },
+                        {
+                          "id": "Eleventh rib.r",
+                          "name": "Eleventh rib.r",
+                          "structure": "eleventh-rib",
+                          "side": "right",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 5032,
+                          "vert_count": 2519,
+                          "center": [
+                            -0.0698,
+                            1.12507,
+                            -0.03766
+                          ],
+                          "radius": 0.09218
+                        },
+                        {
+                          "id": "Twelfth rib.l",
+                          "name": "Twelfth rib.l",
+                          "structure": "twelfth-rib",
+                          "side": "left",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 2995,
+                          "vert_count": 1503,
+                          "center": [
+                            0.05243,
+                            1.10539,
+                            -0.04592
+                          ],
+                          "radius": 0.06307
+                        },
+                        {
+                          "id": "Twelfth rib.r",
+                          "name": "Twelfth rib.r",
+                          "structure": "twelfth-rib",
+                          "side": "right",
+                          "type": "mesh",
+                          "children": [],
+                          "chunk": "core",
+                          "lock": "core",
+                          "locked": true,
+                          "poly_count": 2995,
+                          "vert_count": 1503,
+                          "center": [
+                            -0.05243,
+                            1.10539,
+                            -0.04592
+                          ],
+                          "radius": 0.06307
+                        }
+                      ],
+                      "lock": null,
+                      "locked": false,
+                      "center": [
+                        -0.0,
+                        1.12376,
+                        -0.03766
+                      ],
+                      "radius": 0.14322
+                    },
+                    {
+                      "id": "Ninth rib.l",
+                      "name": "Ninth rib.l",
+                      "structure": "ninth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 7743,
+                      "vert_count": 3891,
+                      "center": [
+                        0.07578,
+                        1.18141,
+                        -0.02711
+                      ],
+                      "radius": 0.11712
+                    },
+                    {
+                      "id": "Ninth rib.r",
+                      "name": "Ninth rib.r",
+                      "structure": "ninth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 7743,
+                      "vert_count": 3891,
+                      "center": [
+                        -0.07578,
+                        1.18141,
+                        -0.02711
+                      ],
+                      "radius": 0.11712
+                    },
+                    {
+                      "id": "Tenth rib.l",
+                      "name": "Tenth rib.l",
+                      "structure": "tenth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 7002,
+                      "vert_count": 3515,
+                      "center": [
+                        0.07499,
+                        1.15085,
+                        -0.03051
+                      ],
+                      "radius": 0.11104
+                    },
+                    {
+                      "id": "Tenth rib.r",
+                      "name": "Tenth rib.r",
+                      "structure": "tenth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 7002,
+                      "vert_count": 3515,
+                      "center": [
+                        -0.07499,
+                        1.15085,
+                        -0.03051
+                      ],
+                      "radius": 0.11104
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.0,
+                    1.17164,
+                    -0.01467
+                  ],
+                  "radius": 0.19557
+                },
+                {
+                  "id": "True ribs.g",
+                  "name": "True ribs",
+                  "structure": "true-ribs",
+                  "type": "folder",
+                  "children": [
+                    {
+                      "id": "Fifth rib.l",
+                      "name": "Fifth rib.l",
+                      "structure": "fifth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 9360,
+                      "vert_count": 4690,
+                      "center": [
+                        0.0734,
+                        1.3043,
+                        0.00744
+                      ],
+                      "radius": 0.1276
+                    },
+                    {
+                      "id": "Fifth rib.r",
+                      "name": "Fifth rib.r",
+                      "structure": "fifth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 9360,
+                      "vert_count": 4690,
+                      "center": [
+                        -0.0734,
+                        1.3043,
+                        0.00744
+                      ],
+                      "radius": 0.1276
+                    },
+                    {
+                      "id": "First rib.l",
+                      "name": "First rib.l",
+                      "structure": "first-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 3208,
+                      "vert_count": 1607,
+                      "center": [
+                        0.04372,
+                        1.41684,
+                        0.0018
+                      ],
+                      "radius": 0.0537
+                    },
+                    {
+                      "id": "First rib.r",
+                      "name": "First rib.r",
+                      "structure": "first-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 3208,
+                      "vert_count": 1607,
+                      "center": [
+                        -0.04372,
+                        1.41684,
+                        0.0018
+                      ],
+                      "radius": 0.0537
+                    },
+                    {
+                      "id": "Fourth rib.l",
+                      "name": "Fourth rib.l",
+                      "structure": "fourth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8640,
+                      "vert_count": 4325,
+                      "center": [
+                        0.07059,
+                        1.33606,
+                        0.00789
+                      ],
+                      "radius": 0.11678
+                    },
+                    {
+                      "id": "Fourth rib.r",
+                      "name": "Fourth rib.r",
+                      "structure": "fourth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 8640,
+                      "vert_count": 4325,
+                      "center": [
+                        -0.07059,
+                        1.33606,
+                        0.00789
+                      ],
+                      "radius": 0.11678
+                    },
+                    {
+                      "id": "Second rib.r",
+                      "name": "Second rib.r",
+                      "structure": "second-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 5354,
+                      "vert_count": 2684,
+                      "center": [
+                        -0.05834,
+                        1.39075,
+                        0.0107
+                      ],
+                      "radius": 0.0831
+                    },
+                    {
+                      "id": "Second rib.l",
+                      "name": "Second rib.l",
+                      "structure": "second-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 5354,
+                      "vert_count": 2684,
+                      "center": [
+                        0.05834,
+                        1.39075,
+                        0.0107
+                      ],
+                      "radius": 0.0831
+                    },
+                    {
+                      "id": "Seventh rib.l",
+                      "name": "Seventh rib.l",
+                      "structure": "seventh-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 9741,
+                      "vert_count": 4890,
+                      "center": [
+                        0.07905,
+                        1.24362,
+                        -0.00565
+                      ],
+                      "radius": 0.13181
+                    },
+                    {
+                      "id": "Seventh rib.r",
+                      "name": "Seventh rib.r",
+                      "structure": "seventh-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 9741,
+                      "vert_count": 4890,
+                      "center": [
+                        -0.07905,
+                        1.24362,
+                        -0.00565
+                      ],
+                      "radius": 0.13181
+                    },
+                    {
+                      "id": "Sixth rib.l",
+                      "name": "Sixth rib.l",
+                      "structure": "sixth-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 10092,
+                      "vert_count": 5078,
+                      "center": [
+                        0.07727,
+                        1.27511,
+                        0.00076
+                      ],
+                      "radius": 0.13496
+                    },
+                    {
+                      "id": "Sixth rib.r",
+                      "name": "Sixth rib.r",
+                      "structure": "sixth-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 10092,
+                      "vert_count": 5078,
+                      "center": [
+                        -0.07727,
+                        1.27511,
+                        0.00076
+                      ],
+                      "radius": 0.13496
+                    },
+                    {
+                      "id": "Third rib.l",
+                      "name": "Third rib.l",
+                      "structure": "third-rib",
+                      "side": "left",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 6957,
+                      "vert_count": 3492,
+                      "center": [
+                        0.06479,
+                        1.36362,
+                        0.00682
+                      ],
+                      "radius": 0.09962
+                    },
+                    {
+                      "id": "Third rib.r",
+                      "name": "Third rib.r",
+                      "structure": "third-rib",
+                      "side": "right",
+                      "type": "mesh",
+                      "children": [],
+                      "chunk": "core",
+                      "lock": "core",
+                      "locked": true,
+                      "poly_count": 6957,
+                      "vert_count": 3492,
+                      "center": [
+                        -0.06479,
+                        1.36362,
+                        0.00682
+                      ],
+                      "radius": 0.09962
+                    }
+                  ],
+                  "lock": null,
+                  "locked": false,
+                  "center": [
+                    0.0,
+                    1.30899,
+                    0.00238
+                  ],
+                  "radius": 0.22119
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                0.0,
+                1.25149,
+                0.00238
+              ],
+              "radius": 0.26086
+            },
+            {
+              "id": "Sternum.g",
+              "name": "Sternum",
+              "structure": "sternum",
+              "type": "folder",
+              "children": [
+                {
+                  "id": "Body of sternum",
+                  "name": "Body of sternum",
+                  "structure": "body-of-sternum",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 4466,
+                  "vert_count": 2240,
+                  "center": [
+                    0.0,
+                    1.29927,
+                    0.09997
+                  ],
+                  "radius": 0.07156
+                },
+                {
+                  "id": "Manubrium of sternum",
+                  "name": "Manubrium of sternum",
+                  "structure": "manubrium-of-sternum",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": "core",
+                  "locked": true,
+                  "poly_count": 2662,
+                  "vert_count": 1336,
+                  "center": [
+                    -0.00013,
+                    1.37693,
+                    0.05772
+                  ],
+                  "radius": 0.04716
+                },
+                {
+                  "id": "Xiphoid process",
+                  "name": "Xiphoid process",
+                  "structure": "xiphoid-process",
+                  "type": "mesh",
+                  "children": [],
+                  "chunk": "core",
+                  "lock": null,
+                  "locked": false,
+                  "poly_count": 914,
+                  "vert_count": 459,
+                  "center": [
+                    -0.0,
+                    1.23225,
+                    0.10357
+                  ],
+                  "radius": 0.01747
+                }
+              ],
+              "lock": null,
+              "locked": false,
+              "center": [
+                -0.00013,
+                1.31241,
+                0.0812
+              ],
+              "radius": 0.10792
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.25149,
+            0.01673
+          ],
+          "radius": 0.26668
+        },
+        {
+          "id": "Costal cartilages.g",
+          "name": "Costal cartilages",
+          "structure": "costal-cartilages",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Costal cartilage of eighth rib.l",
+              "name": "Costal cartilage of eighth rib.l",
+              "structure": "costal-cartilage-of-eighth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 330,
+              "vert_count": 328,
+              "center": [
+                0.07719,
+                1.16146,
+                0.08311
+              ],
+              "radius": 0.05923
+            },
+            {
+              "id": "Costal cartilage of eighth rib.r",
+              "name": "Costal cartilage of eighth rib.r",
+              "structure": "costal-cartilage-of-eighth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 330,
+              "vert_count": 328,
+              "center": [
+                -0.07719,
+                1.16146,
+                0.08311
+              ],
+              "radius": 0.05923
+            },
+            {
+              "id": "Costal cartilage of fifth rib.l",
+              "name": "Costal cartilage of fifth rib.l",
+              "structure": "costal-cartilage-of-fifth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1082,
+              "vert_count": 543,
+              "center": [
+                0.05194,
+                1.26034,
+                0.10145
+              ],
+              "radius": 0.03926
+            },
+            {
+              "id": "Costal cartilage of fifth rib.r",
+              "name": "Costal cartilage of fifth rib.r",
+              "structure": "costal-cartilage-of-fifth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1082,
+              "vert_count": 543,
+              "center": [
+                -0.05194,
+                1.26034,
+                0.10145
+              ],
+              "radius": 0.03926
+            },
+            {
+              "id": "Costal cartilage of first rib.l",
+              "name": "Costal cartilage of first rib.l",
+              "structure": "costal-cartilage-of-first-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 462,
+              "vert_count": 233,
+              "center": [
+                0.03894,
+                1.38811,
+                0.03962
+              ],
+              "radius": 0.02187
+            },
+            {
+              "id": "Costal cartilage of first rib.r",
+              "name": "Costal cartilage of first rib.r",
+              "structure": "costal-cartilage-of-first-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 462,
+              "vert_count": 233,
+              "center": [
+                -0.03894,
+                1.38811,
+                0.03962
+              ],
+              "radius": 0.02187
+            },
+            {
+              "id": "Costal cartilage of fourth rib.l",
+              "name": "Costal cartilage of fourth rib.l",
+              "structure": "costal-cartilage-of-fourth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 745,
+              "vert_count": 375,
+              "center": [
+                0.04346,
+                1.29147,
+                0.09093
+              ],
+              "radius": 0.03161
+            },
+            {
+              "id": "Costal cartilage of fourth rib.r",
+              "name": "Costal cartilage of fourth rib.r",
+              "structure": "costal-cartilage-of-fourth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 745,
+              "vert_count": 375,
+              "center": [
+                -0.04346,
+                1.29147,
+                0.09093
+              ],
+              "radius": 0.03161
+            },
+            {
+              "id": "Costal cartilage of ninth rib.l",
+              "name": "Costal cartilage of ninth rib.l",
+              "structure": "costal-cartilage-of-ninth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 247,
+              "vert_count": 246,
+              "center": [
+                0.09567,
+                1.11519,
+                0.06347
+              ],
+              "radius": 0.05087
+            },
+            {
+              "id": "Costal cartilage of ninth rib.r",
+              "name": "Costal cartilage of ninth rib.r",
+              "structure": "costal-cartilage-of-ninth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 247,
+              "vert_count": 246,
+              "center": [
+                -0.09567,
+                1.11519,
+                0.06347
+              ],
+              "radius": 0.05087
+            },
+            {
+              "id": "Costal cartilage of second rib.l",
+              "name": "Costal cartilage of second rib.l",
+              "structure": "costal-cartilage-of-second-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 568,
+              "vert_count": 286,
+              "center": [
+                0.0293,
+                1.35145,
+                0.06958
+              ],
+              "radius": 0.02235
+            },
+            {
+              "id": "Costal cartilage of second rib.r",
+              "name": "Costal cartilage of second rib.r",
+              "structure": "costal-cartilage-of-second-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 568,
+              "vert_count": 286,
+              "center": [
+                -0.0293,
+                1.35145,
+                0.06958
+              ],
+              "radius": 0.02235
+            },
+            {
+              "id": "Costal cartilage of seventh rib.l",
+              "name": "Costal cartilage of seventh rib.l",
+              "structure": "costal-cartilage-of-seventh-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2294,
+              "vert_count": 1149,
+              "center": [
+                0.06031,
+                1.20658,
+                0.09354
+              ],
+              "radius": 0.06851
+            },
+            {
+              "id": "Costal cartilage of seventh rib.r",
+              "name": "Costal cartilage of seventh rib.r",
+              "structure": "costal-cartilage-of-seventh-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2294,
+              "vert_count": 1149,
+              "center": [
+                -0.06031,
+                1.20658,
+                0.09354
+              ],
+              "radius": 0.06851
+            },
+            {
+              "id": "Costal cartilage of sixth rib.l",
+              "name": "Costal cartilage of sixth rib.l",
+              "structure": "costal-cartilage-of-sixth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1353,
+              "vert_count": 679,
+              "center": [
+                0.05503,
+                1.23359,
+                0.10146
+              ],
+              "radius": 0.05118
+            },
+            {
+              "id": "Costal cartilage of sixth rib.r",
+              "name": "Costal cartilage of sixth rib.r",
+              "structure": "costal-cartilage-of-sixth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1353,
+              "vert_count": 679,
+              "center": [
+                -0.05503,
+                1.23359,
+                0.10146
+              ],
+              "radius": 0.05118
+            },
+            {
+              "id": "Costal cartilage of tenth rib.l",
+              "name": "Costal cartilage of tenth rib.l",
+              "structure": "costal-cartilage-of-tenth-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 192,
+              "vert_count": 191,
+              "center": [
+                0.10345,
+                1.08049,
+                0.05037
+              ],
+              "radius": 0.04684
+            },
+            {
+              "id": "Costal cartilage of tenth rib.r",
+              "name": "Costal cartilage of tenth rib.r",
+              "structure": "costal-cartilage-of-tenth-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 192,
+              "vert_count": 191,
+              "center": [
+                -0.10345,
+                1.08049,
+                0.05037
+              ],
+              "radius": 0.04684
+            },
+            {
+              "id": "Costal cartilage of third rib.l",
+              "name": "Costal cartilage of third rib.l",
+              "structure": "costal-cartilage-of-third-rib",
+              "side": "left",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 600,
+              "vert_count": 302,
+              "center": [
+                0.03405,
+                1.32018,
+                0.07995
+              ],
+              "radius": 0.0239
+            },
+            {
+              "id": "Costal cartilage of third rib.r",
+              "name": "Costal cartilage of third rib.r",
+              "structure": "costal-cartilage-of-third-rib",
+              "side": "right",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 600,
+              "vert_count": 302,
+              "center": [
+                -0.03405,
+                1.32018,
+                0.07995
+              ],
+              "radius": 0.0239
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.22961,
+            0.06425
+          ],
+          "radius": 0.21707
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        0.0,
+        1.25149,
+        0.01673
+      ],
+      "radius": 0.26668
+    },
+    {
+      "id": "Vertebral column.g",
+      "name": "Vertebral column",
+      "structure": "vertebral-column",
+      "type": "folder",
+      "children": [
+        {
+          "id": "Cervical vertebrae.g",
+          "name": "Cervical vertebrae",
+          "structure": "cervical-vertebrae",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Atlas (C1)",
+              "name": "Atlas (C1)",
+              "structure": "atlas-c1",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 2146,
+              "vert_count": 1106,
+              "center": [
+                0.0,
+                1.54293,
+                -0.02142
+              ],
+              "radius": 0.0505
+            },
+            {
+              "id": "Axis (C2)",
+              "name": "Axis (C2)",
+              "structure": "axis-c2",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": null,
+              "locked": false,
+              "poly_count": 2244,
+              "vert_count": 1168,
+              "center": [
+                2e-05,
+                1.52998,
+                -0.02601
+              ],
+              "radius": 0.04329
+            },
+            {
+              "id": "Vertebra C3",
+              "name": "Vertebra C3",
+              "structure": "vertebra-c3",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2374,
+              "vert_count": 1216,
+              "center": [
+                -0.0,
+                1.50638,
+                -0.02689
+              ],
+              "radius": 0.04135
+            },
+            {
+              "id": "Vertebra C4",
+              "name": "Vertebra C4",
+              "structure": "vertebra-c4",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1938,
+              "vert_count": 972,
+              "center": [
+                8e-05,
+                1.49307,
+                -0.02647
+              ],
+              "radius": 0.04101
+            },
+            {
+              "id": "Vertebra C5",
+              "name": "Vertebra C5",
+              "structure": "vertebra-c5",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2256,
+              "vert_count": 1164,
+              "center": [
+                -0.0,
+                1.48014,
+                -0.02978
+              ],
+              "radius": 0.0432
+            },
+            {
+              "id": "Vertebra C6",
+              "name": "Vertebra C6",
+              "structure": "vertebra-c6",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2224,
+              "vert_count": 1148,
+              "center": [
+                0.0,
+                1.46603,
+                -0.03496
+              ],
+              "radius": 0.04584
+            },
+            {
+              "id": "Vertebra C7",
+              "name": "Vertebra C7",
+              "structure": "vertebra-c7",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2090,
+              "vert_count": 1078,
+              "center": [
+                -0.0,
+                1.45202,
+                -0.04207
+              ],
+              "radius": 0.05183
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.49564,
+            -0.03706
+          ],
+          "radius": 0.08203
+        },
+        {
+          "id": "Coccyx",
+          "name": "Coccyx",
+          "structure": "coccyx",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 1066,
+          "vert_count": 589,
+          "center": [
+            1e-05,
+            0.84571,
+            -0.07651
+          ],
+          "radius": 0.02481
+        },
+        {
+          "id": "Lumbar vertebrae.g",
+          "name": "Lumbar vertebrae",
+          "structure": "lumbar-vertebrae",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Vertebra L1",
+              "name": "Vertebra L1",
+              "structure": "vertebra-l1",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3056,
+              "vert_count": 1581,
+              "center": [
+                0.0,
+                1.10391,
+                -0.02924
+              ],
+              "radius": 0.06315
+            },
+            {
+              "id": "Vertebra L2",
+              "name": "Vertebra L2",
+              "structure": "vertebra-l2",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2572,
+              "vert_count": 1344,
+              "center": [
+                0.0,
+                1.07492,
+                -0.0241
+              ],
+              "radius": 0.06404
+            },
+            {
+              "id": "Vertebra L3",
+              "name": "Vertebra L3",
+              "structure": "vertebra-l3",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3060,
+              "vert_count": 1600,
+              "center": [
+                1e-05,
+                1.04337,
+                -0.02317
+              ],
+              "radius": 0.0636
+            },
+            {
+              "id": "Vertebra L4",
+              "name": "Vertebra L4",
+              "structure": "vertebra-l4",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3692,
+              "vert_count": 1902,
+              "center": [
+                0.0,
+                1.01505,
+                -0.02405
+              ],
+              "radius": 0.06486
+            },
+            {
+              "id": "Vertebra L5",
+              "name": "Vertebra L5",
+              "structure": "vertebra-l5",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 3920,
+              "vert_count": 2016,
+              "center": [
+                -0.0,
+                0.98281,
+                -0.02913
+              ],
+              "radius": 0.07174
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            -0.0,
+            1.04557,
+            -0.02573
+          ],
+          "radius": 0.11211
+        },
+        {
+          "id": "Sacrum",
+          "name": "Sacrum",
+          "structure": "sacrum",
+          "type": "mesh",
+          "children": [],
+          "chunk": "core",
+          "lock": "core",
+          "locked": true,
+          "poly_count": 8522,
+          "vert_count": 5832,
+          "center": [
+            -4e-05,
+            0.92329,
+            -0.0493
+          ],
+          "radius": 0.0958
+        },
+        {
+          "id": "Thoracic vertebrae.g",
+          "name": "Thoracic vertebrae",
+          "structure": "thoracic-vertebrae",
+          "type": "folder",
+          "children": [
+            {
+              "id": "Vertebra T1",
+              "name": "Vertebra T1",
+              "structure": "vertebra-t1",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1946,
+              "vert_count": 973,
+              "center": [
+                0.0,
+                1.43799,
+                -0.04735
+              ],
+              "radius": 0.05521
+            },
+            {
+              "id": "Vertebra T10",
+              "name": "Vertebra T10",
+              "structure": "vertebra-t10",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2953,
+              "vert_count": 1529,
+              "center": [
+                6e-05,
+                1.19751,
+                -0.05317
+              ],
+              "radius": 0.06168
+            },
+            {
+              "id": "Vertebra T11",
+              "name": "Vertebra T11",
+              "structure": "vertebra-t11",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1780,
+              "vert_count": 899,
+              "center": [
+                0.0,
+                1.16932,
+                -0.04508
+              ],
+              "radius": 0.05609
+            },
+            {
+              "id": "Vertebra T12",
+              "name": "Vertebra T12",
+              "structure": "vertebra-t12",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2472,
+              "vert_count": 1293,
+              "center": [
+                -0.0,
+                1.13908,
+                -0.03673
+              ],
+              "radius": 0.05388
+            },
+            {
+              "id": "Vertebra T2",
+              "name": "Vertebra T2",
+              "structure": "vertebra-t2",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2092,
+              "vert_count": 1071,
+              "center": [
+                0.0,
+                1.42006,
+                -0.05277
+              ],
+              "radius": 0.05521
+            },
+            {
+              "id": "Vertebra T3",
+              "name": "Vertebra T3",
+              "structure": "vertebra-t3",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2342,
+              "vert_count": 1172,
+              "center": [
+                -0.0,
+                1.3988,
+                -0.06148
+              ],
+              "radius": 0.05591
+            },
+            {
+              "id": "Vertebra T4",
+              "name": "Vertebra T4",
+              "structure": "vertebra-t4",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2214,
+              "vert_count": 1108,
+              "center": [
+                0.0,
+                1.37522,
+                -0.06526
+              ],
+              "radius": 0.0547
+            },
+            {
+              "id": "Vertebra T5",
+              "name": "Vertebra T5",
+              "structure": "vertebra-t5",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2152,
+              "vert_count": 1076,
+              "center": [
+                0.0,
+                1.34725,
+                -0.06607
+              ],
+              "radius": 0.05693
+            },
+            {
+              "id": "Vertebra T6",
+              "name": "Vertebra T6",
+              "structure": "vertebra-t6",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1774,
+              "vert_count": 890,
+              "center": [
+                0.0,
+                1.31424,
+                -0.06675
+              ],
+              "radius": 0.05933
+            },
+            {
+              "id": "Vertebra T7",
+              "name": "Vertebra T7",
+              "structure": "vertebra-t7",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2646,
+              "vert_count": 1397,
+              "center": [
+                0.0,
+                1.28604,
+                -0.06495
+              ],
+              "radius": 0.05942
+            },
+            {
+              "id": "Vertebra T8",
+              "name": "Vertebra T8",
+              "structure": "vertebra-t8",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 1706,
+              "vert_count": 868,
+              "center": [
+                0.0,
+                1.25583,
+                -0.06342
+              ],
+              "radius": 0.05913
+            },
+            {
+              "id": "Vertebra T9",
+              "name": "Vertebra T9",
+              "structure": "vertebra-t9",
+              "type": "mesh",
+              "children": [],
+              "chunk": "core",
+              "lock": "core",
+              "locked": true,
+              "poly_count": 2968,
+              "vert_count": 1489,
+              "center": [
+                0.0,
+                1.22848,
+                -0.0586
+              ],
+              "radius": 0.0595
+            }
+          ],
+          "lock": null,
+          "locked": false,
+          "center": [
+            0.0,
+            1.28272,
+            -0.04865
+          ],
+          "radius": 0.18267
+        }
+      ],
+      "lock": null,
+      "locked": false,
+      "center": [
+        -4e-05,
+        1.19153,
+        -0.04081
+      ],
+      "radius": 0.37132
+    }
+  ],
+  "center": [
+    0.0,
+    0.85733,
+    0.01225
+  ],
+  "radius": 0.92029
+}

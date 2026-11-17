@@ -1,0 +1,149 @@
+{
+  "$schema": "./palette.schema.json",
+  "version": "1.0",
+  "comment": "Curated overrides and simplified tissue groups. This file is hand-maintained and will NEVER be overwritten by the automated harvester.",
+  "material_overrides": {
+    "Trapezius": {
+      "note": "Z-Anatomy assigned Trapezius (muscle) material to 8 cardiovascular vessel meshes. In cardiovascular context, treats as vessel tone.",
+      "context_tissue_override": {
+        "cardiovascular_system": "vein"
+      }
+    },
+    "Phonation": {
+      "note": "Z-Anatomy key color was pure white. Override provides an active vocal cord hue if desired.",
+      "key_hex_override": null
+    }
+  },
+  "simplified_tissues": {
+    "bone": {
+      "label": "Bone & Skeleton",
+      "color": "#e6c195",
+      "rgb": [0.8, 0.544, 0.311]
+    },
+    "cartilage": {
+      "label": "Cartilage & Ligaments",
+      "color": "#d8ccc5",
+      "rgb": [0.623, 0.8, 0.8]
+    },
+    "connective": {
+      "label": "Articular Capsules & Sutures",
+      "color": "#c4b3e6",
+      "rgb": [0.561, 0.463, 0.8]
+    },
+    "tooth": {
+      "label": "Teeth & Dentine",
+      "color": "#e0cac4",
+      "rgb": [0.761, 0.606, 0.563]
+    },
+    "muscle": {
+      "label": "Skeletal Muscle",
+      "color": "#e66d57",
+      "rgb": [0.8, 0.155, 0.095]
+    },
+    "tendon": {
+      "label": "Tendons & Aponeuroses",
+      "color": "#f6e6e6",
+      "rgb": [1.0, 0.804, 0.615]
+    },
+    "fascia": {
+      "label": "Fascia & Septa",
+      "color": "#b6dbe6",
+      "rgb": [0.477, 0.72, 0.8]
+    },
+    "bursa": {
+      "label": "Synovial Bursae",
+      "color": "#28b9cc",
+      "rgb": [0.017, 0.494, 0.614]
+    },
+    "artery": {
+      "label": "Arteries",
+      "color": "#e46e6e",
+      "rgb": [0.8, 0.161, 0.161]
+    },
+    "vein": {
+      "label": "Veins",
+      "color": "#7772e4",
+      "rgb": [0.192, 0.176, 0.8]
+    },
+    "lymph": {
+      "label": "Lymphoid Nodes & Ducts",
+      "color": "#62ff2f",
+      "rgb": [0.122, 1.0, 0.025]
+    },
+    "nerve": {
+      "label": "Peripheral Nerves",
+      "color": "#fbebc1",
+      "rgb": [1.0, 1.0, 0.65]
+    },
+    "cortex": {
+      "label": "Cerebral Cortex (Gyri)",
+      "color": "#e69498",
+      "rgb": [0.8, 0.303, 0.322]
+    },
+    "sulcus_depth": {
+      "label": "Sulcal Folds & Inner Grey",
+      "color": "#f2c9af",
+      "rgb": [0.898, 0.598, 0.439]
+    },
+    "cerebellum": {
+      "label": "Cerebellar Cortex",
+      "color": "#9d7054",
+      "rgb": [0.499, 0.25, 0.15]
+    },
+    "white_matter": {
+      "label": "White Matter & Tracts",
+      "color": "#bcbcbc",
+      "rgb": [0.513, 0.513, 0.513]
+    },
+    "nucleus": {
+      "label": "Subcortical & Brainstem Nuclei",
+      "color": "#b96f38",
+      "rgb": [0.499, 0.161, 0.037]
+    },
+    "fluid": {
+      "label": "Cerebrospinal Fluid (CSF)",
+      "color": "#afe6dd",
+      "rgb": [0.35, 0.75, 0.7]
+    },
+    "sensory": {
+      "label": "Sense Organs & Optics",
+      "color": "#bdbdbd",
+      "rgb": [0.65, 0.65, 0.65]
+    },
+    "viscera": {
+      "label": "Internal Visceral Organs",
+      "color": "#572d00",
+      "rgb": [0.096, 0.023, 0.0]
+    },
+    "gland": {
+      "label": "Endocrine & Exocrine Glands",
+      "color": "#e68b65",
+      "rgb": [0.8, 0.25, 0.115]
+    },
+    "airway": {
+      "label": "Airways & Bronchi",
+      "color": "#caa5cc",
+      "rgb": [0.312, 0.736, 0.8]
+    },
+    "digestive": {
+      "label": "Gastrointestinal Tract",
+      "color": "#e68a8a",
+      "rgb": [0.8, 0.261, 0.261]
+    },
+    "mucosa": {
+      "label": "Mucosal Linings",
+      "color": "#d07888",
+      "rgb": [0.637, 0.186, 0.245]
+    },
+    "adipose": {
+      "label": "Adipose & Connective Fat",
+      "color": "#d1aa59",
+      "rgb": [0.648, 0.413, 0.1]
+    },
+    "other": {
+      "label": "General Anatomical Structure",
+      "color": "#cccccc",
+      "rgb": [0.8, 0.8, 0.8]
+    }
+  }
+}
