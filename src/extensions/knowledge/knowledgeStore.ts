@@ -1,6 +1,8 @@
 import { create } from 'zustand'
 import { useTopicRegistry } from '../../store/topicRegistry'
 import type { TopicTag } from '../../types/topic'
+import { hierarchyData } from '../../store/entityRegistry'
+import { findNodeAndPath } from '../../utils/treeUtils'
 
 /**
  * Knowledge layer data, loaded on first use, not at boot. Each file comes from one bundle
@@ -119,3 +121,30 @@ export const useKnowledgeStore = create<KnowledgeState>((set, get) => ({
     }
   }
 }))
+
+/**
+ * For a structure without a Wikipedia text of its own: the nearest group above it (in the
+ * Z-Anatomy tree) that has one, below the body-system level. Its text is about the group, so
+ * the card labels it that way.
+ * Section links don't count: a broader article's lead is not about the section.
+ */
+export function findGroupArticle(
+  entityId: string | null,
+  structures: Record<string, StructureRow>,
+  wikipedia: Record<string, WikipediaText>
+): { group: string; title: string; text: WikipediaText } | undefined {
+  if (!entityId) return undefined
+  const path = findNodeAndPath(hierarchyData, entityId)?.path ?? []
+  // path[0] is the dataset root, path[1] a whole body system ("Muscular system"): too broad to
+  // stand in for one structure, so stop below it (some systems repeat their own name one level down).
+  const systemKey = path[1]?.structure as string | undefined
+  for (let i = path.length - 1; i >= 2; i--) { // nearest first
+    const key = path[i].structure as string | undefined
+    if (!key || key === systemKey) continue
+    const link = structures[key]?.wikipedia
+    if (link && link.kind !== 'section' && wikipedia[link.title]) {
+      return { group: structures[key]?.name ?? (path[i].name as string), title: link.title, text: wikipedia[link.title] }
+    }
+  }
+  return undefined
+}

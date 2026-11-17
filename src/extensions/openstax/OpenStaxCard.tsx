@@ -9,6 +9,8 @@ import { Note } from '../../components/controls'
 import { useLayoutStore } from '../../store/layoutStore'
 import { extractSnippetForSection, getStructureKeyForEntity } from './openstaxLinks'
 import { useOpenStaxStore } from './openstaxStore'
+import { hierarchyData } from '../../store/entityRegistry'
+import { findNodeAndPath } from '../../utils/treeUtils'
 
 const DEFAULT_BOOK_URL = 'https://openstax.org/details/books/anatomy-and-physiology-2e'
 const DEFAULT_LICENCE = 'CC BY-NC-SA 4.0'
@@ -22,6 +24,8 @@ const externalLinkStyle: React.CSSProperties = {
 /** Inspector card showing the highest-ranked OpenStax textbook excerpt for the selected structure. */
 export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const structureKey = useMemo(() => getStructureKeyForEntity(entityId), [entityId])
+  // Keys are opaque (S000620); people read the structure's name
+  const structureName = useMemo(() => findNodeAndPath(hierarchyData, entityId)?.node?.name ?? structureKey, [entityId, structureKey])
 
   const linksStatus = useOpenStaxStore(s => s.linksStatus)
   const linksError = useOpenStaxStore(s => s.linksError)
@@ -141,12 +145,12 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
         <FlagButton
           targetType="structure_mention"
           targetId={targetRef}
-          targetLabel={`${structureKey} in OpenStax ${sectionTitle}`}
+          targetLabel={`${structureName} in OpenStax ${sectionTitle}`}
           fieldPath="openstax.links"
           sourceId="openstax"
           sourceTitle={sectionTitle}
           sourceUrl={bookUrl}
-          currentValue={snippet ? `${snippet.mention.surface} -> ${structureKey}` : structureKey}
+          currentValue={snippet ? `${snippet.mention.surface} -> ${structureName} (${structureKey})` : `${structureName} (${structureKey})`}
           buttonStyle="icon"
         />
       </div>

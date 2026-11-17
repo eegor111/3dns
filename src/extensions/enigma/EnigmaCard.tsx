@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { CornerUpRight } from 'lucide-react'
 import { useStore, hoverEntity } from '../../store/useStore'
-import { List, ListItem, Note, Telemetry } from '../../components/controls'
+import { List, ListItem, Note } from '../../components/controls'
 import { useEnigmaStore, findEnigmaNode, enigmaPartners } from './enigmaStore'
 
 const SHOWN = 5
@@ -35,8 +35,40 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
 
   return (
     <div>
-      <Telemetry label="Region" value={`${region} (${node.hemisphere})`} title={node.enigma_id} />
-      <Telemetry label="Connections" value={`${partners.length}`} />
+      {partners.length > 0 ? (
+        <>
+          <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: 4 }}>
+            Strongest connections of {region} ({node.hemisphere}) · hover to light up, click to select
+          </div>
+          <List maxHeight={expandedFor === entityId ? 320 : 160}>
+            {shown.map(({ partner, weight }) => (
+              <ListItem
+                key={partner.id}
+                title={partner.label.replace(/\.l$/, ' (left)').replace(/\.r$/, ' (right)')}
+                hint="Select this region"
+                trailing={<>{weight.toFixed(1)}<CornerUpRight size={12} /></>}
+                onClick={() => {
+                  setSelectedNodeId(partner.mesh_id || partner.id)
+                  setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 })
+                }}
+                onMouseEnter={() => hoverEntity(partner.mesh_id || partner.id)}
+                onMouseLeave={() => hoverEntity(null)}
+              />
+            ))}
+          </List>
+          {partners.length > SHOWN && (
+            <button
+              type="button"
+              onClick={() => setExpandedFor(expandedFor === entityId ? null : entityId)}
+              style={{ background: 'none', border: 'none', padding: '6px 0 0', cursor: 'pointer', color: 'var(--text-interactive)', fontSize: '12px' }}
+            >
+              {expandedFor === entityId ? 'Show fewer' : `Show all ${partners.length}`}
+            </button>
+          )}
+        </>
+      ) : (
+        <Note>No strong connections for {region} ({node.hemisphere}) at this cutoff.</Note>
+      )}
       {node.match !== 'exact' && (
         <Note>
           {node.match === 'broader'
@@ -44,37 +76,9 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             : `The 3D model divides the cortex differently; the highlighted structure only roughly covers ${region}.`}
         </Note>
       )}
-      {partners.length > 0 && (
-        <List maxHeight={expandedFor === entityId ? 320 : 160}>
-          {shown.map(({ partner, weight }) => (
-            <ListItem
-              key={partner.id}
-              title={partner.label.replace(/\.l$/, ' (left)').replace(/\.r$/, ' (right)')}
-              hint="Select this region"
-              trailing={<>{weight.toFixed(1)}<CornerUpRight size={12} /></>}
-              onClick={() => {
-                const target = partner.mesh_id || partner.id
-                setSelectedNodeId(target)
-                setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 })
-              }}
-              onMouseEnter={() => hoverEntity(partner.mesh_id || partner.id)}
-              onMouseLeave={() => hoverEntity(null)}
-            />
-          ))}
-        </List>
-      )}
-      {partners.length > SHOWN && (
-        <button
-          type="button"
-          onClick={() => setExpandedFor(expandedFor === entityId ? null : entityId)}
-          style={{ background: 'none', border: 'none', padding: '6px 0 0', cursor: 'pointer', color: 'var(--text-interactive)', fontSize: '12px' }}
-        >
-          {expandedFor === entityId ? 'Show fewer' : `Show all ${partners.length}`}
-        </button>
-      )}
       <Note>
-        Structural connection strength from the ENIGMA Toolbox normative connectome (Human Connectome
-        Project subjects){percentile !== null ? `, strongest ${(100 - percentile).toFixed(0)}% of connections kept` : ''}.
+        Numbers: structural connection strength, ENIGMA Toolbox normative connectome (Human Connectome
+        Project subjects){percentile !== null ? `; strongest ${(100 - percentile).toFixed(0)}% of connections kept` : ''}.
         Region-to-mesh matches are hand-made and unreviewed.
       </Note>
     </div>

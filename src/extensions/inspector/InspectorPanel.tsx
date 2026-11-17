@@ -197,16 +197,6 @@ export const InspectorPanel = () => {
               </h2>
             </div>
 
-            <InspectorCard id="properties" title="Properties">
-              <Telemetry label="Type" value={<span style={{ textTransform: 'capitalize' }}>{selectionInfo.node.type}</span>} />
-              {selectionInfo.node.type === 'mesh' && (
-                <>
-                  <Telemetry label="Raw polygons" value={selectionInfo.node.poly_count?.toLocaleString()} />
-                  <Telemetry label="Raw vertices" value={selectionInfo.node.vert_count?.toLocaleString()} />
-                </>
-              )}
-            </InspectorCard>
-
             {/* Dynamic extension inspector contributions */}
             {inspectorContributions
               .filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
@@ -221,6 +211,22 @@ export const InspectorPanel = () => {
                   <contrib.component entityId={selectedNodeId!} />
                 </InspectorCard>
               ))}
+
+            {/* Model diagnostics: dev builds only (students don't need polygon counts) */}
+            {import.meta.env.DEV && (
+              <InspectorCard id="properties" title="Model details (dev)">
+                <Telemetry label="Type" value={<span style={{ textTransform: 'capitalize' }}>{selectionInfo.node.type}</span>} />
+                {selectionInfo.node.type === 'mesh' && (
+                  <>
+                    <Telemetry label="Raw polygons" value={selectionInfo.node.poly_count?.toLocaleString()} />
+                    <Telemetry label="Raw vertices" value={selectionInfo.node.vert_count?.toLocaleString()} />
+                  </>
+                )}
+                {typeof selectionInfo.node.structure === 'string' && (
+                  <Telemetry label="Structure key" value={selectionInfo.node.structure} />
+                )}
+              </InspectorCard>
+            )}
           </>
         )}
       </div>

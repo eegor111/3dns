@@ -36,7 +36,7 @@ export const OpenStaxExtension: ExtensionManifest = {
   inspectorContributions: [
     {
       id: 'openstax.snippet',
-      label: 'OpenStax',
+      label: 'OpenStax A&P 2e',
       icon: BookOpen,
       priority: -5,
       predicate: hasOpenStaxContext,

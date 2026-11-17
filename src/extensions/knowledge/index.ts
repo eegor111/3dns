@@ -3,12 +3,17 @@ import type { ExtensionManifest } from '../../types/engine'
 import { hierarchyData } from '../../store/entityRegistry'
 import { findNodeAndPath } from '../../utils/treeUtils'
 import { KnowledgeCard } from './KnowledgeCard'
-import { useKnowledgeStore } from './knowledgeStore'
+import { useKnowledgeStore, findGroupArticle } from './knowledgeStore'
 
+/** Visible when the structure (or a group above it) has a Wikipedia article, or it has a Wikidata item, or data isn't loaded yet. */
 export function hasKnowledgeData(entityId: string | null): boolean {
   if (!entityId) return false
   const key = findNodeAndPath(hierarchyData, entityId)?.node?.structure as string | undefined
-  return Boolean(key)
+  if (!key) return false
+  const { status, structures, wikipedia } = useKnowledgeStore.getState()
+  if (status !== 'ready') return true
+  const row = structures[key]
+  return Boolean(row?.wikipedia || row?.wikidata || findGroupArticle(entityId, structures, wikipedia))
 }
 
 /** Sourced summaries and links out for the selected structure (ADR 0003) */
@@ -22,7 +27,7 @@ export const KnowledgeExtension: ExtensionManifest = {
   inspectorContributions: [
     {
       id: 'knowledge.summary',
-      label: 'Summary',
+      label: 'Wikipedia',
       priority: -10,
       predicate: hasKnowledgeData,
       component: KnowledgeCard

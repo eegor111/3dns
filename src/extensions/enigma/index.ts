@@ -18,7 +18,7 @@ export const EnigmaExtension: ExtensionManifest = {
   inspectorContributions: [
     {
       id: 'enigma.connections',
-      label: 'Brain connections',
+      label: 'Brain connections · ENIGMA',
       predicate: (entityId) => Boolean(findEnigmaNode(useEnigmaStore.getState().nodes, entityId)),
       component: EnigmaCard
     }

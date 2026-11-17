@@ -3,7 +3,7 @@ import { Link2, BookOpen } from 'lucide-react'
 import { hierarchyData } from '../../store/entityRegistry'
 import { findNodeAndPath } from '../../utils/treeUtils'
 import { ControlGroup, Note, Telemetry } from '../../components/controls'
-import { useKnowledgeStore } from './knowledgeStore'
+import { useKnowledgeStore, findGroupArticle } from './knowledgeStore'
 import { findRelatedSources, useTopicRegistry } from '../../store/topicRegistry'
 
 /**
@@ -39,6 +39,7 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const key = useMemo(() => findNodeAndPath(hierarchyData, entityId)?.node?.structure as string | undefined, [entityId])
   const row = key ? structures[key] : undefined
   const topicHighlight = useTopicRegistry(s => s.getHighlightReasonForEntity(entityId))
+  const groupArticle = useMemo(() => findGroupArticle(entityId, structures, wikipedia), [entityId, structures, wikipedia])
 
   const relatedSources = useMemo(() => {
     if (!row?.wikidata) return []
@@ -54,7 +55,12 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   if (!row) return null
 
   const wiki = row.wikipedia
-  const text = wiki && wiki.kind !== 'section' ? wikipedia[wiki.title] : undefined
+  const ownText = wiki && wiki.kind !== 'section' ? wikipedia[wiki.title] : undefined
+  // No text of its own: the nearest group's article, labelled as being about the group
+  const article = ownText && wiki
+    ? { title: wiki.title, text: ownText, group: undefined as string | undefined }
+    : groupArticle
+  const text = article?.text
   const paragraphs = text ? text.text.split(/\n+/).filter(Boolean) : []
   const shown = expanded ? paragraphs : paragraphs.slice(0, 1)
   const unreviewed = row.review !== 'approved' && !!row.match && row.match !== 'none'
@@ -90,6 +96,12 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
         )}
         {text ? (
           <div style={{ padding: '4px 0 8px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {article?.group && (
+              <Note>
+                {row.description ? <>{row.name}: {row.description} (Wikidata). </> : null}
+                No Wikipedia article for {row.name} yet. From the article about its group, <strong>{article.group}</strong>:
+              </Note>
+            )}
             {shown.map((p, i) => (
               <p key={i} style={{ margin: 0, fontSize: '12.5px', lineHeight: 1.55, color: 'var(--text-primary)' }}>{p}</p>
             ))}
@@ -101,9 +113,9 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             )}
             <Note>
               From the Wikipedia article{' '}
-              <ExternalLink href={text.revid ? `https://en.wikipedia.org/w/index.php?oldid=${text.revid}` : wikiUrl(wiki!.title)}
+              <ExternalLink href={text.revid ? `https://en.wikipedia.org/w/index.php?oldid=${text.revid}` : wikiUrl(article!.title)}
                 title="The exact version this text was copied from">
-                “{wiki!.title}”
+                “{article!.title}”
               </ExternalLink>
               {licence && <>, <ExternalLink href={licence.url}>{licence.licence}</ExternalLink></>}. Lead section, formatting removed.
             </Note>
@@ -117,7 +129,7 @@ export const KnowledgeCard: React.FC<{ entityId: string }> = ({ entityId }) => {
         )}
       </div>
 
-      <ControlGroup title="Read more" icon={Link2}>
+      <ControlGroup title="Read more · IDs from Wikidata" icon={Link2}>
         {wiki && (
           <Telemetry label="Wikipedia" value={
             <ExternalLink href={wikiUrl(wiki.title, wiki.section)}>
