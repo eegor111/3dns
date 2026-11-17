@@ -1,0 +1,318 @@
+{
+  "id": "m46493",
+  "number": "24.4",
+  "kind": "section",
+  "title": "Protein Metabolism",
+  "unit": {
+    "number": 5,
+    "title": "Energy, Maintenance, and Environmental Exchange"
+  },
+  "chapter": {
+    "number": 24,
+    "title": "Metabolism and Nutrition"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46493/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "cff35d86-b2aa-42f1-afd5-bcad803a6ade",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe how the body digests proteins",
+        "Explain how the urea cycle prevents toxic concentrations of nitrogen",
+        "Differentiate between glucogenic and ketogenic amino acids",
+        "Explain how protein can be used for energy"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Much of the body is made of protein, and these proteins take on a myriad of forms. They represent cell signaling receptors, signaling molecules, structural members, enzymes, intracellular trafficking components, extracellular matrix scaffolds, ion pumps, ion channels, oxygen and CO2 transporters (hemoglobin). That is not even the complete list! There is protein in bones (collagen), muscles, and tendons; the hemoglobin that transports oxygen; and enzymes that catalyze all biochemical reactions. Protein is also used for growth and repair. Amid all these necessary functions, proteins also hold the potential to serve as a metabolic fuel source. Proteins are not stored for later use, so excess proteins must be converted into glucose or triglycerides, and used to supply energy or build energy reserves. Although the body can synthesize proteins from amino acids, food is an important source of those amino acids, especially because humans cannot synthesize all of the 20 amino acids used to build proteins."
+    },
+    {
+      "type": "paragraph",
+      "text": "The digestion of proteins begins in the stomach. When protein-rich foods enter the stomach, they are greeted by a mixture of the enzyme pepsin and hydrochloric acid (HCl; 0.5 percent). The latter produces an environmental pH of 1.5–3.5 that denatures proteins within food. Pepsin cuts proteins into smaller polypeptides and their constituent amino acids. When the food-gastric juice mixture (chyme) enters the small intestine, the pancreas releases sodium bicarbonate to neutralize the HCl. This helps to protect the lining of the intestine. The small intestine also releases digestive hormones, including secretin and CCK, which stimulate digestive processes to break down the proteins further. Secretin also stimulates the pancreas to release sodium bicarbonate. The pancreas releases most of the digestive enzymes, including the proteases trypsin, chymotrypsin, and elastase, which aid protein digestion. Together, all of these enzymes break complex proteins into smaller individual amino acids (Figure 24.16), which are then transported across the intestinal mucosa to be used to create new proteins, or to be converted into fats or acetyl CoA and used in the Krebs cycle."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch25_04_01",
+      "label": "Figure 24.16",
+      "title": "Digestive Enzymes and Hormones",
+      "caption": "Enzymes in the stomach and small intestine break down proteins into amino acids. HCl in the stomach aids in proteolysis, and hormones secreted by intestinal cells direct the digestive processes.",
+      "alt": "The left panel shows the main organs of the digestive system, and the right panel shows a magnified view of the intestine. Text callouts indicate the different protein digesting enzymes produced in different organs."
+    },
+    {
+      "type": "paragraph",
+      "text": "In order to avoid breaking down the proteins that make up the pancreas and small intestine, pancreatic enzymes are released as inactive proenzymes that are only activated in the small intestine. In the pancreas, vesicles store trypsin and chymotrypsin as trypsinogen and chymotrypsinogen. Once released into the small intestine, an enzyme found in the wall of the small intestine, called enterokinase, binds to trypsinogen and converts it into its active form, trypsin. Trypsin then binds to chymotrypsinogen to convert it into the active chymotrypsin. Trypsin and chymotrypsin break down large proteins into smaller peptides, a process called proteolysis. These smaller peptides are catabolized into their constituent amino acids, which are transported across the apical surface of the intestinal mucosa in a process that is mediated by sodium-amino acid transporters. These transporters bind sodium and then bind the amino acid to transport it across the membrane. At the basal surface of the mucosal cells, the sodium and amino acid are released. The sodium can be reused in the transporter, whereas the amino acids are transferred into the bloodstream to be transported to the liver and cells throughout the body for protein synthesis."
+    },
+    {
+      "type": "paragraph",
+      "text": "Freely available amino acids are used to create proteins. If amino acids exist in excess, the body has no capacity or mechanism for their storage; thus, they are converted into glucose or ketones, or they are decomposed. Amino acid decomposition results in hydrocarbons and nitrogenous waste. However, high concentrations of nitrogenous byproducts are toxic. The urea cycle processes nitrogen and facilitates its excretion from the body."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Urea Cycle"
+    },
+    {
+      "type": "paragraph",
+      "text": "The urea cycle is a set of biochemical reactions that produces urea from ammonium ions in order to prevent a toxic level of ammonium in the body. It occurs primarily in the liver and, to a lesser extent, in the kidney. Prior to the urea cycle, ammonium ions are produced from the breakdown of amino acids. In these reactions, an amine group, or ammonium ion, from the amino acid is exchanged with a keto group on another molecule. This transamination event creates a molecule that is necessary for the Krebs cycle and an ammonium ion that enters into the urea cycle to be eliminated."
+    },
+    {
+      "type": "paragraph",
+      "text": "In the urea cycle, ammonium is combined with CO2, resulting in urea and water. The urea is eliminated through the kidneys in the urine (Figure 24.17)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch25_04_02",
+      "label": "Figure 24.17",
+      "title": "Urea Cycle",
+      "caption": "Nitrogen is transaminated, creating ammonia and intermediates of the Krebs cycle. Ammonia is processed in the urea cycle to produce urea that is eliminated through the kidneys.",
+      "alt": "This image shows the reactions of the urea cycle and the organelles in which they take place."
+    },
+    {
+      "type": "paragraph",
+      "text": "Amino acids can also be used as a source of energy, especially in times of starvation. Because the processing of amino acids results in the creation of metabolic intermediates, including pyruvate, acetyl CoA, acetoacyl CoA, oxaloacetate, and α-ketoglutarate, amino acids can serve as a source of energy production through the Krebs cycle (Figure 24.18). Figure 24.19 summarizes the pathways of catabolism and anabolism for carbohydrates, lipids, and proteins."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch25_04_03",
+      "label": "Figure 24.18",
+      "title": "Energy from Amino Acids",
+      "caption": "Amino acids can be broken down into precursors for glycolysis or the Krebs cycle. Amino acids (in bold) can enter the cycle through more than one pathway.",
+      "alt": "This figure shows the different reactions in which products of carbohydrate breakdown are converted into different amino acids."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch25_04_04",
+      "label": "Figure 24.19",
+      "title": "Catabolic and Anabolic Pathways",
+      "caption": "Nutrients follow a complex pathway from ingestion through anabolism and catabolism to energy production.",
+      "alt": "This diagram shows the different metabolic pathways, and how they are connected."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pyruvate dehydrogenase complex deficiency (PDCD) and phenylketonuria (PKU) are genetic disorders. Pyruvate dehydrogenase is the enzyme that converts pyruvate into acetyl CoA, the molecule necessary to begin the Krebs cycle to produce ATP. With low levels of the pyruvate dehydrogenase complex (PDC), the rate of cycling through the Krebs cycle is dramatically reduced. This results in a decrease in the total amount of energy that is produced by the cells of the body. PDC deficiency results in a neurodegenerative disease that ranges in severity, depending on the levels of the PDC enzyme. It may cause developmental defects, muscle spasms, and death. Treatments can include diet modification, vitamin supplementation, and gene therapy; however, damage to the central nervous system usually cannot be reversed."
+        },
+        {
+          "type": "paragraph",
+          "text": "PKU affects about 1 in every 15,000 births in the United States. People afflicted with PKU lack sufficient activity of the enzyme phenylalanine hydroxylase and are therefore unable to break down phenylalanine into tyrosine adequately. Because of this, levels of phenylalanine rise to toxic levels in the body, which results in damage to the central nervous system and brain. Symptoms include delayed neurological development, hyperactivity, intellectual disability, seizures, rash, tremors, and uncontrolled movements of the arms and legs. Pregnant people with PKU are at a high risk for exposing the fetus to too much phenylalanine, which can cross the placenta and affect fetal development. Babies exposed to excess phenylalanine in utero may present with heart defects, physical and/or intellectual disability, and microcephaly. Every infant in the United States and Canada is tested at birth to determine whether PKU is present. The earlier a modified diet is begun, the less severe the symptoms will be. The person must closely follow a strict diet that is low in phenylalanine to avoid symptoms and damage. Phenylalanine is found in high concentrations in artificial sweeteners, including aspartame. Therefore, these sweeteners must be avoided. Some animal products and certain starches are also high in phenylalanine, and intake of these foods should be carefully monitored."
+        }
+      ],
+      "noteClass": "anatomy disorders",
+      "title": "Metabolism: Pyruvate Dehydrogenase Complex Deficiency and Phenylketonuria"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Digestion of proteins begins in the stomach, where HCl and pepsin begin the process of breaking down proteins into their constituent amino acids. As the chyme enters the small intestine, it mixes with bicarbonate and digestive enzymes. The bicarbonate neutralizes the acidic HCl, and the digestive enzymes break down the proteins into smaller peptides and amino acids. Digestive hormones secretin and CCK are released from the small intestine to aid in digestive processes, and digestive proenzymes are released from the pancreas (trypsinogen and chymotrypsinogen). Enterokinase, an enzyme located in the wall of the small intestine, activates trypsin, which in turn activates chymotrypsin. These enzymes liberate the individual amino acids that are then transported via sodium-amino acid transporters across the intestinal wall into the cell. The amino acids are then transported into the bloodstream for dispersal to the liver and cells throughout the body to be used to create new proteins. When in excess, the amino acids are processed and stored as glucose or ketones. The nitrogen waste that is liberated in this process is converted to urea in the urea acid cycle and eliminated in the urine. In times of starvation, amino acids can be used as an energy source and processed through the Krebs cycle.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Digestion of proteins begins in the ________ where ________ and ________ mix with food to break down protein into ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "stomach; amylase; HCl; amino acids",
+            "mouth; pepsin; HCl; fatty acids",
+            "stomach; lipase; HCl; amino acids",
+            "stomach; pepsin; HCl; amino acids"
+          ]
+        }
+      ],
+      "id": "fs-id2041938",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Amino acids are needed to ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "build new proteins",
+            "serve as fat stores",
+            "supply energy for the cell",
+            "create red blood cells"
+          ]
+        }
+      ],
+      "id": "fs-id2058342",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "If an amino acid is not used to create new proteins, it can be ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "converted to acetyl CoA",
+            "converted to glucose or ketones",
+            "converted to nitrogen",
+            "stored to be used later"
+          ]
+        }
+      ],
+      "id": "fs-id1863134",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Amino acids are not stored in the body. Describe how excess amino acids are processed in the cell."
+        }
+      ],
+      "id": "fs-id2469597",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Amino acids are not stored in the body. The individual amino acids are broken down into pyruvate, acetyl CoA, or intermediates of the Krebs cycle, and used for energy or for lipogenesis reactions to be stored as fats."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Release of trypsin and chymotrypsin in their active form can result in the digestion of the pancreas or small intestine itself. What mechanism does the body employ to prevent its self-destruction?"
+        }
+      ],
+      "id": "fs-id2181977",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Trypsin and chymotrypsin are released as inactive proenzymes. They are only activated in the small intestine, where they act upon ingested proteins in the food. This helps avoid unintended breakdown of the pancreas or small intestine."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "chymotrypsin",
+      "meaning": "pancreatic enzyme that digests protein"
+    },
+    {
+      "term": "chymotrypsinogen",
+      "meaning": "proenzyme that is activated by trypsin into chymotrypsin"
+    },
+    {
+      "term": "elastase",
+      "meaning": "pancreatic enzyme that digests protein"
+    },
+    {
+      "term": "enterokinase",
+      "meaning": "enzyme located in the wall of the small intestine that activates trypsin"
+    },
+    {
+      "term": "inactive proenzymes",
+      "meaning": "forms in which proteases are stored and released to prevent the inappropriate digestion of the native proteins of the stomach, pancreas, and small intestine"
+    },
+    {
+      "term": "pepsin",
+      "meaning": "enzyme that begins to break down proteins in the stomach"
+    },
+    {
+      "term": "proteolysis",
+      "meaning": "process of breaking proteins into smaller peptides"
+    },
+    {
+      "term": "secretin",
+      "meaning": "hormone released in the small intestine to aid in digestion"
+    },
+    {
+      "term": "sodium bicarbonate",
+      "meaning": "anion released into the small intestine to neutralize the pH of the food from the stomach"
+    },
+    {
+      "term": "transamination",
+      "meaning": "transfer of an amine group from one molecule to another as a way to turn nitrogen waste into ammonia so that it can enter the urea cycle"
+    },
+    {
+      "term": "trypsin",
+      "meaning": "pancreatic enzyme that activates chymotrypsin and digests protein"
+    },
+    {
+      "term": "trypsinogen",
+      "meaning": "proenzyme form of trypsin"
+    },
+    {
+      "term": "urea cycle",
+      "meaning": "process that converts potentially toxic nitrogen waste into urea that can be eliminated through the kidneys"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "id": "m46342",
+  "number": "6.5",
+  "kind": "section",
+  "title": "Fractures: Bone Repair",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 6,
+    "title": "Bone Tissue and the Skeletal System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46342/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "9e8ef85c-433b-471e-b0e2-9fe036e2d8cd",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Differentiate among the different types of fractures",
+        "Describe the steps involved in bone repair"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "A fracture is a broken bone. It will heal whether or not a physician resets it in its anatomical position. If the bone is not reset correctly, the healing process will keep the bone in its deformed position."
+    },
+    {
+      "type": "paragraph",
+      "text": "When a broken bone is manipulated and set into its natural position without surgery, the procedure is called a closed reduction. Open reduction requires surgery to expose the fracture and reset the bone. While some fractures can be minor, others are quite severe and result in grave complications. For example, a fractured diaphysis of the femur has the potential to release fat globules into the bloodstream. These can become lodged in the capillary beds of the lungs, leading to respiratory distress and if not treated quickly, death."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Types of Fractures"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fractures are classified by their complexity, location, and other features (Figure 6.19). Table 6.4 outlines common types of fractures. Some fractures may be described using more than one term because it may have the features of more than one type (e.g., an open transverse fracture)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_05_01",
+      "label": "Figure 6.19",
+      "title": "Types of Fractures",
+      "caption": "Compare healthy bone with different types of fractures: (a) closed fracture, (b) open fracture, (c) transverse fracture, (d) spiral fracture, (e) comminuted fracture, (f) impacted fracture, (g) greenstick fracture, and (h) oblique fracture.",
+      "alt": "In this illustration, each type of fracture is shown on the right femur from an anterior view. In the closed fracture, the femur is broken in the middle of the shaft with the upper and lower halves of the bone completely separated. However, the two halves of the bones are still aligned in that the broken edges are still facing each other. In an open fracture, the femur is broken in the middle of the shaft with the upper and lower halves of the bone completely separated. Unlike the closed fracture, in the open fracture, the two bone halves are misaligned. The lower half is turned laterally and it has protruded through the skin of the thigh. The broken ends no longer line up with each other. In a transverse fracture, the bone has a crack entirely through its width, however, the broken ends are not separated. The crack is perpendicular to the long axis of the bone. Arrows indicate that this is usually caused by compression of the bone in a superior-inferior direction. A spiral fracture travels diagonally through the diameter of the bone. In a comminuted fracture, the bone has several connecting cracks at its middle. It is possible that the bone could splinter into several small pieces at the site of the comminuted fracture. In an impacted fracture, the crack zig zags throughout the width of the bone like a lightning bolt. An arrow indicates that these are usually caused by an impact that pushes the femur up into the body. A greenstick fracture is a small crack that does not extend through the entire width of the bone. The oblique fracture shown here is travelling diagonally through the shaft of the femur at about a thirty degree angle."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Types of Fractures"
+        ],
+        [
+          "Type of fracture",
+          "Description"
+        ],
+        [
+          "Transverse",
+          "Occurs straight across the long axis of the bone"
+        ],
+        [
+          "Oblique",
+          "Occurs at an angle that is not 90 degrees"
+        ],
+        [
+          "Spiral",
+          "Bone segments are pulled apart as a result of a twisting motion"
+        ],
+        [
+          "Comminuted",
+          "Several breaks result in many small pieces between two large segments"
+        ],
+        [
+          "Impacted",
+          "One fragment is driven into the other, usually as a result of compression"
+        ],
+        [
+          "Greenstick",
+          "A partial fracture in which only one side of the bone is broken"
+        ],
+        [
+          "Open (or compound)",
+          "A fracture in which at least one end of the broken bone tears through the skin; carries a high risk of infection"
+        ],
+        [
+          "Closed (or simple)",
+          "A fracture in which the skin remains intact"
+        ]
+      ],
+      "id": "tbl-ch06_04",
+      "label": "Table 6.4",
+      "headerRowCount": 2
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Bone Repair"
+    },
+    {
+      "type": "paragraph",
+      "text": "When a bone breaks, blood flows from any vessel torn by the fracture. These vessels can be in the periosteum, osteons, and/or medullary cavity. The blood begins to clot, and about six to eight hours after the fracture, the clotting blood forms a fracture hematoma (Figure 6.20a). The disruption of blood flow to the bone results in the death of bone cells around the fracture."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_05_02",
+      "label": "Figure 6.20",
+      "title": "Stages in Fracture Repair",
+      "caption": "The healing of a bone fracture follows a series of progressive steps: (a) A fracture hematoma forms. (b) Internal and external calli form. (c) Cartilage of the calli is replaced by trabecular bone. (d) Remodeling occurs.",
+      "alt": "This illustration shows a left to right progression of bone repair. The break is shown in the leftmost image, where the femur has an oblique, closed fracture in the middle of its shaft. The next image magnifies the break, showing that blood has filled the area between the broken bones. Blood has also filled in around the lateral and medial sides of the break. The influx of blood causes the broken area to swell, creating a hematoma. In the next image, the hematoma has been replaced with an external callus between the two broken ends. Within the internal callus, the blood vessels have reconnected and some spongy bone has regenerated in the gap between the two bone halves. In the next image, spongy bone has completely regenerated, connecting the two broken ends, referred to as the bony callus. The external callus still remains on the lateral and medial sides of the break, as the compact bone has not yet regenerated. In the final image, the compact bone has fully regenerated, encapsulating the bony callus and completely reconnecting the two bone halves. The bone has a slight bulge at the location of the healed fracture, which is clearly shown in the final image, which shows a zoomed out image of the completely healed femur."
+    },
+    {
+      "type": "paragraph",
+      "text": "Within about 48 hours after the fracture, chondrocytes from the endosteum create an internal callus (plural = calli) by secreting a fibrocartilaginous matrix between the two ends of the broken bone, while the periosteal chondrocytes and osteoblasts create an external callus of hyaline cartilage and bone, respectively, around the outside of the break (Figure 6.20b). This stabilizes the fracture."
+    },
+    {
+      "type": "paragraph",
+      "text": "Over the next several weeks, osteoclasts resorb the dead bone; osteogenic cells become active, divide, and differentiate into osteoblasts. The cartilage in the calli is replaced by trabecular bone via endochondral ossification (Figure 6.20c)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Eventually, the internal and external calli unite, compact bone replaces spongy bone at the outer margins of the fracture, and healing is complete. A slight swelling may remain on the outer surface of the bone, but quite often, that region undergoes remodeling (Figure 6.20d), and no external evidence of the fracture remains."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Visit this website to review different types of fractures and then take a short self-assessment quiz."
+        }
+      ],
+      "noteClass": "anatomy interactive"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fractured bones may be repaired by closed reduction or open reduction. Fractures are classified by their complexity, location, and other features. Common types of fractures are transverse, oblique, spiral, comminuted, impacted, greenstick, open (or compound), and closed (or simple). Healing of fractures begins with the formation of a hematoma, followed by internal and external calli. Osteoclasts resorb dead bone, while osteoblasts create new bone that replaces the cartilage in the calli. The calli eventually unite, remodeling occurs, and healing is complete.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "A fracture can be both ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "open and closed",
+            "open and transverse",
+            "transverse and greenstick",
+            "greenstick and comminuted"
+          ]
+        }
+      ],
+      "id": "fs-id1475727",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "How can a fractured diaphysis release fat globules into the bloodstream?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "The bone pierces fat stores in the skin.",
+            "The yellow marrow in the diaphysis is exposed and damaged.",
+            "The injury triggers the body to release fat from healthy bones.",
+            "The red marrow in the fractured bone releases fat to heal the fracture."
+          ]
+        }
+      ],
+      "id": "fs-id1738815",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "In a compound fracture, ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "the break occurs at an angle to the bone",
+            "the broken bone does not tear the skin",
+            "one fragment of broken bone is compressed into the other",
+            "broken bone pierces the skin"
+          ]
+        }
+      ],
+      "id": "fs-id1752391",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The internal and external calli are replaced by ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "hyaline cartilage",
+            "trabecular bone",
+            "osteogenic cells",
+            "osteoclasts"
+          ]
+        }
+      ],
+      "id": "fs-id2036066",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The first type of bone to form during fracture repair is ________ bone."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "compact",
+            "lamellar",
+            "spongy",
+            "dense"
+          ]
+        }
+      ],
+      "id": "fs-id1121987",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "What is the difference between closed reduction and open reduction? In what type of fracture would closed reduction most likely occur? In what type of fracture would open reduction most likely occur?"
+        }
+      ],
+      "id": "fs-id1518525",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "In closed reduction, the broken ends of a fractured bone can be reset without surgery. Open reduction requires surgery to return the broken ends of the bone to their correct anatomical position. A partial fracture would likely require closed reduction. A compound fracture would require open reduction."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "In terms of origin and composition, what are the differences between an internal callus and an external callus?"
+        }
+      ],
+      "id": "fs-id1570061",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The internal callus is produced by cells in the endosteum and is composed of a fibrocartilaginous matrix. The external callus is produced by cells in the periosteum and consists of hyaline cartilage and bone."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "closed reduction",
+      "meaning": "manual manipulation of a broken bone to set it into its natural position without surgery"
+    },
+    {
+      "term": "external callus",
+      "meaning": "collar of hyaline cartilage and bone that forms around the outside of a fracture"
+    },
+    {
+      "term": "fracture",
+      "meaning": "broken bone"
+    },
+    {
+      "term": "fracture hematoma",
+      "meaning": "blood clot that forms at the site of a broken bone"
+    },
+    {
+      "term": "internal callus",
+      "meaning": "fibrocartilaginous matrix, in the endosteal region, between the two ends of a broken bone"
+    },
+    {
+      "term": "open reduction",
+      "meaning": "surgical exposure of a bone to reset a fracture"
+    }
+  ]
+}

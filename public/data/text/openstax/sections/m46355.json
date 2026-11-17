@@ -1,0 +1,1335 @@
+{
+  "id": "m46355",
+  "number": "7.2",
+  "kind": "section",
+  "title": "The Skull",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 7,
+    "title": "Axial Skeleton"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46355/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "d70fa6d3-5301-4364-9060-72d7073c2e97",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "List and identify the bones of the brain case and face",
+        "Locate the major suture lines of the skull and name the bones associated with each",
+        "Locate and define the boundaries of the anterior, middle, and posterior cranial fossae, the temporal fossa, and infratemporal fossa",
+        "Define the paranasal sinuses and identify the location of each",
+        "Name the bones that make up the walls of the orbit and identify the openings associated with the orbit",
+        "Identify the bones and structures that form the nasal septum and nasal conchae, and locate the hyoid bone",
+        "Identify the bony openings of the skull"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The cranium (skull) is the skeletal structure of the head that supports the face and protects the brain. It is subdivided into the facial bones and the brain case, or cranial vault (Figure 7.2). The facial bones underlie the facial structures, form the nasal cavity, enclose the eyeballs, and support the teeth of the upper and lower jaws. The rounded brain case surrounds and protects the brain and houses the middle and inner ear structures."
+    },
+    {
+      "type": "paragraph",
+      "text": "In the adult, the skull consists of 22 individual bones, 21 of which are immobile and united into a single unit. The 22nd bone is the mandible (lower jaw), which is the only moveable bone of the skull."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_01",
+      "label": "Figure 7.2",
+      "title": "Parts of the Skull",
+      "caption": "The skull consists of the rounded brain case that houses the brain and the facial bones that form the upper and lower jaws, nose, orbits, and other facial structures.",
+      "alt": "In this image, the lateral view of the human skull is shown and the brain case and facial bones are labeled."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Watch this video to view a rotating and exploded skull, with color-coded bones. Which bone (yellow) is centrally located and joins with most of the other bones of the skull?"
+        }
+      ],
+      "noteClass": "anatomy interactive"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Anterior View of Skull"
+    },
+    {
+      "type": "paragraph",
+      "text": "The anterior skull consists of the facial bones and provides the bony support for the eyes and structures of the face. This view of the skull is dominated by the openings of the orbits and the nasal cavity. Also seen are the upper and lower jaws, with their respective teeth (Figure 7.3)."
+    },
+    {
+      "type": "paragraph",
+      "text": "The orbit is the bony socket that houses the eyeball and muscles that move the eyeball or open the upper eyelid. The upper margin of the anterior orbit is the supraorbital margin. Located near the midpoint of the supraorbital margin is a small opening called the supraorbital foramen. This provides for passage of a sensory nerve to the skin of the forehead. Below the orbit is the infraorbital foramen, which is the point of emergence for a sensory nerve that supplies the anterior face below the orbit."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_02",
+      "label": "Figure 7.3",
+      "title": "Anterior View of Skull",
+      "caption": "An anterior view of the skull shows the bones that form the forehead, orbits (eye sockets), nasal cavity, nasal septum, and upper and lower jaws.",
+      "alt": "This image shows the anterior view (from the front) of the human skull. The major bones on the skull are labeled."
+    },
+    {
+      "type": "paragraph",
+      "text": "Inside the nasal area of the skull, the nasal cavity is divided into halves by the nasal septum. The upper portion of the nasal septum is formed by the perpendicular plate of the ethmoid bone and the lower portion is the vomer bone. Each side of the nasal cavity is triangular in shape, with a broad inferior space that narrows superiorly. When looking into the nasal cavity from the front of the skull, two bony plates are seen projecting from each lateral wall. The larger of these is the inferior nasal concha, an independent bone of the skull. Located just above the inferior concha is the middle nasal concha, which is part of the ethmoid bone. A third bony plate, also part of the ethmoid bone, is the superior nasal concha. It is much smaller and out of sight, above the middle concha. The superior nasal concha is located just lateral to the perpendicular plate, in the upper nasal cavity."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Lateral View of Skull"
+    },
+    {
+      "type": "paragraph",
+      "text": "A view of the lateral skull is dominated by the large, rounded brain case above and the upper and lower jaws with their teeth below (Figure 7.4). Separating these areas is the bridge of bone called the zygomatic arch. The zygomatic arch is the bony arch on the side of skull that spans from the area of the cheek to just above the ear canal. It is formed by the junction of two bony processes: a short anterior component, the temporal process of the zygomatic bone (the cheekbone) and a longer posterior portion, the zygomatic process of the temporal bone, extending forward from the temporal bone. Thus the temporal process (anteriorly) and the zygomatic process (posteriorly) join together, like the two ends of a drawbridge, to form the zygomatic arch. One of the major muscles that pulls the mandible upward during biting and chewing arises from the zygomatic arch."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the lateral side of the brain case, above the level of the zygomatic arch, is a shallow space called the temporal fossa. Below the level of the zygomatic arch and deep to the vertical portion of the mandible is another space called the infratemporal fossa. Both the temporal fossa and infratemporal fossa contain muscles that act on the mandible during chewing."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_03",
+      "label": "Figure 7.4",
+      "title": "Lateral View of Skull",
+      "caption": "The lateral skull shows the large rounded brain case, zygomatic arch, and the upper and lower jaws. The zygomatic arch is formed jointly by the zygomatic process of the temporal bone and the temporal process of the zygomatic bone. The shallow space above the zygomatic arch is the temporal fossa. The space inferior to the zygomatic arch and deep to the posterior mandible is the infratemporal fossa.",
+      "alt": "This image shows the lateral view of the human skull and identifies the major parts."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Bones of the Brain Case"
+    },
+    {
+      "type": "paragraph",
+      "text": "The brain case contains and protects the brain. The interior space that is almost completely occupied by the brain is called the cranial cavity. This cavity is bounded superiorly by the rounded top of the skull, which is called the calvaria (skullcap), and the lateral and posterior sides of the skull. The bones that form the top and sides of the brain case are usually referred to as the “flat” bones of the skull."
+    },
+    {
+      "type": "paragraph",
+      "text": "The floor of the brain case is referred to as the base of the skull. This is a complex area that varies in depth and has numerous openings for the passage of cranial nerves, blood vessels, and the spinal cord. Inside the skull, the base is subdivided into three large spaces, called the anterior cranial fossa, middle cranial fossa, and posterior cranial fossa (fossa = “trench or ditch”) (Figure 7.5). From anterior to posterior, the fossae increase in depth. The shape and depth of each fossa corresponds to the shape and size of the brain region that each houses. The boundaries and openings of the cranial fossae (singular = fossa) will be described in a later section."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_04",
+      "label": "Figure 7.5",
+      "title": "Cranial Fossae",
+      "caption": "The bones of the brain case surround and protect the brain, which occupies the cranial cavity. The base of the brain case, which forms the floor of cranial cavity, is subdivided into the shallow anterior cranial fossa, the middle cranial fossa, and the deep posterior cranial fossa.",
+      "alt": "This figure shows the structure of the cranial fossae. The top panel shows the superior view and the bottom panel shows the lateral view. In both panels, the major parts are labeled."
+    },
+    {
+      "type": "paragraph",
+      "text": "The brain case consists of eight bones. These include the paired parietal and temporal bones, plus the unpaired frontal, occipital, sphenoid, and ethmoid bones."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Parietal Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The parietal bone forms most of the upper lateral side of the skull (see Figure 7.4). These are paired bones, with the right and left parietal bones joining together at the top of the skull. Each parietal bone is also bounded anteriorly by the frontal bone, inferiorly by the temporal bone, and posteriorly by the occipital bone."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Temporal Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The temporal bone forms the lower lateral side of the skull (see Figure 7.4). Common wisdom has it that the temporal bone (temporal = “time”) is so named because this area of the head (the temple) is where hair typically first turns gray, indicating the passage of time."
+    },
+    {
+      "type": "paragraph",
+      "text": "The temporal bone is subdivided into several regions (Figure 7.6). The flattened, upper portion is the squamous portion of the temporal bone. Below this area and projecting anteriorly is the zygomatic process of the temporal bone, which forms the posterior portion of the zygomatic arch. Posteriorly is the mastoid portion of the temporal bone. Projecting inferiorly from this region is a large prominence, the mastoid process, which serves as a muscle attachment site. The mastoid process can easily be felt on the side of the head just behind your earlobe. On the interior of the skull, the petrous portion of each temporal bone forms the prominent, diagonally oriented petrous ridge in the floor of the cranial cavity. Located inside each petrous ridge are small cavities that house the structures of the middle and inner ears."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_05",
+      "label": "Figure 7.6",
+      "title": "Temporal Bone",
+      "caption": "A lateral view of the isolated temporal bone shows the squamous, mastoid, and zygomatic portions of the temporal bone.",
+      "alt": "This image shows the location of the temporal bone. A small image of the skull on the top left shows the temporal bone highlighted in pink and a magnified view of this region then highlights the important parts of the temporal bone."
+    },
+    {
+      "type": "paragraph",
+      "text": "Important landmarks of the temporal bone, as shown in Figure 7.7, include the following:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "External acoustic meatus (ear canal)—This is the large opening on the lateral side of the skull that is associated with the ear.",
+        "Internal acoustic meatus—This opening is located inside the cranial cavity, on the medial side of the petrous ridge. It connects to the middle and inner ear cavities of the temporal bone.",
+        "Mandibular fossa—This is the deep, oval-shaped depression located on the external base of the skull, just in front of the external acoustic meatus. The mandible (lower jaw) joins with the skull at this site as part of the temporomandibular joint, which allows for movements of the mandible during opening and closing of the mouth.",
+        "Articular tubercle—The smooth ridge located immediately anterior to the mandibular fossa. Both the articular tubercle and mandibular fossa contribute to the temporomandibular joint, the joint that provides for movements between the temporal bone of the skull and the mandible.",
+        "Styloid process—Posterior to the mandibular fossa on the external base of the skull is an elongated, downward bony projection called the styloid process, so named because of its resemblance to a stylus (a pen or writing tool). This structure serves as an attachment site for several small muscles and for a ligament that supports the hyoid bone of the neck. (See also Figure 7.6.)",
+        "Stylomastoid foramen—This small opening is located between the styloid process and mastoid process. This is the point of exit for the cranial nerve that supplies the facial muscles.",
+        "Carotid canal—The carotid canal is a zig-zag shaped tunnel that provides passage through the base of the skull for one of the major arteries that supplies the brain. Its entrance is located on the outside base of the skull, anteromedial to the styloid process. The canal then runs anteromedially within the bony base of the skull, and then turns upward to its exit in the floor of the middle cranial cavity, above the foramen lacerum."
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_06",
+      "label": "Figure 7.7",
+      "title": "External and Internal Views of Base of Skull",
+      "caption": "(a) The hard palate is formed anteriorly by the palatine processes of the maxilla bones and posteriorly by the horizontal plate of the palatine bones. (b) The complex floor of the cranial cavity is formed by the frontal, ethmoid, sphenoid, temporal, and occipital bones. The lesser wing of the sphenoid bone separates the anterior and middle cranial fossae. The petrous ridge (petrous portion of temporal bone) separates the middle and posterior cranial fossae.",
+      "alt": "This image shows the superior and inferior view of the skull base. In the top panel, the inferior view is shown. A small image of the skull shows the viewing direction on the left. In the inferior view, the maxilla and the associated bones are shown. In the bottom panel, the superior view shows the ethmoid and sphenoid bones and their subparts."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Frontal Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The frontal bone is the single bone that forms the forehead. At its anterior midline, between the eyebrows, there is a slight depression called the glabella (see Figure 7.3). The frontal bone also forms the supraorbital margin of the orbit. Near the middle of this margin, is the supraorbital foramen, the opening that provides passage for a sensory nerve to the forehead. The frontal bone is thickened just above each supraorbital margin, forming rounded brow ridges. These are located just behind your eyebrows and vary in size among individuals, although they are generally larger in males. Inside the cranial cavity, the frontal bone extends posteriorly. This flattened region forms both the roof of the orbit below and the floor of the anterior cranial cavity above (see Figure 7.7b)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Occipital Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The occipital bone is the single bone that forms the posterior skull and posterior base of the cranial cavity (Figure 7.8; see also Figure 7.7). On its outside surface, at the posterior midline, is a small protrusion called the external occipital protuberance, which serves as an attachment site for a ligament of the posterior neck. Lateral to either side of this bump is a superior nuchal line (nuchal = “nape” or “posterior neck”). The nuchal lines represent the most superior point at which muscles of the neck attach to the skull, with only the scalp covering the skull above these lines. On the base of the skull, the occipital bone contains the large opening of the foramen magnum, which allows for passage of the spinal cord as it exits the skull. On either side of the foramen magnum is an oval-shaped occipital condyle. These condyles form joints with the first cervical vertebra and thus support the skull on top of the vertebral column."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_07",
+      "label": "Figure 7.8",
+      "title": "Posterior View of Skull",
+      "caption": "This view of the posterior skull shows attachment sites for muscles and joints that support the skull.",
+      "alt": "This figure shows the posterior view of the skull and the major parts are labeled."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Sphenoid Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The sphenoid bone is a single, complex bone of the central skull (Figure 7.9). It serves as a “keystone” bone, because it joins with almost every other bone of the skull. The sphenoid forms much of the base of the central skull (see Figure 7.7) and also extends laterally to contribute to the sides of the skull (see Figure 7.4). Inside the cranial cavity, the right and left lesser wings of the sphenoid bone, which resemble the wings of a flying bird, form the lip of a prominent ridge that marks the boundary between the anterior and middle cranial fossae. The sella turcica (“Turkish saddle”) is located at the midline of the middle cranial fossa. This bony region of the sphenoid bone is named for its resemblance to the horse saddles used by the Ottoman Turks, with a high back and a tall front. The rounded depression in the floor of the sella turcica is the hypophyseal (pituitary) fossa, which houses the pea-sized pituitary (hypophyseal) gland. The greater wings of the sphenoid bone extend laterally to either side away from the sella turcica, where they form the anterior floor of the middle cranial fossa. The greater wing is best seen on the outside of the lateral skull, where it forms a rectangular area immediately anterior to the squamous portion of the temporal bone."
+    },
+    {
+      "type": "paragraph",
+      "text": "On the inferior aspect of the skull, each half of the sphenoid bone forms two thin, vertically oriented bony plates. These are the medial pterygoid plate and lateral pterygoid plate (pterygoid = “wing-shaped”). The right and left medial pterygoid plates form the posterior, lateral walls of the nasal cavity. The somewhat larger lateral pterygoid plates serve as attachment sites for chewing muscles that fill the infratemporal space and act on the mandible."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_08",
+      "label": "Figure 7.9",
+      "title": "Sphenoid Bone",
+      "caption": "Shown in isolation in (a) superior and (b) posterior views, the sphenoid bone is a single midline bone that forms the anterior walls and floor of the middle cranial fossa. It has a pair of lesser wings and a pair of greater wings. The sella turcica surrounds the hypophyseal fossa. Projecting downward are the medial and lateral pterygoid plates. The sphenoid has multiple openings for the passage of nerves and blood vessels, including the optic canal, superior orbital fissure, foramen rotundum, foramen ovale, and foramen spinosum.",
+      "alt": "This image shows the location and structure of the sphenoid bone. A small image of the skull on the top left shows the sphenoid bone highlighted in ochre yellow. The top panel shows the superior view of the sphenoid bone and the bottom panel shows the posterior view of the sphenoid bone."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Ethmoid Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The ethmoid bone is a single, midline bone that forms the roof and lateral walls of the upper nasal cavity, the upper portion of the nasal septum, and contributes to the medial wall of the orbit (Figure 7.10 and Figure 7.11). On the interior of the skull, the ethmoid also forms a portion of the floor of the anterior cranial cavity (see Figure 7.7b)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Within the nasal cavity, the perpendicular plate of the ethmoid bone forms the upper portion of the nasal septum. The ethmoid bone also forms the lateral walls of the upper nasal cavity. Extending from each lateral wall are the superior nasal concha and middle nasal concha, which are thin, curved projections that extend into the nasal cavity (Figure 7.12)."
+    },
+    {
+      "type": "paragraph",
+      "text": "In the cranial cavity, the ethmoid bone forms a small area at the midline in the floor of the anterior cranial fossa. This region also forms the narrow roof of the underlying nasal cavity. This portion of the ethmoid bone consists of two parts, the crista galli and cribriform plates. The crista galli (“rooster’s comb or crest”) is a small upward bony projection located at the midline. It functions as an anterior attachment point for one of the covering layers of the brain. To either side of the crista galli is the cribriform plate (cribrum = “sieve”), a small, flattened area with numerous small openings termed olfactory foramina. Small nerve branches from the olfactory areas of the nasal cavity pass through these openings to enter the brain."
+    },
+    {
+      "type": "paragraph",
+      "text": "The lateral portions of the ethmoid bone are located between the orbit and upper nasal cavity, and thus form the lateral nasal cavity wall and a portion of the medial orbit wall. Located inside this portion of the ethmoid bone are several small, air-filled spaces that are part of the paranasal sinus system of the skull."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_09",
+      "label": "Figure 7.10",
+      "title": "Sagittal Section of Skull",
+      "caption": "This midline view of the sagittally sectioned skull shows the nasal septum.",
+      "alt": "This diagram shows the sagittal section of the skull and identifies the major bones and cavities."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_10",
+      "label": "Figure 7.11",
+      "title": "Ethmoid Bone",
+      "caption": "The unpaired ethmoid bone is located at the midline within the central skull. It has an upward projection, the crista galli, and a downward projection, the perpendicular plate, which forms the upper nasal septum. The cribriform plates form both the roof of the nasal cavity and a portion of the anterior cranial fossa floor. The lateral sides of the ethmoid bone form the lateral walls of the upper nasal cavity, part of the medial orbit wall, and give rise to the superior and middle nasal conchae. The ethmoid bone also contains the ethmoid air cells.",
+      "alt": "This image shows the location and structure of the ethmoid bone. A small image of the skull on the top left shows the ethmoid bone colored in pink. A magnified image shows the inferior view of the ethmoid bone."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_11",
+      "label": "Figure 7.12",
+      "title": "Lateral Wall of Nasal Cavity",
+      "caption": "The three nasal conchae are curved bones that project from the lateral walls of the nasal cavity. The superior nasal concha and middle nasal concha are parts of the ethmoid bone. The inferior nasal concha is an independent bone of the skull.",
+      "alt": "This figure shows the structure of the nasal cavity. A lateral view of the human skull is shown on the top left with the nasal cavity highlighted in purple. A magnified view of the nasal cavity shows the various bones present and their location."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Sutures of the Skull"
+    },
+    {
+      "type": "paragraph",
+      "text": "A suture is an immobile joint between adjacent bones of the skull. The narrow gap between the bones is filled with dense, fibrous connective tissue that unites the bones. The long sutures located between the bones of the brain case are not straight, but instead follow irregular, tightly twisting paths. These twisting lines serve to tightly interlock the adjacent bones, thus adding strength to the skull for brain protection."
+    },
+    {
+      "type": "paragraph",
+      "text": "The two suture lines seen on the top of the skull are the coronal and sagittal sutures. The coronal suture runs from side to side across the skull, within the coronal plane of section (see Figure 7.4). It joins the frontal bone to the right and left parietal bones. The sagittal suture extends posteriorly from the coronal suture, running along the midline at the top of the skull in the sagittal plane of section (see Figure 7.8). It unites the right and left parietal bones. On the posterior skull, the sagittal suture terminates by joining the lambdoid suture. The lambdoid suture extends downward and laterally to either side away from its junction with the sagittal suture. The lambdoid suture joins the occipital bone to the right and left parietal and temporal bones. This suture is named for its upside-down \"V\" shape, which resembles the capital letter version of the Greek letter lambda (Λ). The squamous suture is located on the lateral skull. It unites the squamous portion of the temporal bone with the parietal bone (see Figure 7.4). At the intersection of four bones is the pterion, a small, capital-H-shaped suture line region that unites the frontal bone, parietal bone, squamous portion of the temporal bone, and greater wing of the sphenoid bone. It is the weakest part of the skull. The pterion is located approximately two finger widths above the zygomatic arch and a thumb’s width posterior to the upward portion of the zygomatic bone."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Head and traumatic brain injuries are major causes of immediate death and disability, with bleeding and infections as possible additional complications. According to the Centers for Disease Control and Prevention (2010), approximately 30 percent of all injury-related deaths in the United States are caused by head injuries. The majority of head injuries involve falls. They are most common among young children (ages 0–4 years), adolescents (15–19 years), and the elderly (over 65 years). Additional causes vary, but prominent among these are automobile and motorcycle accidents."
+        },
+        {
+          "type": "paragraph",
+          "text": "Strong blows to the brain-case portion of the skull can produce fractures. These may result in bleeding inside the skull with subsequent injury to the brain. The most common is a linear skull fracture, in which fracture lines radiate from the point of impact. Other fracture types include a comminuted fracture, in which the bone is broken into several pieces at the point of impact, or a depressed fracture, in which the fractured bone is pushed inward. In a contrecoup (counterblow) fracture, the bone at the point of impact is not broken, but instead a fracture occurs on the opposite side of the skull. Fractures of the occipital bone at the base of the skull can occur in this manner, producing a basilar fracture that can damage the artery that passes through the carotid canal."
+        },
+        {
+          "type": "paragraph",
+          "text": "A blow to the lateral side of the head may fracture the bones of the pterion. The pterion is an important clinical landmark because located immediately deep to it on the inside of the skull is a major branch of an artery that supplies the skull and covering layers of the brain. A strong blow to this region can fracture the bones around the pterion. If the underlying artery is damaged, bleeding can cause the formation of a hematoma (collection of blood) between the brain and interior of the skull. As blood accumulates, it will put pressure on the brain. Symptoms associated with a hematoma may not be apparent immediately following the injury, but if untreated, blood accumulation will exert increasing pressure on the brain and can result in death within a few hours."
+        }
+      ],
+      "noteClass": "anatomy disorders",
+      "title": "Skeletal System"
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "View this animation to see how a blow to the head may produce a contrecoup (counterblow) fracture of the basilar portion of the occipital bone on the base of the skull. Why may a basilar fracture be life threatening?"
+        }
+      ],
+      "noteClass": "anatomy interactive"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Facial Bones of the Skull"
+    },
+    {
+      "type": "paragraph",
+      "text": "The facial bones of the skull form the upper and lower jaws, the nose, nasal cavity and nasal septum, and the orbit. The facial bones include 14 bones, with six paired bones and two unpaired bones. The paired bones are the maxilla, palatine, zygomatic, nasal, lacrimal, and inferior nasal conchae bones. The unpaired bones are the vomer and mandible bones. Although classified with the brain-case bones, the ethmoid bone also contributes to the nasal septum and the walls of the nasal cavity and orbit."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Maxillary Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The maxillary bone, often referred to simply as the maxilla (plural = maxillae), is one of a pair that together form the upper jaw, much of the hard palate, the medial floor of the orbit, and the lateral base of the nose (see Figure 7.3). The curved, inferior margin of the maxillary bone that forms the upper jaw and contains the upper teeth is the alveolar process of the maxilla (Figure 7.13). Each tooth is anchored into a deep socket called an alveolus. On the anterior maxilla, just below the orbit, is the infraorbital foramen. This is the point of exit for a sensory nerve that supplies the nose, upper lip, and anterior cheek. On the inferior skull, the palatine process from each maxillary bone can be seen joining together at the midline to form the anterior three-quarters of the hard palate (see Figure 7.7a). The hard palate is the bony plate that forms the roof of the mouth and floor of the nasal cavity, separating the oral and nasal cavities."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_12",
+      "label": "Figure 7.13",
+      "title": "Maxillary Bone",
+      "caption": "The maxillary bone forms the upper jaw and supports the upper teeth. Each maxilla also forms the lateral floor of each orbit and the majority of the hard palate.",
+      "alt": "This image shows the location and structure of the maxilla. A small image of the skull on the top left shows the maxilla in ochre yellow. A magnified view shows the detailed structure of the maxilla."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Palatine Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The palatine bone is one of a pair of irregularly shaped bones that contribute small areas to the lateral walls of the nasal cavity and the medial wall of each orbit. The largest region of each of the palatine bone is the horizontal plate. The plates from the right and left palatine bones join together at the midline to form the posterior quarter of the hard palate (see Figure 7.7a). Thus, the palatine bones are best seen in an inferior view of the skull and hard palate."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "During embryonic development, the right and left maxilla bones come together at the midline to form the upper jaw. At the same time, the muscle and skin overlying these bones join together to form the upper lip. Inside the mouth, the palatine processes of the maxilla bones, along with the horizontal plates of the right and left palatine bones, join together to form the hard palate. If an error occurs in these developmental processes, a birth defect of cleft lip or cleft palate may result."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cleft lip is a common development defect that affects approximately 1:1000 births, most of which are male. This defect involves a partial or complete failure of the right and left portions of the upper lip to fuse together, leaving a cleft (gap)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A more severe developmental defect is cleft palate, which affects the hard palate. The hard palate is the bony structure that separates the nasal cavity from the oral cavity. It is formed during embryonic development by the midline fusion of the horizontal plates from the right and left palatine bones and the palatine processes of the maxilla bones. Cleft palate affects approximately 1:2500 births and is more common in females. It results from a failure of the two halves of the hard palate to completely come together and fuse at the midline, thus leaving a gap between them. This gap allows for communication between the nasal and oral cavities. In severe cases, the bony gap continues into the anterior upper jaw where the alveolar processes of the maxilla bones also do not properly join together above the front teeth. If this occurs, a cleft lip will also be seen. Because of the communication between the oral and nasal cavities, a cleft palate makes it very difficult for an infant to generate the suckling needed for nursing, thus leaving the infant at risk for malnutrition. Surgical repair is required to correct cleft palate defects."
+        }
+      ],
+      "noteClass": "anatomy homeostatic",
+      "title": "Cleft Lip and Cleft Palate"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Zygomatic Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The zygomatic bone is also known as the cheekbone. Each of the paired zygomatic bones forms much of the lateral wall of the orbit and the lateral-inferior margins of the anterior orbital opening (see Figure 7.3). The short temporal process of the zygomatic bone projects posteriorly, where it forms the anterior portion of the zygomatic arch (see Figure 7.4)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Nasal Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The nasal bone is one of two small bones that articulate (join) with each other to form the bony base (bridge) of the nose. They also support the cartilages that form the lateral walls of the nose (see Figure 7.10). These are the bones that are damaged when the nose is broken."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Lacrimal Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "Each lacrimal bone is a small, rectangular bone that forms the anterior, medial wall of the orbit (see Figure 7.3 and Figure 7.4). The anterior portion of the lacrimal bone forms a shallow depression called the lacrimal fossa, and extending inferiorly from this is the nasolacrimal canal. The lacrimal fluid (tears of the eye), which serves to maintain the moist surface of the eye, drains at the medial corner of the eye into the nasolacrimal canal. This duct then extends downward to open into the nasal cavity, behind the inferior nasal concha. In the nasal cavity, the lacrimal fluid normally drains posteriorly, but with an increased flow of tears due to crying or eye irritation, some fluid will also drain anteriorly, thus causing a runny nose."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Inferior Nasal Conchae"
+    },
+    {
+      "type": "paragraph",
+      "text": "The right and left inferior nasal conchae form a curved bony plate that projects into the nasal cavity space from the lower lateral wall (see Figure 7.12). The inferior concha is the largest of the nasal conchae and can easily be seen when looking into the anterior opening of the nasal cavity."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Vomer Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The unpaired vomer bone, often referred to simply as the vomer, is triangular-shaped and forms the posterior-inferior part of the nasal septum (see Figure 7.10). The vomer is best seen when looking from behind into the posterior openings of the nasal cavity (see Figure 7.7a). In this view, the vomer is seen to form the entire height of the nasal septum. A much smaller portion of the vomer can also be seen when looking into the anterior opening of the nasal cavity."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Mandible"
+    },
+    {
+      "type": "paragraph",
+      "text": "The mandible forms the lower jaw and is the only moveable bone of the skull. At the time of birth, the mandible consists of paired right and left bones, but these fuse together during the first year to form the single U-shaped mandible of the adult skull. Each side of the mandible consists of a horizontal body and posteriorly, a vertically oriented ramus of the mandible (ramus = “branch”). The outside margin of the mandible, where the body and ramus come together is called the angle of the mandible (Figure 7.14)."
+    },
+    {
+      "type": "paragraph",
+      "text": "The ramus on each side of the mandible has two upward-going bony projections. The more anterior projection is the flattened coronoid process of the mandible, which provides attachment for one of the biting muscles. The posterior projection is the condylar process of the mandible, which is topped by the oval-shaped condyle. The condyle of the mandible articulates (joins) with the mandibular fossa and articular tubercle of the temporal bone. Together these articulations form the temporomandibular joint, which allows for opening and closing of the mouth (see Figure 7.4). The broad U-shaped curve located between the coronoid and condylar processes is the mandibular notch."
+    },
+    {
+      "type": "paragraph",
+      "text": "Important landmarks for the mandible include the following:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Alveolar process of the mandible—This is the upper border of the mandibular body and serves to anchor the lower teeth.",
+        "Mental protuberance—The forward projection from the inferior margin of the anterior mandible that forms the chin (mental = “chin”).",
+        "Mental foramen—The opening located on each side of the anterior-lateral mandible, which is the exit site for a sensory nerve that supplies the chin.",
+        "Mylohyoid line—This bony ridge extends along the inner aspect of the mandibular body (see Figure 7.10). The muscle that forms the floor of the oral cavity attaches to the mylohyoid lines on both sides of the mandible.",
+        "Mandibular foramen—This opening is located on the medial side of the ramus of the mandible. The opening leads into a tunnel that runs down the length of the mandibular body. The sensory nerve and blood vessels that supply the lower teeth enter the mandibular foramen and then follow this tunnel. Thus, to numb the lower teeth prior to dental work, the dentist must inject anesthesia into the lateral wall of the oral cavity at a point prior to where this sensory nerve enters the mandibular foramen.",
+        "Lingula—This small flap of bone is named for its shape (lingula = “little tongue”). It is located immediately next to the mandibular foramen, on the medial side of the ramus. A ligament that anchors the mandible during opening and closing of the mouth extends down from the base of the skull and attaches to the lingula."
+      ]
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_13",
+      "label": "Figure 7.14",
+      "title": "Isolated Mandible",
+      "caption": "The mandible is the only moveable bone of the skull.",
+      "alt": "This image shows the structure of the mandible. On the top left, a lateral view of the skull shows the location of the mandible in purple. A magnified image shows the right lateral view of the mandible with the major parts labeled."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The Orbit"
+    },
+    {
+      "type": "paragraph",
+      "text": "The orbit is the bony socket that houses the eyeball and contains the muscles that move the eyeball or open the upper eyelid. Each orbit is cone-shaped, with a narrow posterior region that widens toward the large anterior opening. To help protect the eye, the bony margins of the anterior opening are thickened and somewhat constricted. The medial walls of the two orbits are parallel to each other but each lateral wall diverges away from the midline at a 45° angle. This divergence provides greater lateral peripheral vision."
+    },
+    {
+      "type": "paragraph",
+      "text": "The walls of each orbit include contributions from seven skull bones (Figure 7.15). The frontal bone forms the roof and the zygomatic bone forms the lateral wall and lateral floor. The medial floor is primarily formed by the maxilla, with a small contribution from the palatine bone. The ethmoid bone and lacrimal bone make up much of the medial wall and the sphenoid bone forms the posterior orbit."
+    },
+    {
+      "type": "paragraph",
+      "text": "At the posterior apex of the orbit is the opening of the optic canal, which allows for passage of the optic nerve from the retina to the brain. Lateral to this is the elongated and irregularly shaped superior orbital fissure, which provides passage for the artery that supplies the eyeball, sensory nerves, and the nerves that supply the muscles involved in eye movements."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_14",
+      "label": "Figure 7.15",
+      "title": "Bones of the Orbit",
+      "caption": "Seven skull bones contribute to the walls of the orbit. Opening into the posterior orbit from the cranial cavity are the optic canal and superior orbital fissure.",
+      "alt": "In this image, the different bones forming the orbit for the eyes are shown and labeled."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The Nasal Septum and Nasal Conchae"
+    },
+    {
+      "type": "paragraph",
+      "text": "The nasal septum consists of both bone and cartilage components (Figure 7.16; see also Figure 7.10). The upper portion of the septum is formed by the perpendicular plate of the ethmoid bone. The lower and posterior parts of the septum are formed by the triangular-shaped vomer bone. In an anterior view of the skull, the perpendicular plate of the ethmoid bone is easily seen inside the nasal opening as the upper nasal septum, but only a small portion of the vomer is seen as the inferior septum. A better view of the vomer bone is seen when looking into the posterior nasal cavity with an inferior view of the skull, where the vomer forms the full height of the nasal septum. The anterior nasal septum is formed by the septal cartilage, a flexible plate that fills in the gap between the perpendicular plate of the ethmoid and vomer bones. This cartilage also extends outward into the nose where it separates the right and left nostrils. The septal cartilage is not found in the dry skull."
+    },
+    {
+      "type": "paragraph",
+      "text": "Attached to the lateral wall on each side of the nasal cavity are the superior, middle, and inferior nasal conchae (singular = concha), which are named for their positions (see Figure 7.12). These are bony plates that curve downward as they project into the space of the nasal cavity. They serve to swirl the incoming air, which helps to warm and moisturize it before the air moves into the delicate air sacs of the lungs. This also allows mucus, secreted by the tissue lining the nasal cavity, to trap incoming dust, pollen, bacteria, and viruses. The largest of the conchae is the inferior nasal concha, which is an independent bone of the skull. The middle concha and the superior conchae, which is the smallest, are both formed by the ethmoid bone. When looking into the anterior nasal opening of the skull, only the inferior and middle conchae can be seen. The small superior nasal concha is well hidden above and behind the middle concha."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_15",
+      "label": "Figure 7.16",
+      "title": "Nasal Septum",
+      "caption": "The nasal septum is formed by the perpendicular plate of the ethmoid bone and the vomer bone. The septal cartilage fills the gap between these bones and extends into the nose.",
+      "alt": "This image shows the sagittal section of the bones that comprise the nasal cavity."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Cranial Fossae"
+    },
+    {
+      "type": "paragraph",
+      "text": "Inside the skull, the floor of the cranial cavity is subdivided into three cranial fossae (spaces), which increase in depth from anterior to posterior (see Figure 7.5, Figure 7.7b, and Figure 7.10). Since the brain occupies these areas, the shape of each conforms to the shape of the brain regions that it contains. Each cranial fossa has anterior and posterior boundaries and is divided at the midline into right and left areas by a significant bony structure or opening."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Anterior Cranial Fossa"
+    },
+    {
+      "type": "paragraph",
+      "text": "The anterior cranial fossa is the most anterior and the shallowest of the three cranial fossae. It overlies the orbits and contains the frontal lobes of the brain. Anteriorly, the anterior fossa is bounded by the frontal bone, which also forms the majority of the floor for this space. The lesser wings of the sphenoid bone form the prominent ledge that marks the boundary between the anterior and middle cranial fossae. Located in the floor of the anterior cranial fossa at the midline is a portion of the ethmoid bone, consisting of the upward projecting crista galli and to either side of this, the cribriform plates."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Middle Cranial Fossa"
+    },
+    {
+      "type": "paragraph",
+      "text": "The middle cranial fossa is deeper and situated posterior to the anterior fossa. It extends from the lesser wings of the sphenoid bone anteriorly, to the petrous ridges (petrous portion of the temporal bones) posteriorly. The large, diagonally positioned petrous ridges give the middle cranial fossa a butterfly shape, making it narrow at the midline and broad laterally. The temporal lobes of the brain occupy this fossa. The middle cranial fossa is divided at the midline by the upward bony prominence of the sella turcica, a part of the sphenoid bone. The middle cranial fossa has several openings for the passage of blood vessels and cranial nerves (see Figure 7.7)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Openings in the middle cranial fossa are as follows:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Optic canal—This opening is located at the anterior lateral corner of the sella turcica. It provides for passage of the optic nerve into the orbit.",
+        "Superior orbital fissure—This large, irregular opening into the posterior orbit is located on the anterior wall of the middle cranial fossa, lateral to the optic canal and under the projecting margin of the lesser wing of the sphenoid bone. Nerves to the eyeball and associated muscles, and sensory nerves to the forehead pass through this opening.",
+        "Foramen rotundum—This rounded opening (rotundum = “round”) is located in the floor of the middle cranial fossa, just inferior to the superior orbital fissure. It is the exit point for a major sensory nerve that supplies the cheek, nose, and upper teeth.",
+        "Foramen ovale of the middle cranial fossa—This large, oval-shaped opening in the floor of the middle cranial fossa provides passage for a major sensory nerve to the lateral head, cheek, chin, and lower teeth.",
+        "Foramen spinosum—This small opening, located posterior-lateral to the foramen ovale, is the entry point for an important artery that supplies the covering layers surrounding the brain. The branching pattern of this artery forms readily visible grooves on the internal surface of the skull and these grooves can be traced back to their origin at the foramen spinosum.",
+        "Carotid canal—This is the zig-zag passageway through which a major artery to the brain enters the skull. The entrance to the carotid canal is located on the inferior aspect of the skull, anteromedial to the styloid process (see Figure 7.7a). From here, the canal runs anteromedially within the bony base of the skull. Just above the foramen lacerum, the carotid canal opens into the middle cranial cavity, near the posterior-lateral base of the sella turcica.",
+        "Foramen lacerum—This irregular opening is located in the base of the skull, immediately inferior to the exit of the carotid canal. This opening is an artifact of the dry skull, because in life it is completely filled with cartilage. All the openings of the skull that provide for passage of nerves or blood vessels have smooth margins; the word lacerum (“ragged” or “torn”) tells us that this opening has ragged edges and thus nothing passes through it."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Posterior Cranial Fossa"
+    },
+    {
+      "type": "paragraph",
+      "text": "The posterior cranial fossa is the most posterior and deepest portion of the cranial cavity. It contains the cerebellum of the brain. The posterior fossa is bounded anteriorly by the petrous ridges, while the occipital bone forms the floor and posterior wall. It is divided at the midline by the large foramen magnum (“great aperture”), the opening that provides for passage of the spinal cord."
+    },
+    {
+      "type": "paragraph",
+      "text": "Located on the medial wall of the petrous ridge in the posterior cranial fossa is the internal acoustic meatus (see Figure 7.10). This opening provides for passage of the nerve from the hearing and equilibrium organs of the inner ear, and the nerve that supplies the muscles of the face. Located at the anterior-lateral margin of the foramen magnum is the hypoglossal canal. These emerge on the inferior aspect of the skull at the base of the occipital condyle and provide passage for an important nerve to the tongue."
+    },
+    {
+      "type": "paragraph",
+      "text": "Immediately inferior to the internal acoustic meatus is the large, irregularly shaped jugular foramen (see Figure 7.7a). Several cranial nerves from the brain exit the skull via this opening. It is also the exit point through the base of the skull for all the venous return blood leaving the brain. The venous structures that carry blood inside the skull form large, curved grooves on the inner walls of the posterior cranial fossa, which terminate at each jugular foramen."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Paranasal Sinuses"
+    },
+    {
+      "type": "paragraph",
+      "text": "The paranasal sinuses are hollow, air-filled spaces located within certain bones of the skull (Figure 7.17). All of the sinuses communicate with the nasal cavity (paranasal = “next to nasal cavity”) and are lined with nasal mucosa. They serve to reduce bone mass and thus lighten the skull, and they also add resonance to the voice. This second feature is most obvious when you have a cold or sinus congestion. These produce swelling of the mucosa and excess mucus production, which can obstruct the narrow passageways between the sinuses and the nasal cavity, causing your voice to sound different to yourself and others. This blockage can also allow the sinuses to fill with fluid, with the resulting pressure producing pain and discomfort."
+    },
+    {
+      "type": "paragraph",
+      "text": "The paranasal sinuses are named for the skull bone that each occupies. The frontal sinus is located just above the eyebrows, within the frontal bone (see Figure 7.16). This irregular space may be divided at the midline into bilateral spaces, or these may be fused into a single sinus space. The frontal sinus is the most anterior of the paranasal sinuses. The largest sinus is the maxillary sinus. These are paired and located within the right and left maxillary bones, where they occupy the area just below the orbits. The maxillary sinuses are most commonly involved during sinus infections. Because their connection to the nasal cavity is located high on their medial wall, they are difficult to drain. The sphenoid sinus is a single, midline sinus. It is located within the body of the sphenoid bone, just anterior and inferior to the sella turcica, thus making it the most posterior of the paranasal sinuses. The lateral aspects of the ethmoid bone contain multiple small spaces separated by very thin bony walls. Each of these spaces is called an ethmoid air cell. These are located on both sides of the ethmoid bone, between the upper nasal cavity and medial orbit, just behind the superior nasal conchae."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_16",
+      "label": "Figure 7.17",
+      "title": "Paranasal Sinuses",
+      "caption": "The paranasal sinuses are hollow, air-filled spaces named for the skull bone that each occupies. The most anterior is the frontal sinus, located in the frontal bone above the eyebrows. The largest are the maxillary sinuses, located in the right and left maxillary bones below the orbits. The most posterior is the sphenoid sinus, located in the body of the sphenoid bone, under the sella turcica. The ethmoid air cells are multiple small spaces located in the right and left sides of the ethmoid bone, between the medial wall of the orbit and lateral wall of the upper nasal cavity.",
+      "alt": "This figure shows a woman’s face and the location of the paranasal sinuses. The left panel shows the anterior view of the woman’s face with the sinuses labeled. The right panel shows the lateral view of the woman’s face with the same parts labeled."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Hyoid Bone"
+    },
+    {
+      "type": "paragraph",
+      "text": "The hyoid bone is an independent bone that does not contact any other bone and thus is not part of the skull (Figure 7.18). It is a small U-shaped bone located in the upper neck near the level of the inferior mandible, with the tips of the “U” pointing posteriorly. The hyoid serves as the base for the tongue above, and is attached to the larynx below and the pharynx posteriorly. The hyoid is held in position by a series of small muscles that attach to it either from above or below. These muscles act to move the hyoid up/down or forward/back. Movements of the hyoid are coordinated with movements of the tongue, larynx, and pharynx during swallowing and speaking."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_02_17",
+      "label": "Figure 7.18",
+      "title": "Hyoid Bone",
+      "caption": "The hyoid bone is located in the upper neck and does not join with any other bone. It provides attachments for muscles that act on the tongue, larynx, and pharynx.",
+      "alt": "In this image, the location and structure of the hyoid bone are shown. The top panel shows a person’s face and neck, with the hyoid bone highlighted in grey. The middle panel shows the anterior view and the bottom panel shows the right anterior view."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The skull consists of the brain case and the facial bones. The brain case surrounds and protects the brain, which occupies the cranial cavity inside the skull. It consists of the rounded calvaria and a complex base. The brain case is formed by eight bones, the paired parietal and temporal bones plus the unpaired frontal, occipital, sphenoid, and ethmoid bones. The narrow gap between the bones is filled with dense, fibrous connective tissue that unites the bones. The sagittal suture joins the right and left parietal bones. The coronal suture joins the parietal bones to the frontal bone, the lambdoid suture joins them to the occipital bone, and the squamous suture joins them to the temporal bone.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The facial bones support the facial structures and form the upper and lower jaws. These consist of 14 bones, with the paired maxillary, palatine, zygomatic, nasal, lacrimal, and inferior conchae bones and the unpaired vomer and mandible bones. The ethmoid bone also contributes to the formation of facial structures. The maxilla forms the upper jaw and the mandible forms the lower jaw. The maxilla also forms the larger anterior portion of the hard palate, which is completed by the smaller palatine bones that form the posterior portion of the hard palate.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The floor of the cranial cavity increases in depth from front to back and is divided into three cranial fossae. The anterior cranial fossa is located between the frontal bone and lesser wing of the sphenoid bone. A small area of the ethmoid bone, consisting of the crista galli and cribriform plates, is located at the midline of this fossa. The middle cranial fossa extends from the lesser wing of the sphenoid bone to the petrous ridge (petrous portion of temporal bone). The right and left sides are separated at the midline by the sella turcica, which surrounds the shallow hypophyseal fossa. Openings through the skull in the floor of the middle fossa include the optic canal and superior orbital fissure, which open into the posterior orbit, the foramen rotundum, foramen ovale, and foramen spinosum, and the exit of the carotid canal with its underlying foramen lacerum. The deep posterior cranial fossa extends from the petrous ridge to the occipital bone. Openings here include the large foramen magnum, plus the internal acoustic meatus, jugular foramina, and hypoglossal canals. Additional openings located on the external base of the skull include the stylomastoid foramen and the entrance to the carotid canal.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The anterior skull has the orbits that house the eyeballs and associated muscles. The walls of the orbit are formed by contributions from seven bones: the frontal, zygomatic, maxillary, palatine, ethmoid, lacrimal, and sphenoid. Located at the superior margin of the orbit is the supraorbital foramen, and below the orbit is the infraorbital foramen. The mandible has two openings, the mandibular foramen on its inner surface and the mental foramen on its external surface near the chin. The nasal conchae are bony projections from the lateral walls of the nasal cavity. The large inferior nasal concha is an independent bone, while the middle and superior conchae are parts of the ethmoid bone. The nasal septum is formed by the perpendicular plate of the ethmoid bone, the vomer bone, and the septal cartilage. The paranasal sinuses are air-filled spaces located within the frontal, maxillary, sphenoid, and ethmoid bones.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "On the lateral skull, the zygomatic arch consists of two parts, the temporal process of the zygomatic bone anteriorly and the zygomatic process of the temporal bone posteriorly. The temporal fossa is the shallow space located on the lateral skull above the level of the zygomatic arch. The infratemporal fossa is located below the zygomatic arch and deep to the ramus of the mandible.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The hyoid bone is located in the upper neck and does not join with any other bone. It is held in position by muscles and serves to support the tongue above, the larynx below, and the pharynx posteriorly.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Interactive Link Questions",
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Watch this video to view a rotating and exploded skull with color-coded bones. Which bone (yellow) is centrally located and joins with most of the other bones of the skull?"
+        }
+      ],
+      "id": "fs-id1699148",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The sphenoid bone joins with most other bones of the skull. It is centrally located, where it forms portions of the rounded brain case and cranial base."
+        }
+      ],
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "View this animation to see how a blow to the head may produce a contrecoup (counterblow) fracture of the basilar portion of the occipital bone on the base of the skull. Why may a basilar fracture be life threatening?"
+        }
+      ],
+      "id": "fs-id1918150",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A basilar fracture may damage an artery entering the skull, causing bleeding in the brain."
+        }
+      ],
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following is a bone of the brain case?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "parietal bone",
+            "zygomatic bone",
+            "maxillary bone",
+            "lacrimal bone"
+          ]
+        }
+      ],
+      "id": "fs-id2271040",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The lambdoid suture joins the parietal bone to the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "frontal bone",
+            "occipital bone",
+            "other parietal bone",
+            "temporal bone"
+          ]
+        }
+      ],
+      "id": "fs-id1521705",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The middle cranial fossa ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "is bounded anteriorly by the petrous ridge",
+            "is bounded posteriorly by the lesser wing of the sphenoid bone",
+            "is divided at the midline by a small area of the ethmoid bone",
+            "has the foramen rotundum, foramen ovale, and foramen spinosum"
+          ]
+        }
+      ],
+      "id": "fs-id2326233",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The paranasal sinuses are ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "air-filled spaces found within the frontal, maxilla, sphenoid, and ethmoid bones only",
+            "air-filled spaces found within all bones of the skull",
+            "not connected to the nasal cavity",
+            "divided at the midline by the nasal septum"
+          ]
+        }
+      ],
+      "id": "fs-id1541226",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Parts of the sphenoid bone include the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "sella turcica",
+            "squamous portion",
+            "glabella",
+            "zygomatic process"
+          ]
+        }
+      ],
+      "id": "fs-id2168003",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The bony openings of the skull include the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "carotid canal, which is located in the anterior cranial fossa",
+            "superior orbital fissure, which is located at the superior margin of the anterior orbit",
+            "mental foramen, which is located just below the orbit",
+            "hypoglossal canal, which is located in the posterior cranial fossa"
+          ]
+        }
+      ],
+      "id": "fs-id1708493",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Define and list the bones that form the brain case or support the facial structures."
+        }
+      ],
+      "id": "fs-id1916562",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The brain case is that portion of the skull that surrounds and protects the brain. It is subdivided into the rounded top of the skull, called the calvaria, and the base of the skull. There are eight bones that form the brain case. These are the paired parietal and temporal bones, plus the unpaired frontal, occipital, sphenoid, and ethmoid bones. The facial bones support the facial structures, and form the upper and lower jaws, nasal cavity, nasal septum, and orbit. There are 14 facial bones. These are the paired maxillary, palatine, zygomatic, nasal, lacrimal, and inferior nasal conchae bones, and the unpaired vomer and mandible bones."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Identify the major sutures of the skull, their locations, and the bones united by each."
+        }
+      ],
+      "id": "fs-id1905188",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The coronal suture passes across the top of the anterior skull. It unites the frontal bone anteriorly with the right and left parietal bones. The sagittal suture runs at the midline on the top of the skull. It unites the right and left parietal bones with each other. The squamous suture is a curved suture located on the lateral side of the skull. It unites the squamous portion of the temporal bone to the parietal bone. The lambdoid suture is located on the posterior skull and has an inverted V-shape. It unites the occipital bone with the right and left parietal bones."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the anterior, middle, and posterior cranial fossae and their boundaries, and give the midline structure that divides each into right and left areas."
+        }
+      ],
+      "id": "fs-id2072434",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The anterior cranial fossa is the shallowest of the three cranial fossae. It extends from the frontal bone anteriorly to the lesser wing of the sphenoid bone posteriorly. It is divided at the midline by the crista galli and cribriform plates of the ethmoid bone. The middle cranial fossa is located in the central skull, and is deeper than the anterior fossa. The middle fossa extends from the lesser wing of the sphenoid bone anteriorly to the petrous ridge posteriorly. It is divided at the midline by the sella turcica. The posterior cranial fossa is the deepest fossa. It extends from the petrous ridge anteriorly to the occipital bone posteriorly. The large foramen magnum is located at the midline of the posterior fossa."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the parts of the nasal septum in both the dry and living skull."
+        }
+      ],
+      "id": "fs-id2316132",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "There are two bony parts of the nasal septum in the dry skull. The perpendicular plate of the ethmoid bone forms the superior part of the septum. The vomer bone forms the inferior and posterior parts of the septum. In the living skull, the septal cartilage completes the septum by filling in the anterior area between the bony components and extending outward into the nose."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "References",
+      "sectionClass": "references"
+    },
+    {
+      "type": "paragraph",
+      "text": "Centers for Disease Control and Prevention (US). Injury prevention and control: traumatic brain injury [Internet]. Atlanta, GA; [cited 2013 Mar 18]. Available from: http://www.cdc.gov/traumaticbraininjury/statistics.html.",
+      "sectionClass": "references"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "alveolar process of the mandible",
+      "meaning": "upper border of mandibular body that contains the lower teeth"
+    },
+    {
+      "term": "alveolar process of the maxilla",
+      "meaning": "curved, inferior margin of the maxilla that supports and anchors the upper teeth"
+    },
+    {
+      "term": "angle of the mandible",
+      "meaning": "rounded corner located at outside margin of the body and ramus junction"
+    },
+    {
+      "term": "anterior cranial fossa",
+      "meaning": "shallowest and most anterior cranial fossa of the cranial base that extends from the frontal bone to the lesser wing of the sphenoid bone"
+    },
+    {
+      "term": "articular tubercle",
+      "meaning": "smooth ridge located on the inferior skull, immediately anterior to the mandibular fossa"
+    },
+    {
+      "term": "brain case",
+      "meaning": "portion of the skull that contains and protects the brain, consisting of the eight bones that form the cranial base and rounded upper skull"
+    },
+    {
+      "term": "calvaria",
+      "meaning": "(also, skullcap) rounded top of the skull"
+    },
+    {
+      "term": "carotid canal",
+      "meaning": "zig-zag tunnel providing passage through the base of the skull for the internal carotid artery to the brain; begins anteromedial to the styloid process and terminates in the middle cranial cavity, near the posterior-lateral base of the sella turcica"
+    },
+    {
+      "term": "condylar process of the mandible",
+      "meaning": "thickened upward projection from posterior margin of mandibular ramus"
+    },
+    {
+      "term": "condyle",
+      "meaning": "oval-shaped process located at the top of the condylar process of the mandible"
+    },
+    {
+      "term": "coronal suture",
+      "meaning": "joint that unites the frontal bone to the right and left parietal bones across the top of the skull"
+    },
+    {
+      "term": "coronoid process of the mandible",
+      "meaning": "flattened upward projection from the anterior margin of the mandibular ramus"
+    },
+    {
+      "term": "cranial cavity",
+      "meaning": "interior space of the skull that houses the brain"
+    },
+    {
+      "term": "cranium",
+      "meaning": "skull"
+    },
+    {
+      "term": "cribriform plate",
+      "meaning": "small, flattened areas with numerous small openings, located to either side of the midline in the floor of the anterior cranial fossa; formed by the ethmoid bone"
+    },
+    {
+      "term": "crista galli",
+      "meaning": "small upward projection located at the midline in the floor of the anterior cranial fossa; formed by the ethmoid bone"
+    },
+    {
+      "term": "ethmoid air cell",
+      "meaning": "one of several small, air-filled spaces located within the lateral sides of the ethmoid bone, between the orbit and upper nasal cavity"
+    },
+    {
+      "term": "ethmoid bone",
+      "meaning": "unpaired bone that forms the roof and upper, lateral walls of the nasal cavity, portions of the floor of the anterior cranial fossa and medial wall of orbit, and the upper portion of the nasal septum"
+    },
+    {
+      "term": "external acoustic meatus",
+      "meaning": "ear canal opening located on the lateral side of the skull"
+    },
+    {
+      "term": "external occipital protuberance",
+      "meaning": "small bump located at the midline on the posterior skull"
+    },
+    {
+      "term": "facial bones",
+      "meaning": "fourteen bones that support the facial structures and form the upper and lower jaws and the hard palate"
+    },
+    {
+      "term": "foramen lacerum",
+      "meaning": "irregular opening in the base of the skull, located inferior to the exit of carotid canal"
+    },
+    {
+      "term": "foramen magnum",
+      "meaning": "large opening in the occipital bone of the skull through which the spinal cord emerges and the vertebral arteries enter the cranium"
+    },
+    {
+      "term": "foramen ovale of the middle cranial fossa",
+      "meaning": "oval-shaped opening in the floor of the middle cranial fossa"
+    },
+    {
+      "term": "foramen rotundum",
+      "meaning": "round opening in the floor of the middle cranial fossa, located between the superior orbital fissure and foramen ovale"
+    },
+    {
+      "term": "foramen spinosum",
+      "meaning": "small opening in the floor of the middle cranial fossa, located lateral to the foramen ovale"
+    },
+    {
+      "term": "frontal bone",
+      "meaning": "unpaired bone that forms forehead, roof of orbit, and floor of anterior cranial fossa"
+    },
+    {
+      "term": "frontal sinus",
+      "meaning": "air-filled space within the frontal bone; most anterior of the paranasal sinuses"
+    },
+    {
+      "term": "glabella",
+      "meaning": "slight depression of frontal bone, located at the midline between the eyebrows"
+    },
+    {
+      "term": "greater wings of sphenoid bone",
+      "meaning": "lateral projections of the sphenoid bone that form the anterior wall of the middle cranial fossa and an area of the lateral skull"
+    },
+    {
+      "term": "hard palate",
+      "meaning": "bony structure that forms the roof of the mouth and floor of the nasal cavity, formed by the palatine process of the maxillary bones and the horizontal plate of the palatine bones"
+    },
+    {
+      "term": "horizontal plate",
+      "meaning": "medial extension from the palatine bone that forms the posterior quarter of the hard palate"
+    },
+    {
+      "term": "hypoglossal canal",
+      "meaning": "paired openings that pass anteriorly from the anterior-lateral margins of the foramen magnum deep to the occipital condyles"
+    },
+    {
+      "term": "hypophyseal (pituitary) fossa",
+      "meaning": "shallow depression on top of the sella turcica that houses the pituitary (hypophyseal) gland"
+    },
+    {
+      "term": "inferior nasal concha",
+      "meaning": "one of the paired bones that project from the lateral walls of the nasal cavity to form the largest and most inferior of the nasal conchae"
+    },
+    {
+      "term": "infraorbital foramen",
+      "meaning": "opening located on anterior skull, below the orbit"
+    },
+    {
+      "term": "infratemporal fossa",
+      "meaning": "space on lateral side of skull, below the level of the zygomatic arch and deep (medial) to the ramus of the mandible"
+    },
+    {
+      "term": "internal acoustic meatus",
+      "meaning": "opening into petrous ridge, located on the lateral wall of the posterior cranial fossa"
+    },
+    {
+      "term": "jugular foramen",
+      "meaning": "irregularly shaped opening located in the lateral floor of the posterior cranial cavity"
+    },
+    {
+      "term": "lacrimal bone",
+      "meaning": "paired bones that contribute to the anterior-medial wall of each orbit"
+    },
+    {
+      "term": "lacrimal fossa",
+      "meaning": "shallow depression in the anterior-medial wall of the orbit, formed by the lacrimal bone that gives rise to the nasolacrimal canal"
+    },
+    {
+      "term": "lambdoid suture",
+      "meaning": "inverted V-shaped joint that unites the occipital bone to the right and left parietal bones on the posterior skull"
+    },
+    {
+      "term": "lateral pterygoid plate",
+      "meaning": "paired, flattened bony projections of the sphenoid bone located on the inferior skull, lateral to the medial pterygoid plate"
+    },
+    {
+      "term": "lesser wings of the sphenoid bone",
+      "meaning": "lateral extensions of the sphenoid bone that form the bony lip separating the anterior and middle cranial fossae"
+    },
+    {
+      "term": "lingula",
+      "meaning": "small flap of bone located on the inner (medial) surface of mandibular ramus, next to the mandibular foramen"
+    },
+    {
+      "term": "mandible",
+      "meaning": "unpaired bone that forms the lower jaw bone; the only moveable bone of the skull"
+    },
+    {
+      "term": "mandibular foramen",
+      "meaning": "opening located on the inner (medial) surface of the mandibular ramus"
+    },
+    {
+      "term": "mandibular fossa",
+      "meaning": "oval depression located on the inferior surface of the skull"
+    },
+    {
+      "term": "mandibular notch",
+      "meaning": "large U-shaped notch located between the condylar process and coronoid process of the mandible"
+    },
+    {
+      "term": "mastoid process",
+      "meaning": "large bony prominence on the inferior, lateral skull, just behind the earlobe"
+    },
+    {
+      "term": "maxillary bone",
+      "meaning": "(also, maxilla) paired bones that form the upper jaw and anterior portion of the hard palate"
+    },
+    {
+      "term": "maxillary sinus",
+      "meaning": "air-filled space located with each maxillary bone; largest of the paranasal sinuses"
+    },
+    {
+      "term": "medial pterygoid plate",
+      "meaning": "paired, flattened bony projections of the sphenoid bone located on the inferior skull medial to the lateral pterygoid plate; form the posterior portion of the nasal cavity lateral wall"
+    },
+    {
+      "term": "mental foramen",
+      "meaning": "opening located on the anterior-lateral side of the mandibular body"
+    },
+    {
+      "term": "mental protuberance",
+      "meaning": "inferior margin of anterior mandible that forms the chin"
+    },
+    {
+      "term": "middle cranial fossa",
+      "meaning": "centrally located cranial fossa that extends from the lesser wings of the sphenoid bone to the petrous ridge"
+    },
+    {
+      "term": "middle nasal concha",
+      "meaning": "nasal concha formed by the ethmoid bone that is located between the superior and inferior conchae"
+    },
+    {
+      "term": "mylohyoid line",
+      "meaning": "bony ridge located along the inner (medial) surface of the mandibular body"
+    },
+    {
+      "term": "nasal bone",
+      "meaning": "paired bones that form the base of the nose"
+    },
+    {
+      "term": "nasal cavity",
+      "meaning": "opening through skull for passage of air"
+    },
+    {
+      "term": "nasal conchae",
+      "meaning": "curved bony plates that project from the lateral walls of the nasal cavity; include the superior and middle nasal conchae, which are parts of the ethmoid bone, and the independent inferior nasal conchae bone"
+    },
+    {
+      "term": "nasal septum",
+      "meaning": "flat, midline structure that divides the nasal cavity into halves, formed by the perpendicular plate of the ethmoid bone, vomer bone, and septal cartilage"
+    },
+    {
+      "term": "nasolacrimal canal",
+      "meaning": "passage for drainage of tears that extends downward from the medial-anterior orbit to the nasal cavity, terminating behind the inferior nasal conchae"
+    },
+    {
+      "term": "occipital bone",
+      "meaning": "unpaired bone that forms the posterior portions of the brain case and base of the skull"
+    },
+    {
+      "term": "occipital condyle",
+      "meaning": "paired, oval-shaped bony knobs located on the inferior skull, to either side of the foramen magnum"
+    },
+    {
+      "term": "optic canal",
+      "meaning": "opening spanning between middle cranial fossa and posterior orbit"
+    },
+    {
+      "term": "orbit",
+      "meaning": "bony socket that contains the eyeball and associated muscles"
+    },
+    {
+      "term": "palatine bone",
+      "meaning": "paired bones that form the posterior quarter of the hard palate and a small area in floor of the orbit"
+    },
+    {
+      "term": "palatine process",
+      "meaning": "medial projection from the maxilla bone that forms the anterior three quarters of the hard palate"
+    },
+    {
+      "term": "paranasal sinuses",
+      "meaning": "cavities within the skull that are connected to the conchae that serve to warm and humidify incoming air, produce mucus, and lighten the weight of the skull; consist of frontal, maxillary, sphenoidal, and ethmoidal sinuses"
+    },
+    {
+      "term": "parietal bone",
+      "meaning": "paired bones that form the upper, lateral sides of the skull"
+    },
+    {
+      "term": "perpendicular plate of the ethmoid bone",
+      "meaning": "downward, midline extension of the ethmoid bone that forms the superior portion of the nasal septum"
+    },
+    {
+      "term": "petrous ridge",
+      "meaning": "petrous portion of the temporal bone that forms a large, triangular ridge in the floor of the cranial cavity, separating the middle and posterior cranial fossae; houses the middle and inner ear structures"
+    },
+    {
+      "term": "posterior cranial fossa",
+      "meaning": "deepest and most posterior cranial fossa; extends from the petrous ridge to the occipital bone"
+    },
+    {
+      "term": "pterion",
+      "meaning": "H-shaped suture junction region that unites the frontal, parietal, temporal, and sphenoid bones on the lateral side of the skull"
+    },
+    {
+      "term": "ramus of the mandible",
+      "meaning": "vertical portion of the mandible"
+    },
+    {
+      "term": "sagittal suture",
+      "meaning": "joint that unites the right and left parietal bones at the midline along the top of the skull"
+    },
+    {
+      "term": "sella turcica",
+      "meaning": "elevated area of sphenoid bone located at midline of the middle cranial fossa"
+    },
+    {
+      "term": "septal cartilage",
+      "meaning": "flat cartilage structure that forms the anterior portion of the nasal septum"
+    },
+    {
+      "term": "sphenoid bone",
+      "meaning": "unpaired bone that forms the central base of skull"
+    },
+    {
+      "term": "sphenoid sinus",
+      "meaning": "air-filled space located within the sphenoid bone; most posterior of the paranasal sinuses"
+    },
+    {
+      "term": "squamous suture",
+      "meaning": "joint that unites the parietal bone to the squamous portion of the temporal bone on the lateral side of the skull"
+    },
+    {
+      "term": "styloid process",
+      "meaning": "downward projecting, elongated bony process located on the inferior aspect of the skull"
+    },
+    {
+      "term": "stylomastoid foramen",
+      "meaning": "opening located on inferior skull, between the styloid process and mastoid process"
+    },
+    {
+      "term": "superior nasal concha",
+      "meaning": "smallest and most superiorly located of the nasal conchae; formed by the ethmoid bone"
+    },
+    {
+      "term": "superior nuchal line",
+      "meaning": "paired bony lines on the posterior skull that extend laterally from the external occipital protuberance"
+    },
+    {
+      "term": "superior orbital fissure",
+      "meaning": "irregularly shaped opening between the middle cranial fossa and the posterior orbit"
+    },
+    {
+      "term": "supraorbital foramen",
+      "meaning": "opening located on anterior skull, at the superior margin of the orbit"
+    },
+    {
+      "term": "supraorbital margin",
+      "meaning": "superior margin of the orbit"
+    },
+    {
+      "term": "suture",
+      "meaning": "junction line at which adjacent bones of the skull are united by fibrous connective tissue"
+    },
+    {
+      "term": "temporal bone",
+      "meaning": "paired bones that form the lateral, inferior portions of the skull, with squamous, mastoid, and petrous portions"
+    },
+    {
+      "term": "temporal fossa",
+      "meaning": "shallow space on the lateral side of the skull, above the level of the zygomatic arch"
+    },
+    {
+      "term": "temporal process of the zygomatic bone",
+      "meaning": "short extension from the zygomatic bone that forms the anterior portion of the zygomatic arch"
+    },
+    {
+      "term": "vomer bone",
+      "meaning": "unpaired bone that forms the inferior and posterior portions of the nasal septum"
+    },
+    {
+      "term": "zygomatic arch",
+      "meaning": "elongated, free-standing arch on the lateral skull, formed anteriorly by the temporal process of the zygomatic bone and posteriorly by the zygomatic process of the temporal bone"
+    },
+    {
+      "term": "zygomatic bone",
+      "meaning": "cheekbone; paired bones that contribute to the lateral orbit and anterior zygomatic arch"
+    },
+    {
+      "term": "zygomatic process of the temporal bone",
+      "meaning": "extension from the temporal bone that forms the posterior portion of the zygomatic arch"
+    }
+  ]
+}

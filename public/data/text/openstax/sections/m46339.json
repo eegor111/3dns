@@ -1,0 +1,67 @@
+{
+  "id": "m46339",
+  "number": "28.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 6,
+    "title": "Human Development and the Continuity of Life"
+  },
+  "chapter": {
+    "number": 28,
+    "title": "Development and Inheritance"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46339/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "eef20e12-c803-4736-b1e5-0fb7cb0de7c2",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch29_00_01",
+      "title": "Newborn",
+      "caption": "A single fertilized egg develops over the span of nine months into an infant consisting of trillions of cells and capable of surviving outside the womb. (credit: “Seattleye”/flickr.com)",
+      "alt": "This photograph shows a newborn baby."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "List and explain the steps involved in fertilization",
+            "Describe the major events in embryonic development",
+            "Describe the major events in fetal development",
+            "Discuss the adaptations of the body to pregnancy",
+            "Describe the physiologic adjustments that the newborn must make in the first hours of extrauterine life",
+            "Summarize the physiology of lactation",
+            "Classify and describe the different patterns of inheritance"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "In approximately nine months, a single cell—a fertilized egg—develops into a fully formed infant consisting of trillions of cells with myriad specialized functions. The dramatic changes of fertilization, embryonic development, and fetal development are followed by remarkable adaptations of the newborn to life outside the womb. An offspring’s normal development depends upon the appropriate synthesis of structural and functional proteins. This, in turn, is governed by the genetic material inherited from the egg and sperm, as well as environmental factors."
+    }
+  ],
+  "glossary": []
+}

@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
-import moduleBoundaries from './eslint-rules/module-boundaries.js'
+import extensionBoundaries from './eslint-rules/extension-boundaries.js'
 
 /** Hex or rgb()/rgba() literal that is not merely a var(--token, fallback) */
 const RAW_COLOR = '/^(?!.*var\\()(.*#[0-9a-fA-F]{3,8}\\b|.*rgba?\\()/'
@@ -24,11 +24,11 @@ export default defineConfig([
     },
   },
   {
-    // Architecture: executable version of the rules in modules.md
+    // Architecture: executable version of the rules in docs/ARCHITECTURE.md
     files: ['src/**/*.{ts,tsx}'],
-    plugins: { '3dns': { rules: { 'module-boundaries': moduleBoundaries } } },
+    plugins: { '3dns': { rules: { 'extension-boundaries': extensionBoundaries } } },
     rules: {
-      '3dns/module-boundaries': 'error',
+      '3dns/extension-boundaries': 'error',
       // Theme: DOM styles take colors from theme tokens (var(--...)), never raw values.
       // 'warn' while existing panels are migrated; flip to 'error' once the count hits zero.
       'no-restricted-syntax': ['warn', {

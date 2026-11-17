@@ -1,0 +1,307 @@
+{
+  "id": "m46673",
+  "number": "19.5",
+  "kind": "section",
+  "title": "Development of the Heart",
+  "unit": {
+    "number": 4,
+    "title": "Fluids and Transport"
+  },
+  "chapter": {
+    "number": 19,
+    "title": "The Cardiovascular System: The Heart"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46673/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "1b1b4368-fa60-4837-883f-c8787424f0b1",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the embryological development of heart structures",
+        "Identify five regions of the fetal heart",
+        "Relate fetal heart structures to adult counterparts"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The human heart is the first functional organ to develop. It begins beating and pumping blood around day 21 or 22, a mere three weeks after fertilization. This emphasizes the critical nature of the heart in distributing blood through the vessels and the vital exchange of nutrients, oxygen, and wastes both to and from the developing baby. The critical early development of the heart is reflected by the prominent heart bulge that appears on the anterior surface of the embryo."
+    },
+    {
+      "type": "paragraph",
+      "text": "The heart forms from an embryonic tissue called mesoderm around 18 to 19 days after fertilization. Mesoderm is one of the three primary germ layers that differentiates early in development that collectively gives rise to all subsequent tissues and organs. The heart begins to develop near the head of the embryo in a region known as the cardiogenic area. Following chemical signals called factors from the underlying endoderm (another of the three primary germ layers), the cardiogenic area begins to form two strands called the cardiogenic cords (Figure 19.35). As the cardiogenic cords develop, a lumen rapidly develops within them. At this point, they are referred to as endocardial tubes. The two tubes migrate together and fuse to form a single primitive heart tube. The primitive heart tube quickly forms five distinct regions. From head to tail, these include the truncus arteriosus, bulbus cordis, primitive ventricle, primitive atrium, and the sinus venosus. Initially, all venous blood flows into the sinus venosus, and contractions propel the blood from tail to head, or from the sinus venosus to the truncus arteriosus. This is a very different pattern from that of an adult."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch20_05_01",
+      "label": "Figure 19.35",
+      "title": "Development of the Human Heart",
+      "caption": "This diagram outlines the embryological development of the human heart during the first eight weeks and the subsequent formation of the four heart chambers.",
+      "alt": "In the top panel of this figure the different stages in the development of the heart in the embryo is shown. The bottom panel shows how the heart is partitioned into four chambers."
+    },
+    {
+      "type": "paragraph",
+      "text": "The five regions of the primitive heart tube develop into recognizable structures in a fully developed heart. The truncus arteriosus will eventually divide and give rise to the ascending aorta and pulmonary trunk. The bulbus cordis develops into the right ventricle. The primitive ventricle forms the left ventricle. The primitive atrium becomes the anterior portions of both the right and left atria, and the two auricles. The sinus venosus develops into the posterior portion of the right atrium, the SA node, and the coronary sinus."
+    },
+    {
+      "type": "paragraph",
+      "text": "As the primitive heart tube elongates, it begins to fold within the pericardium, eventually forming an S shape, which places the chambers and major vessels into an alignment similar to the adult heart. This process occurs between days 23 and 28. The remainder of the heart development pattern includes development of septa and valves, and remodeling of the actual chambers. Partitioning of the atria and ventricles by the interatrial septum, interventricular septum, and atrioventricular septum is complete by the end of the fifth week, although the fetal blood shunts remain until birth or shortly after. The atrioventricular valves form between weeks five and eight, and the semilunar valves form between weeks five and nine."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The heart is the first organ to form and become functional, emphasizing the importance of transport of material to and from the developing infant. It originates about day 18 or 19 from the mesoderm and begins beating and pumping blood about day 21 or 22. It forms from the cardiogenic region near the head and is visible as a prominent heart bulge on the surface of the embryo. Originally, it consists of a pair of strands called cardiogenic cords that quickly form a hollow lumen and are referred to as endocardial tubes. These then fuse into a single heart tube and differentiate into the truncus arteriosus, bulbus cordis, primitive ventricle, primitive atrium, and sinus venosus, starting about day 22. The primitive heart begins to form an S shape within the pericardium between days 23 and 28. The internal septa begin to form about day 28, separating the heart into the atria and ventricles, although the foramen ovale persists until shortly after birth. Between weeks five and eight, the atrioventricular valves form. The semilunar valves form between weeks five and nine.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The earliest organ to form and begin function within the developing human is the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "brain",
+            "stomach",
+            "lungs",
+            "heart"
+          ]
+        }
+      ],
+      "id": "fs-id1532146",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Of the three germ layers that give rise to all adult tissues and organs, which gives rise to the heart?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "ectoderm",
+            "endoderm",
+            "mesoderm",
+            "placenta"
+          ]
+        }
+      ],
+      "id": "fs-id1883900",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The two tubes that eventually fuse to form the heart are referred to as the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "primitive heart tubes",
+            "endocardial tubes",
+            "cardiogenic region",
+            "cardiogenic tubes"
+          ]
+        }
+      ],
+      "id": "fs-id1985735",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which primitive area of the heart will give rise to the right ventricle?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "bulbus cordis",
+            "primitive ventricle",
+            "sinus venosus",
+            "truncus arteriosus"
+          ]
+        }
+      ],
+      "id": "fs-id2189685",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The pulmonary trunk and aorta are derived from which primitive heart structure?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "bulbus cordis",
+            "primitive ventricle",
+            "sinus venosus",
+            "truncus arteriosus"
+          ]
+        }
+      ],
+      "id": "fs-id1846332",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Why is it so important for the human heart to develop early and begin functioning within the developing embryo?"
+        }
+      ],
+      "id": "fs-id1301582",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The human embryo is rapidly growing and has great demands for nutrients and oxygen, while producing waste products including carbon dioxide. All of these materials must be received from or delivered to the mother for processing. Without an efficient early circulatory system, this would be impossible."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe how the major pumping chambers, the ventricles, form within the developing heart."
+        }
+      ],
+      "id": "fs-id1351925",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "After fusion of the two endocardial tubes into the single primitive heart, five regions quickly become visible. From the head, these are the truncus arteriosus, bulbus cordis, primitive ventricle, primitive atrium, and sinus venosus. Contractions propel the blood from the sinus venosus to the truncus arteriosus. About day 23, the heart begins to form an S-shaped structure within the pericardium. The bulbus cordis develops into the right ventricle, whereas the primitive ventricle becomes the left ventricle. The interventricular septum separating these begins to form about day 28. The atrioventricular valves form between weeks five to eight. At this point, the heart ventricles resemble the adult structure."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "bulbus cordis",
+      "meaning": "portion of the primitive heart tube that will eventually develop into the right ventricle"
+    },
+    {
+      "term": "cardiogenic area",
+      "meaning": "area near the head of the embryo where the heart begins to develop 18–19 days after fertilization"
+    },
+    {
+      "term": "cardiogenic cords",
+      "meaning": "two strands of tissue that form within the cardiogenic area"
+    },
+    {
+      "term": "endocardial tubes",
+      "meaning": "stage in which lumens form within the expanding cardiogenic cords, forming hollow structures"
+    },
+    {
+      "term": "heart bulge",
+      "meaning": "prominent feature on the anterior surface of the heart, reflecting early cardiac development"
+    },
+    {
+      "term": "mesoderm",
+      "meaning": "one of the three primary germ layers that differentiate early in embryonic development"
+    },
+    {
+      "term": "primitive atrium",
+      "meaning": "portion of the primitive heart tube that eventually becomes the anterior portions of both the right and left atria, and the two auricles"
+    },
+    {
+      "term": "primitive heart tube",
+      "meaning": "singular tubular structure that forms from the fusion of the two endocardial tubes"
+    },
+    {
+      "term": "primitive ventricle",
+      "meaning": "portion of the primitive heart tube that eventually forms the left ventricle"
+    },
+    {
+      "term": "sinus venosus",
+      "meaning": "develops into the posterior portion of the right atrium, the SA node, and the coronary sinus"
+    },
+    {
+      "term": "truncus arteriosus",
+      "meaning": "portion of the primitive heart that will eventually divide and give rise to the ascending aorta and pulmonary trunk"
+    }
+  ]
+}

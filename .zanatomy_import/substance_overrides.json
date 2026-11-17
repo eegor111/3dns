@@ -1,0 +1,84 @@
+[
+  {
+    "name": "(±)-adrenaline",
+    "gtopdb": "509",
+    "action": "skip",
+    "reason": "Synthetic racemic mixture colliding on slug 'adrenaline' with endogenous (-)-adrenaline (GtoPdb 479, ChEBI 28918, 10 endogenous human interactions).",
+    "evidence": "GtoPdb ligands.tsv #509 (ChEBI:33568, 0 endogenous interactions) vs #479 (ChEBI:28918, 10 endogenous interactions)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "(+)-adrenaline",
+    "gtopdb": "4450",
+    "action": "skip",
+    "reason": "Non-endogenous (+)-(S)-enantiomer of adrenaline colliding with endogenous (-)-adrenaline (GtoPdb 479).",
+    "evidence": "GtoPdb ligands.tsv #4450 (ChEBI:40751, 0 endogenous interactions) vs #479",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "(-)-noradrenaline",
+    "gtopdb": "505",
+    "action": "alias_of",
+    "target": "noradrenaline",
+    "reason": "Stereoisomer entry of noradrenaline colliding on slug 'noradrenaline' with canonical GtoPdb #484 (ChEBI:33569); merge its synonyms instead of creating a duplicate key.",
+    "evidence": "GtoPdb ligands.tsv #505 (PubChem 439260, 12 endogenous interactions) vs #484 (noradrenaline, ChEBI:33569, PubChem 951)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "base",
+    "action": "skip",
+    "reason": "OpenStax acid-base term ('compound that accepts hydrogen ions in solution') falsely matched D-methamphetamine (Q191924) via street slang altLabel 'base'.",
+    "evidence": "OpenStax index.json 'base' (section m46006) vs Wikidata Q191924 (ChEBI:6809)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "fibrin",
+    "action": "skip",
+    "reason": "OpenStax clotting protein 'fibrin' falsely matched small synthetic amide glycyl-N-methylglycinamide (Q101562273) via an erroneous Wikidata altLabel.",
+    "evidence": "OpenStax index.json 'fibrin' (section m46705: insoluble filamentous protein) vs Wikidata Q101562273 (ChEBI:5054)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "α-dextrin",
+    "action": "skip",
+    "reason": "OpenStax 'α-dextrin' (linear alpha-limit dextrin from starch digestion) matched pharmaceutical cyclic excipient alfadex (alpha-cyclodextrin, Q27104460).",
+    "evidence": "OpenStax index.json 'α-dextrin' (section m46501: breakdown product of starch) vs Wikidata Q27104460 (alfadex, ChEBI:40585)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "nucleus",
+    "action": "skip",
+    "reason": "Eukaryotic cell organelle (Q40260), not a biochemical substance or metabolite.",
+    "evidence": "Wikidata Q40260 description 'membrane-bounded organelle of eukaryotic cells' (ChEBI:33252)",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "electron",
+    "action": "skip",
+    "reason": "Subatomic particle (Q2225, ChEBI:10545), not a biochemical substance.",
+    "evidence": "Wikidata Q2225 / OpenStax chemistry fundamentals",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "photon",
+    "action": "skip",
+    "reason": "Elementary electromagnetic quantum (Q3198, ChEBI:30212), not a biochemical substance.",
+    "evidence": "Wikidata Q3198 / OpenStax phototransduction",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "atom",
+    "action": "skip",
+    "reason": "Generic physics unit of a chemical element (Q9121, ChEBI:33250), not a specific physiological substance.",
+    "evidence": "Wikidata Q9121 / OpenStax chemistry fundamentals",
+    "date": "2026-11-11"
+  },
+  {
+    "name": "thyroxine",
+    "action": "alias_of",
+    "target": "t4",
+    "reason": "OpenStax 'thyroxine' (§m46700 '(also, tetraiodothyronine, T4)') refers to endogenous L-thyroxine (t4, Q773449), not racemic synthetic DL-thyroxine (Q216852).",
+    "evidence": "OpenStax index.json 'thyroxine' (m46700) vs GtoPdb #2635 T4 (ChEBI:18332, L-thyroxine)",
+    "date": "2026-11-11"
+  }
+]

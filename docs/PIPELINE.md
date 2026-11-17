@@ -25,10 +25,15 @@ Checked against code 2026-10-16.
 | `chunk-rules`           | `chunk_rules.py`              | bakes chunk rules (`chunk`, `lock`, `locked`) into anatomy JSONs (runs inside `import` and `structures`) |
 | `match`                 | `match_sources.py`            | Wikidata item, anatomy IDs, Wikipedia link per structure (network) |
 | `wikipedia`             | `fetch_wikipedia.py`          | Wikipedia lead sections → `text/wikipedia.json` (network) |
+| `substances`            | `substances.py`               | append-only substance keys (`public/data/substances.json`) from GtoPdb + OpenStax index (network) |
+| `openstax`              | `fetch_openstax.py`           | OpenStax A&P 2e TOC, index, and parsed sections → `public/data/text/openstax/` (network) |
+| `openstax:link`         | `link_openstax.py`            | Pass A links (structures, substances, topics) → `public/data/text/openstax/links.json` |
+| `openstax:ai-prep`      | `link_openstax_ai.py`         | exports Pass B packets/vocabulary/schema → `.temp/openstax_pass_b/` and compares Pass B JSON |
+| `openstax:dynamics`     | `extract_openstax_dynamics.py` | Pass A deterministic dynamics/variables report → `.temp/lesson-dynamics-backlog.md` |
 
 Order on a fresh clone: `import` → `sync` → `connectome` → `parse-hcp` → `pns`.
-Knowledge layer: `structures` → `match` → `wikipedia`.
-(`parse-hcp` reads the connectome graph; `pns` reads the anatomy JSON.)
+Knowledge layer: `structures` → `match` → `wikipedia`; `openstax` → `substances` → `openstax:link` (`openstax:ai-prep`, `openstax:dynamics` after).
+(`parse-hcp` reads the connectome graph; `pns` reads the anatomy JSON; `substances` reads OpenStax index links when present.)
 
 ## `structures`: structure keys (ADR 0003)
 
@@ -91,9 +96,11 @@ Z-Anatomy .blend
 
 | Path                                                      | What                                | From                                             |
 | :-------------------------------------------------------- | :---------------------------------- | :----------------------------------------------- |
-| `public/data/anatomy/<system>.json`                       | hierarchy per body system (7 files) | impo``rt                                         |
+| `public/data/anatomy/<system>.json`                       | hierarchy per body system (7 files) | `import`                                         |
 | `public/data/structures.json`                             | one row per structure (CC0)         | `structures` (append only), `match` (fills rows) |
+| `public/data/substances.json`                             | one row per substance (CC0/ODbL/CC BY-SA 4.0) | `substances` (append only, GtoPdb + OpenStax + Wikidata) |
 | `public/data/text/wikipedia.json`                         | Wikipedia lead sections (CC BY-SA 4.0) | `wikipedia`                                   |
+| `public/data/text/openstax/`                              | OpenStax A&P 2e TOC, index, sections, Pass A `links.json` (CC BY-NC-SA 4.0) | `openstax`, `openstax:link` |
 | `public/data/anatomy/palette.source.json`                 | harvested colors                    | `import`                                         |
 | `public/data/anatomy/palette.overrides.json`              | color overrides                     | hand-edited (not checked)                        |
 | `public/models/anatomy/`                                  | optimized GLBs                      | `import`                                         |

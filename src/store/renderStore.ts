@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware'
 
 /**
  * How the core entity renderer draws loaded meshes.
- * Lives in core because components/EntityRenderer reads it; modules may expose controls for it.
+ * Lives in core because components/EntityRenderer reads it; extensions may expose controls for it.
  */
 export interface RenderState {
   // Geometry inspection & diagnostics

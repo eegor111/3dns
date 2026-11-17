@@ -7,7 +7,6 @@
 
 export type FlagTargetType =
   | 'entity'
-  | 'passage'
   | 'structure_mention'
   | 'reflex_arc'
   | 'source_comparison'

@@ -1,0 +1,64 @@
+{
+  "id": "m46505",
+  "number": "23.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 5,
+    "title": "Energy, Maintenance, and Environmental Exchange"
+  },
+  "chapter": {
+    "number": 23,
+    "title": "The Digestive System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46505/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "97b0354a-be81-4553-90a7-e2d908fadaf1",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch24_00_01",
+      "title": "Eating Apples",
+      "caption": "Eating may be one of the simple pleasures in life, but digesting even one apple requires the coordinated work of many organs. (credit: “Aimanness Photography”/Flickr)",
+      "alt": "This photograph shows two women eating apples."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "List and describe the functional anatomy of the organs and accessory organs of the digestive system",
+            "Discuss the processes and control of ingestion, propulsion, mechanical digestion, chemical digestion, absorption, and defecation",
+            "Discuss the roles of the liver, pancreas, and gallbladder in digestion",
+            "Compare and contrast the digestion of the three macronutrients"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "The digestive system is continually at work, yet people seldom appreciate the complex tasks it performs in a choreographed biologic symphony. Consider what happens when you eat an apple. Of course, you enjoy the apple’s taste as you chew it, but in the hours that follow, unless something goes amiss and you get a stomachache, you don’t notice that your digestive system is working. You may be taking a walk or studying or sleeping, having forgotten all about the apple, but your stomach and intestines are busy digesting it and absorbing its vitamins and other nutrients. By the time any waste material is excreted, the body has appropriated all it can use from the apple. In short, whether you pay attention or not, the organs of the digestive system perform their specific functions, allowing you to use the food you eat to keep you going. This chapter examines the structure and functions of these organs, and explores the mechanics and chemistry of the digestive processes."
+    }
+  ],
+  "glossary": []
+}

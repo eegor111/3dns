@@ -1,0 +1,78 @@
+{
+  "id": "m46573",
+  "number": "21.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 4,
+    "title": "Fluids and Transport"
+  },
+  "chapter": {
+    "number": 21,
+    "title": "The Lymphatic and Immune System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46573/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "96cb4022-ce26-4698-8964-34ce4aea0f30",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch22_00_01",
+      "title": "The Worldwide AIDS Epidemic",
+      "caption": "(a) As of 2008, more than 15 percent of adults were infected with HIV in certain African countries. This grim picture had changed little by 2012. (b) In this scanning electron micrograph, HIV virions (green particles) are budding off the surface of a macrophage (pink structure). (credit b: C. Goldsmith)",
+      "alt": "The top panel shows a color-coded world map. The bottom panel shows many viruses on a cell."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Identify the components and anatomy of the lymphatic system",
+            "Discuss the role of the innate immune response against pathogens",
+            "Describe the power of the adaptive immune response to cure disease",
+            "Explain immunological deficiencies and over-reactions of the immune system",
+            "Discuss the role of the immune response in transplantation and cancer",
+            "Describe the interaction of the immune and lymphatic systems with other body systems"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "In June 1981, the Centers for Disease Control and Prevention (CDC), in Atlanta, Georgia, published a report of an unusual cluster of five patients in Los Angeles, California. All five were diagnosed with a rare pneumonia caused by a fungus called Pneumocystis jirovecii(formerly known asPneumocystis carinii)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Why was this unusual? Although commonly found in the lungs of healthy individuals, this fungus is an opportunistic pathogen that causes disease in individuals with suppressed or underdeveloped immune systems. The very young, whose immune systems have yet to mature, and the elderly, whose immune systems have declined with age, are particularly susceptible. The five patients from LA, though, were between 29 and 36 years of age and should have been in the prime of their lives, immunologically speaking. What could be going on?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A few days later, a cluster of eight cases was reported in New York City, also involving young patients, this time exhibiting a rare form of skin cancer known as Kaposi’s sarcoma. This cancer of the cells that line the blood and lymphatic vessels was previously observed as a relatively innocuous disease of the elderly. The disease that doctors saw in 1981 was frighteningly more severe, with multiple, fast-growing lesions that spread to all parts of the body, including the trunk and face. Could the immune systems of these young patients have been compromised in some way? Indeed, when they were tested, they exhibited extremely low numbers of a specific type of white blood cell in their bloodstreams, indicating that they had somehow lost a major part of the immune system."
+    },
+    {
+      "type": "paragraph",
+      "text": "Acquired immune deficiency syndrome, or AIDS, turned out to be a new disease caused by the previously unknown human immunodeficiency virus (HIV). Although nearly 100 percent fatal in those with active HIV infections in the early years, the development of anti-HIV drugs has transformed HIV infection into a chronic, manageable disease and not the certain death sentence it once was. One positive outcome resulting from the emergence of HIV disease was that the public’s attention became focused as never before on the importance of having a functional and healthy immune system."
+    }
+  ],
+  "glossary": []
+}

@@ -53,8 +53,15 @@ def fetch_json(url, params, post=False, use_cache=True):
             with urllib.request.urlopen(urllib.request.Request(full_url, data=data, headers=headers), timeout=90) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503) and attempt < MAX_RETRIES - 1:
-                time.sleep(int(e.headers.get("Retry-After") or 5 * (attempt + 1)))
+            if e.code in (429, 500, 502, 503, 504) and attempt < MAX_RETRIES - 1:
+                retry_hdr = e.headers.get("Retry-After")
+                delay = int(retry_hdr) if retry_hdr and retry_hdr.isdigit() else 5 * (attempt + 1)
+                time.sleep(delay)
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < MAX_RETRIES - 1:
+                time.sleep(5 * (attempt + 1))
                 continue
             raise
         # Action API reports server lag as an error object instead of an HTTP status.

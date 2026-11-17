@@ -15,9 +15,14 @@
     "sync": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\download_connectome_data.py",
     "pns": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\compile_pns.py",
     "structures": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\structures.py",
+    "substances": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\substances.py",
     "chunk-rules": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\chunk_rules.py",
     "match": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\match_sources.py",
-    "wikipedia": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\fetch_wikipedia.py"
+    "wikipedia": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\fetch_wikipedia.py",
+    "openstax": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\fetch_openstax.py",
+    "openstax:link": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\link_openstax.py",
+    "openstax:ai-prep": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\link_openstax_ai.py --export-packets",
+    "openstax:dynamics": ".zanatomy_import\\.venv\\Scripts\\python.exe .zanatomy_import\\extract_openstax_dynamics.py"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

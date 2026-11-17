@@ -1,0 +1,215 @@
+{
+  "id": "m46404",
+  "number": "10.7",
+  "kind": "section",
+  "title": "Cardiac Muscle Tissue",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 10,
+    "title": "Muscle Tissue"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46404/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "8109c458-4598-464f-b393-506247dfe81d",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe intercalated discs and gap junctions",
+        "Describe a desmosome"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Cardiac muscle tissue is only found in the heart. Highly coordinated contractions of cardiac muscle pump blood into the vessels of the circulatory system. Similar to skeletal muscle, cardiac muscle is striated and organized into sarcomeres, possessing the same banding organization as skeletal muscle (Figure 10.20). However, cardiac muscle fibers are shorter than skeletal muscle fibers and usually contain only one nucleus, which is located in the central region of the cell. Cardiac muscle fibers also possess many mitochondria and myoglobin, as ATP is produced primarily through aerobic metabolism. Cardiac muscle fibers cells also are extensively branched and are connected to one another at their ends by intercalated discs. An intercalated disc allows the cardiac muscle cells to contract in a wave-like pattern so that the heart can work as a pump."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch10_07_01",
+      "label": "Figure 10.20",
+      "title": "Cardiac Muscle Tissue",
+      "caption": "Cardiac muscle tissue is only found in the heart. LM × 1600. (Micrograph provided by the Regents of University of Michigan Medical School © 2012)",
+      "alt": "This image is a micrograph of cardiac muscle cells."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "View the University of Michigan WebScope to explore the tissue sample in greater detail."
+        }
+      ],
+      "noteClass": "anatomy interactive um"
+    },
+    {
+      "type": "paragraph",
+      "text": "Intercalated discs are part of the sarcolemma and contain two structures important in cardiac muscle contraction: gap junctions and desmosomes. A gap junction forms channels between adjacent cardiac muscle fibers that allow the depolarizing current produced by cations to flow from one cardiac muscle cell to the next. This joining is called electric coupling, and in cardiac muscle it allows the quick transmission of action potentials and the coordinated contraction of the entire heart. This network of electrically connected cardiac muscle cells creates a functional unit of contraction called a syncytium. The remainder of the intercalated disc is composed of desmosomes. A desmosome is a cell structure that anchors the ends of cardiac muscle fibers together so the cells do not pull apart during the stress of individual fibers contracting (Figure 10.21)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch10_07_02",
+      "label": "Figure 10.21",
+      "title": "Cardiac Muscle",
+      "caption": "Intercalated discs are part of the cardiac muscle sarcolemma and they contain gap junctions and desmosomes.",
+      "alt": "This image shows the structure of the cardiac muscle. A small image of the heart is shown on the top left of the figure and then a magnified view of the cardiac muscle is shown, with the nucleus and the cardiac muscle fiber labeled. A further magnification shows the structure of the intercalated discs with the desmosome and gap junction."
+    },
+    {
+      "type": "paragraph",
+      "text": "Contractions of the heart (heartbeats) are controlled by specialized cardiac muscle cells called pacemaker cells that directly control heart rate. Although cardiac muscle cannot be consciously controlled, the pacemaker cells respond to signals from the autonomic nervous system (ANS) to speed up or slow down the heart rate. The pacemaker cells can also respond to various hormones that modulate heart rate to control blood pressure."
+    },
+    {
+      "type": "paragraph",
+      "text": "The wave of contraction that allows the heart to work as a unit, called a functional syncytium, begins with the pacemaker cells. This group of cells is self-excitable and able to depolarize to threshold and fire action potentials on their own, a feature called autorhythmicity; they do this at set intervals which determine heart rate. Because they are connected with gap junctions to surrounding muscle fibers and the specialized fibers of the heart’s conduction system, the pacemaker cells are able to transfer the depolarization to the other cardiac muscle fibers in a manner that allows the heart to contract in a coordinated manner."
+    },
+    {
+      "type": "paragraph",
+      "text": "Another feature of cardiac muscle is its relatively long action potentials in its fibers, having a sustained depolarization “plateau.” The plateau is produced by Ca++ entry though voltage-gated calcium channels in the sarcolemma of cardiac muscle fibers. This sustained depolarization (and Ca++ entry) provides for a longer contraction than is produced by an action potential in skeletal muscle. Unlike skeletal muscle, a large percentage of the Ca++ that initiates contraction in cardiac muscles comes from outside the cell rather than from the SR."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cardiac muscle is striated muscle that is present only in the heart. Cardiac muscle fibers have a single nucleus, are branched, and joined to one another by intercalated discs that contain gap junctions for depolarization between cells and desmosomes to hold the fibers together when the heart contracts. Contraction in each cardiac muscle fiber is triggered by Ca++ ions in a similar manner as skeletal muscle, but here the Ca++ ions come from SR and through voltage-gated calcium channels in the sarcolemma. Pacemaker cells stimulate the spontaneous contraction of cardiac muscle as a functional unit, called a syncytium.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Cardiac muscles differ from skeletal muscles in that they ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "are striated",
+            "utilize aerobic metabolism",
+            "contain myofibrils",
+            "contain intercalated discs"
+          ]
+        }
+      ],
+      "id": "fs-id2020356",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "If cardiac muscle cells were prevented from undergoing aerobic metabolism, they ultimately would ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "undergo glycolysis",
+            "synthesize ATP",
+            "stop contracting",
+            "start contracting"
+          ]
+        }
+      ],
+      "id": "fs-id1432203",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "What would be the drawback of cardiac contractions being the same duration as skeletal muscle contractions?"
+        }
+      ],
+      "id": "fs-id1890801",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "An action potential could reach a cardiac muscle cell before it has entered the relaxation phase, resulting in the sustained contractions of tetanus. If this happened, the heart would not beat regularly."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "How are cardiac muscle cells similar to and different from skeletal muscle cells?"
+        }
+      ],
+      "id": "fs-id1639931",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Cardiac and skeletal muscle cells both contain ordered myofibrils and are striated. Cardiac muscle cells are branched and contain intercalated discs, which skeletal muscles do not have."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "autorhythmicity",
+      "meaning": "heart’s ability to control its own contractions"
+    },
+    {
+      "term": "desmosome",
+      "meaning": "cell structure that anchors the ends of cardiac muscle fibers to allow contraction to occur"
+    },
+    {
+      "term": "intercalated disc",
+      "meaning": "part of the sarcolemma that connects cardiac tissue, and contains gap junctions and desmosomes"
+    }
+  ]
+}

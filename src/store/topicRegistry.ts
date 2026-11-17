@@ -147,16 +147,16 @@ interface TopicState {
   topicToEntities: Record<string, TopicHighlightedEntity[]>
   activeSearch: TopicSearchResult | null
 
-  registerSource: (source: TopicTaggedSource, ownerModuleId?: string) => void
-  registerSources: (sources: TopicTaggedSource[], ownerModuleId?: string) => void
-  registerTopic: (topic: TopicDefinition, ownerModuleId?: string) => void
+  registerSource: (source: TopicTaggedSource, ownerExtensionId?: string) => void
+  registerSources: (sources: TopicTaggedSource[], ownerExtensionId?: string) => void
+  registerTopic: (topic: TopicDefinition, ownerExtensionId?: string) => void
   registerEntityAssociations: (
     topic: TopicTag | string,
     entities: TopicHighlightedEntity[],
-    ownerModuleId?: string
+    ownerExtensionId?: string
   ) => void
   unregisterSource: (sourceId: string) => void
-  unregisterSourcesForModule: (ownerModuleId: string) => void
+  unregisterSourcesForExtension: (ownerExtensionId: string) => void
   searchTopics: (query: string) => TopicSearchResult[]
   setActiveSearch: (search: TopicSearchResult | null) => void
   clearActiveSearch: () => void
@@ -173,12 +173,12 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
   topicToEntities: {},
   activeSearch: null,
 
-  registerSource: (source, ownerModuleId) => {
+  registerSource: (source, ownerExtensionId) => {
     if (!source || !source.id) return
     const id = source.id
     const fullSource: TopicTaggedSource = {
       ...source,
-      ownerModuleId: ownerModuleId ?? source.ownerModuleId
+      ownerExtensionId: ownerExtensionId ?? source.ownerExtensionId
     }
 
     const topicIds = extractTopicIds(fullSource)
@@ -198,7 +198,7 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
     set({ sources: nextSources, topicToSourceIds: nextTopicMap })
   },
 
-  registerSources: (sourcesList, ownerModuleId) => {
+  registerSources: (sourcesList, ownerExtensionId) => {
     if (!sourcesList || sourcesList.length === 0) return
     const { sources, topicToSourceIds } = get()
     const nextSources = { ...sources }
@@ -209,7 +209,7 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
       const id = source.id
       const fullSource: TopicTaggedSource = {
         ...source,
-        ownerModuleId: ownerModuleId ?? source.ownerModuleId
+        ownerExtensionId: ownerExtensionId ?? source.ownerExtensionId
       }
       nextSources[id] = fullSource
       const topicIds = extractTopicIds(fullSource)
@@ -225,7 +225,7 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
     set({ sources: nextSources, topicToSourceIds: nextTopicMap })
   },
 
-  registerTopic: (topic, ownerModuleId) => {
+  registerTopic: (topic, ownerExtensionId) => {
     if (!topic || !topic.id) return
     const norm = normalizeTopicId(topic.id)
     const { topics } = get()
@@ -235,13 +235,13 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
         [norm]: {
           ...topic,
           id: norm,
-          ownerModuleId: ownerModuleId ?? topic.ownerModuleId
+          ownerExtensionId: ownerExtensionId ?? topic.ownerExtensionId
         }
       }
     })
   },
 
-  registerEntityAssociations: (topic, entities, ownerModuleId) => {
+  registerEntityAssociations: (topic, entities, ownerExtensionId) => {
     if (!topic || !entities || entities.length === 0) return
     const norm = normalizeTopicId(topic)
     const { topicToEntities, sources } = get()
@@ -255,7 +255,7 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
 
       const fullEnt: TopicHighlightedEntity = {
         ...ent,
-        ownerModuleId: ownerModuleId ?? ent.ownerModuleId,
+        ownerExtensionId: ownerExtensionId ?? ent.ownerExtensionId,
         sourceTitles
       }
       const existingIdx = existing.findIndex(e => e.entityId === fullEnt.entityId)
@@ -291,13 +291,13 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
     set({ sources: nextSources, topicToSourceIds: nextTopicMap })
   },
 
-  unregisterSourcesForModule: (ownerModuleId) => {
+  unregisterSourcesForExtension: (ownerExtensionId) => {
     const { sources, topicToSourceIds, topics, topicToEntities, activeSearch } = get()
     const nextSources = { ...sources }
     const removedIds = new Set<string>()
 
     for (const [id, src] of Object.entries(sources)) {
-      if (src.ownerModuleId === ownerModuleId) {
+      if (src.ownerExtensionId === ownerExtensionId) {
         delete nextSources[id]
         removedIds.add(id)
       }
@@ -305,14 +305,14 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
 
     const nextTopics = { ...topics }
     for (const [id, top] of Object.entries(topics)) {
-      if (top.ownerModuleId === ownerModuleId) {
+      if (top.ownerExtensionId === ownerExtensionId) {
         delete nextTopics[id]
       }
     }
 
     const nextEntities: Record<string, TopicHighlightedEntity[]> = {}
     for (const [top, ents] of Object.entries(topicToEntities)) {
-      const filtered = ents.filter(e => e.ownerModuleId !== ownerModuleId)
+      const filtered = ents.filter(e => e.ownerExtensionId !== ownerExtensionId)
       if (filtered.length > 0) {
         nextEntities[top] = filtered
       }

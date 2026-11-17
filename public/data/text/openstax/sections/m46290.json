@@ -1,0 +1,66 @@
+{
+  "id": "m46290",
+  "number": "6.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 6,
+    "title": "Bone Tissue and the Skeletal System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46290/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "316c6c40-bc30-4ad1-863a-e0ddec74b94d",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch06_00_01",
+      "title": "Child Looking at Bones",
+      "caption": "Bone is a living tissue. Unlike the bones of a fossil made inert by a process of mineralization, a child’s bones will continue to grow and develop while contributing to the support and function of other body systems. (credit: James Emery)",
+      "alt": "This photo shows a boy looking at a museum exhibit that contains two fossilized crocodile skeletons embedded within a large boulder. The skull, spine and forelimbs of one of the crocodiles are visible."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "List and describe the functions of bones",
+            "Describe the classes of bones",
+            "Discuss the process of bone formation and development",
+            "Explain how bone repairs itself after a fracture",
+            "Discuss the effect of exercise, nutrition, and hormones on bone tissue",
+            "Describe how an imbalance of calcium can affect bone tissue"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bones make good fossils. While the soft tissue of a once living organism will decay and fall away over time, bone tissue will, under the right conditions, undergo a process of mineralization, effectively turning the bone to stone. A well-preserved fossil skeleton can give us a good sense of the size and shape of an organism, just as your skeleton helps to define your size and shape. Unlike a fossil skeleton, however, your skeleton is a structure of living tissue that grows, repairs, and renews itself. The bones within it are dynamic and complex organs that serve a number of important functions, including some necessary to maintain homeostasis."
+    }
+  ],
+  "glossary": []
+}

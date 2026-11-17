@@ -1,0 +1,74 @@
+{
+  "id": "m46528",
+  "number": "13.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 3,
+    "title": "Regulation, Integration, and Control"
+  },
+  "chapter": {
+    "number": 13,
+    "title": "Anatomy of the Nervous System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46528/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "e2a32b3d-cf2c-4ae2-a234-b17a23e0c172",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch13_00_01",
+      "title": "Human Nervous System",
+      "caption": "The ability to balance like an acrobat combines functions throughout the nervous system. The central and peripheral divisions coordinate control of the body using the senses of balance, body position, and touch on the soles of the feet. (credit: Rhett Sutphin)",
+      "alt": "This photograph shows a man balancing on a tightrope."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Relate the developmental processes of the embryonic nervous system to the adult structures",
+            "Name the major regions of the adult nervous system",
+            "Locate regions of the cerebral cortex on the basis of anatomical landmarks common to all human brains",
+            "Describe the regions of the spinal cord in cross-section",
+            "List the cranial nerves in order of anatomical location and provide the central and peripheral connections",
+            "List the spinal nerves by vertebral region and by which nerve plexus each supplies"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "The nervous system is responsible for controlling much of the body, both through somatic (voluntary) and autonomic (involuntary) functions. The structures of the nervous system must be described in detail to understand how many of these functions are possible. There is a physiological concept known as localization of function that states that certain structures are specifically responsible for prescribed functions. It is an underlying concept in all of anatomy and physiology, but the nervous system illustrates the concept very well."
+    },
+    {
+      "type": "paragraph",
+      "text": "Fresh, unstained nervous tissue can be described as gray or white matter, and within those two types of tissue it can be very hard to see any detail. However, as specific regions and structures have been described, they were related to specific functions. Understanding these structures and the functions they perform requires a detailed description of the anatomy of the nervous system, delving deep into what the central and peripheral structures are."
+    },
+    {
+      "type": "paragraph",
+      "text": "The place to start this study of the nervous system is the beginning of the individual human life, within the womb. The embryonic development of the nervous system allows for a simple framework on which progressively more complicated structures can be built. With this framework in place, a thorough investigation of the nervous system is possible."
+    }
+  ],
+  "glossary": []
+}

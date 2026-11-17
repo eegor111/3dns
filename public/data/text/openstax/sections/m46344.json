@@ -1,0 +1,280 @@
+{
+  "id": "m46344",
+  "number": "7.1",
+  "kind": "section",
+  "title": "Divisions of the Skeletal System",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 7,
+    "title": "Axial Skeleton"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46344/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "3d4e4991-1e5b-4700-9c46-1a9ab4143bc2",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Discuss the functions of the skeletal system",
+        "Distinguish between the axial skeleton and appendicular skeleton",
+        "Define the axial skeleton and its components",
+        "Define the appendicular skeleton and its components"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The skeletal system includes all of the bones, cartilages, and ligaments of the body that support and give shape to the body and body structures. The skeleton consists of the bones of the body. For adults, there are 206 bones in the skeleton. Younger individuals have higher numbers of bones because some bones fuse together during childhood and adolescence to form an adult bone. The primary functions of the skeleton are to provide a rigid, internal structure that can support the weight of the body against the force of gravity, and to provide a structure upon which muscles can act to produce movements of the body. The lower portion of the skeleton is specialized for stability during walking or running. In contrast, the upper skeleton has greater mobility and ranges of motion, features that allow you to lift and carry objects or turn your head and trunk."
+    },
+    {
+      "type": "paragraph",
+      "text": "In addition to providing for support and movements of the body, the skeleton has protective and storage functions. It protects the internal organs, including the brain, spinal cord, heart, lungs, and pelvic organs. The bones of the skeleton serve as the primary storage site for important minerals such as calcium and phosphate. The bone marrow found within bones stores fat and houses the blood-cell producing tissue of the body."
+    },
+    {
+      "type": "paragraph",
+      "text": "The skeleton is subdivided into two major divisions—the axial and appendicular."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The Axial Skeleton"
+    },
+    {
+      "type": "paragraph",
+      "text": "The skeleton is subdivided into two major divisions—the axial and appendicular. The axial skeleton forms the vertical, central axis of the body and includes all bones of the head, neck, chest, and back (Figure 7.1). It serves to protect the brain, spinal cord, heart, and lungs. It also serves as the attachment site for muscles that move the head, neck, and back, and for muscles that act across the shoulder and hip joints to move their corresponding limbs."
+    },
+    {
+      "type": "paragraph",
+      "text": "The axial skeleton of the adult consists of 80 bones, including the skull, the vertebral column, and the thoracic cage. The skull is formed by 22 bones. Also associated with the head are an additional seven bones, including the hyoid bone and the ear ossicles (three small bones found in each middle ear). The vertebral column consists of 24 bones, each called a vertebra, plus the sacrum and coccyx. The thoracic cage includes the 12 pairs of ribs, and the sternum, the flattened bone of the anterior chest."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch07_01_01",
+      "label": "Figure 7.1",
+      "title": "Axial and Appendicular Skeleton",
+      "caption": "The axial skeleton supports the head, neck, back, and chest and thus forms the vertical axis of the body. It consists of the skull, vertebral column (including the sacrum and coccyx), and the thoracic cage, formed by the ribs and sternum. The appendicular skeleton is made up of all bones of the upper and lower limbs.",
+      "alt": "This diagram shows the human skeleton and identifies the major bones. The left panel shows the anterior view (from the front) and the right panel shows the posterior view (from the back)."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "The Appendicular Skeleton"
+    },
+    {
+      "type": "paragraph",
+      "text": "The appendicular skeleton includes all bones of the upper and lower limbs, plus the bones that attach each limb to the axial skeleton. There are 126 bones in the appendicular skeleton of an adult. The bones of the appendicular skeleton are covered in a separate chapter."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The skeletal system includes all of the bones, cartilages, and ligaments of the body. It serves to support the body, protect the brain and other internal organs, and provides a rigid structure upon which muscles can pull to generate body movements. It also stores fat and the tissue responsible for the production of blood cells. The skeleton is subdivided into two parts. The axial skeleton forms a vertical axis that includes the head, neck, back, and chest. It has 80 bones and consists of the skull, vertebral column, and thoracic cage. The adult vertebral column consists of 24 vertebrae plus the sacrum and coccyx. The thoracic cage is formed by 12 pairs of ribs and the sternum. The appendicular skeleton consists of 126 bones in the adult and includes all of the bones of the upper and lower limbs plus the bones that anchor each limb to the axial skeleton.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following is part of the axial skeleton?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "shoulder bones",
+            "thigh bone",
+            "foot bones",
+            "vertebral column"
+          ]
+        }
+      ],
+      "id": "fs-id2637677",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following is a function of the axial skeleton?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "allows for movement of the wrist and hand",
+            "protects nerves and blood vessels at the elbow",
+            "supports trunk of body",
+            "allows for movements of the ankle and foot"
+          ]
+        }
+      ],
+      "id": "fs-id1927640",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The axial skeleton ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "consists of 126 bones",
+            "forms the vertical axis of the body",
+            "includes all bones of the body trunk and limbs",
+            "includes only the bones of the lower limbs"
+          ]
+        }
+      ],
+      "id": "fs-id1888088",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Question",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Define the two divisions of the skeleton."
+        }
+      ],
+      "id": "fs-id2329194",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The axial skeleton forms the vertical axis of the body and includes the bones of the head, neck, back, and chest of the body. It consists of 80 bones that include the skull, vertebral column, and thoracic cage. The appendicular skeleton consists of 126 bones and includes all bones of the upper and lower limbs."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Discuss the functions of the axial skeleton."
+        }
+      ],
+      "id": "fs-id2276568",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The axial skeleton supports the head, neck, back, and chest of the body and allows for movements of these body regions. It also gives bony protections for the brain, spinal cord, heart, and lungs; stores fat and minerals; and houses the blood-cell producing tissue."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "appendicular skeleton",
+      "meaning": "all bones of the upper and lower limbs, plus the girdle bones that attach each limb to the axial skeleton"
+    },
+    {
+      "term": "axial skeleton",
+      "meaning": "central, vertical axis of the body, including the skull, vertebral column, and thoracic cage"
+    },
+    {
+      "term": "coccyx",
+      "meaning": "small bone located at inferior end of the adult vertebral column that is formed by the fusion of four coccygeal vertebrae; also referred to as the “tailbone”"
+    },
+    {
+      "term": "ear ossicles",
+      "meaning": "three small bones located in the middle ear cavity that serve to transmit sound vibrations to the inner ear"
+    },
+    {
+      "term": "hyoid bone",
+      "meaning": "small, U-shaped bone located in upper neck that does not contact any other bone"
+    },
+    {
+      "term": "ribs",
+      "meaning": "thin, curved bones of the chest wall"
+    },
+    {
+      "term": "sacrum",
+      "meaning": "single bone located near the inferior end of the adult vertebral column that is formed by the fusion of five sacral vertebrae; forms the posterior portion of the pelvis"
+    },
+    {
+      "term": "skeleton",
+      "meaning": "bones of the body"
+    },
+    {
+      "term": "skull",
+      "meaning": "bony structure that forms the head, face, and jaws, and protects the brain; consists of 22 bones"
+    },
+    {
+      "term": "sternum",
+      "meaning": "flattened bone located at the center of the anterior chest"
+    },
+    {
+      "term": "thoracic cage",
+      "meaning": "consists of 12 pairs of ribs and sternum"
+    },
+    {
+      "term": "vertebra",
+      "meaning": "individual bone in the neck and back regions of the vertebral column"
+    },
+    {
+      "term": "vertebral column",
+      "meaning": "entire sequence of bones that extend from the skull to the tailbone"
+    }
+  ]
+}

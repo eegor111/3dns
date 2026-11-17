@@ -17,7 +17,7 @@ export interface SimulationModel<TState = Record<string, number>> {
   id: string
   label: string
   description?: string
-  ownerModuleId?: string
+  ownerExtensionId?: string
   /** Variable IDs consumed as inputs */
   inputs: string[]
   /** Variable IDs produced as outputs */
@@ -75,13 +75,13 @@ let engineTime = 0
 /**
  * Register a simulation model in the core engine.
  */
-export function registerModel(model: SimulationModel<Record<string, number>>, ownerModuleId?: string): void {
+export function registerModel(model: SimulationModel<Record<string, number>>, ownerExtensionId?: string): void {
   if (!model.id) {
     throw new Error('Cannot register simulation model: missing id')
   }
   const fullModel: SimulationModel<Record<string, number>> = {
     ...model,
-    ownerModuleId: ownerModuleId ?? model.ownerModuleId
+    ownerExtensionId: ownerExtensionId ?? model.ownerExtensionId
   }
   registeredModels.set(model.id, fullModel)
   modelStates.set(model.id, JSON.parse(JSON.stringify(model.initialState)))
@@ -96,11 +96,11 @@ export function unregisterModel(modelId: string): void {
 }
 
 /**
- * Unregister all models owned by a specific module.
+ * Unregister all models owned by a specific extension.
  */
-export function unregisterModelsForModule(ownerModuleId: string): void {
+export function unregisterModelsForExtension(ownerExtensionId: string): void {
   for (const [id, model] of registeredModels.entries()) {
-    if (model.ownerModuleId === ownerModuleId) {
+    if (model.ownerExtensionId === ownerExtensionId) {
       registeredModels.delete(id)
       modelStates.delete(id)
     }
@@ -160,7 +160,7 @@ export function resetSimulation(): void {
     const initState = modelStates.get(model.id) ?? model.initialState
     const result = model.step(initState, 0, {}, paramValues)
     for (const [outId, outVal] of Object.entries(result.outputs)) {
-      setSimValue(outId, outVal, model.ownerModuleId)
+      setSimValue(outId, outVal, model.ownerExtensionId)
     }
   }
 }
@@ -211,7 +211,7 @@ export function stepSimulation(dt: number, currentTime: number): void {
       // 4. Update state & outputs
       modelStates.set(model.id, result.nextState)
       for (const [outId, outVal] of Object.entries(result.outputs)) {
-        setSimValue(outId, outVal, model.ownerModuleId)
+        setSimValue(outId, outVal, model.ownerExtensionId)
       }
     }
   }

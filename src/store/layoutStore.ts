@@ -1,6 +1,11 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { useModuleStore } from './moduleStore'
+import { useExtensionStore } from './extensionStore'
+
+export interface PanelRefEntry {
+  ref: string
+  nonce: number
+}
 
 export interface LayoutState {
   leftSidebarTabs: string[]
@@ -22,6 +27,8 @@ export interface LayoutState {
   collapsedCardIds: string[]
   /** Transient (not persisted): open entity context menu position and target */
   entityContextMenu: { x: number, y: number, entityId: string } | null
+  /** Transient (not persisted): latest opaque ref opened in a panel via openPanel(panelId, ref) */
+  panelRefs: Record<string, PanelRefEntry>
   /** Transient: whether the settings modal is open */
   settingsOpen: boolean
   /** Last viewed settings tab (persisted, so the modal reopens where you left it) */
@@ -46,6 +53,8 @@ export interface LayoutState {
   toggleCardCollapsed: (cardId: string) => void
   /** Opens a destination target (canvas, sidebar panel, or bottom panel) */
   openDestination: (targetId: string) => void
+  /** Opens a panel at an opaque extension-owned ref (e.g. a section id or anchor) */
+  openPanel: (panelId: string, ref: string) => void
   openEntityContextMenu: (x: number, y: number, entityId: string) => void
   closeEntityContextMenu: () => void
   /** Opens the settings modal, optionally at a specific tab id */
@@ -56,7 +65,7 @@ export interface LayoutState {
 export const useLayoutStore = create<LayoutState>()(
   persist(
     (set, get) => ({
-      leftSidebarTabs: ['explorer', 'connectome', 'circuits'],
+      leftSidebarTabs: ['explorer', 'connectome'],
       rightSidebarTabs: ['inspector', 'agent'],
       hiddenTabs: [],
       activeLeftTab: 'explorer',
@@ -68,11 +77,12 @@ export const useLayoutStore = create<LayoutState>()(
       showBottomPanel: false,
       showStatusBar: true,
       activeCanvasId: 'anatomy-3d',
-      secondaryCanvasId: 'circuits-2d',
+      secondaryCanvasId: 'anatomy-3d',
       canvasSplitMode: 'single',
       activeBottomTab: null,
       collapsedCardIds: [],
       entityContextMenu: null,
+      panelRefs: {},
       settingsOpen: false,
       settingsTab: null,
 
@@ -102,8 +112,8 @@ export const useLayoutStore = create<LayoutState>()(
         return { collapsedCardIds: Array.from(setIds) };
       }),
       openDestination: (targetId) => {
-        const modules = Object.values(useModuleStore.getState().registeredModules);
-        const isCanvas = targetId === 'anatomy-3d' || modules.some(m => m.canvases?.some(c => c.id === targetId));
+        const extensions = Object.values(useExtensionStore.getState().registeredExtensions);
+        const isCanvas = targetId === 'anatomy-3d' || extensions.some(ext => ext.canvases?.some(c => c.id === targetId));
         if (isCanvas) {
           if (get().canvasSplitMode !== 'single') {
             if (get().activeCanvasId === targetId) {
@@ -115,7 +125,7 @@ export const useLayoutStore = create<LayoutState>()(
           }
           return;
         }
-        const panel = modules.flatMap(m => m.sidebarPanels || []).find(p => p.id === targetId);
+        const panel = extensions.flatMap(ext => ext.sidebarPanels || []).find(p => p.id === targetId);
         const isLeft = panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId);
         if (isLeft) {
           set({ activeLeftTab: targetId, showLeftSidebar: true });
@@ -126,7 +136,7 @@ export const useLayoutStore = create<LayoutState>()(
           set({ activeRightTab: targetId, showRightSidebar: true });
           return;
         }
-        const isBottom = modules.some(m => (m.bottomPanels || []).some(b => typeof b === 'object' && b.id === targetId));
+        const isBottom = extensions.some(ext => (ext.bottomPanels || []).some(b => typeof b === 'object' && b.id === targetId));
         if (isBottom) {
           set({ activeBottomTab: targetId, showBottomPanel: true });
           return;
@@ -136,6 +146,18 @@ export const useLayoutStore = create<LayoutState>()(
         } else {
           set({ activeRightTab: targetId, showRightSidebar: true });
         }
+      },
+      openPanel: (panelId, ref) => {
+        set((state) => ({
+          panelRefs: {
+            ...state.panelRefs,
+            [panelId]: {
+              ref,
+              nonce: (state.panelRefs[panelId]?.nonce ?? 0) + 1
+            }
+          }
+        }));
+        get().openDestination(panelId);
       },
       openEntityContextMenu: (x, y, entityId) => set({ entityContextMenu: { x, y, entityId } }),
       closeEntityContextMenu: () => set({ entityContextMenu: null }),

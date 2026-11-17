@@ -1,0 +1,220 @@
+{
+  "id": "m46687",
+  "number": "17.5",
+  "kind": "section",
+  "title": "The Parathyroid Glands",
+  "unit": {
+    "number": 3,
+    "title": "Regulation, Integration, and Control"
+  },
+  "chapter": {
+    "number": 17,
+    "title": "The Endocrine System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46687/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "77840296-c962-4f13-a9c6-d9927605fcf4",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the location and structure of the parathyroid glands",
+        "Describe the hormonal control of blood calcium levels",
+        "Discuss the physiological response of parathyroid dysfunction"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The parathyroid glands are tiny, round structures usually found embedded in the posterior surface of the thyroid gland (Figure 17.14). A thick connective tissue capsule separates the glands from the thyroid tissue. Most people have four parathyroid glands, but occasionally there are more in tissues of the neck or chest. The function of one type of parathyroid cells, the oxyphil cells, is not clear. The primary functional cells of the parathyroid glands are the chief cells. These epithelial cells produce and secrete the parathyroid hormone (PTH), the major hormone involved in the regulation of blood calcium levels."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch18_05_01",
+      "label": "Figure 17.14",
+      "title": "Parathyroid Glands",
+      "caption": "The small parathyroid glands are embedded in the posterior surface of the thyroid gland. LM × 760. (Micrograph provided by the Regents of University of Michigan Medical School © 2012)",
+      "alt": "Part A of this diagram shows the four, small, disc-shaped parathyroid glands embedded in the posterior surface of the thyroid gland. Part B shows a micrograph of parathyroid tissue. The tissue is largely composed of cube-shaped chief cells encircling a central blood vessel. A few larger and darker-staining oxyphil cells are embedded within the many chief cells."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "View the University of Michigan WebScope to explore the tissue sample in greater detail."
+        }
+      ],
+      "noteClass": "anatomy interactive um"
+    },
+    {
+      "type": "paragraph",
+      "text": "The parathyroid glands produce and secrete PTH, a peptide hormone, in response to low blood calcium levels (Figure 17.15). PTH secretion causes the release of calcium from the bones by stimulating osteoclasts, which secrete enzymes that degrade bone and release calcium into the interstitial fluid. PTH also inhibits osteoblasts, the cells involved in bone deposition, thereby sparing blood calcium. PTH causes increased reabsorption of calcium (and magnesium) in the kidney tubules from the urine filtrate. In addition, PTH initiates the production of the steroid hormone calcitriol (also known as 1,25-dihydroxyvitamin D), which is the active form of vitamin D3, in the kidneys. Calcitriol then stimulates increased absorption of dietary calcium by the intestines. A negative feedback loop regulates the levels of PTH, with rising blood calcium levels inhibiting further release of PTH."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch18_05_02",
+      "label": "Figure 17.15",
+      "title": "Parathyroid Hormone in Maintaining Blood Calcium Homeostasis",
+      "caption": "Parathyroid hormone increases blood calcium levels when they drop too low. Conversely, calcitonin, which is released from the thyroid gland, decreases blood calcium levels when they become too high. These two mechanisms constantly maintain blood calcium concentration at homeostasis.",
+      "alt": "This diagram shows the role of parathyroid hormone in maintaining blood calcium homeostasis. When blood calcium concentration drops, chief cells of the parathyroid gland release parathyroid hormone (PTH). PTH affects bone, the kidneys and the intestines. In regards to bone, PTH inhibits osteoblasts and stimulates osteoclasts. This results in compact bone being broken down, as illustrated by an osteoclast burrowing into the surface of a bone. The break down releases calcium ions into a nearby blood vessel. The osteoblasts are inactive in this stage. In regards to the kidneys, PTH stimulates kidney tubule cells to recover waste calcium from the urine. PTH also stimulates kidney tubule cells to release calcitrol. This is illustrated with a cross section of a kidney tubule, showing the cells of the tubule wall. Urine is running to the left of the tubule wall cells while an artery is to the right. The right edge of the tubule wall cells and the left edge of the artery are separated by a small region of interstitial space. The cells are removing calcium from the urine and pumping it into the interstitial fluid, after which the calcium enters the artery. The cells are also pumping calcitrol into the blood vessel. In regards to the intestine, PTH stimulates the intestines to absorb calcium from digesting food. A cross section of an intestinal cell is shown, which is cube-shaped but with finger-like projections on the intestinal lumen side (top). Beneath the intestinal cell is an artery. Calcitrol is leaving the artery and entering the intestinal cell, stimulating it to absorb calcium from food in the intestinal lumen. The effects of PTH on bone, the kidneys and the intestines all cause blood calcium levels to increase. High calcium concentrations in the blood stimulate the parafollicular cells in the thyroid to release calcitonin. Calcitonin reverses the effects of PTH by stimulating osteoblasts and inhibiting osteoclasts in bone tissue. This is illustrated by calcium ions leaving a blood vessel and traveling to osteoblasts on a section of compact bone. The osteoblasts are thickening the compact bone layer while, in this stage, the osteoclasts are inactive."
+    },
+    {
+      "type": "paragraph",
+      "text": "Abnormally high activity of the parathyroid gland can cause hyperparathyroidism, a disorder caused by an overproduction of PTH that results in excessive calcium reabsorption from bone. Hyperparathyroidism can significantly decrease bone density, leading to spontaneous fractures or deformities. As blood calcium levels rise, cell membrane permeability to sodium is decreased, and the responsiveness of the nervous system is reduced. At the same time, calcium deposits may collect in the body’s tissues and organs, impairing their functioning."
+    },
+    {
+      "type": "paragraph",
+      "text": "In contrast, abnormally low blood calcium levels may be caused by parathyroid hormone deficiency, called hypoparathyroidism, which may develop following injury or surgery involving the thyroid gland. Low blood calcium increases membrane permeability to sodium, resulting in muscle twitching, cramping, spasms, or convulsions. Severe deficits can paralyze muscles, including those involved in breathing, and can be fatal."
+    },
+    {
+      "type": "paragraph",
+      "text": "When blood calcium levels are high, calcitonin is produced and secreted by the parafollicular cells of the thyroid gland. As discussed earlier, calcitonin inhibits the activity of osteoclasts, reduces the absorption of dietary calcium in the intestine, and signals the kidneys to reabsorb less calcium, resulting in larger amounts of calcium excreted in the urine."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Calcium is required for a variety of important physiologic processes, including neuromuscular functioning; thus, blood calcium levels are closely regulated. The parathyroid glands are small structures located on the posterior thyroid gland that produce parathyroid hormone (PTH), which regulates blood calcium levels. Low blood calcium levels cause the production and secretion of PTH. In contrast, elevated blood calcium levels inhibit secretion of PTH and trigger secretion of the thyroid hormone calcitonin. Underproduction of PTH can result in hypoparathyroidism. In contrast, overproduction of PTH can result in hyperparathyroidism.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "When blood calcium levels are low, PTH stimulates ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "urinary excretion of calcium by the kidneys",
+            "a reduction in calcium absorption from the intestines",
+            "the activity of osteoblasts",
+            "the activity of osteoclasts"
+          ]
+        }
+      ],
+      "id": "fs-id1225564",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following can result from hyperparathyroidism?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "increased bone deposition",
+            "fractures",
+            "convulsions",
+            "all of the above"
+          ]
+        }
+      ],
+      "id": "fs-id1398516",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the role of negative feedback in the function of the parathyroid gland."
+        }
+      ],
+      "id": "fs-id1040855",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The production and secretion of PTH is regulated by a negative feedback loop. Low blood calcium levels initiate the production and secretion of PTH. PTH increases bone resorption, calcium absorption from the intestines, and calcium reabsorption by the kidneys. As a result, blood calcium levels begin to rise. This, in turn, inhibits the further production and secretion of PTH."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Explain why someone with a parathyroid gland tumor might develop kidney stones."
+        }
+      ],
+      "id": "fs-id1205466",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A parathyroid gland tumor can prompt hypersecretion of PTH. This can raise blood calcium levels so excessively that calcium deposits begin to accumulate throughout the body, including in the kidney tubules, where they are referred to as kidney stones."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "hyperparathyroidism",
+      "meaning": "disorder caused by overproduction of PTH that results in abnormally elevated blood calcium"
+    },
+    {
+      "term": "hypoparathyroidism",
+      "meaning": "disorder caused by underproduction of PTH that results in abnormally low blood calcium"
+    },
+    {
+      "term": "parathyroid glands",
+      "meaning": "small, round glands embedded in the posterior thyroid gland that produce parathyroid hormone (PTH)"
+    },
+    {
+      "term": "parathyroid hormone (PTH)",
+      "meaning": "peptide hormone produced and secreted by the parathyroid glands in response to low blood calcium levels"
+    }
+  ]
+}

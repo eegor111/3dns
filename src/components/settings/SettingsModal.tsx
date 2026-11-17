@@ -1,33 +1,33 @@
 import { useEffect, useMemo } from 'react'
 import { X, Cpu } from 'lucide-react'
-import type { ModuleSettingsSection } from '../../types/engine'
+import type { ExtensionSettingsSection } from '../../types/engine'
 import { useLayoutStore } from '../../store/layoutStore'
-import { useActiveModules } from '../../store/moduleStore'
+import { useActiveExtensions } from '../../store/extensionStore'
 import { SettingsList } from './SettingsList'
-import { ModulesSettings } from './ModulesSettings'
+import { ExtensionsSettings } from './ExtensionsSettings'
 import { coreSettingsSections } from './coreSettings'
 import './settings.css'
 
-const MODULES_TAB: ModuleSettingsSection = { id: 'core.modules', label: 'Modules', icon: Cpu, component: ModulesSettings }
+const EXTENSIONS_TAB: ExtensionSettingsSection = { id: 'core.extensions', label: 'Extensions', icon: Cpu, component: ExtensionsSettings }
 
 /**
- * The one place for preferences: core tabs, the module switchboard, then one tab per
- * active module that contributes a `settingsSection`.
+ * The one place for preferences: core tabs, the extension switchboard, then one tab per
+ * active extension that contributes a `settingsSection`.
  */
 export function SettingsModal() {
   const open = useLayoutStore(s => s.settingsOpen)
   const requestedTab = useLayoutStore(s => s.settingsTab)
   const openSettings = useLayoutStore(s => s.openSettings)
   const closeSettings = useLayoutStore(s => s.closeSettings)
-  const activeModules = useActiveModules()
+  const activeExtensions = useActiveExtensions()
 
-  const moduleSections = useMemo(() => activeModules
-    .flatMap(m => (m.settingsSection ? [m.settingsSection] : []))
+  const extensionSections = useMemo(() => activeExtensions
+    .flatMap(ext => (ext.settingsSection ? [ext.settingsSection] : []))
     .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0) || a.label.localeCompare(b.label)),
-  [activeModules])
+  [activeExtensions])
 
-  const allSections = useMemo(() => [...coreSettingsSections, MODULES_TAB, ...moduleSections], [moduleSections])
-  // A remembered tab can vanish (its module was switched off); fall back to the first tab
+  const allSections = useMemo(() => [...coreSettingsSections, EXTENSIONS_TAB, ...extensionSections], [extensionSections])
+  // A remembered tab can vanish (its extension was switched off); fall back to the first tab
   const current = allSections.find(s => s.id === requestedTab) ?? allSections[0]
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export function SettingsModal() {
 
   if (!open) return null
 
-  const navItem = (section: ModuleSettingsSection) => {
+  const navItem = (section: ExtensionSettingsSection) => {
     const Icon = section.icon
     return (
       <button
@@ -65,9 +65,9 @@ export function SettingsModal() {
           <div className="settings-nav-title">Settings</div>
           {coreSettingsSections.map(navItem)}
           <div className="settings-nav-divider" />
-          {navItem(MODULES_TAB)}
-          {moduleSections.length > 0 && <div className="settings-nav-heading">Module settings</div>}
-          {moduleSections.map(navItem)}
+          {navItem(EXTENSIONS_TAB)}
+          {extensionSections.length > 0 && <div className="settings-nav-heading">Extension settings</div>}
+          {extensionSections.map(navItem)}
         </nav>
         <section className="settings-content">
           <header className="settings-content-head">

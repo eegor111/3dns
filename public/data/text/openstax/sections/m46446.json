@@ -1,0 +1,291 @@
+{
+  "id": "m46446",
+  "number": "25.10",
+  "kind": "section",
+  "title": "The Urinary System and Homeostasis",
+  "unit": {
+    "number": 5,
+    "title": "Energy, Maintenance, and Environmental Exchange"
+  },
+  "chapter": {
+    "number": 25,
+    "title": "The Urinary System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46446/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "42de4ee5-b6d3-49e9-8c36-18ba1bbd15bc",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the role of the kidneys in vitamin D activation",
+        "Describe the role of the kidneys in regulating erythropoiesis",
+        "Provide specific examples to demonstrate how the urinary system responds to maintain homeostasis in the body",
+        "Explain how the urinary system relates to other body systems in maintaining homeostasis",
+        "Predict factors or situations affecting the urinary system that could disrupt homeostasis",
+        "Predict the types of problems that would occur in the body if the urinary system could not maintain homeostasis"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "All systems of the body are interrelated. A change in one system may affect all other systems in the body, with mild to devastating effects. A failure of urinary continence can be embarrassing and inconvenient, but is not life threatening. The loss of other urinary functions may prove fatal. A failure to synthesize vitamin D is one such example."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Vitamin D Synthesis"
+    },
+    {
+      "type": "paragraph",
+      "text": "In order for vitamin D to become active, it must undergo a hydroxylation reaction in the kidney, that is, an –OH group must be added to calcidiol to make calcitriol (1,25-dihydroxycholecalciferol). Activated vitamin D is important for absorption of Ca++ in the digestive tract, its reabsorption in the kidney, and the maintenance of normal serum concentrations of Ca++ and phosphate. Calcium is vitally important in bone health, muscle contraction, hormone secretion, and neurotransmitter release. Inadequate Ca++ leads to disorders like osteoporosis and osteomalacia in adults and rickets in children. Deficits may also result in problems with cell proliferation, neuromuscular function, blood clotting, and the inflammatory response. Recent research has confirmed that vitamin D receptors are present in most, if not all, cells of the body, reflecting the systemic importance of vitamin D. Many scientists have suggested it be referred to as a hormone rather than a vitamin."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Erythropoiesis"
+    },
+    {
+      "type": "paragraph",
+      "text": "EPO is a 193-amino acid protein that stimulates the formation of red blood cells in the bone marrow. The kidney produces 85 percent of circulating EPO; the liver, the remainder. If you move to a higher altitude, the partial pressure of oxygen is lower, meaning there is less pressure to push oxygen across the alveolar membrane and into the red blood cell. One way the body compensates is to manufacture more red blood cells by increasing EPO production. If you start an aerobic exercise program, your tissues will need more oxygen to cope, and the kidney will respond with more EPO. If erythrocytes are lost due to severe or prolonged bleeding, or under produced due to disease or severe malnutrition, the kidneys come to the rescue by producing more EPO. Renal failure (loss of EPO production) is associated with anemia, which makes it difficult for the body to cope with increased oxygen demands or to supply oxygen adequately even under normal conditions. Anemia diminishes performance and can be life threatening."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Blood Pressure Regulation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Due to osmosis, water follows where Na+ leads. Much of the water the kidneys recover from the forming urine follows the reabsorption of Na+. ADH stimulation of aquaporin channels allows for regulation of water recovery in the collecting ducts. Normally, all of the glucose is recovered, but loss of glucose control (diabetes mellitus) may result in an osmotic dieresis severe enough to produce severe dehydration and death. A loss of renal function means a loss of effective vascular volume control, leading to hypotension (low blood pressure) or hypertension (high blood pressure), which can lead to stroke, heart attack, and aneurysm formation."
+    },
+    {
+      "type": "paragraph",
+      "text": "The kidneys cooperate with the lungs, liver, and adrenal cortex through the renin–angiotensin–aldosterone system (see Figure 25.13). The liver synthesizes and secretes the inactive precursor angiotensinogen. When the blood pressure is low, the kidney synthesizes and releases renin. Renin converts angiotensinogen into angiotensin I, and ACE produced in the lung converts angiotensin I into biologically active angiotensin II (Figure 25.22). The immediate and short-term effect of angiotensin II is to raise blood pressure by causing widespread vasoconstriction. angiotensin II also stimulates the adrenal cortex to release the steroid hormone aldosterone, which results in renal reabsorption of Na+ and its associated osmotic recovery of water. The reabsorption of Na+helps to raise and maintain blood pressure over a longer term."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch26_10_01",
+      "label": "Figure 25.22",
+      "title": "The Enzyme Renin Converts the Pro-enzyme Angiotensin",
+      "alt": "This figure shows the enzyme renin converting the pro-enzyme angiotensin"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Regulation of Osmolarity"
+    },
+    {
+      "type": "paragraph",
+      "text": "Blood pressure and osmolarity are regulated in a similar fashion. Severe hypo-osmolarity can cause problems like lysis (rupture) of blood cells or widespread edema, which is due to a solute imbalance. Inadequate solute concentration (such as protein) in the plasma results in water moving toward an area of greater solute concentration, in this case, the interstitial space and cell cytoplasm. If the kidney glomeruli are damaged by an autoimmune illness, large quantities of protein may be lost in the urine. The resultant drop in serum osmolarity leads to widespread edema that, if severe, may lead to damaging or fatal brain swelling. Severe hypertonic conditions may arise with severe dehydration from lack of water intake, severe vomiting, or uncontrolled diarrhea. When the kidney is unable to recover sufficient water from the forming urine, the consequences may be severe (lethargy, confusion, muscle cramps, and finally, death) ."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Recovery of Electrolytes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sodium, calcium, and potassium must be closely regulated. The role of Na+ and Ca++ homeostasis has been discussed at length. Failure of K+ regulation can have serious consequences on nerve conduction, skeletal muscle function, and most significantly, on cardiac muscle contraction and rhythm."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "pH Regulation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Recall that enzymes lose their three-dimensional conformation and, therefore, their function if the pH is too acidic or basic. This loss of conformation may be a consequence of the breaking of hydrogen bonds. Move the pH away from the optimum for a specific enzyme and you may severely hamper its function throughout the body, including hormone binding, central nervous system signaling, or myocardial contraction. Proper kidney function is essential for pH homeostasis."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stem cells are unspecialized cells that can reproduce themselves via cell division, sometimes after years of inactivity. Under certain conditions, they may differentiate into tissue-specific or organ-specific cells with special functions. In some cases, stem cells may continually divide to produce a mature cell and to replace themselves. Stem cell therapy has an enormous potential to improve the quality of life or save the lives of people suffering from debilitating or life-threatening diseases. There have been several studies in animals, but since stem cell therapy is still in its infancy, there have been limited experiments in humans."
+        },
+        {
+          "type": "paragraph",
+          "text": "Acute kidney injury can be caused by a number of factors, including transplants and other surgeries. It affects 7–10 percent of all hospitalized patients, resulting in the deaths of 35–40 percent of inpatients. In limited studies using mesenchymal stem cells, there have been fewer instances of kidney damage after surgery, the length of hospital stays has been reduced, and there have been fewer readmissions after release."
+        },
+        {
+          "type": "paragraph",
+          "text": "How do these stem cells work to protect or repair the kidney? Scientists are unsure at this point, but some evidence has shown that these stem cells release several growth factors in endocrine and paracrine ways. As further studies are conducted to assess the safety and effectiveness of stem cell therapy, we will move closer to a day when kidney injury is rare, and curative treatments are routine."
+        }
+      ],
+      "noteClass": "anatomy everyday",
+      "title": "Stem Cells and Repair of Kidney Damage"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The effects of failure of parts of the urinary system may range from inconvenient (incontinence) to fatal (loss of filtration and many others). The kidneys catalyze the final reaction in the synthesis of active vitamin D that in turn helps regulate Ca++. The kidney hormone EPO stimulates erythrocyte development and promotes adequate O2 transport. The kidneys help regulate blood pressure through Na+ and water retention and loss. The kidneys work with the adrenal cortex, lungs, and liver in the renin–angiotensin–aldosterone system to regulate blood pressure. They regulate osmolarity of the blood by regulating both solutes and water. Three electrolytes are more closely regulated than others: Na+, Ca++, and K+. The kidneys share pH regulation with the lungs and plasma buffers, so that proteins can preserve their three-dimensional conformation and thus their function.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which step in vitamin D production does the kidney perform?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "converts cholecalciferol into calcidiol",
+            "converts calcidiol into calcitriol",
+            "stores vitamin D",
+            "none of these"
+          ]
+        }
+      ],
+      "id": "fs-id2138805",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which hormone does the kidney produce that stimulates red blood cell production?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "thrombopoietin",
+            "vitamin D",
+            "EPO",
+            "renin"
+          ]
+        }
+      ],
+      "id": "fs-id2586003",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "If there were no aquaporin channels in the collecting duct, ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "you would develop systemic edema",
+            "you would retain excess Na+",
+            "you would lose vitamins and electrolytes",
+            "you would suffer severe dehydration"
+          ]
+        }
+      ],
+      "id": "fs-id2574092",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "How does lack of protein in the blood cause edema?"
+        }
+      ],
+      "id": "fs-id2212426",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Protein has osmotic properties. If there is not enough protein in the blood, water will be attracted to the interstitial space and the cell cytoplasm resulting in tissue edema."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which three electrolytes are most closely regulated by the kidney?"
+        }
+      ],
+      "id": "fs-id3908708",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "The three electrolytes are most closely regulated by the kidney are calcium, sodium, and potassium."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "References",
+      "sectionClass": "references"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bagul A, Frost JH, Drage M. Stem cells and their role in renal ischaemia reperfusion injury. Am J Nephrol [Internet]. 2013 [cited 2013 Apr 15]; 37(1):16–29. Available from: http://www.karger.com/Article/FullText/345731",
+      "sectionClass": "references"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "osteomalacia",
+      "meaning": "softening of bones due to a lack of mineralization with calcium and phosphate; most often due to lack of vitamin D; in children, osteomalacia is termed rickets; not to be confused with osteoporosis"
+    }
+  ]
+}

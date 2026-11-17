@@ -1,0 +1,539 @@
+{
+  "id": "m46485",
+  "number": "11.4",
+  "kind": "section",
+  "title": "Axial Muscles of the Abdominal Wall, and Thorax",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 11,
+    "title": "The Muscular System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46485/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "6f7606e8-f229-46a7-9ff2-aceb7f0179a3",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Identify the intrinsic skeletal muscles of the back and neck, and the skeletal muscles of the abdominal wall and thorax",
+        "Identify the movement and function of the intrinsic skeletal muscles of the back and neck, and the skeletal muscles of the abdominal wall and thorax"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "It is a complex job to balance the body on two feet and walk upright. The muscles of the vertebral column, thorax, and abdominal wall extend, flex, and stabilize different parts of the body’s trunk. The deep muscles of the core of the body help maintain posture as well as carry out other functions. The brain sends out electrical impulses to these various muscle groups to control posture by alternate contraction and relaxation. This is necessary so that no single muscle group becomes fatigued too quickly. If any one group fails to function, body posture will be compromised."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Muscles of the Abdomen"
+    },
+    {
+      "type": "paragraph",
+      "text": "There are four pairs of abdominal muscles that cover the anterior and lateral abdominal region and meet at the anterior midline. These muscles of the anterolateral abdominal wall can be divided into four groups: the external obliques, the internal obliques, the transversus abdominis, and the rectus abdominis (Figure 11.15 and Table 11.6)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_01",
+      "label": "Figure 11.15",
+      "title": "Muscles of the Abdomen",
+      "caption": "(a) The anterior abdominal muscles include the medially located rectus abdominis, which is covered by a sheet of connective tissue called the rectus sheath. On the flanks of the body, medial to the rectus abdominis, the abdominal wall is composed of three layers. The external oblique muscles form the superficial layer, while the internal oblique muscles form the middle layer, and the transversus abdominis forms the deepest layer. (b) The muscles of the lower back move the lumbar spine but also assist in femur movements.",
+      "alt": "The top panel shows the lateral view of the superficial and deep abdominal muscles. The bottom panel shows the anterior view of the posterior abdominal muscles."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Muscles of the Abdomen"
+        ],
+        [
+          "Movement",
+          "Target",
+          "Target motion direction",
+          "Prime mover",
+          "Origin",
+          "Insertion"
+        ],
+        [
+          "Twisting at waist; also bending to the side",
+          "Vertebral column",
+          "Supination; lateral flexion",
+          "External obliques; internal obliques",
+          "Ribs 5–12; ilium",
+          "Ribs 7–10; linea alba; ilium"
+        ],
+        [
+          "Squeezing abdomen during forceful exhalations, defecation, urination, and childbirth",
+          "Abdominal cavity",
+          "Compression",
+          "Transversus abdominis",
+          "Ilium; ribs 5–10",
+          "Sternum; linea alba; pubis"
+        ],
+        [
+          "Sitting up",
+          "Vertebral column",
+          "Flexion",
+          "Rectus abdominis",
+          "Pubis",
+          "Sternum; ribs 5 and 7"
+        ],
+        [
+          "Bending to the side",
+          "Vertebral column",
+          "Lateral flexion",
+          "Quadratus lumborum",
+          "Ilium; ribs 5–10",
+          "Rib 12; vertebrae L1–L4"
+        ]
+      ],
+      "id": "tbl-ch11_06",
+      "label": "Table 11.6",
+      "headerRowCount": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "There are three flat skeletal muscles in the antero-lateral wall of the abdomen. The external oblique, closest to the surface, extend inferiorly and medially, in the direction of sliding one’s four fingers into pants pockets. Perpendicular to it is the intermediate internal oblique, extending superiorly and medially, the direction the thumbs usually go when the other fingers are in the pants pocket. The deep muscle, the transversus abdominis, is arranged transversely around the abdomen, similar to the front of a belt on a pair of pants. This arrangement of three bands of muscles in different orientations allows various movements and rotations of the trunk. The three layers of muscle also help to protect the internal abdominal organs in an area where there is no bone."
+    },
+    {
+      "type": "paragraph",
+      "text": "The linea alba is a white, fibrous band that is made of the bilateral rectus sheaths that join at the anterior midline of the body. These enclose the rectus abdominis muscles (a pair of long, linear muscles, commonly called the “sit-up” muscles) that originate at the pubic crest and symphysis, and extend the length of the body’s trunk. Each muscle is segmented by three transverse bands of collagen fibers called the tendinous intersections. This results in the look of “six-pack abs,” as each segment hypertrophies on individuals at the gym who do many sit-ups."
+    },
+    {
+      "type": "paragraph",
+      "text": "The posterior abdominal wall is formed by the lumbar vertebrae, parts of the ilia of the hip bones, psoas major and iliacus muscles, and quadratus lumborum muscle. This part of the core plays a key role in stabilizing the rest of the body and maintaining posture."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Those who have a muscle or joint injury will most likely be sent to a physical therapist (PT) after seeing their regular doctor. PTs have a master’s degree or doctorate, and are highly trained experts in the mechanics of body movements. Many PTs also specialize in sports injuries."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you injured your shoulder while you were kayaking, the first thing a physical therapist would do during your first visit is to assess the functionality of the joint. The range of motion of a particular joint refers to the normal movements the joint performs. The PT will ask you to abduct and adduct, circumduct, and flex and extend the arm. The PT will note the shoulder’s degree of function, and based on the assessment of the injury, will create an appropriate physical therapy plan."
+        },
+        {
+          "type": "paragraph",
+          "text": "The first step in physical therapy will probably be applying a heat pack to the injured site, which acts much like a warm-up to draw blood to the area, to enhance healing. You will be instructed to do a series of exercises to continue the therapy at home, followed by icing, to decrease inflammation and swelling, which will continue for several weeks. When physical therapy is complete, the PT will do an exit exam and send a detailed report on the improved range of motion and return of normal limb function to your doctor. Gradually, as the injury heals, the shoulder will begin to function correctly. A PT works closely with patients to help them get back to their normal level of physical activity."
+        }
+      ],
+      "noteClass": "anatomy career",
+      "title": "Physical Therapists"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Muscles of the Thorax"
+    },
+    {
+      "type": "paragraph",
+      "text": "The muscles of the chest serve to facilitate breathing by changing the size of the thoracic cavity (Table 11.7). When you inhale, your chest rises because the cavity expands. Alternately, when you exhale, your chest falls because the thoracic cavity decreases in size."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Muscles of the Thorax"
+        ],
+        [
+          "Movement",
+          "Target",
+          "Target motion direction",
+          "Prime mover",
+          "Origin",
+          "Insertion"
+        ],
+        [
+          "Inhalation; exhalation",
+          "Thoracic cavity",
+          "Compression; expansion",
+          "Diaphragm",
+          "Sternum; ribs 6–12; lumbar vertebrae",
+          "Central tendon"
+        ],
+        [
+          "Inhalation;exhalation",
+          "Ribs",
+          "Elevation (expands thoracic cavity)",
+          "External intercostals",
+          "Rib superior to each intercostal muscle",
+          "Rib inferior to each intercostal muscle"
+        ],
+        [
+          "Forced exhalation",
+          "Ribs",
+          "Movement along superior/inferior axis to bring ribs closer together",
+          "Internal intercostals",
+          "Rib inferior to each intercostal muscle",
+          "Rib superior to each intercostal muscle"
+        ]
+      ],
+      "id": "tbl-ch11_07",
+      "label": "Table 11.7",
+      "headerRowCount": 2
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Diaphragm"
+    },
+    {
+      "type": "paragraph",
+      "text": "The change in volume of the thoracic cavity during breathing is due to the alternate contraction and relaxation of the diaphragm (Figure 11.16). It separates the thoracic and abdominal cavities, and is dome-shaped at rest. The superior surface of the diaphragm is convex, creating the elevated floor of the thoracic cavity. The inferior surface is concave, creating the curved roof of the abdominal cavity."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_02",
+      "label": "Figure 11.16",
+      "title": "Muscles of the Diaphragm",
+      "caption": "The diaphragm separates the thoracic and abdominal cavities.",
+      "alt": "This figure shows the inferior view of the diaphragm with the major parts labeled."
+    },
+    {
+      "type": "paragraph",
+      "text": "Defecating, urination, and even childbirth involve cooperation between the diaphragm and abdominal muscles (this cooperation is referred to as the “Valsalva maneuver”). You hold your breath by a steady contraction of the diaphragm; this stabilizes the volume and pressure of the peritoneal cavity. When the abdominal muscles contract, the pressure cannot push the diaphragm up, so it increases pressure on the intestinal tract (defecation), urinary tract (urination), or reproductive tract (childbirth)."
+    },
+    {
+      "type": "paragraph",
+      "text": "The inferior surface of the pericardial sac and the inferior surfaces of the pleural membranes (parietal pleura) fuse onto the central tendon of the diaphragm. To the sides of the tendon are the skeletal muscle portions of the diaphragm, which insert into the tendon while having a number of origins including the xiphoid process of the sternum anteriorly, the inferior six ribs and their cartilages laterally, and the lumbar vertebrae and 12th ribs posteriorly."
+    },
+    {
+      "type": "paragraph",
+      "text": "The diaphragm also includes three openings for the passage of structures between the thorax and the abdomen. The inferior vena cava passes through the caval opening, and the esophagus and attached nerves pass through the esophageal hiatus. The aorta, thoracic duct, and azygous vein pass through the aortic hiatus of the posterior diaphragm."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "The Intercostal Muscles"
+    },
+    {
+      "type": "paragraph",
+      "text": "There are three sets of muscles, called intercostal muscles, which span each of the intercostal spaces. The principal role of the intercostal muscles is to assist in breathing by changing the dimensions of the rib cage (Figure 11.17)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_03",
+      "label": "Figure 11.17",
+      "title": "Intercostal Muscles",
+      "caption": "The external intercostals are located laterally on the sides of the body. The internal intercostals are located medially near the sternum. The innermost intercostals are located deep to both the internal and external intercostals.",
+      "alt": "This figure shows the muscles in the thorax. The left panel shows the ribs, the major bones, and the muscles connecting them. The right panel shows a magnified view of the sternum and labels the muscles."
+    },
+    {
+      "type": "paragraph",
+      "text": "The 11 pairs of superficial external intercostal muscles aid in inspiration of air during breathing because when they contract, they raise the rib cage, which expands it. The 11 pairs of internal intercostal muscles, just under the externals, are used for expiration because they draw the ribs together to constrict the rib cage. The innermost intercostal muscles are the deepest, and they act as synergists for the action of the internal intercostals."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Muscles of the Pelvic Floor and Perineum"
+    },
+    {
+      "type": "paragraph",
+      "text": "The pelvic floor is a muscular sheet that defines the inferior portion of the pelvic cavity. The pelvic diaphragm, spanning anteriorly to posteriorly from the pubis to the coccyx, comprises the levator ani and the ischiococcygeus. Its openings include the anal canal and urethra, and the vagina in females."
+    },
+    {
+      "type": "paragraph",
+      "text": "The large levator ani consists of two skeletal muscles, the pubococcygeus and the iliococcygeus (Figure 11.18). The levator ani is considered the most important muscle of the pelvic floor because it supports the pelvic viscera. It resists the pressure produced by contraction of the abdominal muscles so that the pressure is applied to the colon to aid in defecation and to the uterus to aid in childbirth (assisted by the ischiococcygeus, which pulls the coccyx anteriorly). This muscle also creates skeletal muscle sphincters at the urethra and anus."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_04",
+      "label": "Figure 11.18",
+      "title": "Muscles of the Pelvic Floor",
+      "caption": "The pelvic floor muscles support the pelvic organs, resist intra-abdominal pressure, and work as sphincters for the urethra, rectum, and vagina.",
+      "alt": "This image shows the superior view of the pelvic diaphragm."
+    },
+    {
+      "type": "paragraph",
+      "text": "The perineum is the diamond-shaped space between the pubic symphysis (anteriorly), the coccyx (posteriorly), and the ischial tuberosities (laterally), lying just inferior to the pelvic diaphragm (levator ani and coccygeus). Divided transversely into triangles, the anterior is the urogenital triangle, which includes the external genitals. The posterior is the anal triangle, which contains the anus (Figure 11.19). The perineum is also divided into superficial and deep layers with some of the muscles common to people of any sex (Figure 11.20). Females also have the compressor urethrae and the sphincter urethrovaginalis, which function to close the vagina. In males, there is the deep transverse perineal muscle that plays a role in ejaculation."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_05",
+      "label": "Figure 11.19",
+      "title": "Muscles of the Perineum",
+      "caption": "The perineum muscles play roles in urination in both sexes, ejaculation in males, and vaginal contraction in females.",
+      "alt": "The left panel shows the muscles of the perineum in the male, and the right panel shows the muscles of the perineum in the female."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_04_06",
+      "label": "Figure 11.20",
+      "title": "Muscles of the Perineum Common to All Humans",
+      "alt": "This table describes the muscles of the perineum that are common to men and women. The levator ani pubococcygeus and levator ani iliococcygeus control movements during defaction, urination, coughing, and giving birth. They originate in the pubis and ischium. The superficial transverse perineal supports the perineal body maintaining the anus at the center of the perineum. It originates in the ischium. The bulbospongiosus is a superficial muscle that causes an involuntary response that compresses the urethra when excreting urine in both sexes or while ejaculating in males; it also aids in erection of the penis in males. It originates in the perineal body. The ischiocavernosus is a superficial muscle that compresses veins to maintain erection of the penis in males and erection of the clitoris in females. It originates in the ischium, ischial rami, and pubic rami. The external uretral sphincter is a deep muscle that voluntarily compresses the urethra during urination. It originates in the ischial rami and pubic rami. The external anal sphincter is a deep muscle that closes the anus. It originates in the anoccoccygeal ligament."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Made of skin, fascia, and four pairs of muscle, the anterior abdominal wall protects the organs located in the abdomen and moves the vertebral column. These muscles include the rectus abdominis, which extends through the entire length of the trunk, the external oblique, the internal oblique, and the transversus abdominis. The quadratus lumborum forms the posterior abdominal wall.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The muscles of the thorax play a large role in breathing, especially the dome-shaped diaphragm. When it contracts and flattens, the volume inside the pleural cavities increases, which decreases the pressure within them. As a result, air will flow into the lungs. The external and internal intercostal muscles span the space between the ribs and help change the shape of the rib cage and the volume-pressure ratio inside the pleural cavities during inspiration and expiration.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The perineum muscles play roles in urination in both sexes, ejaculation in males, and vaginal contraction in females. The pelvic floor muscles support the pelvic organs, resist intra-abdominal pressure, and work as sphincters for the urethra, rectum, and vagina.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following abdominal muscles is not a part of the anterior abdominal wall?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "quadratus lumborum",
+            "rectus abdominis",
+            "interior oblique",
+            "exterior oblique"
+          ]
+        }
+      ],
+      "id": "fs-id2442596",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which muscle pair plays a role in respiration?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "intertransversarii, interspinales",
+            "semispinalis cervicis, semispinalis thoracis",
+            "trapezius, rhomboids",
+            "diaphragm, scalene"
+          ]
+        }
+      ],
+      "id": "fs-id2589732",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "What is the linea alba?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "a small muscle that helps with compression of the abdominal organs",
+            "a long tendon that runs down the middle of the rectus abdominis",
+            "a long band of collagen fibers that connects the hip to the knee",
+            "another name for the tendinous inscription"
+          ]
+        }
+      ],
+      "id": "fs-id1383746",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the fascicle arrangement in the muscles of the abdominal wall. How do they relate to each other?"
+        }
+      ],
+      "id": "fs-id2515935",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Arranged into layers, the muscles of the abdominal wall are the internal and external obliques, which run on diagonals, the rectus abdominis, which runs straight down the midline of the body, and the transversus abdominis, which wraps across the trunk of the body."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "What are some similarities and differences between the diaphragm and the pelvic diaphragm?"
+        }
+      ],
+      "id": "fs-id1856351",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Both diaphragms are thin sheets of skeletal muscle that horizontally span areas of the trunk. The diaphragm separating the thoracic and abdominal cavities is the primary muscle of breathing. The pelvic diaphragm, consisting of two paired muscles, the coccygeus and the levator ani, forms the pelvic floor at the inferior end of the trunk."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "anal triangle",
+      "meaning": "posterior triangle of the perineum that includes the anus"
+    },
+    {
+      "term": "caval opening",
+      "meaning": "opening in the diaphragm that allows the inferior vena cava to pass through; foramen for the vena cava"
+    },
+    {
+      "term": "compressor urethrae",
+      "meaning": "deep perineal muscle in females"
+    },
+    {
+      "term": "deep transverse perineal",
+      "meaning": "deep perineal muscle in males"
+    },
+    {
+      "term": "diaphragm",
+      "meaning": "skeletal muscle that separates the thoracic and abdominal cavities and is dome-shaped at rest"
+    },
+    {
+      "term": "external intercostal",
+      "meaning": "superficial intercostal muscles that raise the rib cage"
+    },
+    {
+      "term": "external oblique",
+      "meaning": "superficial abdominal muscle with fascicles that extend inferiorly and medially"
+    },
+    {
+      "term": "iliococcygeus",
+      "meaning": "muscle that makes up the levator ani along with the pubococcygeus"
+    },
+    {
+      "term": "innermost intercostal",
+      "meaning": "the deepest intercostal muscles that draw the ribs together"
+    },
+    {
+      "term": "intercostal muscles",
+      "meaning": "muscles that span the spaces between the ribs"
+    },
+    {
+      "term": "internal intercostal",
+      "meaning": "muscles the intermediate intercostal muscles that draw the ribs together"
+    },
+    {
+      "term": "internal oblique",
+      "meaning": "flat, intermediate abdominal muscle with fascicles that run perpendicular to those of the external oblique"
+    },
+    {
+      "term": "ischiococcygeus",
+      "meaning": "muscle that assists the levator ani and pulls the coccyx anteriorly"
+    },
+    {
+      "term": "levator ani",
+      "meaning": "pelvic muscle that resists intra-abdominal pressure and supports the pelvic viscera"
+    },
+    {
+      "term": "linea alba",
+      "meaning": "white, fibrous band that runs along the midline of the trunk"
+    },
+    {
+      "term": "pelvic diaphragm",
+      "meaning": "muscular sheet that comprises the levator ani and the ischiococcygeus"
+    },
+    {
+      "term": "perineum",
+      "meaning": "diamond-shaped region between the pubic symphysis, coccyx, and ischial tuberosities"
+    },
+    {
+      "term": "pubococcygeus",
+      "meaning": "muscle that makes up the levator ani along with the iliococcygeus"
+    },
+    {
+      "term": "quadratus lumborum",
+      "meaning": "posterior part of the abdominal wall that helps with posture and stabilization of the body"
+    },
+    {
+      "term": "rectus abdominis",
+      "meaning": "long, linear muscle that extends along the middle of the trunk"
+    },
+    {
+      "term": "rectus sheaths",
+      "meaning": "tissue that makes up the linea alba"
+    },
+    {
+      "term": "sphincter urethrovaginalis",
+      "meaning": "deep perineal muscle in females"
+    },
+    {
+      "term": "tendinous intersections",
+      "meaning": "three transverse bands of collagen fibers that divide the rectus abdominis into segments"
+    },
+    {
+      "term": "transversus abdominis",
+      "meaning": "deep layer of the abdomen that has fascicles arranged transversely around the abdomen"
+    },
+    {
+      "term": "urogenital triangle",
+      "meaning": "anterior triangle of the perineum that includes the external genitals"
+    }
+  ]
+}

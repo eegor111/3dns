@@ -1,0 +1,65 @@
+{
+  "id": "m46385",
+  "number": "27.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 6,
+    "title": "Human Development and the Continuity of Life"
+  },
+  "chapter": {
+    "number": 27,
+    "title": "The Reproductive System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46385/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "d8adccff-ec42-482f-b883-ce631474ed87",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch28_00_01",
+      "title": "Ovulation",
+      "caption": "Following a surge of luteinizing hormone (LH), an oocyte (immature egg cell) will be released into the uterine tube, where it will then be available to be fertilized by sperm. Ovulation marks the end of the follicular phase of the ovarian cycle and the start of the luteal phase.",
+      "alt": "This photo shows an oocyte."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Describe the anatomy of the reproductive systems, including their accessory structures",
+            "Explain the role of hypothalamic and pituitary hormones in reproductive function",
+            "Trace the path of a sperm cell from its initial production through fertilization of an oocyte",
+            "Explain the events in the ovary prior to ovulation",
+            "Describe the development and maturation of the sex organs and the emergence of secondary sex characteristics during puberty"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "Small, uncoordinated, and slick with amniotic fluid, a newborn encounters the world outside of the womb. We do not often consider that a child’s birth is proof of the healthy functioning of reproductive systems. Moreover, endocrine systems had to secrete the appropriate regulating hormones to induce the production and release of unique male and female gametes, reproductive cells containing genetic material (one set of 23 chromosomes). Reproductive behavior or medical innovation had to facilitate the transfer of male gametes—the sperm—to the female gamete, an oocyte (egg). Finally, combination of the gametes (fertilization) had to occur, followed by implantation and development. In this chapter, you will explore the reproductive systems, whose functioning can culminate in the powerful sound of a newborn’s first cry."
+    }
+  ],
+  "glossary": []
+}

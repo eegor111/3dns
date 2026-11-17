@@ -25,12 +25,14 @@ export interface TopicTaggedSource {
   }
   wikidata?: string
   url?: string
+  /** Optional internal panel target opened in-app when activating this source */
+  open?: { panel: string; ref: string }
   authors?: string
   year?: number
   kind?: string
   license?: string
   excerpt?: string
-  ownerModuleId?: string
+  ownerExtensionId?: string
 }
 
 /**
@@ -46,7 +48,7 @@ export interface TopicDefinition {
     mesh?: string
     [authority: string]: string | undefined
   }
-  ownerModuleId?: string
+  ownerExtensionId?: string
 }
 
 /**
@@ -61,7 +63,7 @@ export interface TopicHighlightedEntity {
   sources?: string[] // source IDs
   sourceTitles?: string[]
   bounds?: { center: [number, number, number]; radius?: number }
-  ownerModuleId?: string
+  ownerExtensionId?: string
 }
 
 /**

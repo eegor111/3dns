@@ -1,0 +1,1808 @@
+{
+  "about": "Adapted OpenStax Anatomy and Physiology 2e data bundle extracted from GitHub CNXML sources by .zanatomy_import/fetch_openstax.py. Follows the dataset's CC BY-NC-SA 4.0 licence.",
+  "title": "Anatomy and Physiology 2e",
+  "repo": "openstax/osbooks-anatomy-physiology",
+  "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+  "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+  "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+  "commitDate": "2026-09-08T23:24:50Z",
+  "collectionUuid": "4fd99458-6fdf-49bc-8688-a6dc17a1268d",
+  "retrieved": "2026-11-11",
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "licenceFile": "LICENSE",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "preface": [
+    {
+      "id": "m46844",
+      "number": "0",
+      "kind": "preface",
+      "title": "Preface",
+      "file": "sections/m46844.json",
+      "uuid": "7c42370b-c3ad-48ac-9620-d15367b882c6"
+    }
+  ],
+  "units": [
+    {
+      "number": 1,
+      "title": "Levels of Organization",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "An Introduction to the Human Body",
+          "sections": [
+            {
+              "id": "m45981",
+              "number": "1.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m45981.json",
+              "uuid": "ccc4ed14-6c87-408b-9934-7a0d279d853a"
+            },
+            {
+              "id": "m45983",
+              "number": "1.1",
+              "kind": "section",
+              "title": "Overview of Anatomy and Physiology",
+              "file": "sections/m45983.json",
+              "uuid": "ada35081-9ec4-4eb8-98b2-3ce350d5427f"
+            },
+            {
+              "id": "m45985",
+              "number": "1.2",
+              "kind": "section",
+              "title": "Structural Organization of the Human Body",
+              "file": "sections/m45985.json",
+              "uuid": "5e1ff6e7-0980-4ae0-bc8a-4b591a7c1760"
+            },
+            {
+              "id": "m45986",
+              "number": "1.3",
+              "kind": "section",
+              "title": "Functions of Human Life",
+              "file": "sections/m45986.json",
+              "uuid": "59221da8-5fb6-4b3e-9450-079cd616385b"
+            },
+            {
+              "id": "m45988",
+              "number": "1.4",
+              "kind": "section",
+              "title": "Requirements for Human Life",
+              "file": "sections/m45988.json",
+              "uuid": "00a2d5b6-9b1d-49ab-a40d-fcd30ceef643"
+            },
+            {
+              "id": "m45989",
+              "number": "1.5",
+              "kind": "section",
+              "title": "Homeostasis",
+              "file": "sections/m45989.json",
+              "uuid": "f10ff9a5-0428-4700-8676-96ad36c4ac64"
+            },
+            {
+              "id": "m45990",
+              "number": "1.6",
+              "kind": "section",
+              "title": "Anatomical Terminology",
+              "file": "sections/m45990.json",
+              "uuid": "17e4eea8-a005-45af-b835-f756a014cd48"
+            },
+            {
+              "id": "m45991",
+              "number": "1.7",
+              "kind": "section",
+              "title": "Medical Imaging",
+              "file": "sections/m45991.json",
+              "uuid": "bda09c0d-e898-4653-9d37-3cb49fab55e5"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "The Chemical Level of Organization",
+          "sections": [
+            {
+              "id": "m45996",
+              "number": "2.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m45996.json",
+              "uuid": "1fb02236-0cf1-424b-a8cd-13e77aabd1fb"
+            },
+            {
+              "id": "m45998",
+              "number": "2.1",
+              "kind": "section",
+              "title": "Elements and Atoms: The Building Blocks of Matter",
+              "file": "sections/m45998.json",
+              "uuid": "b82d4112-06e7-42bb-bd70-4e83cdfe5df0"
+            },
+            {
+              "id": "m46000",
+              "number": "2.2",
+              "kind": "section",
+              "title": "Chemical Bonds",
+              "file": "sections/m46000.json",
+              "uuid": "2c60e072-7665-49b9-a2c9-2736b72b533c"
+            },
+            {
+              "id": "m46004",
+              "number": "2.3",
+              "kind": "section",
+              "title": "Chemical Reactions",
+              "file": "sections/m46004.json",
+              "uuid": "a1979af6-5761-4483-8a50-6ba57729f769"
+            },
+            {
+              "id": "m46006",
+              "number": "2.4",
+              "kind": "section",
+              "title": "Inorganic Compounds Essential to Human Functioning",
+              "file": "sections/m46006.json",
+              "uuid": "e4e45509-bfc0-4aee-b73e-17b7582bf7e1"
+            },
+            {
+              "id": "m46008",
+              "number": "2.5",
+              "kind": "section",
+              "title": "Organic Compounds Essential to Human Functioning",
+              "file": "sections/m46008.json",
+              "uuid": "6773536c-3efb-44c9-8ace-78fafdce27e1"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "The Cellular Level of Organization",
+          "sections": [
+            {
+              "id": "m46016",
+              "number": "3.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46016.json",
+              "uuid": "296b38a8-ec0c-464a-aa91-21fa71ada02b"
+            },
+            {
+              "id": "m46021",
+              "number": "3.1",
+              "kind": "section",
+              "title": "The Cell Membrane",
+              "file": "sections/m46021.json",
+              "uuid": "ab65fdf7-9137-48d6-b949-5da675cda5e4"
+            },
+            {
+              "id": "m46023",
+              "number": "3.2",
+              "kind": "section",
+              "title": "The Cytoplasm and Cellular Organelles",
+              "file": "sections/m46023.json",
+              "uuid": "7d5ecac2-a4c4-4167-b952-c3a9bde54252"
+            },
+            {
+              "id": "m46073",
+              "number": "3.3",
+              "kind": "section",
+              "title": "The Nucleus and DNA Replication",
+              "file": "sections/m46073.json",
+              "uuid": "f53c4738-3dce-4a11-8560-526c87ab0938"
+            },
+            {
+              "id": "m46032",
+              "number": "3.4",
+              "kind": "section",
+              "title": "Protein Synthesis",
+              "file": "sections/m46032.json",
+              "uuid": "9720dd66-aa78-4811-8a72-9caff10a22b9"
+            },
+            {
+              "id": "m46034",
+              "number": "3.5",
+              "kind": "section",
+              "title": "Cell Growth and Division",
+              "file": "sections/m46034.json",
+              "uuid": "ea2a2ecf-4268-4b70-b371-82888c466d47"
+            },
+            {
+              "id": "m46036",
+              "number": "3.6",
+              "kind": "section",
+              "title": "Cellular Differentiation",
+              "file": "sections/m46036.json",
+              "uuid": "966c32cc-3d6f-4f4e-af4f-ea0c975e825c"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "The Tissue Level of Organization",
+          "sections": [
+            {
+              "id": "m46045",
+              "number": "4.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46045.json",
+              "uuid": "23a955b6-1303-49c6-895f-15c0d17aa379"
+            },
+            {
+              "id": "m46046",
+              "number": "4.1",
+              "kind": "section",
+              "title": "Types of Tissues",
+              "file": "sections/m46046.json",
+              "uuid": "cdf9ebbd-b0fe-4fce-94b4-512f2a574f18"
+            },
+            {
+              "id": "m46048",
+              "number": "4.2",
+              "kind": "section",
+              "title": "Epithelial Tissue",
+              "file": "sections/m46048.json",
+              "uuid": "a16a9513-1ac9-495d-9096-bb8b31905a44"
+            },
+            {
+              "id": "m46049",
+              "number": "4.3",
+              "kind": "section",
+              "title": "Connective Tissue Supports and Protects",
+              "file": "sections/m46049.json",
+              "uuid": "fe382569-de99-4d07-a334-757fb577e488"
+            },
+            {
+              "id": "m46055",
+              "number": "4.4",
+              "kind": "section",
+              "title": "Muscle Tissue and Motion",
+              "file": "sections/m46055.json",
+              "uuid": "c069e467-4f69-4a18-a0fa-3019c619fcb4"
+            },
+            {
+              "id": "m46057",
+              "number": "4.5",
+              "kind": "section",
+              "title": "Nervous Tissue Mediates Perception and Response",
+              "file": "sections/m46057.json",
+              "uuid": "9e163641-a85d-473c-9e27-68357a60d47e"
+            },
+            {
+              "id": "m46058",
+              "number": "4.6",
+              "kind": "section",
+              "title": "Tissue Injury and Aging",
+              "file": "sections/m46058.json",
+              "uuid": "364be9f4-198b-4141-af4d-f6f1e2e7451f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Support and Movement",
+      "chapters": [
+        {
+          "number": 5,
+          "title": "The Integumentary System",
+          "sections": [
+            {
+              "id": "m46059",
+              "number": "5.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46059.json",
+              "uuid": "d4ba1edb-466a-4e1e-89c6-2f4e3808d015"
+            },
+            {
+              "id": "m46060",
+              "number": "5.1",
+              "kind": "section",
+              "title": "Layers of the Skin",
+              "file": "sections/m46060.json",
+              "uuid": "471cb008-6900-476c-8a65-539fdc592b75"
+            },
+            {
+              "id": "m46062",
+              "number": "5.2",
+              "kind": "section",
+              "title": "Accessory Structures of the Skin",
+              "file": "sections/m46062.json",
+              "uuid": "d04891a4-ef83-498a-a15b-ba1aabfe8beb"
+            },
+            {
+              "id": "m46064",
+              "number": "5.3",
+              "kind": "section",
+              "title": "Functions of the Integumentary System",
+              "file": "sections/m46064.json",
+              "uuid": "e6ad3f38-d07d-4798-b8bf-e160871246b6"
+            },
+            {
+              "id": "m46066",
+              "number": "5.4",
+              "kind": "section",
+              "title": "Diseases, Disorders, and Injuries of the Integumentary System",
+              "file": "sections/m46066.json",
+              "uuid": "087cf343-a55f-4fdd-b745-931c2d01cec7"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Bone Tissue and the Skeletal System",
+          "sections": [
+            {
+              "id": "m46290",
+              "number": "6.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46290.json",
+              "uuid": "316c6c40-bc30-4ad1-863a-e0ddec74b94d"
+            },
+            {
+              "id": "m46341",
+              "number": "6.1",
+              "kind": "section",
+              "title": "The Functions of the Skeletal System",
+              "file": "sections/m46341.json",
+              "uuid": "48d80d4f-3c79-411f-b2d8-f98504979f32"
+            },
+            {
+              "id": "m46282",
+              "number": "6.2",
+              "kind": "section",
+              "title": "Bone Classification",
+              "file": "sections/m46282.json",
+              "uuid": "f31ed894-b1ee-470d-9adb-7cf69966a03d"
+            },
+            {
+              "id": "m46281",
+              "number": "6.3",
+              "kind": "section",
+              "title": "Bone Structure",
+              "file": "sections/m46281.json",
+              "uuid": "9306de62-3f52-46f8-ab1a-94263c480eda"
+            },
+            {
+              "id": "m46301",
+              "number": "6.4",
+              "kind": "section",
+              "title": "Bone Formation and Development",
+              "file": "sections/m46301.json",
+              "uuid": "b601e5c1-0c20-449c-a324-a0f5ad55eb96"
+            },
+            {
+              "id": "m46342",
+              "number": "6.5",
+              "kind": "section",
+              "title": "Fractures: Bone Repair",
+              "file": "sections/m46342.json",
+              "uuid": "9e8ef85c-433b-471e-b0e2-9fe036e2d8cd"
+            },
+            {
+              "id": "m46305",
+              "number": "6.6",
+              "kind": "section",
+              "title": "Exercise, Nutrition, Hormones, and Bone Tissue",
+              "file": "sections/m46305.json",
+              "uuid": "83ebec07-6636-49f5-b77c-eaf419b6431c"
+            },
+            {
+              "id": "m46295",
+              "number": "6.7",
+              "kind": "section",
+              "title": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems",
+              "file": "sections/m46295.json",
+              "uuid": "4a2d7732-7817-4883-ba32-3a4b9c0dd8a5"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "title": "Axial Skeleton",
+          "sections": [
+            {
+              "id": "m46347",
+              "number": "7.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46347.json",
+              "uuid": "bd5c53a2-edd5-42c4-97d1-d24c630edc59"
+            },
+            {
+              "id": "m46344",
+              "number": "7.1",
+              "kind": "section",
+              "title": "Divisions of the Skeletal System",
+              "file": "sections/m46344.json",
+              "uuid": "3d4e4991-1e5b-4700-9c46-1a9ab4143bc2"
+            },
+            {
+              "id": "m46355",
+              "number": "7.2",
+              "kind": "section",
+              "title": "The Skull",
+              "file": "sections/m46355.json",
+              "uuid": "d70fa6d3-5301-4364-9060-72d7073c2e97"
+            },
+            {
+              "id": "m46352",
+              "number": "7.3",
+              "kind": "section",
+              "title": "The Vertebral Column",
+              "file": "sections/m46352.json",
+              "uuid": "e0231e7f-70fd-426d-87e5-574ce51411cb"
+            },
+            {
+              "id": "m46350",
+              "number": "7.4",
+              "kind": "section",
+              "title": "The Thoracic Cage",
+              "file": "sections/m46350.json",
+              "uuid": "8a707ae2-5d8a-4b82-931d-994f23bdbfb9"
+            },
+            {
+              "id": "m46348",
+              "number": "7.5",
+              "kind": "section",
+              "title": "Embryonic Development of the Axial Skeleton",
+              "file": "sections/m46348.json",
+              "uuid": "bdf533f7-5f77-4819-a75d-1a8371dcbda6"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "The Appendicular Skeleton",
+          "sections": [
+            {
+              "id": "m46370",
+              "number": "8.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46370.json",
+              "uuid": "99ad5172-c6b9-479b-ae01-7903d5ad571a"
+            },
+            {
+              "id": "m46374",
+              "number": "8.1",
+              "kind": "section",
+              "title": "The Pectoral Girdle",
+              "file": "sections/m46374.json",
+              "uuid": "6bbff60e-f9cf-45a1-907b-0c2cecd0cd19"
+            },
+            {
+              "id": "m46368",
+              "number": "8.2",
+              "kind": "section",
+              "title": "Bones of the Upper Limb",
+              "file": "sections/m46368.json",
+              "uuid": "1d8b188e-49a6-445b-9f5c-0ac6e52c3286"
+            },
+            {
+              "id": "m46375",
+              "number": "8.3",
+              "kind": "section",
+              "title": "The Pelvic Girdle and Pelvis",
+              "file": "sections/m46375.json",
+              "uuid": "53a1e895-7e9c-4246-b0e9-77c97a2d4825"
+            },
+            {
+              "id": "m46364",
+              "number": "8.4",
+              "kind": "section",
+              "title": "Bones of the Lower Limb",
+              "file": "sections/m46364.json",
+              "uuid": "738a2420-a409-4190-89d1-2d89d4496a4b"
+            },
+            {
+              "id": "m46376",
+              "number": "8.5",
+              "kind": "section",
+              "title": "Development of the Appendicular Skeleton",
+              "file": "sections/m46376.json",
+              "uuid": "db6a8313-604d-4bf6-a0a4-b3e433c0d514"
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Joints",
+          "sections": [
+            {
+              "id": "m46402",
+              "number": "9.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46402.json",
+              "uuid": "9dd6e90d-5ca5-453c-83ef-280e2c8d3b55"
+            },
+            {
+              "id": "m46383",
+              "number": "9.1",
+              "kind": "section",
+              "title": "Classification of Joints",
+              "file": "sections/m46383.json",
+              "uuid": "dfedbd1c-1068-4dc1-abbc-cf6956cb20a4"
+            },
+            {
+              "id": "m46403",
+              "number": "9.2",
+              "kind": "section",
+              "title": "Fibrous Joints",
+              "file": "sections/m46403.json",
+              "uuid": "edcb337f-44b2-4749-9e35-104fdb0c53d1"
+            },
+            {
+              "id": "m46381",
+              "number": "9.3",
+              "kind": "section",
+              "title": "Cartilaginous Joints",
+              "file": "sections/m46381.json",
+              "uuid": "98ad6c26-7214-4875-af25-6c108fc54b92"
+            },
+            {
+              "id": "m46394",
+              "number": "9.4",
+              "kind": "section",
+              "title": "Synovial Joints",
+              "file": "sections/m46394.json",
+              "uuid": "6c5b58ca-6c6d-4ab3-8b41-60c8733a3144"
+            },
+            {
+              "id": "m46398",
+              "number": "9.5",
+              "kind": "section",
+              "title": "Types of Body Movements",
+              "file": "sections/m46398.json",
+              "uuid": "a829ec63-2bac-4a7c-aaf4-87a10e71c27f"
+            },
+            {
+              "id": "m46377",
+              "number": "9.6",
+              "kind": "section",
+              "title": "Anatomy of Selected Synovial Joints",
+              "file": "sections/m46377.json",
+              "uuid": "4770f844-6eb0-40bf-96c1-888459ce5219"
+            },
+            {
+              "id": "m46388",
+              "number": "9.7",
+              "kind": "section",
+              "title": "Development of Joints",
+              "file": "sections/m46388.json",
+              "uuid": "f9102199-b49c-4f82-a0bf-d6349c28e780"
+            }
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Muscle Tissue",
+          "sections": [
+            {
+              "id": "m46450",
+              "number": "10.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46450.json",
+              "uuid": "b0a57f14-b80f-415a-986a-1eda4e8fc9ba"
+            },
+            {
+              "id": "m46473",
+              "number": "10.1",
+              "kind": "section",
+              "title": "Overview of Muscle Tissues",
+              "file": "sections/m46473.json",
+              "uuid": "2313ad72-7d31-4cff-9d60-f6ab7db6605a"
+            },
+            {
+              "id": "m46476",
+              "number": "10.2",
+              "kind": "section",
+              "title": "Skeletal Muscle",
+              "file": "sections/m46476.json",
+              "uuid": "6df8aab3-1741-4016-b5a9-ac51b52fade0"
+            },
+            {
+              "id": "m46447",
+              "number": "10.3",
+              "kind": "section",
+              "title": "Muscle Fiber Contraction and Relaxation",
+              "file": "sections/m46447.json",
+              "uuid": "12d59670-933e-45cf-b4b6-c29f2dde2847"
+            },
+            {
+              "id": "m46470",
+              "number": "10.4",
+              "kind": "section",
+              "title": "Nervous System Control of Muscle Tension",
+              "file": "sections/m46470.json",
+              "uuid": "01d9bb5d-c4db-4393-8f6f-0d4a132fe7d1"
+            },
+            {
+              "id": "m46480",
+              "number": "10.5",
+              "kind": "section",
+              "title": "Types of Muscle Fibers",
+              "file": "sections/m46480.json",
+              "uuid": "7b0d1b7e-d03e-4e00-b83a-bde3b260b2be"
+            },
+            {
+              "id": "m46438",
+              "number": "10.6",
+              "kind": "section",
+              "title": "Exercise and Muscle Performance",
+              "file": "sections/m46438.json",
+              "uuid": "cde0d23e-62b4-42df-8b13-0931992a7296"
+            },
+            {
+              "id": "m46404",
+              "number": "10.7",
+              "kind": "section",
+              "title": "Cardiac Muscle Tissue",
+              "file": "sections/m46404.json",
+              "uuid": "8109c458-4598-464f-b393-506247dfe81d"
+            },
+            {
+              "id": "m46478",
+              "number": "10.8",
+              "kind": "section",
+              "title": "Smooth Muscle",
+              "file": "sections/m46478.json",
+              "uuid": "2ddb0eed-60ee-4cb6-a4d3-f456d9895b7e"
+            },
+            {
+              "id": "m46407",
+              "number": "10.9",
+              "kind": "section",
+              "title": "Development and Regeneration of Muscle Tissue",
+              "file": "sections/m46407.json",
+              "uuid": "8b4feaba-4c3c-470c-92b3-6ee0d60e4d1a"
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "title": "The Muscular System",
+          "sections": [
+            {
+              "id": "m46492",
+              "number": "11.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46492.json",
+              "uuid": "3a9d64a6-f132-456f-9128-f39210180aa1"
+            },
+            {
+              "id": "m46487",
+              "number": "11.1",
+              "kind": "section",
+              "title": "Interactions of Skeletal Muscles, Their Fascicle Arrangement, and Their Lever Systems",
+              "file": "sections/m46487.json",
+              "uuid": "994d37cf-24cc-45b5-9683-851444fab8f3"
+            },
+            {
+              "id": "m46498",
+              "number": "11.2",
+              "kind": "section",
+              "title": "Naming Skeletal Muscles",
+              "file": "sections/m46498.json",
+              "uuid": "14be838f-4105-4057-b97d-155f592a6e3c"
+            },
+            {
+              "id": "m46484",
+              "number": "11.3",
+              "kind": "section",
+              "title": "Axial Muscles of the Head, Neck, and Back",
+              "file": "sections/m46484.json",
+              "uuid": "ff1ab679-4c9d-4b8f-9792-6da5fdba00d3"
+            },
+            {
+              "id": "m46485",
+              "number": "11.4",
+              "kind": "section",
+              "title": "Axial Muscles of the Abdominal Wall, and Thorax",
+              "file": "sections/m46485.json",
+              "uuid": "6f7606e8-f229-46a7-9ff2-aceb7f0179a3"
+            },
+            {
+              "id": "m46495",
+              "number": "11.5",
+              "kind": "section",
+              "title": "Muscles of the Pectoral Girdle and Upper Limbs",
+              "file": "sections/m46495.json",
+              "uuid": "a8eab9b7-7273-4a46-8c15-3dca136d069c"
+            },
+            {
+              "id": "m46482",
+              "number": "11.6",
+              "kind": "section",
+              "title": "Appendicular Muscles of the Pelvic Girdle and Lower Limbs",
+              "file": "sections/m46482.json",
+              "uuid": "cbdfe00f-2ef8-4348-9111-9fd4ba7a02c5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Regulation, Integration, and Control",
+      "chapters": [
+        {
+          "number": 12,
+          "title": "The Nervous System and Nervous Tissue",
+          "sections": [
+            {
+              "id": "m46504",
+              "number": "12.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46504.json",
+              "uuid": "56a25b8f-f840-4c84-824a-e45f48e33369"
+            },
+            {
+              "id": "m46500",
+              "number": "12.1",
+              "kind": "section",
+              "title": "Basic Structure and Function of the Nervous System",
+              "file": "sections/m46500.json",
+              "uuid": "c84b36a7-c47f-458f-a5f3-47651fc91050"
+            },
+            {
+              "id": "m46509",
+              "number": "12.2",
+              "kind": "section",
+              "title": "Nervous Tissue",
+              "file": "sections/m46509.json",
+              "uuid": "998a19bd-2f69-482b-9378-d5def5f45584"
+            },
+            {
+              "id": "m46531",
+              "number": "12.3",
+              "kind": "section",
+              "title": "The Function of Nervous Tissue",
+              "file": "sections/m46531.json",
+              "uuid": "606c718b-c8b9-4091-b202-0a563fcc423c"
+            },
+            {
+              "id": "m46526",
+              "number": "12.4",
+              "kind": "section",
+              "title": "The Action Potential",
+              "file": "sections/m46526.json",
+              "uuid": "401af334-2930-4731-ba9a-14a346326e63"
+            },
+            {
+              "id": "m46503",
+              "number": "12.5",
+              "kind": "section",
+              "title": "Communication Between Neurons",
+              "file": "sections/m46503.json",
+              "uuid": "a7be2faf-a3d9-4a42-ad6d-20ebfdf0f2ed"
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "title": "Anatomy of the Nervous System",
+          "sections": [
+            {
+              "id": "m46528",
+              "number": "13.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46528.json",
+              "uuid": "e2a32b3d-cf2c-4ae2-a234-b17a23e0c172"
+            },
+            {
+              "id": "m46535",
+              "number": "13.1",
+              "kind": "section",
+              "title": "The Embryologic Perspective",
+              "file": "sections/m46535.json",
+              "uuid": "b037bde2-ea37-43a5-9102-8d4fcbc623d1"
+            },
+            {
+              "id": "m46533",
+              "number": "13.2",
+              "kind": "section",
+              "title": "The Central Nervous System",
+              "file": "sections/m46533.json",
+              "uuid": "f7896ff3-01c7-48a4-b085-61928696b2db"
+            },
+            {
+              "id": "m46719",
+              "number": "13.3",
+              "kind": "section",
+              "title": "Circulation and the Central Nervous System",
+              "file": "sections/m46719.json",
+              "uuid": "0dc079ae-335c-42e8-90ef-a3744fc5d4a9"
+            },
+            {
+              "id": "m46553",
+              "number": "13.4",
+              "kind": "section",
+              "title": "The Peripheral Nervous System",
+              "file": "sections/m46553.json",
+              "uuid": "e5012e2b-8f3f-4600-a061-b44e3d930f49"
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "title": "The Somatic Nervous System",
+          "sections": [
+            {
+              "id": "m46561",
+              "number": "14.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46561.json",
+              "uuid": "21ccc413-4bf6-4348-b2d1-880bfbf9cdbf"
+            },
+            {
+              "id": "m46577",
+              "number": "14.1",
+              "kind": "section",
+              "title": "Sensory Perception",
+              "file": "sections/m46577.json",
+              "uuid": "b375ea7d-22d5-4f47-b10a-41dd93637896"
+            },
+            {
+              "id": "m46557",
+              "number": "14.2",
+              "kind": "section",
+              "title": "Central Processing",
+              "file": "sections/m46557.json",
+              "uuid": "29cade27-ba23-4f4a-8cbd-128e72420f31"
+            },
+            {
+              "id": "m46574",
+              "number": "14.3",
+              "kind": "section",
+              "title": "Motor Responses",
+              "file": "sections/m46574.json",
+              "uuid": "f3f61efa-f437-4786-a77c-274772f91a39"
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "title": "The Autonomic Nervous System",
+          "sections": [
+            {
+              "id": "m46590",
+              "number": "15.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46590.json",
+              "uuid": "999b7be2-9759-4fcf-9671-cb47d11a51df"
+            },
+            {
+              "id": "m46582",
+              "number": "15.1",
+              "kind": "section",
+              "title": "Divisions of the Autonomic Nervous System",
+              "file": "sections/m46582.json",
+              "uuid": "910b6c98-e14e-49ab-95af-e9e2222f994b"
+            },
+            {
+              "id": "m46579",
+              "number": "15.2",
+              "kind": "section",
+              "title": "Autonomic Reflexes and Homeostasis",
+              "file": "sections/m46579.json",
+              "uuid": "0bae7483-e6a1-47eb-8571-723ea8ed4131"
+            },
+            {
+              "id": "m46581",
+              "number": "15.3",
+              "kind": "section",
+              "title": "Central Control",
+              "file": "sections/m46581.json",
+              "uuid": "791a77b2-e40a-4702-b949-51b2526279b1"
+            },
+            {
+              "id": "m46587",
+              "number": "15.4",
+              "kind": "section",
+              "title": "Drugs that Affect the Autonomic System",
+              "file": "sections/m46587.json",
+              "uuid": "50a47698-ef12-448b-a886-0766f478c0d1"
+            }
+          ]
+        },
+        {
+          "number": 16,
+          "title": "The Neurological Exam",
+          "sections": [
+            {
+              "id": "m46593",
+              "number": "16.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46593.json",
+              "uuid": "1f950932-7709-4c1c-b067-37bf6e45dcb0"
+            },
+            {
+              "id": "m46594",
+              "number": "16.1",
+              "kind": "section",
+              "title": "Overview of the Neurological Exam",
+              "file": "sections/m46594.json",
+              "uuid": "59b3e21b-ec02-4fbb-834f-f34175b7d690"
+            },
+            {
+              "id": "m46650",
+              "number": "16.2",
+              "kind": "section",
+              "title": "The Mental Status Exam",
+              "file": "sections/m46650.json",
+              "uuid": "196eacd1-99a2-49db-ba26-ca2f7660a2a5"
+            },
+            {
+              "id": "m46607",
+              "number": "16.3",
+              "kind": "section",
+              "title": "The Cranial Nerve Exam",
+              "file": "sections/m46607.json",
+              "uuid": "c25ddddd-be35-4a04-9423-59652b26e707"
+            },
+            {
+              "id": "m46640",
+              "number": "16.4",
+              "kind": "section",
+              "title": "The Sensory and Motor Exams",
+              "file": "sections/m46640.json",
+              "uuid": "dabd35da-7b64-47d9-87ef-cbc63b6013a6"
+            },
+            {
+              "id": "m46604",
+              "number": "16.5",
+              "kind": "section",
+              "title": "The Coordination and Gait Exams",
+              "file": "sections/m46604.json",
+              "uuid": "fee32ae5-d90a-4fac-b05d-69ce572b94dd"
+            }
+          ]
+        },
+        {
+          "number": 17,
+          "title": "The Endocrine System",
+          "sections": [
+            {
+              "id": "m46682",
+              "number": "17.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46682.json",
+              "uuid": "74a4f492-5770-4f10-8b56-db59df550c5a"
+            },
+            {
+              "id": "m46656",
+              "number": "17.1",
+              "kind": "section",
+              "title": "An Overview of the Endocrine System",
+              "file": "sections/m46656.json",
+              "uuid": "e250c2d0-97c5-4ec2-88fd-20207d1acdde"
+            },
+            {
+              "id": "m46667",
+              "number": "17.2",
+              "kind": "section",
+              "title": "Hormones",
+              "file": "sections/m46667.json",
+              "uuid": "093ae45b-1c94-42d2-868d-1e50e7895155"
+            },
+            {
+              "id": "m46699",
+              "number": "17.3",
+              "kind": "section",
+              "title": "The Pituitary Gland and Hypothalamus",
+              "file": "sections/m46699.json",
+              "uuid": "220a804e-2280-4c55-adbc-7a34d4810839"
+            },
+            {
+              "id": "m46700",
+              "number": "17.4",
+              "kind": "section",
+              "title": "The Thyroid Gland",
+              "file": "sections/m46700.json",
+              "uuid": "6218af68-bd2e-4934-9d00-137fb8384dfb"
+            },
+            {
+              "id": "m46687",
+              "number": "17.5",
+              "kind": "section",
+              "title": "The Parathyroid Glands",
+              "file": "sections/m46687.json",
+              "uuid": "77840296-c962-4f13-a9c6-d9927605fcf4"
+            },
+            {
+              "id": "m46684",
+              "number": "17.6",
+              "kind": "section",
+              "title": "The Adrenal Glands",
+              "file": "sections/m46684.json",
+              "uuid": "91a5f6cb-65d9-441e-b08d-eb2cb4c4cc91"
+            },
+            {
+              "id": "m46693",
+              "number": "17.7",
+              "kind": "section",
+              "title": "The Pineal Gland",
+              "file": "sections/m46693.json",
+              "uuid": "80559b95-ffbd-4060-9692-be435e1c8b87"
+            },
+            {
+              "id": "m46670",
+              "number": "17.8",
+              "kind": "section",
+              "title": "Gonadal and Placental Hormones",
+              "file": "sections/m46670.json",
+              "uuid": "4716c11b-0e85-4670-8714-69a4ff2c9eb3"
+            },
+            {
+              "id": "m46685",
+              "number": "17.9",
+              "kind": "section",
+              "title": "The Endocrine Pancreas",
+              "file": "sections/m46685.json",
+              "uuid": "93048ca2-ed02-4cf8-a310-8a8474fc1b21"
+            },
+            {
+              "id": "m46680",
+              "number": "17.10",
+              "kind": "section",
+              "title": "Organs with Secondary Endocrine Functions",
+              "file": "sections/m46680.json",
+              "uuid": "f55249e0-1a97-4f8c-8427-64ab810e8168"
+            },
+            {
+              "id": "m46658",
+              "number": "17.11",
+              "kind": "section",
+              "title": "Development and Aging of the Endocrine System",
+              "file": "sections/m46658.json",
+              "uuid": "6828ab03-aa06-412e-9690-0e092309ae8f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Fluids and Transport",
+      "chapters": [
+        {
+          "number": 18,
+          "title": "The Cardiovascular System: Blood",
+          "sections": [
+            {
+              "id": "m46703",
+              "number": "18.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46703.json",
+              "uuid": "5c2fc104-e319-47cc-9040-246115727121"
+            },
+            {
+              "id": "m46710",
+              "number": "18.1",
+              "kind": "section",
+              "title": "An Overview of Blood",
+              "file": "sections/m46710.json",
+              "uuid": "214ac474-5c9f-4f0b-b979-ff6fd79cb1af"
+            },
+            {
+              "id": "m46691",
+              "number": "18.2",
+              "kind": "section",
+              "title": "Production of the Formed Elements",
+              "file": "sections/m46691.json",
+              "uuid": "019f4238-3211-49d3-8a7f-55a57e8ddca4"
+            },
+            {
+              "id": "m46707",
+              "number": "18.3",
+              "kind": "section",
+              "title": "Erythrocytes",
+              "file": "sections/m46707.json",
+              "uuid": "f52adcc4-7ee4-477a-b9ee-a23c765587c9"
+            },
+            {
+              "id": "m46701",
+              "number": "18.4",
+              "kind": "section",
+              "title": "Leukocytes and Platelets",
+              "file": "sections/m46701.json",
+              "uuid": "df109c81-f215-4a89-b366-98aba0123289"
+            },
+            {
+              "id": "m46705",
+              "number": "18.5",
+              "kind": "section",
+              "title": "Hemostasis",
+              "file": "sections/m46705.json",
+              "uuid": "405358a7-d9b4-45ed-b95d-d237519f3fe6"
+            },
+            {
+              "id": "m46708",
+              "number": "18.6",
+              "kind": "section",
+              "title": "Blood Typing",
+              "file": "sections/m46708.json",
+              "uuid": "9da7a518-da0d-4e20-98e2-cf76482fc6f0"
+            }
+          ]
+        },
+        {
+          "number": 19,
+          "title": "The Cardiovascular System: The Heart",
+          "sections": [
+            {
+              "id": "m46679",
+              "number": "19.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46679.json",
+              "uuid": "152d51bf-1fbb-4daf-ab3a-441bad848e54"
+            },
+            {
+              "id": "m46676",
+              "number": "19.1",
+              "kind": "section",
+              "title": "Heart Anatomy",
+              "file": "sections/m46676.json",
+              "uuid": "6394ffc1-5482-4aa6-9233-23ad34848fa0"
+            },
+            {
+              "id": "m46664",
+              "number": "19.2",
+              "kind": "section",
+              "title": "Cardiac Muscle and Electrical Activity",
+              "file": "sections/m46664.json",
+              "uuid": "302812e9-2d2d-4e44-8075-4bb75db53f36"
+            },
+            {
+              "id": "m46661",
+              "number": "19.3",
+              "kind": "section",
+              "title": "Cardiac Cycle",
+              "file": "sections/m46661.json",
+              "uuid": "22c3f969-ab9d-4df0-8baf-5b1a99372fac"
+            },
+            {
+              "id": "m46672",
+              "number": "19.4",
+              "kind": "section",
+              "title": "Cardiac Physiology",
+              "file": "sections/m46672.json",
+              "uuid": "49351638-09b0-4ab1-85cd-e62ba09ffccb"
+            },
+            {
+              "id": "m46673",
+              "number": "19.5",
+              "kind": "section",
+              "title": "Development of the Heart",
+              "file": "sections/m46673.json",
+              "uuid": "1b1b4368-fa60-4837-883f-c8787424f0b1"
+            }
+          ]
+        },
+        {
+          "number": 20,
+          "title": "The Cardiovascular System: Blood Vessels and Circulation",
+          "sections": [
+            {
+              "id": "m46600",
+              "number": "20.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46600.json",
+              "uuid": "f7d4aab2-5251-47be-be95-b2224dd12748"
+            },
+            {
+              "id": "m46597",
+              "number": "20.1",
+              "kind": "section",
+              "title": "Structure and Function of Blood Vessels",
+              "file": "sections/m46597.json",
+              "uuid": "58db2cce-b3d9-4904-9049-80a6cd89264b"
+            },
+            {
+              "id": "m46635",
+              "number": "20.2",
+              "kind": "section",
+              "title": "Blood Flow, Blood Pressure, and Resistance",
+              "file": "sections/m46635.json",
+              "uuid": "03841c4c-9e9a-4822-95b2-12273c843a4e"
+            },
+            {
+              "id": "m46586",
+              "number": "20.3",
+              "kind": "section",
+              "title": "Capillary Exchange",
+              "file": "sections/m46586.json",
+              "uuid": "797b2238-a9ed-4012-b9af-ce0a25172732"
+            },
+            {
+              "id": "m46603",
+              "number": "20.4",
+              "kind": "section",
+              "title": "Homeostatic Regulation of the Vascular System",
+              "file": "sections/m46603.json",
+              "uuid": "5f4c74cd-b9f4-432c-b12b-24b7f1474a4f"
+            },
+            {
+              "id": "m46646",
+              "number": "20.5",
+              "kind": "section",
+              "title": "Circulatory Pathways",
+              "file": "sections/m46646.json",
+              "uuid": "1aa6075b-8678-43f0-891d-cff6252fb2eb"
+            },
+            {
+              "id": "m46610",
+              "number": "20.6",
+              "kind": "section",
+              "title": "Development of Blood Vessels and Fetal Circulation",
+              "file": "sections/m46610.json",
+              "uuid": "31c4ebff-288e-4f63-af7a-fda9be8a2b3c"
+            }
+          ]
+        },
+        {
+          "number": 21,
+          "title": "The Lymphatic and Immune System",
+          "sections": [
+            {
+              "id": "m46573",
+              "number": "21.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46573.json",
+              "uuid": "96cb4022-ce26-4698-8964-34ce4aea0f30"
+            },
+            {
+              "id": "m46563",
+              "number": "21.1",
+              "kind": "section",
+              "title": "Anatomy of the Lymphatic and Immune Systems",
+              "file": "sections/m46563.json",
+              "uuid": "c446645d-d9bc-462d-9e33-8ebd950801ec"
+            },
+            {
+              "id": "m46571",
+              "number": "21.2",
+              "kind": "section",
+              "title": "Barrier Defenses and the Innate Immune Response",
+              "file": "sections/m46571.json",
+              "uuid": "3348aa20-102d-4f0b-8e88-5924757ac46d"
+            },
+            {
+              "id": "m46560",
+              "number": "21.3",
+              "kind": "section",
+              "title": "The Adaptive Immune Response: T lymphocytes and Their Functional Types",
+              "file": "sections/m46560.json",
+              "uuid": "9e1ab8e9-3150-4c2a-b466-2c4763df2afe"
+            },
+            {
+              "id": "m46558",
+              "number": "21.4",
+              "kind": "section",
+              "title": "The Adaptive Immune Response: B-lymphocytes and Antibodies",
+              "file": "sections/m46558.json",
+              "uuid": "018e7fef-252c-44f3-8918-eaa58b977963"
+            },
+            {
+              "id": "m46569",
+              "number": "21.5",
+              "kind": "section",
+              "title": "The Immune Response against Pathogens",
+              "file": "sections/m46569.json",
+              "uuid": "bcad1027-425a-4419-b0fc-9d445dfe425f"
+            },
+            {
+              "id": "m46566",
+              "number": "21.6",
+              "kind": "section",
+              "title": "Diseases Associated with Depressed or Overactive Immune Responses",
+              "file": "sections/m46566.json",
+              "uuid": "66fe13f2-cc16-4533-ac35-bfd708a57cb4"
+            },
+            {
+              "id": "m46583",
+              "number": "21.7",
+              "kind": "section",
+              "title": "Transplantation and Cancer Immunology",
+              "file": "sections/m46583.json",
+              "uuid": "a5e05827-2e27-4659-852b-8bb4f7eba36b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Energy, Maintenance, and Environmental Exchange",
+      "chapters": [
+        {
+          "number": 22,
+          "title": "The Respiratory System",
+          "sections": [
+            {
+              "id": "m46523",
+              "number": "22.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46523.json",
+              "uuid": "189aeaaa-c442-44a2-8c8b-dd51b0608917"
+            },
+            {
+              "id": "m46548",
+              "number": "22.1",
+              "kind": "section",
+              "title": "Organs and Structures of the Respiratory System",
+              "file": "sections/m46548.json",
+              "uuid": "b76b2090-243e-429a-8144-2e45bda6ab75"
+            },
+            {
+              "id": "m46551",
+              "number": "22.2",
+              "kind": "section",
+              "title": "The Lungs",
+              "file": "sections/m46551.json",
+              "uuid": "b9d25fb9-1fc4-4e4d-8100-e3604ce9a657"
+            },
+            {
+              "id": "m46549",
+              "number": "22.3",
+              "kind": "section",
+              "title": "The Process of Breathing",
+              "file": "sections/m46549.json",
+              "uuid": "bbaedbf4-4d78-4b7c-bc94-2a742f0f2f8c"
+            },
+            {
+              "id": "m46521",
+              "number": "22.4",
+              "kind": "section",
+              "title": "Gas Exchange",
+              "file": "sections/m46521.json",
+              "uuid": "98519dc2-a601-4193-a1e9-844a560771a4"
+            },
+            {
+              "id": "m46545",
+              "number": "22.5",
+              "kind": "section",
+              "title": "Transport of Gases",
+              "file": "sections/m46545.json",
+              "uuid": "decfd7ca-eb64-49fc-a319-cf341109fc2e"
+            },
+            {
+              "id": "m46524",
+              "number": "22.6",
+              "kind": "section",
+              "title": "Modifications in Respiratory Functions",
+              "file": "sections/m46524.json",
+              "uuid": "11673dd9-55e6-46d9-8b78-b06df85246bd"
+            },
+            {
+              "id": "m46518",
+              "number": "22.7",
+              "kind": "section",
+              "title": "Embryonic Development of the Respiratory System",
+              "file": "sections/m46518.json",
+              "uuid": "65bbf29b-b710-49fa-aab3-d89137a61a0f"
+            }
+          ]
+        },
+        {
+          "number": 23,
+          "title": "The Digestive System",
+          "sections": [
+            {
+              "id": "m46505",
+              "number": "23.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46505.json",
+              "uuid": "97b0354a-be81-4553-90a7-e2d908fadaf1"
+            },
+            {
+              "id": "m46506",
+              "number": "23.1",
+              "kind": "section",
+              "title": "Overview of the Digestive System",
+              "file": "sections/m46506.json",
+              "uuid": "94fbc1ca-dcaa-47ad-94be-2cfeb168c347"
+            },
+            {
+              "id": "m46502",
+              "number": "23.2",
+              "kind": "section",
+              "title": "Digestive System Processes and Regulation",
+              "file": "sections/m46502.json",
+              "uuid": "afe83b13-0c1c-4d09-aa0b-4a0590580358"
+            },
+            {
+              "id": "m46511",
+              "number": "23.3",
+              "kind": "section",
+              "title": "The Mouth, Pharynx, and Esophagus",
+              "file": "sections/m46511.json",
+              "uuid": "1d9a6ef2-644a-4268-8c39-176170df2c42"
+            },
+            {
+              "id": "m46517",
+              "number": "23.4",
+              "kind": "section",
+              "title": "The Stomach",
+              "file": "sections/m46517.json",
+              "uuid": "3bd76f0b-1510-44f7-bf4f-54b7a7fa7452"
+            },
+            {
+              "id": "m46512",
+              "number": "23.5",
+              "kind": "section",
+              "title": "The Small and Large Intestines",
+              "file": "sections/m46512.json",
+              "uuid": "430d8e5a-f699-4949-9849-5b4ca1125fa2"
+            },
+            {
+              "id": "m46496",
+              "number": "23.6",
+              "kind": "section",
+              "title": "Accessory Organs in Digestion: The Liver, Pancreas, and Gallbladder",
+              "file": "sections/m46496.json",
+              "uuid": "7ac81fac-f96f-438b-8a3b-a6866fcc4969"
+            },
+            {
+              "id": "m46501",
+              "number": "23.7",
+              "kind": "section",
+              "title": "Chemical Digestion and Absorption: A Closer Look",
+              "file": "sections/m46501.json",
+              "uuid": "9a926b86-67d0-4dbe-b5fe-d94581825886"
+            }
+          ]
+        },
+        {
+          "number": 24,
+          "title": "Metabolism and Nutrition",
+          "sections": [
+            {
+              "id": "m46458",
+              "number": "24.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46458.json",
+              "uuid": "392b3550-20c2-462f-b6d1-0c6240c259f7"
+            },
+            {
+              "id": "m46489",
+              "number": "24.1",
+              "kind": "section",
+              "title": "Overview of Metabolic Reactions",
+              "file": "sections/m46489.json",
+              "uuid": "c09b7e1a-3fca-4385-aa21-3431e25ebe47"
+            },
+            {
+              "id": "m46451",
+              "number": "24.2",
+              "kind": "section",
+              "title": "Carbohydrate Metabolism",
+              "file": "sections/m46451.json",
+              "uuid": "9d68abf9-4c2e-4ef7-88d1-c963c5c844b9"
+            },
+            {
+              "id": "m46462",
+              "number": "24.3",
+              "kind": "section",
+              "title": "Lipid Metabolism",
+              "file": "sections/m46462.json",
+              "uuid": "5e51a5ed-f4ba-45a4-88b7-ab8ec502d5a1"
+            },
+            {
+              "id": "m46493",
+              "number": "24.4",
+              "kind": "section",
+              "title": "Protein Metabolism",
+              "file": "sections/m46493.json",
+              "uuid": "cff35d86-b2aa-42f1-afd5-bcad803a6ade"
+            },
+            {
+              "id": "m46466",
+              "number": "24.5",
+              "kind": "section",
+              "title": "Metabolic States of the Body",
+              "file": "sections/m46466.json",
+              "uuid": "b22867da-fb2e-45fa-9282-320155b8304a"
+            },
+            {
+              "id": "m46456",
+              "number": "24.6",
+              "kind": "section",
+              "title": "Energy and Heat Balance",
+              "file": "sections/m46456.json",
+              "uuid": "c7dbe5f8-d65c-44c1-8a2b-c0cd06b2ebc5"
+            },
+            {
+              "id": "m46467",
+              "number": "24.7",
+              "kind": "section",
+              "title": "Nutrition and Diet",
+              "file": "sections/m46467.json",
+              "uuid": "f8d795ab-77e9-45cd-a1bd-c4dddb7e6b8b"
+            }
+          ]
+        },
+        {
+          "number": 25,
+          "title": "The Urinary System",
+          "sections": [
+            {
+              "id": "m46430",
+              "number": "25.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46430.json",
+              "uuid": "439861ef-145e-44e0-8d4a-9b122897575c"
+            },
+            {
+              "id": "m46432",
+              "number": "25.1",
+              "kind": "section",
+              "title": "Physical Characteristics of Urine",
+              "file": "sections/m46432.json",
+              "uuid": "f01808b8-5784-470e-a451-f1c96a109bd1"
+            },
+            {
+              "id": "m46427",
+              "number": "25.2",
+              "kind": "section",
+              "title": "Gross Anatomy of Urine Transport",
+              "file": "sections/m46427.json",
+              "uuid": "41e169f3-d147-4074-bf7e-788a2ae28caf"
+            },
+            {
+              "id": "m46429",
+              "number": "25.3",
+              "kind": "section",
+              "title": "Gross Anatomy of the Kidney",
+              "file": "sections/m46429.json",
+              "uuid": "ee5f4420-7ba2-44d6-86f1-85ff5a0e4ada"
+            },
+            {
+              "id": "m46431",
+              "number": "25.4",
+              "kind": "section",
+              "title": "Microscopic Anatomy of the Kidney",
+              "file": "sections/m46431.json",
+              "uuid": "5c9bdf05-dd60-4769-a25a-e2958ff4c7a1"
+            },
+            {
+              "id": "m46433",
+              "number": "25.5",
+              "kind": "section",
+              "title": "Physiology of Urine Formation",
+              "file": "sections/m46433.json",
+              "uuid": "ec43dac9-2850-402e-9a47-7f0fb16bcfb7"
+            },
+            {
+              "id": "m46443",
+              "number": "25.6",
+              "kind": "section",
+              "title": "Tubular Reabsorption",
+              "file": "sections/m46443.json",
+              "uuid": "f8201348-cb61-4874-9c86-074ef0fcb9b4"
+            },
+            {
+              "id": "m46435",
+              "number": "25.7",
+              "kind": "section",
+              "title": "Regulation of Renal Blood Flow",
+              "file": "sections/m46435.json",
+              "uuid": "b8ebb2e5-7a01-46d3-9c16-f258683cd8ed"
+            },
+            {
+              "id": "m46424",
+              "number": "25.8",
+              "kind": "section",
+              "title": "Endocrine Regulation of Kidney Function",
+              "file": "sections/m46424.json",
+              "uuid": "d3100137-9cb1-41a9-b898-426d639a251c"
+            },
+            {
+              "id": "m46434",
+              "number": "25.9",
+              "kind": "section",
+              "title": "Regulation of Fluid Volume and Composition",
+              "file": "sections/m46434.json",
+              "uuid": "73ddacd9-89fe-4c8f-83af-299f1788e294"
+            },
+            {
+              "id": "m46446",
+              "number": "25.10",
+              "kind": "section",
+              "title": "The Urinary System and Homeostasis",
+              "file": "sections/m46446.json",
+              "uuid": "42de4ee5-b6d3-49e9-8c36-18ba1bbd15bc"
+            }
+          ]
+        },
+        {
+          "number": 26,
+          "title": "Fluid, Electrolyte, and Acid-Base Balance",
+          "sections": [
+            {
+              "id": "m46415",
+              "number": "26.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46415.json",
+              "uuid": "60beeac6-fc38-429b-9b11-7470fde750ff"
+            },
+            {
+              "id": "m46411",
+              "number": "26.1",
+              "kind": "section",
+              "title": "Body Fluids and Fluid Compartments",
+              "file": "sections/m46411.json",
+              "uuid": "75987407-1137-404b-9a3c-00d115b2dff9"
+            },
+            {
+              "id": "m46416",
+              "number": "26.2",
+              "kind": "section",
+              "title": "Water Balance",
+              "file": "sections/m46416.json",
+              "uuid": "37f1cefd-4084-4c57-ae7e-fd26708c7acb"
+            },
+            {
+              "id": "m46414",
+              "number": "26.3",
+              "kind": "section",
+              "title": "Electrolyte Balance",
+              "file": "sections/m46414.json",
+              "uuid": "ca0c80ce-7586-419b-a890-6bdad12ec809"
+            },
+            {
+              "id": "m46409",
+              "number": "26.4",
+              "kind": "section",
+              "title": "Acid-Base Balance",
+              "file": "sections/m46409.json",
+              "uuid": "3960fe89-f680-46c1-a27d-96c7a84a3c85"
+            },
+            {
+              "id": "m46413",
+              "number": "26.5",
+              "kind": "section",
+              "title": "Disorders of Acid-Base Balance",
+              "file": "sections/m46413.json",
+              "uuid": "39570e34-df6e-41e7-875d-3d62f92be3c7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Human Development and the Continuity of Life",
+      "chapters": [
+        {
+          "number": 27,
+          "title": "The Reproductive System",
+          "sections": [
+            {
+              "id": "m46385",
+              "number": "27.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46385.json",
+              "uuid": "d8adccff-ec42-482f-b883-ce631474ed87"
+            },
+            {
+              "id": "m46400",
+              "number": "27.1",
+              "kind": "section",
+              "title": "Anatomy and Physiology of the Testicular Reproductive System",
+              "file": "sections/m46400.json",
+              "uuid": "370d6d11-8e11-4b2b-8fa4-a70c14b0554b"
+            },
+            {
+              "id": "m46392",
+              "number": "27.2",
+              "kind": "section",
+              "title": "Anatomy and Physiology of the Ovarian Reproductive System",
+              "file": "sections/m46392.json",
+              "uuid": "9cccba49-6490-4e5b-a366-9991b7dbc56c"
+            },
+            {
+              "id": "m46408",
+              "number": "27.3",
+              "kind": "section",
+              "title": "Development of the Male and Female Reproductive Systems",
+              "file": "sections/m46408.json",
+              "uuid": "eac230d1-6af8-41d5-8b41-a1142f5f98d8"
+            }
+          ]
+        },
+        {
+          "number": 28,
+          "title": "Development and Inheritance",
+          "sections": [
+            {
+              "id": "m46339",
+              "number": "28.0",
+              "kind": "intro",
+              "title": "Introduction",
+              "file": "sections/m46339.json",
+              "uuid": "eef20e12-c803-4736-b1e5-0fb7cb0de7c2"
+            },
+            {
+              "id": "m46308",
+              "number": "28.1",
+              "kind": "section",
+              "title": "Fertilization",
+              "file": "sections/m46308.json",
+              "uuid": "9a0f493d-ab54-4ebe-bf1d-5dc77cdc27c9"
+            },
+            {
+              "id": "m46319",
+              "number": "28.2",
+              "kind": "section",
+              "title": "Embryonic Development",
+              "file": "sections/m46319.json",
+              "uuid": "1704097d-1012-4798-8ef6-1598d73e7b15"
+            },
+            {
+              "id": "m46316",
+              "number": "28.3",
+              "kind": "section",
+              "title": "Fetal Development",
+              "file": "sections/m46316.json",
+              "uuid": "29b65785-b2c5-4bec-9101-944f05f3c6af"
+            },
+            {
+              "id": "m46353",
+              "number": "28.4",
+              "kind": "section",
+              "title": "Changes During Pregnancy, Labor, and Birth",
+              "file": "sections/m46353.json",
+              "uuid": "f068080a-4376-4d88-a150-33e105a4cad8"
+            },
+            {
+              "id": "m46335",
+              "number": "28.5",
+              "kind": "section",
+              "title": "Adjustments of the Infant at Birth and Postnatal Stages",
+              "file": "sections/m46335.json",
+              "uuid": "09104b1d-6773-42d4-82fa-872d72242250"
+            },
+            {
+              "id": "m46325",
+              "number": "28.6",
+              "kind": "section",
+              "title": "Lactation",
+              "file": "sections/m46325.json",
+              "uuid": "5d8588ef-331e-46d8-891e-a8bf32e87730"
+            },
+            {
+              "id": "m46311",
+              "number": "28.7",
+              "kind": "section",
+              "title": "Patterns of Inheritance",
+              "file": "sections/m46311.json",
+              "uuid": "ee2dfa4c-b9c6-41ea-8be5-8d8117f4e9d3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

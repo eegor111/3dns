@@ -1,0 +1,71 @@
+{
+  "id": "m45981",
+  "number": "1.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 1,
+    "title": "Levels of Organization"
+  },
+  "chapter": {
+    "number": 1,
+    "title": "An Introduction to the Human Body"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m45981/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "ccc4ed14-6c87-408b-9934-7a0d279d853a",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch01_00_01",
+      "title": "Blood Pressure",
+      "caption": "A proficiency in anatomy and physiology is fundamental to any career in the health professions. (credit: Bryan Mason/flickr)",
+      "alt": "This photo shows a nurse taking a woman’s blood pressure with a blood pressure cuff. The nurse is pumping the cuff with her right hand and holding a stethoscope on the patient’s arm with her left hand."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Distinguish between anatomy and physiology, and identify several branches of each",
+            "Describe the structure of the body, from simplest to most complex, in terms of the six levels of organization",
+            "Identify the functional characteristics of human life",
+            "Identify the four requirements for human survival",
+            "Define homeostasis and explain its importance to normal human functioning",
+            "Use appropriate anatomical terminology to identify key body structures, body regions, and directions in the body",
+            "Compare and contrast at least four medical imaging techniques in terms of their function and use in medicine"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "Though you may approach a course in anatomy and physiology strictly as a requirement for your field of study, the knowledge you gain in this course will serve you well in many aspects of your life. An understanding of anatomy and physiology is not only fundamental to any career in the health professions, but it can also benefit your own health. Familiarity with the human body can help you make healthful choices and prompt you to take appropriate action when signs of illness arise. Your knowledge in this field will help you understand news about nutrition, medications, medical devices, and procedures and help you understand genetic or infectious diseases. At some point, everyone will have a problem with some aspect of their body and your knowledge can help you to be a better parent, spouse, partner, friend, colleague, or caregiver."
+    },
+    {
+      "type": "paragraph",
+      "text": "This chapter begins with an overview of anatomy and physiology and a preview of the body regions and functions. It then covers the characteristics of life and how the body works to maintain stable conditions. It introduces a set of standard terms for body structures and for planes and positions in the body that will serve as a foundation for more comprehensive information covered later in the text. It ends with examples of medical imaging used to see inside the living body."
+    }
+  ],
+  "glossary": []
+}

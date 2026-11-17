@@ -12,49 +12,13 @@ interface FlagRegistryState {
   getFlagsForTarget: (targetId: string) => ReviewFlag[]
   getFlagsForSource: (sourceId: string) => ReviewFlag[]
   getOpenFlagsCount: () => number
+  importMachineFlags: (
+    incoming: Array<Omit<ReviewFlag, 'createdAt' | 'status'> & Partial<Pick<ReviewFlag, 'createdAt' | 'status'>>>
+  ) => number
   exportContributionPayload: () => { json: string; markdown: string }
 }
 
-const INITIAL_FLAGS: ReviewFlag[] = [
-  {
-    id: 'flag-initial-discrepancy-1',
-    targetType: 'structure_mention',
-    targetId: 'Internal carotid artery.l',
-    targetLabel: 'Carotid sinus / Medullary cardiovascular centers',
-    fieldPath: 'openstax_ap2e.passages[0].structuresMentioned[1]',
-    sourceId: 'openstax_ap2e',
-    sourceTitle: 'OpenStax A&P 2e §20.4',
-    sourceUrl: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system',
-    currentValue: 'Medulla oblongata.l',
-    flagType: 'machine_discrepancy',
-    issueCategory: 'resolution_mismatch',
-    comment: 'Model A extracted specific nucleus (Nucleus ambiguus.l), whereas Model B extracted gross brainstem structure (Medulla oblongata.l). OpenStax text refers generally to "cardiovascular centers in the medulla".',
-    proposedCorrection: 'Map to both gross Medulla oblongata.l and fine-grained Nucleus ambiguus.l / Solitary nucleus with explicit resolution tags.',
-    citation: 'Dampney RAL (2016) Central neural control of circulation. Physiol Rev 96:345–403.',
-    author: 'dual-machine-crosscheck (gemini-2.5-pro vs claude-3.7-sonnet)',
-    status: 'open',
-    createdAt: '2026-11-10T20:30:00Z'
-  },
-  {
-    id: 'flag-initial-discrepancy-2',
-    targetType: 'source_comparison',
-    targetId: 'cardiovascular_center_resolution',
-    targetLabel: 'Medullary Cardiovascular Centers granularity',
-    fieldPath: 'comparison.openstax_vs_boundless',
-    sourceId: 'openstax_vs_boundless',
-    sourceTitle: 'OpenStax §20.4 vs Boundless Blood Vessels',
-    sourceUrl: 'https://bio.libretexts.org/Bookshelves/Anatomy_and_Physiology/Boundless_Anatomy_and_Physiology',
-    currentValue: 'OpenStax uses "cardiac centers" (cardioinhibitor/cardioaccelerator); Boundless specifies NTS & RVLM',
-    flagType: 'machine_discrepancy',
-    issueCategory: 'source_disagreement',
-    comment: 'Textbooks disagree on anatomical resolution. OpenStax uses functional center names without distinguishing dorsal/ventrolateral nuclei, while Boundless names Solitary Tract Nucleus (NTS) and RVLM explicitly.',
-    proposedCorrection: 'Provide cross-reference badge linking functional textbook centers with neuroanatomical nuclei.',
-    citation: 'StatPearls NBK538172; Boundless Anatomy and Physiology (2022).',
-    author: 'multi-source-crosscheck',
-    status: 'open',
-    createdAt: '2026-11-10T20:35:00Z'
-  }
-]
+const INITIAL_FLAGS: ReviewFlag[] = []
 
 export const useFlagRegistry = create<FlagRegistryState>()(
   persist(
@@ -129,6 +93,36 @@ export const useFlagRegistry = create<FlagRegistryState>()(
         return get().flags.filter(f => f.status === 'open').length
       },
 
+      importMachineFlags: (incoming) => {
+        if (!incoming || incoming.length === 0) return 0
+        const existing = get().flags
+        const knownIds = new Set(existing.map(f => f.id))
+        const knownKeys = new Set(
+          existing.map(f => `${f.flagType}:${f.sourceId ?? ''}:${f.targetId}:${f.issueCategory}`)
+        )
+        const now = new Date().toISOString()
+        const toAdd: ReviewFlag[] = []
+
+        for (const item of incoming) {
+          const dedupKey = `${item.flagType}:${item.sourceId ?? ''}:${item.targetId}:${item.issueCategory}`
+          if ((item.id && knownIds.has(item.id)) || knownKeys.has(dedupKey)) continue
+          const full: ReviewFlag = {
+            ...item,
+            id: item.id || `flag_machine_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+            status: item.status ?? 'open',
+            createdAt: item.createdAt ?? now
+          }
+          knownIds.add(full.id)
+          knownKeys.add(dedupKey)
+          toAdd.push(full)
+        }
+
+        if (toAdd.length > 0) {
+          set(state => ({ flags: [...toAdd, ...state.flags] }))
+        }
+        return toAdd.length
+      },
+
       exportContributionPayload: () => {
         const { flags } = get()
         const json = JSON.stringify(flags, null, 2)
@@ -163,7 +157,13 @@ export const useFlagRegistry = create<FlagRegistryState>()(
       }
     }),
     {
-      name: '3dns-flag-registry'
+      name: '3dns-flag-registry',
+      partialize: (state) => ({
+        // Keep generated untouched machine flags in memory only; persist community input and machine resolutions.
+        flags: state.flags.filter(
+          f => f.flagType !== 'machine_discrepancy' || f.status !== 'open'
+        )
+      })
     }
   )
 )

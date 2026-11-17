@@ -1,5 +1,5 @@
 import { Palette, PanelsTopLeft, Box, Layers, Scissors, Bug, Terminal } from 'lucide-react'
-import type { ModuleSettingsSection } from '../../types/engine'
+import type { ExtensionSettingsSection } from '../../types/engine'
 import type { Binding, SettingSpec } from '../../types/settings'
 import { bind } from '../../store/bind'
 import { useStore } from '../../store/useStore'
@@ -10,13 +10,13 @@ import { useThemeStore } from '../../theme/themeStore'
 import { useRenderStore } from '../../store/renderStore'
 
 /**
- * Settings tabs owned by the core (app-wide preferences), shown above the module tabs.
- * They use the same spec format as module settings.
+ * Settings tabs owned by the core (app-wide preferences), shown above the extension tabs.
+ * They use the same spec format as extension settings.
  */
 
 const themeOptions = Object.values(useThemeStore.getState().themes).map(t => ({ value: t.id, label: t.name }))
 
-const appearance: ModuleSettingsSection = {
+const appearance: ExtensionSettingsSection = {
   id: 'core.appearance',
   label: 'Appearance',
   icon: Palette,
@@ -32,7 +32,7 @@ const appearance: ModuleSettingsSection = {
   ]
 }
 
-const layout: ModuleSettingsSection = {
+const layout: ExtensionSettingsSection = {
   id: 'core.layout',
   label: 'Layout',
   icon: PanelsTopLeft,
@@ -64,7 +64,7 @@ const datasetToggles: SettingSpec[] = hierarchyData.children.map((sys: { id: str
   return { kind: 'toggle', id: sys.id, label: sys.name.replace(/^\d+:\s*/, ''), bind: binding }
 })
 
-const model: ModuleSettingsSection = {
+const model: ExtensionSettingsSection = {
   id: 'core.model',
   label: 'Model',
   icon: Box,
@@ -116,7 +116,7 @@ const auditMeshes = () => {
   alert(`Mesh audit\nTotal: ${r.total}\nMapped: ${r.mapped}\nUnmapped (phantom): ${r.unmapped}\nVisible: ${r.visibleCount}\n\nFull table in the browser console (F12).`)
 }
 
-const rendering: ModuleSettingsSection = {
+const rendering: ExtensionSettingsSection = {
   id: 'core.rendering',
   label: 'Rendering',
   icon: Layers,
@@ -151,4 +151,4 @@ const rendering: ModuleSettingsSection = {
   ]
 }
 
-export const coreSettingsSections: ModuleSettingsSection[] = [appearance, layout, model, rendering]
+export const coreSettingsSections: ExtensionSettingsSection[] = [appearance, layout, model, rendering]

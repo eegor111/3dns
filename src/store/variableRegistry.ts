@@ -22,8 +22,8 @@ export interface VariableDescriptor {
   source: VariableSource
   /** Baseline / resting default value */
   defaultValue: number
-  /** Module ID that declared ownership (writer) of this variable */
-  ownerModuleId?: string
+  /** Extension ID that declared ownership (writer) of this variable */
+  ownerExtensionId?: string
 }
 
 // Plain object outside React for high-frequency simulation values
@@ -45,21 +45,21 @@ export const useSimSnapshotStore = create<{ snapshot: Record<string, number> }>(
  * Register a variable in the core dictionary.
  * Rule: Exactly one owner (writer) per variable.
  */
-export function registerVariable(descriptor: VariableDescriptor, ownerModuleId: string): void {
+export function registerVariable(descriptor: VariableDescriptor, ownerExtensionId: string): void {
   if (!descriptor.id) {
     throw new Error('Cannot register variable: missing id')
   }
 
   const existing = registeredVariables.get(descriptor.id)
-  if (existing && existing.ownerModuleId && existing.ownerModuleId !== ownerModuleId) {
+  if (existing && existing.ownerExtensionId && existing.ownerExtensionId !== ownerExtensionId) {
     throw new Error(
-      `Cannot register variable "${descriptor.id}". It is already owned by module "${existing.ownerModuleId}". Exactly one writer allowed per variable.`
+      `Cannot register variable "${descriptor.id}". It is already owned by extension "${existing.ownerExtensionId}". Exactly one writer allowed per variable.`
     )
   }
 
   const fullDescriptor: VariableDescriptor = {
     ...descriptor,
-    ownerModuleId
+    ownerExtensionId
   }
 
   registeredVariables.set(descriptor.id, fullDescriptor)
@@ -71,11 +71,11 @@ export function registerVariable(descriptor: VariableDescriptor, ownerModuleId: 
 }
 
 /**
- * Unregister all variables owned by a specific module (e.g. on module deactivation).
+ * Unregister all variables owned by a specific extension (e.g. on extension deactivation).
  */
-export function unregisterVariablesForModule(ownerModuleId: string): void {
+export function unregisterVariablesForExtension(ownerExtensionId: string): void {
   for (const [id, desc] of registeredVariables.entries()) {
-    if (desc.ownerModuleId === ownerModuleId) {
+    if (desc.ownerExtensionId === ownerExtensionId) {
       registeredVariables.delete(id)
       delete simValues[id]
     }
@@ -112,11 +112,11 @@ export function getSimValue(id: string): number | undefined {
  * Write a simulation value to the plain object (outside React).
  * Fast, raw write. Does NOT trigger React re-renders.
  */
-export function setSimValue(id: string, value: number, writerModuleId?: string): void {
+export function setSimValue(id: string, value: number, writerExtensionId?: string): void {
   const desc = registeredVariables.get(id)
-  if (writerModuleId && desc?.ownerModuleId && desc.ownerModuleId !== writerModuleId) {
+  if (writerExtensionId && desc?.ownerExtensionId && desc.ownerExtensionId !== writerExtensionId) {
     console.warn(
-      `Module "${writerModuleId}" attempted to write variable "${id}" owned by "${desc.ownerModuleId}". Exactly one writer allowed.`
+      `Extension "${writerExtensionId}" attempted to write variable "${id}" owned by "${desc.ownerExtensionId}". Exactly one writer allowed.`
     )
     return
   }

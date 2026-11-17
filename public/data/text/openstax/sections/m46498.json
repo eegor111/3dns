@@ -1,0 +1,410 @@
+{
+  "id": "m46498",
+  "number": "11.2",
+  "kind": "section",
+  "title": "Naming Skeletal Muscles",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 11,
+    "title": "The Muscular System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46498/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "14be838f-4105-4057-b97d-155f592a6e3c",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the criteria used to name skeletal muscles",
+        "Explain how understanding the muscle names helps describe shapes, location, and actions of various muscles"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Greeks and Romans conducted the first studies done on the human body in Western culture. The educated class of subsequent societies studied Latin and Greek, and therefore the early pioneers of anatomy continued to apply Latin and Greek terminology or roots when they named the skeletal muscles. The large number of muscles in the body and unfamiliar words can make learning the names of the muscles in the body seem daunting, but understanding the etymology can help. Etymology is the study of how the root of a particular word entered a language and how the use of the word evolved over time. Taking the time to learn the root of the words is crucial to understanding the vocabulary of anatomy and physiology. When you understand the names of muscles it will help you remember where the muscles are located and what they do (Figure 11.4, Figure 11.5, and Table 11.2). Pronunciation of words and terms will take a bit of time to master, but after you have some basic information; the correct names and pronunciations will become easier."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_02_01",
+      "label": "Figure 11.4",
+      "title": "Overview of the Muscular System",
+      "caption": "On the anterior and posterior views of the muscular system above, superficial muscles (those at the surface) are shown on the right side of the body while deep muscles (those underneath the superficial muscles) are shown on the left half of the body. For the legs, superficial muscles are shown in the anterior view while the posterior view shows both superficial and deep muscles.",
+      "alt": "The top panel shows the anterior view of the human body with the major muscles labeled. The bottom panel shows the posterior view of the human body with the major muscles labeled."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch11_02_02",
+      "label": "Figure 11.5",
+      "title": "Understanding a Muscle Name from the Latin",
+      "alt": "This table shows two examples of muscle names and how to translate them based on their Latin roots. The first row uses abductor digiti minimi as an example. The word abductor comes from the Latin roots ab, which means away from, and duct, which means to move. Therefore an abductor is a muscle that moves away from something. The word digiti comes from the Latin root digititus, which means digit and refers to a finger or toe. The word minimi comes from the Latin root minimus, which means minimum, tiny, or little. Therefore, the abductor digiti minimi is a muscle that moves the little finger or toe away. The second row uses the adductor digiti minimi as an example. The word adductor comes from the Latin root ad, which means to or toward, and duct, which means to move. Therefore an adductor is a muscle that moves toward something. As with the abductor digiti minimi, digiti refers to a finger or toe and minimi refers to something that is little. Therefore the adductor digiti minimi is a muscle that moves the little finger or toe forward."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Mnemonic Device for Latin Roots"
+        ],
+        [
+          "Example",
+          "Latin or Greek Translation",
+          "Mnemonic Device"
+        ],
+        [
+          "ad",
+          "to; toward",
+          "ADvance toward your goal"
+        ],
+        [
+          "ab",
+          "away from",
+          "n/a"
+        ],
+        [
+          "sub",
+          "under",
+          "SUBmarines move under water."
+        ],
+        [
+          "ductor",
+          "something that moves",
+          "A conDUCTOR makes a train move."
+        ],
+        [
+          "anti",
+          "against",
+          "If you are antisocial, you are against engaging in social activities."
+        ],
+        [
+          "epi",
+          "on top of",
+          "n/a"
+        ],
+        [
+          "apo",
+          "to the side of",
+          "n/a"
+        ],
+        [
+          "longissimus",
+          "longest",
+          "“Longissimus” is longer than the word “long.”"
+        ],
+        [
+          "longus",
+          "long",
+          "long"
+        ],
+        [
+          "brevis",
+          "short",
+          "brief"
+        ],
+        [
+          "maximus",
+          "large",
+          "max"
+        ],
+        [
+          "medius",
+          "medium",
+          "“Medius” and “medium” both begin with “med.”"
+        ],
+        [
+          "minimus",
+          "tiny; little",
+          "mini"
+        ],
+        [
+          "rectus",
+          "straight",
+          "To RECTify a situation is to straighten it out."
+        ],
+        [
+          "multi",
+          "many",
+          "If something is MULTIcolored, it has many colors."
+        ],
+        [
+          "uni",
+          "one",
+          "A UNIcorn has one horn."
+        ],
+        [
+          "bi/di",
+          "two",
+          "If a ring is DIcast, it is made of two metals."
+        ],
+        [
+          "tri",
+          "three",
+          "TRIple the amount of money is three times as much."
+        ],
+        [
+          "quad",
+          "four",
+          "QUADruplets are four children born at one birth."
+        ],
+        [
+          "externus",
+          "outside",
+          "EXternal"
+        ],
+        [
+          "internus",
+          "inside",
+          "INternal"
+        ]
+      ],
+      "id": "tbl-ch11_02",
+      "label": "Table 11.2",
+      "headerRowCount": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "Anatomists name the skeletal muscles according to a number of criteria, each of which describes the muscle in some way. These include naming the muscle after its shape, its size compared to other muscles in the area, its location in the body or the location of its attachments to the skeleton, how many origins it has, or its action."
+    },
+    {
+      "type": "paragraph",
+      "text": "The skeletal muscle’s anatomical location or its relationship to a particular bone often determines its name. For example, the frontalis muscle is located on top of the frontal bone of the skull. Similarly, the shapes of some muscles are very distinctive and the names, such as orbicularis, reflect the shape. For the buttocks, the size of the muscles influences the names: gluteus maximus (largest), gluteus medius (medium), and the gluteus minimus (smallest). Names were given to indicate length—brevis (short), longus (long)—and to identify position relative to the midline: lateralis (to the outside away from the midline), and medialis (toward the midline). The direction of the muscle fibers and fascicles are used to describe muscles relative to the midline, such as the rectus (straight) abdominis, or the oblique (at an angle) muscles of the abdomen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Some muscle names indicate the number of muscles in a group. One example of this is the quadriceps, a group of four muscles located on the anterior (front) thigh. Other muscle names can provide information as to how many origins a particular muscle has, such as the biceps brachii. The prefix bi indicates that the muscle has two origins and tri indicates three origins."
+    },
+    {
+      "type": "paragraph",
+      "text": "The location of a muscle’s attachment can also appear in its name. When the name of a muscle is based on the attachments, the origin is always named first. For instance, the sternocleidomastoid muscle of the neck has a dual origin on the sternum (sterno) and clavicle (cleido), and it inserts on the mastoid process of the temporal bone. The last feature by which to name a muscle is its action. When muscles are named for the movement they produce, one can find action words in their name. Some examples are flexor (decreases the angle at the joint), extensor (increases the angle at the joint), abductor (moves the bone away from the midline), or adductor (moves the bone toward the midline)."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Muscle names are based on many characteristics. The location of a muscle in the body is important. Some muscles are named based on their size and location, such as the gluteal muscles of the buttocks. Other muscle names can indicate the location in the body or bones with which the muscle is associated, such as the tibialis anterior. The shapes of some muscles are distinctive; for example, the direction of the muscle fibers is used to describe muscles of the body midline. The origin and/or insertion can also be features used to name a muscle; examples are the biceps brachii, triceps brachii, and the pectoralis major.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The location of a muscle’s insertion and origin can determine ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "action",
+            "the force of contraction",
+            "muscle name",
+            "the load a muscle can carry"
+          ]
+        }
+      ],
+      "id": "fs-id4354529",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Where is the temporalis muscle located?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "on the forehead",
+            "in the neck",
+            "on the side of the head",
+            "on the chin"
+          ]
+        }
+      ],
+      "id": "fs-id2525672",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which muscle name does notmake sense?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "extensor digitorum",
+            "gluteus minimus",
+            "biceps femoris",
+            "extensor minimus longus"
+          ]
+        }
+      ],
+      "id": "fs-id2109061",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following terms would be used in the name of a muscle that moves the leg away from the body?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "flexor",
+            "adductor",
+            "extensor",
+            "abductor"
+          ]
+        }
+      ],
+      "id": "fs-id2365924",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the different criteria that contribute to how skeletal muscles are named."
+        }
+      ],
+      "id": "fs-id2279054",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "In anatomy and physiology, many word roots are Latin or Greek. Portions, or roots, of the word give us clues about the function, shape, action, or location of a muscle."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "abductor",
+      "meaning": "moves the bone away from the midline"
+    },
+    {
+      "term": "adductor",
+      "meaning": "moves the bone toward the midline"
+    },
+    {
+      "term": "bi",
+      "meaning": "two"
+    },
+    {
+      "term": "brevis",
+      "meaning": "short"
+    },
+    {
+      "term": "extensor",
+      "meaning": "muscle that increases the angle at the joint"
+    },
+    {
+      "term": "flexor",
+      "meaning": "muscle that decreases the angle at the joint"
+    },
+    {
+      "term": "lateralis",
+      "meaning": "to the outside"
+    },
+    {
+      "term": "longus",
+      "meaning": "long"
+    },
+    {
+      "term": "maximus",
+      "meaning": "largest"
+    },
+    {
+      "term": "medialis",
+      "meaning": "to the inside"
+    },
+    {
+      "term": "medius",
+      "meaning": "medium"
+    },
+    {
+      "term": "minimus",
+      "meaning": "smallest"
+    },
+    {
+      "term": "oblique",
+      "meaning": "at an angle"
+    },
+    {
+      "term": "rectus",
+      "meaning": "straight"
+    },
+    {
+      "term": "tri",
+      "meaning": "three"
+    }
+  ]
+}

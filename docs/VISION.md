@@ -4,22 +4,23 @@ Why 3DNS exists, what it is and isn't, how it handles evidence.
 How it's built: `ARCHITECTURE.md`. Decisions: `adr/`.
 Written by AI from conversations with the maintainer. Evolves with the project; not set in stone.
 
-## 0. v1 anchor
+## North Star
 
-Changes rarely, and only by deliberate decision. Everything else here and in the vault may evolve.
-Last set: 2026-11-02.
+Above everything else in this file. Written by the maintainer, 2026-11-11.
 
-- **v1 is:** a polished, nervous-system-centric 3D anatomy explorer of the whole body (layers 1+2, §2).
-  Click anything: what it is (short summary), a link out to read more, your own note.
-- **v1 isn't:** control loops, evidence grading, community contributions, biofeedback, claims about perception.
-  Control loops + grading come next, version not fixed (§10). The rest: directions, not promises.
-- **Content rule:** every piece of text carries its source. Summaries from Wikipedia, attributed (CC BY-SA),
-  with a link to the full article. Personal notes stay visibly separate from sourced content.
-- **Gates.** Go further only if both pass:
-  1. **Makes sense:** a student finds a structure, its neighbours and its summary without explanation.
-     Watch, don't explain.
-  2. **Runs on an average PC:** 20+ FPS in the default view on the reference laptop
-     (HP EliteBook 840 G8, 11th-gen i5, 32 GB RAM, integrated graphics).
+**Who this is for:** poor kids. Curious students with no money, no tutor, and no one to ask. Every other user comes second to them.
+
+**The decision rule:** for every choice, ask "Does this make the knowledge more or less accessible to those kids?" If it makes it less accessible, we don't do it.
+
+**Why:** the internet and free software took me in when I had nothing and no one. This project exists to pay that forward. I believe education is the only real solution to the world's problems: slow, unglamorous, and the only thing that compounds.
+
+**Priorities, in order:**
+1. **Free and open, forever.** No paywalls, no accounts required to learn.
+2. **Runs on cheap hardware.** The kids this is for mostly have old, budget laptops, not good ones.
+3. **Honest about certainty.** Every claim points to a public source and shows how strong the evidence is. Uncertainty is shown, never hidden.
+4. **Show what exists.** Linking to many different resources (datasets, textbooks, atlases, wikis, papers) is a core feature, not a side effect. Many people never find out these resources exist; part of the mission is making them visible and reachable from one place.
+
+**For AI assistants and contributors:** when in doubt, choose the option that a student on a slow connection and an old, cheap laptop would thank you for.
 
 ## 1. Mission
 
@@ -28,6 +29,7 @@ Accessibility of real, empirical knowledge about the nervous system.
 - Exposing unsupported claims: secondary, falls out of the same structure.
 - Educational tool. Not clinical, not therapy, not diagnosis.
 - Canonical reference anatomy, not one person's brain.
+- Every piece of text carries its source, with a link to the full original. Personal notes stay visibly separate from sourced content.
 - Organizes existing evidence. Makes no new scientific claims.
 
 ## 2. Layers
@@ -38,7 +40,7 @@ Accessibility of real, empirical knowledge about the nervous system.
 | 2. Knowledge | per node: short summary (from Wikipedia), sources, personal notes | what it does, what we know |
 | 3. Claims ladder | circuits, loops, activation patterns, each step graded | how it fits together, how sure |
 
-Layers 1+2 = dependable core = v1 (§0). Layer 3 comes next, starting with one loop (baroreflex) as proof of concept.
+Layers 1+2 = dependable core. Layer 3 builds on it, starting with one loop (baroreflex).
 Further Layer 3 content = opt-in, labeled extensions.
 
 ## 3. Openness
@@ -68,7 +70,7 @@ Molecular               transmitters, receptors, hormones
 
 ## 5. Evidence model
 
-Not v1 (§0). Applies when Layer 3 ships. Plain transparent language with sources is acceptable; it isn't an invented score.
+Applies to Layer 3. Plain transparent language with sources is acceptable; it isn't an invented score.
 
 Decided:
 1. Transparency over coverage.
@@ -139,16 +141,16 @@ Open:
 3. Licensing: Wikipedia text CC BY-SA (attribution, share-alike). Z-Anatomy: CC BY-SA 4.0, some parts non-commercial (details: vault, Science Standards §4.1).
 4. Visual channel for confidence; must not collide with the Visual Encoding Spec (vault).
 5. Claim extensions × canvas scoping (vault, Extension API §9).
-6. Notes storage (v1): export/import JSON, direct file write (Chrome/Edge), or desktop app.
-7. Summary order (v1): which nodes first. By hand, organ by organ.
-8. Friction log (v1): one line per snag while learning in the app (wanted X, did Y, hard because Z). Where: vault?
+6. Notes storage: export/import JSON, direct file write (Chrome/Edge), or desktop app.
+7. Summary order: which nodes first. By hand, organ by organ.
+8. Friction log: one line per snag while learning in the app (wanted X, did Y, hard because Z). Where: vault?
 9. Connectome grain: today 82 regions (ENIGMA) + tract curves, no nuclei. The curves are drawn by rules (`parse_hcp.py`), not traced from the HCP842 atlas; their metadata still says HCP842. Nucleus-level needs other data; human data at that grain is sparse.
 
-## 10. Directions (not v1)
+## 10. Directions
 
-Only pursued if the §0 gates pass. Exploratory thinking: vault `3dNeuroCybernetics Vision (draft).md`.
+Exploratory thinking: vault `3dNeuroCybernetics Vision (draft).md`.
 
-- **Next: control loops as the identity** (version not fixed; the grant ask). First loop: baroreflex (vault `Baroreflex (draft).md`). Atlas = stage, loops = play, evidence ladder = honesty.
+- **Next: control loops as the identity** (the grant ask). First loop: baroreflex (vault `Baroreflex (draft).md`). Atlas = stage, loops = play, evidence ladder = honesty.
   Headline macro loop: stress response (baroreflex → sympathetic arm → breathing → HPA axis).
 - **Meso-scale map.** Nucleus-to-nucleus graph across loops, keyed by shared anatomy IDs.
   Open question it lets people test, not a claim it makes: how far does architecture alone
@@ -158,7 +160,7 @@ Only pursued if the §0 gates pass. Exploratory thinking: vault `3dNeuroCybernet
   Starts as introspection mode (maintainer, N=1, labelled).
 - **Loop playback.** Run loops in real time with published quantitative models; fast subloops collapsed into one equation. Vault `Science/Quantitative Loop Models (parked).md`.
 - **Mental control loops.** Exploratory, published as conjecture, never fact. Precedent: Perceptual Control Theory (Powers 1973).
-- **Biofeedback training.** Education and training, not therapy. Needs hardware; latest stage.
+- **Biofeedback training.** Education and training, not therapy. Needs hardware.
 - **Community curation.** Domain experts review and grade; shown per item (`reviewed_by`).
 
 ### Idea pins (parked until graded claims + per-item sources exist)

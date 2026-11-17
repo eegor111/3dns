@@ -1,0 +1,400 @@
+{
+  "id": "m46341",
+  "number": "6.1",
+  "kind": "section",
+  "title": "The Functions of the Skeletal System",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 6,
+    "title": "Bone Tissue and the Skeletal System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46341/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "48d80d4f-3c79-411f-b2d8-f98504979f32",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Define bone, cartilage, and the skeletal system",
+        "List and describe the functions of the skeletal system"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Bone, or osseous tissue, is a hard, dense connective tissue that forms most of the adult skeleton, the support structure of the body. In the areas of the skeleton where bones move (for example, the ribcage and joints), cartilage, a semi-rigid form of connective tissue, provides flexibility and smooth surfaces for movement. The skeletal system is the body system composed of bones and cartilage and performs the following critical functions for the human body:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "supports the body",
+        "facilitates movement",
+        "protects internal organs",
+        "produces blood cells",
+        "stores and releases minerals and fat"
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Support, Movement, and Protection"
+    },
+    {
+      "type": "paragraph",
+      "text": "The most apparent functions of the skeletal system are the gross functions—those visible by observation. Simply by looking at a person, you can see how the bones support, facilitate movement, and protect the human body."
+    },
+    {
+      "type": "paragraph",
+      "text": "Just as the steel beams of a building provide a scaffold to support its weight, the bones and cartilage of your skeletal system compose the scaffold that supports the rest of your body. Without the skeletal system, you would be a limp mass of organs, muscle, and skin."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bones also facilitate movement by serving as points of attachment for your muscles. While some bones only serve as a support for the muscles, others also transmit the forces produced when your muscles contract. From a mechanical point of view, bones act as levers and joints serve as fulcrums (Figure 6.1). Unless a muscle spans a joint and contracts, a bone is not going to move. For information on the interaction of the skeletal and muscular systems, that is, the musculoskeletal system, seek additional content."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_01_01",
+      "label": "Figure 6.1",
+      "title": "Bones Support Movement",
+      "caption": "Bones act as levers when muscles span a joint and contract. (credit: Benjamin J. DeLong)",
+      "alt": "This photo shows a man exercising on a leg press machine at a gym."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bones also protect internal organs from injury by covering or surrounding them. For example, your ribs protect your lungs and heart, the bones of your vertebral column (spine) protect your spinal cord, and the bones of your cranium (skull) protect your brain (Figure 6.2)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_01_02",
+      "label": "Figure 6.2",
+      "title": "Bones Protect Brain",
+      "caption": "The cranium completely surrounds and protects the brain from non-traumatic injury.",
+      "alt": "This illustration shows how the cranium protects and surrounds the brain. Only the outline of the cranium is visible, which is made transparent to show how the brain sits in the skull. There is a small amount of space between the brain and the cranium but the top and sides of the brain are completely protected by the cranial bones. The bottom of the brain extends below the cranial bones, with the base of the cerebellum seated just above the roof of the mouth. The medulla extends to the bottom of the skull where it meets with the spinal cord."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An orthopedist is a doctor who specializes in diagnosing and treating disorders and injuries related to the musculoskeletal system. Some orthopedic problems can be treated with medications, exercises, braces, and other devices, but others may be best treated with surgery (Figure 6.3)."
+        },
+        {
+          "type": "figure",
+          "id": "fig-ch06_01_03",
+          "label": "Figure 6.3",
+          "title": "Complex Brace",
+          "caption": "An orthopedist will sometimes prescribe the use of a brace that reinforces the underlying bone structure it is being used to support. (credit: Becky Stern/Flickr)",
+          "alt": "Photo shows a leg in a complex brace, bent at a nintey degree angle."
+        },
+        {
+          "type": "paragraph",
+          "text": "While the origin of the word “orthopedics” (ortho- = “straight”; paed- = “child”), literally means “straightening of the child,” orthopedists can have patients who range from pediatric to geriatric. In recent years, orthopedists have even performed prenatal surgery to correct spina bifida, a congenital defect in which the neural canal in the spine of the fetus fails to close completely during embryologic development."
+        },
+        {
+          "type": "paragraph",
+          "text": "Orthopedists commonly treat bone and joint injuries but they also treat other bone conditions including curvature of the spine. Lateral curvatures (scoliosis) can be severe enough to slip under the shoulder blade (scapula) forcing it up as a hump. Spinal curvatures can also be excessive dorsoventrally (kyphosis) causing a hunch back and thoracic compression. These curvatures often appear in preteens as the result of poor posture, abnormal growth, or indeterminate causes. Mostly, they are readily treated by orthopedists. As people age, accumulated spinal column injuries and diseases like osteoporosis can also lead to curvatures of the spine, hence the stooping you sometimes see in the elderly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Some orthopedists sub-specialize in sports medicine, which addresses both simple injuries, such as a sprained ankle, and complex injuries, such as a torn rotator cuff in the shoulder. Treatment can range from exercise to surgery."
+        }
+      ],
+      "noteClass": "anatomy career",
+      "title": "Orthopedist"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Mineral Storage, Energy Storage, and Hematopoiesis"
+    },
+    {
+      "type": "paragraph",
+      "text": "On a metabolic level, bone tissue performs several critical functions. For one, the bone matrix acts as a reservoir for a number of minerals important to the functioning of the body, especially calcium, and phosphorus. These minerals, incorporated into bone tissue, can be released back into the bloodstream to maintain levels needed to support physiological processes. Calcium ions, for example, are essential for muscle contractions and controlling the flow of other ions involved in the transmission of nerve impulses."
+    },
+    {
+      "type": "paragraph",
+      "text": "Bone also serves as a site for fat storage and blood cell production. The softer connective tissue that fills the interior of most bone is referred to as bone marrow (Figure 6.4). There are two types of bone marrow: yellow marrow and red marrow. Yellow marrow contains adipose tissue; the triglycerides stored in the adipocytes of the tissue can serve as a source of energy. Red marrow is where hematopoiesis—the production of blood cells—takes place. Red blood cells, white blood cells, and platelets are all produced in the red marrow."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_01_04",
+      "label": "Figure 6.4",
+      "title": "Head of Femur Showing Red and Yellow Marrow",
+      "caption": "The head of the femur contains both yellow and red marrow. Yellow marrow stores fat. Red marrow is responsible for hematopoiesis. (credit: modification of work by “stevenfruitsmaak”/Wikimedia Commons)",
+      "alt": "This photo shows the head of the femur detached from the rest of the bone. The compact bone at the surface of the head has been removed to show the spongy bone beneath. Rather than being solid, like the compact bone, the spongy bone is mesh like with many open spaces, giving it the appearance of a sponge. A circle of yellow marrow is located at the exact center of the spongy bone. The red marrow surrounds the yellow marrow, occupying most of the interior space of the head."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The major functions of the bones are body support, facilitation of movement, protection of internal organs, storage of minerals and fat, and hematopoiesis. Together, the muscular system and skeletal system are known as the musculoskeletal system.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which function of the skeletal system would be especially important if you were in a car accident?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "storage of minerals",
+            "protection of internal organs",
+            "facilitation of movement",
+            "fat storage"
+          ]
+        }
+      ],
+      "id": "fs-id1073754",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Bone tissue can be described as ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "dead calcified tissue",
+            "cartilage",
+            "the skeletal system",
+            "dense, hard connective tissue"
+          ]
+        }
+      ],
+      "id": "fs-id1516749",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Without red marrow, bones would not be able to ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "store phosphate",
+            "store calcium",
+            "make blood cells",
+            "move like levers"
+          ]
+        }
+      ],
+      "id": "fs-id1500247",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Yellow marrow has been identified as ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "an area of fat storage",
+            "a point of attachment for muscles",
+            "the hard portion of bone",
+            "the cause of kyphosis"
+          ]
+        }
+      ],
+      "id": "fs-id774002",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following can be found in areas of movement?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "hematopoiesis",
+            "cartilage",
+            "yellow marrow",
+            "red marrow"
+          ]
+        }
+      ],
+      "id": "fs-id1184558",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The skeletal system is made of ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "muscles and tendons",
+            "bones and cartilage",
+            "vitreous humor",
+            "minerals and fat"
+          ]
+        }
+      ],
+      "id": "fs-id1258255",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The skeletal system is composed of bone and cartilage and has many functions. Choose three of these functions and discuss what features of the skeletal system allow it to accomplish these functions."
+        }
+      ],
+      "id": "fs-id1212983",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "It supports the body. The rigid, yet flexible skeleton acts as a framework to support the other organs of the body."
+        },
+        {
+          "type": "paragraph",
+          "text": "It facilitates movement. The movable joints allow the skeleton to change shape and positions; that is, move."
+        },
+        {
+          "type": "paragraph",
+          "text": "It protects internal organs. Parts of the skeleton enclose or partly enclose various organs of the body including our brain, ears, heart, and lungs. Any trauma to these organs has to be mediated through the skeletal system."
+        },
+        {
+          "type": "paragraph",
+          "text": "It produces blood cells. The central cavity of long bones is filled with marrow. The red marrow is responsible for forming red and white blood cells."
+        },
+        {
+          "type": "paragraph",
+          "text": "It stores and releases minerals and fat. The mineral component of bone, in addition to providing hardness to bone, provides a mineral reservoir that can be tapped as needed. Additionally, the yellow marrow, which is found in the central cavity of long bones along with red marrow, serves as a storage site for fat."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "bone",
+      "meaning": "hard, dense connective tissue that forms the structural elements of the skeleton"
+    },
+    {
+      "term": "cartilage",
+      "meaning": "semi-rigid connective tissue found on the skeleton in areas where flexibility and smooth surfaces support movement"
+    },
+    {
+      "term": "hematopoiesis",
+      "meaning": "production of blood cells, which occurs in the red marrow of the bones"
+    },
+    {
+      "term": "orthopedist",
+      "meaning": "doctor who specializes in diagnosing and treating musculoskeletal disorders and injuries"
+    },
+    {
+      "term": "osseous tissue",
+      "meaning": "bone tissue; a hard, dense connective tissue that forms the structural elements of the skeleton"
+    },
+    {
+      "term": "red marrow",
+      "meaning": "connective tissue in the interior cavity of a bone where hematopoiesis takes place"
+    },
+    {
+      "term": "skeletal system",
+      "meaning": "organ system composed of bones and cartilage that provides for movement, support, and protection"
+    },
+    {
+      "term": "yellow marrow",
+      "meaning": "connective tissue in the interior cavity of a bone where fat is stored"
+    }
+  ]
+}

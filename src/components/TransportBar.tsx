@@ -1,7 +1,7 @@
 import React from 'react'
 import { Play, Pause, SkipForward, RotateCcw } from 'lucide-react'
 import { useStore } from '../store/useStore'
-import { useActiveModules } from '../store/moduleStore'
+import { useActiveExtensions } from '../store/extensionStore'
 import { getScenario } from '../store/simulationEngine'
 
 export function TransportBar() {
@@ -16,9 +16,9 @@ export function TransportBar() {
   const seek = useStore(s => s.seek)
   const setSpeed = useStore(s => s.setSpeed)
 
-  const activeModules = useActiveModules()
-  const hasModulePlayable = activeModules.some(m =>
-    typeof m.hasPlayableContent === 'function' ? m.hasPlayableContent() : Boolean(m.hasPlayableContent)
+  const activeExtensions = useActiveExtensions()
+  const hasExtensionPlayable = activeExtensions.some(ext =>
+    typeof ext.hasPlayableContent === 'function' ? ext.hasPlayableContent() : Boolean(ext.hasPlayableContent)
   )
 
   const scenario = getScenario()
@@ -29,7 +29,7 @@ export function TransportBar() {
     ? [1, 60, 600, 3600, 7200]
     : [0.25, 0.5, 1, 2, 4]
 
-  if (!hasStorePlayable && !hasModulePlayable) {
+  if (!hasStorePlayable && !hasExtensionPlayable) {
     return null
   }
 

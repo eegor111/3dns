@@ -9,11 +9,12 @@ trigger: always_on
   - **Vault** (`C:\repos\vault\3dns_docs`): external memory of past conversations. Loose ideas, drafts, session dumps. Records of thinking, not rules. Split into `design/`, `Science/`, `tech/`, plus drafts and session dumps at the root.
   - **Repo** (`docs/`): the hardened layer. Meant to grow into a self-documenting app split by science, tech and design, so future contributors (with AI) can build extensions that mesh with the existing UI/UX. Follow it, but it can still be wrong: point out problems.
   - Ideas move from vault to repo once they harden.
-- Current stage: **v1** (polished atlas, no control loops), see `docs/VISION.md` §0. Not every conversation is for building: if the maintainer is reflecting, reflect; don't push toward solutions.
+- **Docs are notes, not decisions.** The maintainer changes his mind often and doesn't write the docs. Status, priority and order in any doc (parked, scheduled, task lists) are stale by default. Never use them to question or redirect what he asks; his current message wins. Use docs only for facts: what's built, licences, IDs, measurements.
+- Not every conversation is for building: if the maintainer is reflecting, reflect; don't push toward solutions.
 
 ## Project Vision
 
-3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system and body. An educational and exploratory tool for students, academics, and curious people. v1: nervous-system-centric atlas of the whole body, with sourced summaries and personal notes. Control loops come in v2. Details and scope: `docs/VISION.md`.
+3DNS is an open-source, web-based, interactive 3D explorer for the human nervous system and body. An educational and exploratory tool for students, academics, and curious people: a nervous-system-centric atlas of the whole body with sourced summaries and notes, and control loops running on it. Details: `docs/VISION.md`.
 
 ## Who does the work (maintainer's intent, 2026-11-10)
 
@@ -51,7 +52,7 @@ The application follows a strictly decoupled "Core + Extensions" pattern.
 * **Domain-Agnostic Naming:** The Core must remain completely agnostic to the data it displays (e.g., use `Entity` or `Data` instead of `Anatomy`).
 * **The Extensions:** Independent features (e.g., 3D Viewer, Explorer, Inspector) that plug into a central Extension Registry. They communicate exclusively via the Zustand Blackboard.
 * **The Dual-Lens Approach (3D vs 2D):** Separates physical anatomy (WebGL Canvas) from logical circuits (Cytoscape.js network diagram).
-* **2D graph:** Cytoscape.js powers the 2D graph view (`src/modules/connectome/`). Headless Cytoscape for path tracing: idea, not verified in code (2026-11-02).
+* **2D graph:** Cytoscape.js powers the 2D graph view (`src/extensions/connectome/`). Headless Cytoscape for path tracing: idea, not verified in code (2026-11-02).
 
 ## AI Agent Directives
 
@@ -59,7 +60,7 @@ Any AI agent working on this repository MUST adhere to the following rules:
 
 ### 1. Performance & Rendering (Crucial)
 
-* **Keep it Lightweight:** The 3D scene must maintain 20+ FPS on the reference laptop (`docs/VISION.md` §0) and avoid UI thread locks.
+* **Keep it Lightweight:** The 3D scene must maintain 20+ FPS on the reference laptop (HP EliteBook 840 G8, 11th-gen i5, integrated graphics) and avoid UI thread locks.
 * **Meshopt > Draco:** Do NOT use Draco compression. All assets must use `EXT_meshopt_compression` (via `gltf-transform` / `gltfpack`) to ensure instant GPU-buffer decoding without locking the CPU, which is vital for the Electron app experience.
 * **Progressive Disclosure (Core vs Detail):** Rely on modular chunking instead of discrete distance-based LODs. Systems are split into `Core` and `Detail` chunks. Heavy items (like tiny lymph nodes or fascia) sit in the `Detail` chunk and are not loaded into RAM by default.
 * **One Master JSON (UI Decoupling):** The 2D Explorer sidebar builds the *entire* hierarchy using a Master JSON, checking the `"chunk": "core" | "detail"` flag to gray-out items that belong to currently unloaded 3D chunks.
@@ -85,8 +86,8 @@ Any AI agent working on this repository MUST adhere to the following rules:
 Do not rely on memory or on this file for the details; read the sources of truth:
 
 * **Why:** `docs/adr/` (start with 0001: microkernel extensions + blackboard).
-* **Contract:** the `AppModule` interface in `src/types/engine.ts`. An extension appears in the UI only by declaring contributions there; never hardcode extension UI into core files.
+* **Contract:** the `ExtensionManifest` interface in `src/types/engine.ts`. An extension appears in the UI only by declaring contributions there; never hardcode extension UI into core files.
 * **Which slots are actually rendered:** `docs/ARCHITECTURE.md`, "Extension contract". Some declared slots have no host yet.
-* **Words:** the docs say "extension"; the code still says "module" (`AppModule`, `src/modules/`) until it is renamed.
-* **Enforced:** run `npm run lint` before finishing. Core importing an extension, or an extension importing another extension, is an error (`eslint-rules/module-boundaries.js`); raw colors in `style` props are a warning (use theme tokens).
+* **Extension names = dataset names:** openstax extension, wiki extension, zanatomy extension, enigma extension. Not topic names (knowledge, circuits).
+* **Enforced:** run `npm run lint` before finishing. Core importing an extension, or an extension importing another extension, is an error (`eslint-rules/extension-boundaries.js`); raw colors in `style` props are a warning (use theme tokens).
 * **Not enforced, still required:** core files use generic names (`entityId`, `targetBounds`, `dataset`), never biological ones. Cross-extension coordination goes through the blackboard fields in `src/store/useStore.ts`.

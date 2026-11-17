@@ -1,0 +1,352 @@
+{
+  "id": "m45986",
+  "number": "1.3",
+  "kind": "section",
+  "title": "Functions of Human Life",
+  "unit": {
+    "number": 1,
+    "title": "Levels of Organization"
+  },
+  "chapter": {
+    "number": 1,
+    "title": "An Introduction to the Human Body"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m45986/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "59221da8-5fb6-4b3e-9450-079cd616385b",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Explain the importance of organization to the function of the human organism",
+        "Distinguish between metabolism, anabolism, and catabolism",
+        "Provide at least two examples of human responsiveness and human movement",
+        "Compare and contrast growth, differentiation, and reproduction"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The different organ systems each have different functions and therefore unique roles to perform in physiology. These many functions can be summarized in terms of a few that we might consider definitive of human life: organization, metabolism, responsiveness, movement, development, and reproduction."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Organization"
+    },
+    {
+      "type": "paragraph",
+      "text": "A human body consists of trillions of cells organized in a way that maintains distinct internal compartments. These compartments keep body cells separated from external environmental threats and keep the cells moist and nourished. They also separate internal body fluids from the countless microorganisms that grow on body surfaces, including the lining of certain passageways that connect to the outer surface of the body. The intestinal tract, for example, is home to more bacterial cells than the total of all human cells in the body, yet these bacteria are outside the body and cannot be allowed to circulate freely inside the body."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cells, for example, have a cell membrane (also referred to as the plasma membrane) that keeps the intracellular environment—the fluids and organelles—separate from the extracellular environment. Blood vessels keep blood inside a closed circulatory system, and nerves and muscles are wrapped in connective tissue sheaths that separate them from surrounding structures. In the chest and abdomen, a variety of internal membranes keep major organs such as the lungs, heart, and kidneys separate from others."
+    },
+    {
+      "type": "paragraph",
+      "text": "The body’s largest organ system is the integumentary system, which includes the skin and its associated structures, such as hair and nails. The surface tissue of skin is a barrier that protects internal structures and fluids from potentially harmful microorganisms and other toxins."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Metabolism"
+    },
+    {
+      "type": "paragraph",
+      "text": "The first law of thermodynamics holds that energy can neither be created nor destroyed—it can only change form. Your basic function as an organism is to consume (ingest) energy and molecules in the foods you eat, convert some of it into fuel for movement, sustain your body functions, and build and maintain your body structures. There are two types of reactions that accomplish this: anabolism and catabolism."
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Anabolism is the process whereby smaller, simpler molecules are combined into larger, more complex substances. Your body can assemble, by utilizing energy, the complex chemicals it needs by combining small molecules derived from the foods you eat",
+        "Catabolism is the process by which larger more complex substances are broken down into smaller simpler molecules. Catabolism releases energy. The complex molecules found in foods are broken down so the body can use their parts to assemble the structures and substances needed for life."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Taken together, these two processes are called metabolism. Metabolism is the sum of all anabolic and catabolic reactions that take place in the body (Figure 1.5). Both anabolism and catabolism occur simultaneously and continuously to keep you alive."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch01_03_01",
+      "label": "Figure 1.5",
+      "title": "Metabolism",
+      "caption": "Anabolic reactions are building reactions, and they consume energy. Catabolic reactions break materials down and release energy. Metabolism includes both anabolic and catabolic reactions.",
+      "alt": "This illustration shows food entering a cell and being broken down into smaller particles of different colors. This is catabolism, which releases energy. In anabolism, the different colored particles are combined with each other to form larger, multi-colored structures. Anabolism requires an energy input."
+    },
+    {
+      "type": "paragraph",
+      "text": "Every cell in your body makes use of a chemical compound, adenosine triphosphate (ATP), to store and release energy. The cell stores energy in the synthesis (anabolism) of ATP, then moves the ATP molecules to the location where energy is needed to fuel cellular activities. Then the ATP is broken down (catabolism) and a controlled amount of energy is released, which is used by the cell to perform a particular job."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "View this video to learn more about metabolic processes. Which organs of the body likely carry out anabolic processes? What about catabolic processes?"
+        }
+      ],
+      "noteClass": "anatomy interactive"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Responsiveness"
+    },
+    {
+      "type": "paragraph",
+      "text": "Responsiveness is the ability of an organism to adjust to changes in its internal and external environments. An example of responsiveness to external stimuli could include moving toward sources of food and water and away from perceived dangers. Changes in an organism’s internal environment, such as increased body temperature, can cause the responses of sweating and the dilation of blood vessels in the skin in order to decrease body temperature, as shown by the runners in Figure 1.6."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Movement"
+    },
+    {
+      "type": "paragraph",
+      "text": "Human movement includes not only actions at the joints of the body, but also the motion of individual organs and even individual cells. As you read these words, red and white blood cells are moving throughout your body, muscle cells are contracting and relaxing to maintain your posture and to focus your vision, and glands are secreting chemicals to regulate body functions. Your body is coordinating the action of entire muscle groups to enable you to move air into and out of your lungs, to push blood throughout your body, and to propel the food you have eaten through your digestive tract. Consciously, of course, you contract your skeletal muscles to move the bones of your skeleton to get from one place to another (as the runners are doing in Figure 1.6), and to carry out all of the activities of your daily life."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch01_03_02",
+      "label": "Figure 1.6",
+      "title": "Marathon Runners",
+      "caption": "Runners demonstrate two characteristics of living humans—responsiveness and movement. Anatomic structures and physiological processes allow runners to coordinate the action of muscle groups and sweat in response to rising internal body temperature. (credit: Phil Roeder/flickr)",
+      "alt": "This photo shows three young men running in a competitive marathon."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Development, growth and reproduction"
+    },
+    {
+      "type": "paragraph",
+      "text": "Development is all of the changes the body goes through in life. Development includes the process of differentiation, in which unspecialized cells become specialized in structure and function to perform certain tasks in the body. Development also includes the processes of growth and repair, both of which involve cell differentiation."
+    },
+    {
+      "type": "paragraph",
+      "text": "Growth is the increase in body size. Humans, like all multicellular organisms, grow by increasing the number of existing cells, increasing the amount of non-cellular material around cells (such as mineral deposits in bone), and, within very narrow limits, increasing the size of existing cells."
+    },
+    {
+      "type": "paragraph",
+      "text": "Reproduction is the formation of a new organism from parent organisms. In humans, reproduction is carried out by the male and female reproductive systems. Because death will come to all complex organisms, without reproduction, the line of organisms would end."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Most processes that occur in the human body are not consciously controlled. They occur continuously to build, maintain, and sustain life. These processes include: organization, in terms of the maintenance of essential body boundaries; metabolism, including energy transfer via anabolic and catabolic reactions; responsiveness; movement; and growth, differentiation, reproduction, and renewal.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Interactive Link Questions",
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "View this video to learn more about metabolic processes. What kind of catabolism occurs in the heart?"
+        }
+      ],
+      "id": "fs-id1382103",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Fatty acid catabolism."
+        }
+      ],
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Metabolism can be defined as the ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "adjustment by an organism to external or internal changes",
+            "process whereby all unspecialized cells become specialized to perform distinct functions",
+            "process whereby new cells are formed to replace worn-out cells",
+            "sum of all chemical reactions in an organism"
+          ]
+        }
+      ],
+      "id": "fs-id2250378",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Adenosine triphosphate (ATP) is an important molecule because it ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "is the result of catabolism",
+            "releases energy in uncontrolled bursts",
+            "stores energy for use by body cells",
+            "All of the above"
+          ]
+        }
+      ],
+      "id": "fs-id1933014",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Cancer cells can be characterized as “generic” cells that perform no specialized body function. Thus cancer cells lack ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "differentiation",
+            "reproduction",
+            "responsiveness",
+            "both reproduction and responsiveness"
+          ]
+        }
+      ],
+      "id": "fs-id1897403",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "CRITICAL THINKING QUESTIONS",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Explain why the smell of smoke when you are sitting at a campfire does not trigger alarm, but the smell of smoke in your residence hall does."
+        }
+      ],
+      "id": "fs-id1473710",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "When you are sitting at a campfire, your sense of smell adapts to the smell of smoke. Only if that smell were to suddenly and dramatically intensify would you be likely to notice and respond. In contrast, the smell of even a trace of smoke would be new and highly unusual in your residence hall, and would be perceived as danger."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Identify three different ways that growth can occur in the human body."
+        }
+      ],
+      "id": "fs-id2289870",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Growth can occur by increasing the number of existing cells, increasing the size of existing cells, or increasing the amount of non-cellular material around cells."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "anabolism",
+      "meaning": "assembly of more complex molecules from simpler molecules"
+    },
+    {
+      "term": "catabolism",
+      "meaning": "breaking down of more complex molecules into simpler molecules"
+    },
+    {
+      "term": "development",
+      "meaning": "changes an organism goes through during its life"
+    },
+    {
+      "term": "differentiation",
+      "meaning": "process by which unspecialized cells become specialized in structure and function"
+    },
+    {
+      "term": "growth",
+      "meaning": "process of increasing in size"
+    },
+    {
+      "term": "metabolism",
+      "meaning": "sum of all of the body’s chemical reactions"
+    },
+    {
+      "term": "renewal",
+      "meaning": "process by which worn-out cells are replaced"
+    },
+    {
+      "term": "reproduction",
+      "meaning": "process by which new organisms are generated"
+    },
+    {
+      "term": "responsiveness",
+      "meaning": "ability of an organisms or a system to adjust to changes in conditions"
+    }
+  ]
+}

@@ -11,8 +11,8 @@ export type { TopicTag, TopicTaggedSource, TopicDefinition, TopicHighlightedEnti
 /** Any icon component (lucide-react or our own SVG icons) that accepts the common icon props */
 export type IconComponent = React.ComponentType<{ size?: number; color?: string; style?: React.CSSProperties; className?: string }>;
 
-/** Sidebar tab contributed by a module to left or right activity bars */
-export interface ModuleSidebarPanel {
+/** Sidebar tab contributed by an extension to left or right activity bars */
+export interface ExtensionSidebarPanel {
   id: string;
   icon: IconComponent;
   label: string;
@@ -26,7 +26,7 @@ export interface ModuleSidebarPanel {
   pinned?: boolean;
 }
 
-/** Dynamic card / section contributed by a module to the unified Inspector */
+/** Dynamic card / section contributed by an extension to the unified Inspector */
 export interface InspectorContribution {
   id: string;
   label?: string;
@@ -40,12 +40,12 @@ export interface InspectorContribution {
 }
 
 /**
- * Settings tab contributed by a module to the unified Settings host.
+ * Settings tab contributed by an extension to the unified Settings host.
  * Prefer `settings` (data, rendered with the shared control primitives);
  * `component` is the escape hatch for UI no primitive covers. If both are given,
  * `settings` render first, then `component`.
  */
-export interface ModuleSettingsSection {
+export interface ExtensionSettingsSection {
   id: string;
   label: string;
   icon?: IconComponent;
@@ -63,7 +63,7 @@ export type CommandContext =
   | 'sidebar-header';       // Quick actions in panel headers
 
 /** Executable action/command serving as universal UI dispatch catchpoint */
-export interface ModuleCommand {
+export interface ExtensionCommand {
   id: string;
   label: string;
   icon?: IconComponent;
@@ -78,7 +78,7 @@ export interface ModuleCommand {
 }
 
 /** Center viewport canvas definition (e.g. 3D WebGL Canvas, 2D Cytoscape Graph, Slice Viewer) */
-export interface ModuleCanvas {
+export interface ExtensionCanvas {
   id: string;
   label: string;
   icon?: IconComponent;
@@ -86,7 +86,7 @@ export interface ModuleCanvas {
 }
 
 /** Bottom panel contribution (either a bare React component or structured metadata) */
-export type ModuleBottomPanel = 
+export type ExtensionBottomPanel = 
   | React.FC 
   | {
       id: string;
@@ -100,7 +100,7 @@ export type ModuleBottomPanel =
  * It is always on screen, so keep it cheap: subscribe to your own store fields
  * with selectors (useXStore(s => s.field)), never a bare useStore().
  */
-export interface ModuleStatusBarItem {
+export interface ExtensionStatusBarItem {
   id: string;
   side: 'left' | 'right';
   /** Lower = closer to the outer edge of its side. Same "lower first" rule as other priority fields. */
@@ -108,8 +108,34 @@ export interface ModuleStatusBarItem {
   component: React.FC;
 }
 
-/** The unified specification for a 3DNS pluggable module */
-export interface AppModule {
+/** Node inside a custom hierarchy tree contributed to the Explorer */
+export interface ExtensionTreeItem {
+  id: string;
+  label: string;
+  children?: ExtensionTreeItem[];
+  /** Indicates expandable children loaded asynchronously via loadChildren() */
+  hasChildren?: boolean;
+  loadChildren?: () => Promise<ExtensionTreeItem[]>;
+  /** Optional structure key connecting this item to 3D entities */
+  key?: string;
+  /** Optional panel destination opened when this item is activated */
+  open?: { panel: string; ref: string };
+}
+
+/** Tree contributed by an extension to the Explorer tree switcher */
+export interface ExtensionTree {
+  id: string;
+  label: string;
+  /** Static items or initial top-level nodes */
+  items?: ExtensionTreeItem[];
+  /** Lazy loader called on first selection in Explorer */
+  load?: () => Promise<ExtensionTreeItem[]>;
+  /** Display order in the Explorer tree picker (lower first) */
+  order?: number;
+}
+
+/** The unified specification for a 3DNS pluggable extension */
+export interface ExtensionManifest {
   id: string;
   name?: string;
   label?: string; // Backwards-compatible alias for name
@@ -119,14 +145,17 @@ export interface AppModule {
 
   // --- UI Slots ---
   /** Custom sidebar panels injected into left or right sidebars */
-  sidebarPanels?: ModuleSidebarPanel[];
+  sidebarPanels?: ExtensionSidebarPanel[];
+
+  /** Custom hierarchy trees contributed to the Explorer */
+  explorerTrees?: ExtensionTree[];
 
   /** Custom center viewports / canvases */
-  canvases?: ModuleCanvas[];
+  canvases?: ExtensionCanvas[];
 
   /** Bottom panel injected into the collapsible console/timeline area */
-  bottomPanel?: ModuleBottomPanel;
-  bottomPanels?: ModuleBottomPanel[];
+  bottomPanel?: ExtensionBottomPanel;
+  bottomPanels?: ExtensionBottomPanel[];
 
   /** Controls floating directly on top of the 3D canvas above the bottom panel border */
   floatingControls?: React.FC;
@@ -139,15 +168,15 @@ export interface AppModule {
   sceneComponent?: React.FC;
 
   /** Small readouts in the bottom status bar (left or right side) */
-  statusBarItems?: ModuleStatusBarItem[];
+  statusBarItems?: ExtensionStatusBarItem[];
 
-  /** Declares whether this module provides playable simulation/dynamics content */
+  /** Declares whether this extension provides playable simulation/dynamics content */
   hasPlayableContent?: boolean | (() => boolean);
 
-  /** Shared simulation variables owned and written by this module */
+  /** Shared simulation variables owned and written by this extension */
   variables?: VariableDescriptor[];
 
-  /** Sourced simulation models contributed by this module */
+  /** Sourced simulation models contributed by this extension */
   models?: SimulationModel[];
 
   /** Simulation variable bindings to 3D atlas visual channels */
@@ -158,18 +187,18 @@ export interface AppModule {
   inspectorContributions?: InspectorContribution[];
 
   /** Preferences sub-panel contributed to the unified Settings modal */
-  settingsSection?: ModuleSettingsSection;
+  settingsSection?: ExtensionSettingsSection;
 
   /** Registered commands for context menus, hotkeys, floating HUD, and command palette */
-  commands?: ModuleCommand[];
+  commands?: ExtensionCommand[];
 
   // --- Lifecycle Hooks ---
   /** Called once during application initialization */
   init?: () => void | Promise<void>;
 
-  /** Called when the module is activated/enabled by the user */
+  /** Called when the extension is activated/enabled by the user */
   onActivate?: () => void;
 
-  /** Called when the module is deactivated/disabled (cleanup WebGL buffers, listeners) */
+  /** Called when the extension is deactivated/disabled (cleanup WebGL buffers, listeners) */
   onDeactivate?: () => void;
 }

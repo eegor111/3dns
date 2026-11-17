@@ -1,0 +1,68 @@
+{
+  "id": "m46703",
+  "number": "18.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 4,
+    "title": "Fluids and Transport"
+  },
+  "chapter": {
+    "number": 18,
+    "title": "The Cardiovascular System: Blood"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46703/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "5c2fc104-e319-47cc-9040-246115727121",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch19_00_01",
+      "title": "Blood Cells",
+      "caption": "A single drop of blood contains millions of red blood cells, platelets, and white blood cells. One of each type is shown here, isolated from a scanning electron micrograph.",
+      "alt": "This photo shows a red blood cell and a white blood cell."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Identify the primary functions of blood, its fluid and cellular components, and its physical characteristics",
+            "Identify the most important proteins and other solutes present in blood plasma",
+            "Describe the formation of the formed element components of blood",
+            "Discuss the structure and function of red blood cells and hemoglobin",
+            "Classify and characterize white blood cells",
+            "Describe the structure of platelets and explain the process of hemostasis",
+            "Explain the significance of AB and Rh blood groups in blood transfusions",
+            "Discuss a variety of blood disorders"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "Single-celled organisms do not need blood. They obtain nutrients directly from and excrete wastes directly into their environment. The human organism cannot do that. Our large, complex bodies need blood to deliver nutrients to and remove wastes from our trillions of cells. The heart pumps blood throughout the body in a network of blood vessels. Together, these three components—blood, heart, and vessels—make up the cardiovascular system. This chapter focuses on the medium of transport: blood."
+    }
+  ],
+  "glossary": []
+}

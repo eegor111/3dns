@@ -1,37 +1,37 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLayoutStore } from '../store/layoutStore'
-import { useActiveModules } from '../store/moduleStore'
-import type { ModuleCommand } from '../types/module'
+import { useActiveExtensions } from '../store/extensionStore'
+import type { ExtensionCommand } from '../types/engine'
 
 /**
  * Core host for the 'entity-context-menu' command context.
- * Domain-agnostic: it only knows an entityId and renders whatever ModuleCommands
- * the active modules declare for this context.
+ * Domain-agnostic: it only knows an entityId and renders whatever ExtensionCommands
+ * the active extensions declare for this context.
  */
 export const EntityContextMenu = () => {
   const menu = useLayoutStore(state => state.entityContextMenu)
   const closeMenu = useLayoutStore(state => state.closeEntityContextMenu)
-  const activeModules = useActiveModules()
+  const activeExtensions = useActiveExtensions()
   const menuRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState<{ left: number, top: number } | null>(null)
 
   const groups = useMemo(() => {
     if (!menu) return []
     const context = { entityId: menu.entityId }
-    const commands = activeModules
-      .flatMap(m => m.commands || [])
+    const commands = activeExtensions
+      .flatMap(ext => ext.commands || [])
       .filter(cmd => cmd.contexts?.includes('entity-context-menu'))
       .filter(cmd => !cmd.isVisible || cmd.isVisible(context))
 
     // Group by category, preserving declaration order
-    const byCategory = new Map<string, ModuleCommand[]>()
+    const byCategory = new Map<string, ExtensionCommand[]>()
     for (const cmd of commands) {
       const key = cmd.category || ''
       if (!byCategory.has(key)) byCategory.set(key, [])
       byCategory.get(key)!.push(cmd)
     }
     return Array.from(byCategory.values())
-  }, [menu, activeModules])
+  }, [menu, activeExtensions])
 
   // Keep the menu inside the viewport once its size is known
   useLayoutEffect(() => {

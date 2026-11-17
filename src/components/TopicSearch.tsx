@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { Search, X, ExternalLink, Crosshair, BookOpen, Layers } from 'lucide-react'
 import { useTopicRegistry } from '../store/topicRegistry'
+import { useLayoutStore } from '../store/layoutStore'
 import { useStore } from '../store/useStore'
 import { hierarchyData } from '../store/entityRegistry'
 import { findNodeAndPath } from '../utils/treeUtils'
@@ -22,6 +23,7 @@ export function TopicSearch() {
 
   const setSelectedNodeId = useStore(s => s.setSelectedNodeId)
   const setTargetBounds = useStore(s => s.setTargetBounds)
+  const openPanel = useLayoutStore(s => s.openPanel)
 
   // Listen for Ctrl+K shortcut
   useEffect(() => {
@@ -366,7 +368,30 @@ export function TopicSearch() {
                       >
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
                           <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                            {src.url ? (
+                            {src.open ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  openPanel(src.open!.panel, src.open!.ref)
+                                  setIsOpen(false)
+                                }}
+                                style={{
+                                  background: 'none',
+                                  border: 'none',
+                                  padding: 0,
+                                  textAlign: 'left',
+                                  fontSize: 'inherit',
+                                  fontWeight: 'inherit',
+                                  color: 'var(--text-interactive)',
+                                  cursor: 'pointer'
+                                }}
+                                onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                                onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+                                title="Open in reader"
+                              >
+                                {src.title}
+                              </button>
+                            ) : src.url ? (
                               <a
                                 href={src.url}
                                 target="_blank"
@@ -381,17 +406,40 @@ export function TopicSearch() {
                               src.title
                             )}
                           </span>
-                          {src.url && (
-                            <a
-                              href={src.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ color: 'var(--text-secondary)', flexShrink: 0 }}
-                              title="Open original source"
-                            >
-                              <ExternalLink size={12} />
-                            </a>
-                          )}
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                            {src.open && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  openPanel(src.open!.panel, src.open!.ref)
+                                  setIsOpen(false)
+                                }}
+                                style={{
+                                  background: 'none',
+                                  border: 'none',
+                                  padding: 0,
+                                  color: 'var(--text-interactive)',
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center'
+                                }}
+                                title="Open in reader"
+                              >
+                                <BookOpen size={12} />
+                              </button>
+                            )}
+                            {src.url && (
+                              <a
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center' }}
+                                title="Open original source"
+                              >
+                                <ExternalLink size={12} />
+                              </a>
+                            )}
+                          </div>
                         </div>
 
                         {src.authors && (

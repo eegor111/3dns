@@ -12,7 +12,7 @@ import { CameraController } from './components/CameraController'
 import { EntityRenderer } from './components/EntityRenderer'
 import { RenderPipeline } from './components/look/RenderPipeline'
 
-import { useModuleStore } from './store/moduleStore'
+import { useExtensionStore } from './store/extensionStore'
 import type { IconComponent } from './types/engine'
 import { EntityContextMenu } from './components/EntityContextMenu'
 import { SettingsModal } from './components/settings/SettingsModal'
@@ -158,26 +158,26 @@ export default function App() {
     setActiveBottomTab: state.setActiveBottomTab
   })))
 
-  const activeModulesRecord = useModuleStore(state => state.activeModules)
-  const registeredModules = useModuleStore(state => state.registeredModules)
+  const activeExtensionsRecord = useExtensionStore(state => state.activeExtensions)
+  const registeredExtensions = useExtensionStore(state => state.registeredExtensions)
 
-  const activeModules = useMemo(() => {
-    return Object.keys(activeModulesRecord)
-      .filter(id => activeModulesRecord[id])
-      .map(id => registeredModules[id])
+  const activeExtensions = useMemo(() => {
+    return Object.keys(activeExtensionsRecord)
+      .filter(id => activeExtensionsRecord[id])
+      .map(id => registeredExtensions[id])
       .filter(Boolean)
-  }, [activeModulesRecord, registeredModules])
+  }, [activeExtensionsRecord, registeredExtensions])
 
-  // Dynamically build the available panels by combining default ones with the active engines' panels
+  // Dynamically build the available panels by combining default ones with the active extensions' panels
   const availablePanels = { ...PANELS }
   const dynamicLeftTabs = leftSidebarTabs.filter(id => !hiddenTabs.includes(id))
   const dynamicRightTabs = rightSidebarTabs.filter(id => !hiddenTabs.includes(id))
 
   const panelMeta: Record<string, { pinned?: boolean; order?: number }> = {}
 
-  activeModules.forEach(module => {
-    if (module.sidebarPanels) {
-      module.sidebarPanels.forEach(panel => {
+  activeExtensions.forEach(extension => {
+    if (extension.sidebarPanels) {
+      extension.sidebarPanels.forEach(panel => {
         availablePanels[panel.id] = { icon: panel.icon, label: panel.label, component: panel.component }
         panelMeta[panel.id] = { pinned: panel.pinned, order: panel.order }
         if (!hiddenTabs.includes(panel.id) && !dynamicLeftTabs.includes(panel.id) && !dynamicRightTabs.includes(panel.id)) {
@@ -191,7 +191,7 @@ export default function App() {
     }
   })
 
-  // Enforce sort order from module metadata: pinned panels first, then order, then alphabetical
+  // Enforce sort order from extension metadata: pinned panels first, then order, then alphabetical
   const sortTabs = (a: string, b: string) => {
     const metaA = panelMeta[a]
     const metaB = panelMeta[b]
@@ -209,10 +209,16 @@ export default function App() {
   dynamicLeftTabs.sort(sortTabs)
   dynamicRightTabs.sort(sortTabs)
 
+  // Ignore unknown/persisted panel IDs gracefully when an extension is absent or disabled
+  const visibleLeftTabs = dynamicLeftTabs.filter(id => Boolean(availablePanels[id]))
+  const visibleRightTabs = dynamicRightTabs.filter(id => Boolean(availablePanels[id]))
+  const effectiveLeftTab = activeLeftTab && availablePanels[activeLeftTab] ? activeLeftTab : (visibleLeftTabs[0] ?? null)
+  const effectiveRightTab = activeRightTab && availablePanels[activeRightTab] ? activeRightTab : (visibleRightTabs[0] ?? null)
+
   // Persisted panel sizes. The id lists must match the Panels actually rendered below,
   // so each combination of open/closed panels keeps its own remembered layout.
-  const leftPanelShown = Boolean(showLeftSidebar && activeLeftTab && availablePanels[activeLeftTab])
-  const rightPanelShown = Boolean(showRightSidebar && activeRightTab && availablePanels[activeRightTab])
+  const leftPanelShown = Boolean(showLeftSidebar && effectiveLeftTab && availablePanels[effectiveLeftTab])
+  const rightPanelShown = Boolean(showRightSidebar && effectiveRightTab && availablePanels[effectiveRightTab])
   const mainLayout = useDefaultLayout({
     id: '3dns:layout-main',
     panelIds: [...(leftPanelShown ? ['sidebar-left'] : []), 'center', ...(rightPanelShown ? ['sidebar-right'] : [])],
@@ -229,9 +235,9 @@ export default function App() {
     const list: { id: string; label: string; icon?: IconComponent; component?: React.FC }[] = [
       { id: 'anatomy-3d', label: '3D Anatomy', icon: Box }
     ]
-    activeModules.forEach(module => {
-      if (module.canvases) {
-        module.canvases.forEach(c => {
+    activeExtensions.forEach(extension => {
+      if (extension.canvases) {
+        extension.canvases.forEach(c => {
           if (!list.some(existing => existing.id === c.id)) {
             list.push(c)
           }
@@ -239,25 +245,25 @@ export default function App() {
       }
     })
     return list
-  }, [activeModules])
+  }, [activeExtensions])
 
   // Dynamically build available Bottom Panels
   const availableBottomPanels = useMemo(() => {
     const list: { id: string; label: string; icon?: IconComponent; component: React.FC }[] = []
-    activeModules.forEach(module => {
-      if (module.bottomPanels) {
-        module.bottomPanels.forEach(panel => {
+    activeExtensions.forEach(extension => {
+      if (extension.bottomPanels) {
+        extension.bottomPanels.forEach(panel => {
           if (typeof panel === 'function') {
-            list.push({ id: module.id, label: module.name || module.id, icon: module.icon, component: panel })
+            list.push({ id: extension.id, label: extension.name || extension.id, icon: extension.icon, component: panel })
           } else {
             list.push(panel)
           }
         })
-      } else if (module.bottomPanel) {
-        if (typeof module.bottomPanel === 'function') {
-          list.push({ id: module.id, label: module.name || module.id, icon: module.icon, component: module.bottomPanel })
+      } else if (extension.bottomPanel) {
+        if (typeof extension.bottomPanel === 'function') {
+          list.push({ id: extension.id, label: extension.name || extension.id, icon: extension.icon, component: extension.bottomPanel })
         } else {
-          list.push(module.bottomPanel)
+          list.push(extension.bottomPanel)
         }
       }
     })
@@ -277,7 +283,7 @@ export default function App() {
       })
     }
     return list
-  }, [activeModules])
+  }, [activeExtensions])
 
   const effectiveBottomTab = useMemo(() => {
     if (activeBottomTab && availableBottomPanels.some(p => p.id === activeBottomTab)) {
@@ -365,7 +371,7 @@ export default function App() {
           >
             {Object.keys(availablePanels).map(panelId => {
               const panel = availablePanels[panelId]
-              const isActive = contextMenu.side === 'left' ? dynamicLeftTabs.includes(panelId) : dynamicRightTabs.includes(panelId)
+              const isActive = contextMenu.side === 'left' ? visibleLeftTabs.includes(panelId) : visibleRightTabs.includes(panelId)
               return (
                 <div
                   key={panelId}
@@ -378,23 +384,23 @@ export default function App() {
                       if (isActive) {
                         setHiddenTabs([...hiddenTabs, panelId])
                         setLeftSidebarTabs(leftSidebarTabs.filter(id => id !== panelId))
-                        if (activeLeftTab === panelId) setActiveLeftTab(dynamicLeftTabs.find(id => id !== panelId) || null)
+                        if (effectiveLeftTab === panelId) setActiveLeftTab(visibleLeftTabs.find(id => id !== panelId) || null)
                       } else {
                         setHiddenTabs(hiddenTabs.filter(id => id !== panelId))
                         if (!leftSidebarTabs.includes(panelId)) setLeftSidebarTabs([...leftSidebarTabs, panelId])
                         setRightSidebarTabs(rightSidebarTabs.filter(id => id !== panelId))
-                        if (activeRightTab === panelId) setActiveRightTab(dynamicRightTabs.find(id => id !== panelId) || null)
+                        if (effectiveRightTab === panelId) setActiveRightTab(visibleRightTabs.find(id => id !== panelId) || null)
                       }
                     } else {
                       if (isActive) {
                         setHiddenTabs([...hiddenTabs, panelId])
                         setRightSidebarTabs(rightSidebarTabs.filter(id => id !== panelId))
-                        if (activeRightTab === panelId) setActiveRightTab(dynamicRightTabs.find(id => id !== panelId) || null)
+                        if (effectiveRightTab === panelId) setActiveRightTab(visibleRightTabs.find(id => id !== panelId) || null)
                       } else {
                         setHiddenTabs(hiddenTabs.filter(id => id !== panelId))
                         if (!rightSidebarTabs.includes(panelId)) setRightSidebarTabs([...rightSidebarTabs, panelId])
                         setLeftSidebarTabs(leftSidebarTabs.filter(id => id !== panelId))
-                        if (activeLeftTab === panelId) setActiveLeftTab(dynamicLeftTabs.find(id => id !== panelId) || null)
+                        if (effectiveLeftTab === panelId) setActiveLeftTab(visibleLeftTabs.find(id => id !== panelId) || null)
                       }
                     }
                     setContextMenu(null)
@@ -414,7 +420,7 @@ export default function App() {
         {showLeftActivityBar && (
           <div className="activity-bar" onContextMenuCapture={(e) => handleContextMenu(e, 'left')}>
             <div className="activity-group">
-              {renderActivityButtons(dynamicLeftTabs, activeLeftTab, setActiveLeftTab, showLeftSidebar, setShowLeftSidebar, 'left')}
+              {renderActivityButtons(visibleLeftTabs, effectiveLeftTab, setActiveLeftTab, showLeftSidebar, setShowLeftSidebar, 'left')}
             </div>
             <div className="activity-group">
               <button
@@ -440,10 +446,10 @@ export default function App() {
         <PanelGroup id="3dns-main" defaultLayout={mainLayout.defaultLayout} onLayoutChanged={mainLayout.onLayoutChanged} orientation="horizontal" style={{ flex: 1, minWidth: 0, width: 'calc(100vw - 100px)', height: '100%' }}>
 
           {/* Left Dynamic Sidebar */}
-          {showLeftSidebar && activeLeftTab && availablePanels[activeLeftTab] && (
+          {showLeftSidebar && effectiveLeftTab && availablePanels[effectiveLeftTab] && (
             <Panel id="sidebar-left" defaultSize="20%" minSize="15%" maxSize="60%" className="sidebar">
-              <PanelErrorBoundary panelName={availablePanels[activeLeftTab].label}>
-                {React.createElement(availablePanels[activeLeftTab].component)}
+              <PanelErrorBoundary panelName={availablePanels[effectiveLeftTab].label}>
+                {React.createElement(availablePanels[effectiveLeftTab].component)}
               </PanelErrorBoundary>
             </Panel>
           )}
@@ -457,21 +463,25 @@ export default function App() {
               <Panel id="canvas" defaultSize="75%" className="main-canvas" onContextMenu={(e) => e.preventDefault()} style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
                 {/* 3D WebGL Canvas Layer Definition (Preserved mounted in DOM to prevent WebGL context loss) */}
                 {(() => {
-                  const isThreeInPrimary = activeCanvasId === 'anatomy-3d'
-                  const isThreeInSecondary = canvasSplitMode !== 'single' && secondaryCanvasId === 'anatomy-3d'
+                  const effectivePrimaryCanvasId = availableCanvases.some(c => c.id === activeCanvasId)
+                    ? activeCanvasId
+                    : (availableCanvases[0]?.id ?? 'anatomy-3d')
+                  const effectiveSecondaryCanvasId = availableCanvases.some(c => c.id === secondaryCanvasId)
+                    ? secondaryCanvasId
+                    : (availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id ?? availableCanvases[0]?.id ?? 'anatomy-3d')
+
+                  const isThreeInPrimary = effectivePrimaryCanvasId === 'anatomy-3d'
+                  const isThreeInSecondary = canvasSplitMode !== 'single' && effectiveSecondaryCanvasId === 'anatomy-3d'
                   const isThreeActive = isThreeInPrimary || isThreeInSecondary
 
                   const getEngineDesc = (canvasId: string) => {
                     if (canvasId === 'anatomy-3d') return 'Three.js R3F Engine'
                     if (canvasId === 'connectome-2d') return 'Cytoscape.js Connectome'
-                    if (canvasId === 'circuits-2d') return 'Cytoscape.js Circuits'
-                    if (canvasId === 'textbook-reader') return 'OpenStax / Boundless Reader'
-                    if (canvasId === 'dynamics-trace') return 'Simulation Dynamics'
                     return '2D Viewport'
                   }
 
                   const handleSelectPrimaryCanvas = (canvasId: string) => {
-                    if (canvasSplitMode !== 'single' && canvasId === secondaryCanvasId) {
+                    if (canvasSplitMode !== 'single' && canvasId === effectiveSecondaryCanvasId) {
                       swapCanvases()
                       return
                     }
@@ -479,7 +489,7 @@ export default function App() {
                   }
 
                   const handleSelectSecondaryCanvas = (canvasId: string) => {
-                    if (canvasId === activeCanvasId) {
+                    if (canvasId === effectivePrimaryCanvasId) {
                       swapCanvases()
                       return
                     }
@@ -571,10 +581,10 @@ export default function App() {
                             {/* Main Entity Base - Visibility toggled via Settings panel */}
                             <EntityRenderer />
 
-                            {/* Active Modules 3D Scenes */}
-                            {activeModules.map(module => {
-                              if (!module.sceneComponent) return null
-                              return <module.sceneComponent key={module.id} />
+                            {/* Active Extensions 3D Scenes */}
+                            {activeExtensions.map(extension => {
+                              if (!extension.sceneComponent) return null
+                              return <extension.sceneComponent key={extension.id} />
                             })}
                           </Bvh>
                         </Suspense>
@@ -602,7 +612,7 @@ export default function App() {
                       <NavCluster controlsRef={controlsRef} />
 
                       {/* Floating controls on top of 3D canvas */}
-                      {activeModules.some(m => m.floatingControls) && (
+                      {activeExtensions.some(ext => ext.floatingControls) && (
                         <div
                           className="canvas-floating-controls"
                           style={{
@@ -623,9 +633,9 @@ export default function App() {
                             boxShadow: '0 4px 12px var(--ui-shadow)'
                           }}
                         >
-                          {activeModules.map(module => {
-                            if (!module.floatingControls) return null
-                            return <module.floatingControls key={module.id} />
+                          {activeExtensions.map(extension => {
+                            if (!extension.floatingControls) return null
+                            return <extension.floatingControls key={extension.id} />
                           })}
                         </div>
                       )}
@@ -633,7 +643,7 @@ export default function App() {
                   )
 
                   const renderPrimaryHeader = () => {
-                    const activeItem = availableCanvases.find(c => c.id === activeCanvasId) || availableCanvases[0]
+                    const activeItem = availableCanvases.find(c => c.id === effectivePrimaryCanvasId) || availableCanvases[0]
                     const Icon = activeItem?.icon || Box
                     return (
                       <div
@@ -694,7 +704,7 @@ export default function App() {
                               >
                                 {availableCanvases.map(canvas => {
                                   const ItemIcon = canvas.icon || Box
-                                  const isActive = canvas.id === activeCanvasId
+                                  const isActive = canvas.id === effectivePrimaryCanvasId
                                   return (
                                     <div
                                       key={canvas.id}
@@ -726,7 +736,7 @@ export default function App() {
                           </div>
 
                           <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
-                            {getEngineDesc(activeCanvasId)}
+                            {getEngineDesc(effectivePrimaryCanvasId)}
                           </div>
                         </div>
 
@@ -774,8 +784,8 @@ export default function App() {
                             type="button"
                             onClick={() => {
                               setCanvasSplitMode('vertical')
-                              if (secondaryCanvasId === activeCanvasId) {
-                                const next = availableCanvases.find(c => c.id !== activeCanvasId)?.id || 'circuits-2d'
+                              if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
+                                const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id || availableCanvases[0]?.id || 'anatomy-3d'
                                 setSecondaryCanvasId(next)
                               }
                             }}
@@ -798,8 +808,8 @@ export default function App() {
                             type="button"
                             onClick={() => {
                               setCanvasSplitMode('horizontal')
-                              if (secondaryCanvasId === activeCanvasId) {
-                                const next = availableCanvases.find(c => c.id !== activeCanvasId)?.id || 'circuits-2d'
+                              if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
+                                const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id || availableCanvases[0]?.id || 'anatomy-3d'
                                 setSecondaryCanvasId(next)
                               }
                             }}
@@ -823,7 +833,7 @@ export default function App() {
                   }
 
                   const renderSecondaryHeader = () => {
-                    const item = availableCanvases.find(c => c.id === secondaryCanvasId) || availableCanvases[1] || availableCanvases[0]
+                    const item = availableCanvases.find(c => c.id === effectiveSecondaryCanvasId) || availableCanvases[1] || availableCanvases[0]
                     const ItemIcon = item?.icon || Box
                     return (
                       <div
@@ -885,7 +895,7 @@ export default function App() {
                               >
                                 {availableCanvases.map(canvas => {
                                   const Icon = canvas.icon || Box
-                                  const isActive = canvas.id === secondaryCanvasId
+                                  const isActive = canvas.id === effectiveSecondaryCanvasId
                                   return (
                                     <div
                                       key={canvas.id}
@@ -917,7 +927,7 @@ export default function App() {
                           </div>
 
                           <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
-                            {getEngineDesc(secondaryCanvasId)}
+                            {getEngineDesc(effectiveSecondaryCanvasId)}
                           </div>
                         </div>
 
@@ -949,7 +959,7 @@ export default function App() {
                           <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
                             <TopicCanvasBadge />
                             {isThreeInPrimary && threeCanvasElement}
-                            {!isThreeInPrimary && render2DCanvas(activeCanvasId)}
+                            {!isThreeInPrimary && render2DCanvas(effectivePrimaryCanvasId)}
                           </div>
                         </div>
                       ) : (
@@ -963,7 +973,7 @@ export default function App() {
                               <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
                                 <TopicCanvasBadge />
                                 {isThreeInPrimary && threeCanvasElement}
-                                {!isThreeInPrimary && render2DCanvas(activeCanvasId)}
+                                {!isThreeInPrimary && render2DCanvas(effectivePrimaryCanvasId)}
                               </div>
                             </Panel>
 
@@ -973,7 +983,7 @@ export default function App() {
                               {renderSecondaryHeader()}
                               <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
                                 {isThreeInSecondary && threeCanvasElement}
-                                {!isThreeInSecondary && render2DCanvas(secondaryCanvasId)}
+                                {!isThreeInSecondary && render2DCanvas(effectiveSecondaryCanvasId)}
                               </div>
                             </Panel>
                           </PanelGroup>
@@ -1062,10 +1072,10 @@ export default function App() {
           {showRightSidebar && <PanelResizeHandle className="resize-handle-vertical" />}
 
           {/* Right Dynamic Sidebar */}
-          {showRightSidebar && activeRightTab && availablePanels[activeRightTab] && (
+          {showRightSidebar && effectiveRightTab && availablePanels[effectiveRightTab] && (
             <Panel id="sidebar-right" defaultSize="25%" minSize="15%" maxSize="60%" className="right-sidebar">
-              <PanelErrorBoundary panelName={availablePanels[activeRightTab].label}>
-                {React.createElement(availablePanels[activeRightTab].component)}
+              <PanelErrorBoundary panelName={availablePanels[effectiveRightTab].label}>
+                {React.createElement(availablePanels[effectiveRightTab].component)}
               </PanelErrorBoundary>
             </Panel>
           )}
@@ -1076,7 +1086,7 @@ export default function App() {
         {showRightActivityBar && (
           <div className="activity-bar" onContextMenuCapture={(e) => handleContextMenu(e, 'right')}>
             <div className="activity-group">
-              {renderActivityButtons(dynamicRightTabs, activeRightTab, setActiveRightTab, showRightSidebar, setShowRightSidebar, 'right')}
+              {renderActivityButtons(visibleRightTabs, effectiveRightTab, setActiveRightTab, showRightSidebar, setShowRightSidebar, 'right')}
             </div>
           </div>
         )}

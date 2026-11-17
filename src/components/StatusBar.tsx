@@ -1,13 +1,13 @@
 import { useMemo } from 'react'
 import { useLayoutStore } from '../store/layoutStore'
-import { useActiveModules } from '../store/moduleStore'
-import type { ModuleStatusBarItem } from '../types/engine'
+import { useActiveExtensions } from '../store/extensionStore'
+import type { ExtensionStatusBarItem } from '../types/engine'
 import { PanelErrorBoundary } from './PanelErrorBoundary'
 
-const byPriority = (a: ModuleStatusBarItem, b: ModuleStatusBarItem) =>
+const byPriority = (a: ExtensionStatusBarItem, b: ExtensionStatusBarItem) =>
   (a.priority ?? 0) - (b.priority ?? 0) || a.id.localeCompare(b.id)
 
-const renderItem = (item: ModuleStatusBarItem) => (
+const renderItem = (item: ExtensionStatusBarItem) => (
   <div key={item.id} className="statusbar-item">
     <PanelErrorBoundary panelName={item.id} compact>
       <item.component />
@@ -16,21 +16,21 @@ const renderItem = (item: ModuleStatusBarItem) => (
 )
 
 /**
- * Bottom status bar. Shows the `statusBarItems` of active modules.
+ * Bottom status bar. Shows the `statusBarItems` of active extensions.
  * Lower priority sits closer to the outer edge of its side.
- * Subscribes only to the toggle and the module list, so hover/selection never re-render it.
+ * Subscribes only to the toggle and the extension list, so hover/selection never re-render it.
  */
 export function StatusBar() {
   const show = useLayoutStore(s => s.showStatusBar)
-  const activeModules = useActiveModules()
+  const activeExtensions = useActiveExtensions()
 
   const { left, right } = useMemo(() => {
-    const items = activeModules.flatMap(m => m.statusBarItems ?? []).sort(byPriority)
+    const items = activeExtensions.flatMap(ext => ext.statusBarItems ?? []).sort(byPriority)
     return {
       left: items.filter(i => i.side === 'left'),
       right: items.filter(i => i.side === 'right')
     }
-  }, [activeModules])
+  }, [activeExtensions])
 
   if (!show) return null
 

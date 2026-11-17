@@ -1,0 +1,232 @@
+{
+  "id": "m46295",
+  "number": "6.7",
+  "kind": "section",
+  "title": "Calcium Homeostasis: Interactions of the Skeletal System and Other Organ Systems",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 6,
+    "title": "Bone Tissue and the Skeletal System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46295/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "4a2d7732-7817-4883-ba32-3a4b9c0dd8a5",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the effect of too much or too little calcium on the body",
+        "Explain the process of calcium homeostasis"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Calcium is not only the most abundant mineral in bone, it is also the most abundant mineral in the human body. Calcium ions are needed not only for bone mineralization but for tooth health, regulation of the heart rate and strength of contraction, blood coagulation, contraction of smooth and skeletal muscle cells, and regulation of nerve impulse conduction. The normal level of calcium in the blood is about 10 mg/dL. When the body cannot maintain this level, a person will experience hypo- or hypercalcemia."
+    },
+    {
+      "type": "paragraph",
+      "text": "Hypocalcemia, a condition characterized by abnormally low levels of calcium, can have an adverse effect on a number of different body systems including circulation, muscles, nerves, and bone. Without adequate calcium, blood has difficulty coagulating, the heart may skip beats or stop beating altogether, muscles may have difficulty contracting, nerves may have difficulty functioning, and bones may become brittle. The causes of hypocalcemia can range from hormonal imbalances to an improper diet. Treatments vary according to the cause, but prognoses are generally good."
+    },
+    {
+      "type": "paragraph",
+      "text": "Conversely, in hypercalcemia, a condition characterized by abnormally high levels of calcium, the nervous system is underactive, which results in lethargy, sluggish reflexes, constipation and loss of appetite, confusion, and in severe cases, coma."
+    },
+    {
+      "type": "paragraph",
+      "text": "Obviously, calcium homeostasis is critical. The skeletal, endocrine, and digestive systems play a role in this, but the kidneys do, too. These body systems work together to maintain a normal calcium level in the blood (Figure 6.23)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch06_07_01",
+      "label": "Figure 6.23",
+      "title": "Pathways in Calcium Homeostasis",
+      "caption": "The body regulates calcium homeostasis with two pathways; one is signaled to turn on when blood calcium levels drop below normal and one is the pathway that is signaled to turn on when blood calcium levels are elevated.",
+      "alt": "In this illustration, the two mechanisms that maintain calcium homeostasis are shown as two semicircles that are combined, one on top of each other, to make a complete circle. Homeostasis occurs along the diameter of the circle, at the border between the two semicircles. At homoeostasis, normal calcium levels are 10 milligrams per deciliter. The upper semicircle represents the mechanism that reduces elevated calcium levels in the blood when the levels are too high. First, the thyroid gland releases calcitonin. Calcitonin activity inhibits osteoclasts and decreases the reabsorption of calcium ions in the kidney. These two actions cause calcium ion levels in the blood to drop back to homeostasis. The lower semicircle represents the mechanisms that increase calcium levels in the blood when the levels are too low. First, the parathyroid glands release PTH. PTH stimulates osteoclast activity, causing calcium ions to be released from bone. PTH also increases the reabsorption of calcium by the kidney. In addition, PTH also increases calcium absorption in the small intestines via Vitamin D synthesis. These three actions cause calcium ion levels in the blood to increase."
+    },
+    {
+      "type": "paragraph",
+      "text": "Calcium is a chemical element that cannot be produced by any biological processes. The only way it can enter the body is through the diet. The bones act as a storage site for calcium: The body deposits calcium in the bones when blood levels get too high, and it releases calcium when blood levels drop too low. This process is regulated by PTH, vitamin D, and calcitonin."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cells of the parathyroid gland have plasma membrane receptors for calcium. When calcium is not binding to these receptors, the cells release PTH, which stimulates osteoclast proliferation and resorption of bone by osteoclasts. This demineralization process releases calcium into the blood. PTH promotes reabsorption of calcium from the urine by the kidneys, so that the calcium returns to the blood. Finally, PTH stimulates the synthesis of vitamin D, which in turn, stimulates calcium absorption from any digested food in the small intestine."
+    },
+    {
+      "type": "paragraph",
+      "text": "When all these processes return blood calcium levels to normal, there is enough calcium to bind with the receptors on the surface of the cells of the parathyroid glands, and this cycle of events is turned off (Figure 6.23)."
+    },
+    {
+      "type": "paragraph",
+      "text": "When blood levels of calcium get too high, the thyroid gland is stimulated to release calcitonin (Figure 6.23), which inhibits osteoclast activity and stimulates calcium uptake by the bones, but also decreases reabsorption of calcium by the kidneys. All of these actions lower blood levels of calcium. When blood calcium levels return to normal, the thyroid gland stops secreting calcitonin."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Calcium homeostasis, i.e., maintaining a blood calcium level of about 10 mg/dL, is critical for normal body functions. Hypocalcemia can result in problems with blood coagulation, muscle contraction, nerve functioning, and bone strength. Hypercalcemia can result in lethargy, sluggish reflexes, constipation and loss of appetite, confusion, and coma. Calcium homeostasis is controlled by PTH, vitamin D, and calcitonin and the interactions of the skeletal, endocrine, digestive, and urinary systems.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "When calcium levels are too high or too low, which body system is primarily affected?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "skeletal system",
+            "endocrine system",
+            "digestive system",
+            "nervous system"
+          ]
+        }
+      ],
+      "id": "fs-id1284795",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "All of the following play a role in calcium homeostasis except"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "thyroxine",
+            "calcitonin",
+            "parathyroid hormone",
+            "vitamin D"
+          ]
+        }
+      ],
+      "id": "fs-id1829377",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following is most likely to be released when blood calcium levels are elevated?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "thyroxine",
+            "calcitonin",
+            "parathyroid hormone",
+            "vitamin D"
+          ]
+        }
+      ],
+      "id": "fs-id1804706",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "An individual with very low levels of vitamin D presents themselves to you complaining of seemingly fragile bones. Explain how these might be connected."
+        }
+      ],
+      "id": "fs-id1739710",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Vitamin D is required for calcium absorption by the gut. Low vitamin D could lead to insufficient levels of calcium in the blood so the calcium is being released from the bones. The reduction of calcium from the bones can make them weak and subject to fracture."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Describe the effects caused when the parathyroid gland fails to respond to calcium bound to its receptors."
+        }
+      ],
+      "id": "fs-id1640031",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Under “normal” conditions, receptors in the parathyroid glands bind blood calcium. When the receptors are full, the parathyroid gland stops secreting PTH. In the condition described, the parathyroid glands are not responding to the signal that there is sufficient calcium in the blood and they keep releasing PTH, which causes the bone to release more calcium into the blood. Ultimately, the bones become fragile and hypercalcemia can result."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "hypercalcemia",
+      "meaning": "condition characterized by abnormally high levels of calcium"
+    },
+    {
+      "term": "hypocalcemia",
+      "meaning": "condition characterized by abnormally low levels of calcium"
+    }
+  ]
+}

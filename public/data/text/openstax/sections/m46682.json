@@ -1,0 +1,68 @@
+{
+  "id": "m46682",
+  "number": "17.0",
+  "kind": "intro",
+  "title": "Introduction",
+  "unit": {
+    "number": 3,
+    "title": "Regulation, Integration, and Control"
+  },
+  "chapter": {
+    "number": 17,
+    "title": "The Endocrine System"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46682/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "74a4f492-5770-4f10-8b56-db59df550c5a",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [],
+  "blocks": [
+    {
+      "type": "figure",
+      "id": "fig-ch18_00_01",
+      "title": "A Child Catches a Falling Leaf",
+      "caption": "Hormones of the endocrine system coordinate and control growth, metabolism, temperature regulation, the stress response, reproduction, and many other functions. (credit: “seenthroughmylense”/flickr.com)",
+      "alt": "This photo shows a young girl reaching for an orange leaf on an oak tree. She is on a walkway near a creek. The opposite shore is a deep slope covered with more trees in autumn colors."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After studying this chapter, you will be able to:"
+        },
+        {
+          "type": "list",
+          "listType": "bulleted",
+          "items": [
+            "Identify the contributions of the endocrine system to homeostasis",
+            "Discuss the chemical composition of hormones and the mechanisms of hormone action",
+            "Summarize the site of production, regulation, and effects of the hormones of the pituitary, thyroid, parathyroid, adrenal, and pineal glands",
+            "Discuss the hormonal regulation of the reproductive system",
+            "Explain the role of the pancreatic endocrine cells in the regulation of blood glucose",
+            "Identify the hormones released by the heart, kidneys, and other organs with secondary endocrine functions",
+            "Discuss several common diseases associated with endocrine system dysfunction",
+            "Discuss the embryonic development of, and the effects of aging on, the endocrine system"
+          ]
+        }
+      ],
+      "noteClass": "chapter-objectives",
+      "title": "Chapter Objectives"
+    },
+    {
+      "type": "paragraph",
+      "text": "You may never have thought of it this way, but when you send a text message to two friends to meet you at the dining hall at six, you’re sending digital signals that (you hope) will affect their behavior—even though they are some distance away. Similarly, certain cells send chemical signals to other cells in the body that influence their behavior. This long-distance intercellular communication, coordination, and control is critical for homeostasis, and it is the fundamental function of the endocrine system."
+    }
+  ],
+  "glossary": []
+}

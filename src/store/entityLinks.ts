@@ -9,12 +9,14 @@ import { hierarchyData } from './entityRegistry'
  * pulls in a whole group that happens to share its key.
  */
 
-type AnyNode = { id: string; type?: string; structure?: string; children?: AnyNode[] }
+type StructureSide = 'left' | 'right'
+type AnyNode = { id: string; type?: string; structure?: string; side?: StructureSide; children?: AnyNode[] }
 
 const kindOf = (n: AnyNode) => (n.type === 'mesh' ? 'leaf' : 'group')
 
 const idsByKey = new Map<string, string[]>()
 const keyById = new Map<string, string>()
+const idsByStructure = new Map<string, { all: string[]; left: string[]; right: string[] }>()
 
 ;(function index(node: AnyNode) {
   if (node.structure) {
@@ -23,9 +25,28 @@ const keyById = new Map<string, string>()
     const ids = idsByKey.get(k)
     if (ids) ids.push(node.id)
     else idsByKey.set(k, [node.id])
+
+    let bucket = idsByStructure.get(node.structure)
+    if (!bucket) {
+      bucket = { all: [], left: [], right: [] }
+      idsByStructure.set(node.structure, bucket)
+    }
+    bucket.all.push(node.id)
+    if (node.side === 'left') bucket.left.push(node.id)
+    else if (node.side === 'right') bucket.right.push(node.id)
   }
   node.children?.forEach(index)
 })(hierarchyData as AnyNode)
+
+/** All entity IDs carrying a structure key, optionally filtered by side */
+export const getEntityIdsByStructure = (structureKey: string, side?: StructureSide): string[] => {
+  if (!structureKey) return []
+  const bucket = idsByStructure.get(structureKey)
+  if (!bucket) return []
+  if (side === 'left') return bucket.left
+  if (side === 'right') return bucket.right
+  return bucket.all
+}
 
 /** The entity plus every entity linked to it (just itself when it has no partners) */
 export const getLinkedEntityIds = (entityId: string | null): string[] => {

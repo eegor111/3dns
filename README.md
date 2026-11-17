@@ -19,6 +19,6 @@ An open-source, interactive 3D explorer for the human nervous system and body.
 > These docs are written by AI, from conversations with the maintainer, and change as the project and his understanding grow. Nothing here is set in stone. Corrections welcome.
 
 * [**Vision & Epistemic Principles**](docs/VISION.md) — Why 3DNS exists, the abstraction ladder, and how evidence is graded.
-* [**Architecture**](docs/ARCHITECTURE.md) — One-page map of the microkernel UI shell, blackboard state, and modules.
+* [**Architecture**](docs/ARCHITECTURE.md) — One-page map of the microkernel UI shell, blackboard state, and extensions.
 * [**Data Pipeline**](docs/PIPELINE.md) — How anatomical meshes and connectome datasets are compiled and optimized offline.
 * [**Architecture Decision Records (ADRs)**](docs/adr/README.md) — Key structural decisions and contracts.

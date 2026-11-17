@@ -5,7 +5,7 @@ import { useStore } from '../store/useStore'
 import { useRenderStore } from '../store/renderStore'
 import { hierarchyData, systemUrls, isSystemVisible } from '../store/entityRegistry'
 import { findNodeAndPath, getDescendantMeshIds } from '../utils/treeUtils'
-import { getLinkedEntityIds } from '../store/entityLinks'
+import { getLinkedEntityIds, getEntityIdsByStructure } from '../store/entityLinks'
 import { resolveColorArray, applyPaletteToMesh } from '../services/paletteService'
 import { getAllBindings, subscribeToBindings, type SimulationBinding } from '../store/bindingRegistry'
 import { getSimValue, getVariable } from '../store/variableRegistry'
@@ -507,6 +507,17 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     return result
   }
 
+  // Resolve a structure key (and optional side) to this scene's meshes without linkEntities cross-talk
+  const resolveStructureMeshes = (structureKey: string, side?: 'left' | 'right'): Set<THREE.Mesh> => {
+    const result = new Set<THREE.Mesh>()
+    for (const entityId of getEntityIdsByStructure(structureKey, side)) {
+      for (const mesh of resolveEntityMeshes(entityId, false)) {
+        result.add(mesh)
+      }
+    }
+    return result
+  }
+
   const [bindingRevision, setBindingRevision] = useState(0)
 
   // Keep bindings in sync with global binding registry changes
@@ -535,7 +546,7 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
     const groups: { binding: SimulationBinding; meshes: THREE.Mesh[] }[] = []
 
     for (const binding of activeBindings) {
-      const meshesSet = resolveEntityMeshes(binding.structureKey, true)
+      const meshesSet = resolveStructureMeshes(binding.structureKey, binding.side)
       const meshes = Array.from(meshesSet)
       if (meshes.length > 0) {
         groups.push({ binding, meshes })

@@ -1,0 +1,290 @@
+{
+  "id": "m46057",
+  "number": "4.5",
+  "kind": "section",
+  "title": "Nervous Tissue Mediates Perception and Response",
+  "unit": {
+    "number": 1,
+    "title": "Levels of Organization"
+  },
+  "chapter": {
+    "number": 4,
+    "title": "The Tissue Level of Organization"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46057/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "9e163641-a85d-473c-9e27-68357a60d47e",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Identify the classes of cells that make up nervous tissue",
+        "Discuss how nervous tissue mediates perception and response"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Nervous tissue is characterized as being excitable and capable of sending and receiving electrochemical signals that provide the body with information. Two main classes of cells make up nervous tissue: the neuron and neuroglia (Figure 4.18). Neurons propagate information via electrochemical impulses, called action potentials, which are biochemically linked to the release of chemical signals. Neuroglia play an essential role in supporting neurons and modulating their information propagation."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch04_05_01",
+      "label": "Figure 4.18",
+      "title": "The Neuron",
+      "caption": "The cell body of a neuron, also called the soma, contains the nucleus and mitochondria. The dendrites transfer the nerve impulse to the soma. The axon carries the action potential away to another excitable cell. LM × 1600. (Micrograph provided by the Regents of University of Michigan Medical School © 2012)",
+      "alt": "This figure shows a diagram of a neuron and a micrograph showing two neuron cells. The body of the neuron contains a single, purple nucleus. The cell is irregularly shaped, having many projections emerging from its surface. Six sets of dendrites project from the top, right, and bottom edges of the cell. The dendrites are yellow and branch many times after leaving the cell, taking on the appearance of tiny trees. The axon projects from the left edge of the cell. The axon is a long cable like structure that branches into several finger like projections at its end. This is where the neuron makes contact with other cells. A label also notes that the area where the axon emerges from the cell body contains microfibrils and microtubules. The micrograph is considerably less magnified than the diagram. The neurons stain darkly and their nuclei are clearly visible. Their irregular cell body is also visible, along with the beginning of the axons."
+    },
+    {
+      "type": "note",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Follow this link to learn more about nervous tissue. What are the main parts of a nerve cell?"
+        }
+      ],
+      "noteClass": "anatomy interactive"
+    },
+    {
+      "type": "paragraph",
+      "text": "Neurons display distinctive morphology, well suited to their role as conducting cells, with three main parts. The cell body includes most of the cytoplasm, the organelles, and the nucleus. Dendrites branch off the cell body and appear as thin extensions. A long “tail,” the axon, extends from the neuron body and can be wrapped in an insulating layer known as myelin, which is formed by accessory cells. The synapse is the gap between nerve cells, or between a nerve cell and its target, for example, a muscle or a gland, across which the impulse is transmitted by chemical compounds known as neurotransmitters. Neurons categorized as multipolar neurons have several dendrites and a single prominent axon. Bipolar neurons possess a single dendrite and axon with the cell body, while unipolar neurons have only a single process extending out from the cell body, which divides into a functional dendrite and into a functional axon. When a neuron is sufficiently stimulated, it generates an action potential that propagates down the axon towards the synapse. If enough neurotransmitters are released at the synapse to stimulate the next neuron or target, a response is generated."
+    },
+    {
+      "type": "paragraph",
+      "text": "The second class of neural cells comprises the neuroglia or glial cells, which have been characterized as having a simple support role. The word “glia” comes from the Greek word for glue. Recent research is shedding light on the more complex role of neuroglia in the function of the brain and nervous system. Astrocyte cells, named for their distinctive star shape, are abundant in the central nervous system. The astrocytes have many functions, including regulation of ion concentration in the intercellular space, uptake and/or breakdown of some neurotransmitters, and formation of the blood-brain barrier, the membrane that separates the circulatory system from the brain. Microglia protect the nervous system against infection but are not nervous tissue because they are related to macrophages. Oligodendrocyte cells produce myelin in the central nervous system (brain and spinal cord) while the Schwann cell produces myelin in the peripheral nervous system (Figure 4.19)."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch04_05_02",
+      "label": "Figure 4.19",
+      "title": "Nervous Tissue",
+      "caption": "Nervous tissue is made up of neurons and neuroglia. The cells of nervous tissue are specialized to transmit and receive impulses. LM × 872. (Micrograph provided by the Regents of University of Michigan Medical School © 2012)",
+      "alt": "Part A of this diagram shows various types of nerve cells. The largest cell is a neuron. The central body of the neuron contains a single nucleus. Six sets of dendrites project from the top, left and right, edges of the neuron. The dendrites are yellow and branch many times after leaving the cell, taking on the appearance of tiny trees. The axon projects from the bottom edge of the cell and is covered with purple sheaths labeled the myelin sheath. The sheath is not continuous, but instead is a series of equally spaced segments along the axon. Another cell, called an oligodendrocyte, is spider like in appearance, with its leg-like projections each connecting to a segment of the neuron’s myelin sheath. Above the neuron are three astrocytes. They are much smaller than the neuron and have no axons, and are also irregularly shaped cells with many dendrites projecting from the central body. Finally, a microglial cell is shown above the neuron. It is the smallest of the cells in this figure and is an elongated cell with many fine, tentacle-like projections. The projections are concentrated at the two ends of the cell, with the middle area lacking any projections. The micrograph of the neural tissue shows that this tissue is very heterogenous, with both large and small cells embedded in the matrix. Much of the space between the cells is occupied by threadlike nerve fibers."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "The most prominent cell of the nervous tissue, the neuron, is characterized mainly by its ability to receive stimuli and respond by generating an electrical signal, known as an action potential, which can travel rapidly over great distances in the body. A typical neuron displays a distinctive morphology: a large cell body branches out into short extensions called dendrites, which receive chemical signals from other neurons, and a long tail called an axon, which relays signals away from the cell to other neurons, muscles, or glands. Many axons are wrapped by a myelin sheath, a lipid derivative that acts as an insulator and speeds up the transmission of the action potential. Other cells in the nervous tissue, the neuroglia, include the astrocytes, microglia, oligodendrocytes, and Schwann cells.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Interactive Link Questions",
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Follow this link to learn more about nervous tissue. What are the main parts of a nerve cell?"
+        }
+      ],
+      "id": "fs-id1437139",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Dendrites, cell body, and the axon."
+        }
+      ],
+      "sectionClass": "interactive-exercise"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The cells responsible for the transmission of the nerve impulse are ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "neurons",
+            "oligodendrocytes",
+            "astrocytes",
+            "microglia"
+          ]
+        }
+      ],
+      "id": "fs-id1272057",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "A"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "The nerve impulse travels down a(n) ________, away from the cell body."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "dendrite",
+            "axon",
+            "microglia",
+            "collagen fiber"
+          ]
+        }
+      ],
+      "id": "fs-id865633",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following central nervous system cells regulate ions, regulate the uptake and/or breakdown of some neurotransmitters, and contribute to the formation of the blood-brain barrier?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "microglia",
+            "neuroglia",
+            "oligodendrocytes",
+            "astrocytes"
+          ]
+        }
+      ],
+      "id": "fs-id1436751",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which morphological adaptations of neurons make them suitable for the transmission of nerve impulse?"
+        }
+      ],
+      "id": "fs-id1535494",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Neurons are well suited for the transmission of nerve impulses because short extensions, dendrites, receive impulses from other neurons, while a long tail extension, an axon, carries electrical impulses away from the cell to other neurons."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "What are the functions of astrocytes?"
+        }
+      ],
+      "id": "fs-id1501578",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "Astrocytes regulate ions and uptake and/or breakdown of some neurotransmitters and contribute to the formation of the blood-brain-barrier."
+        }
+      ],
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "References",
+      "sectionClass": "references"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stern, P. Focus issue: getting excited about glia. Science [Internet]. 2010 [cited 2012 Dec 4]; 3(147):330-773. Available from:",
+      "sectionClass": "references"
+    },
+    {
+      "type": "paragraph",
+      "text": "http://stke.sciencemag.org/cgi/content/abstract/sigtrans;3/147/eg11",
+      "sectionClass": "references"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ming GL, Song H. Adult neurogenesis in the mammalian central nervous system. Annu. Rev. Neurosci. 2005 [cited 2012 Dec 4]; 28:223–250.",
+      "sectionClass": "references"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "astrocyte",
+      "meaning": "star-shaped cell in the central nervous system that regulates ions and uptake and/or breakdown of some neurotransmitters and contributes to the formation of the blood-brain barrier"
+    },
+    {
+      "term": "myelin",
+      "meaning": "layer of lipid inside some neuroglial cells that wraps around the axons of some neurons"
+    },
+    {
+      "term": "neuroglia",
+      "meaning": "supportive neural cells"
+    },
+    {
+      "term": "neuron",
+      "meaning": "excitable neural cell that transfer nerve impulses"
+    },
+    {
+      "term": "oligodendrocyte",
+      "meaning": "neuroglial cell that produces myelin in the brain"
+    },
+    {
+      "term": "Schwann cell",
+      "meaning": "neuroglial cell that produces myelin in the peripheral nervous system"
+    }
+  ]
+}

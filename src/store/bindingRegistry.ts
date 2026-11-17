@@ -10,20 +10,22 @@
 export type VisualChannel = 'brightness' | 'opacity' | 'tint'
 
 export interface SimulationBinding {
-  /** Unique identifier for the binding (e.g. 'circuits.map_to_heart') */
+  /** Unique identifier for the binding (e.g. 'source.map_to_heart') */
   id: string
   /** Variable ID registered in variableRegistry */
   variableId: string
-  /** Target entity ID / structure key in the atlas */
+  /** Structure key from structures.json (e.g. 'heart', 'vagus-nerve-x') */
   structureKey: string
+  /** Optional side filter; omit to target all meshes of the structure key */
+  side?: 'left' | 'right'
   /** Visual property channel driven by this binding */
   channel: VisualChannel
   /** Expected input domain of the variable [min, max] */
   valueRange: [number, number]
   /** Target output range for the visual channel (default [0.4, 2.0] for brightness) */
   outputRange?: [number, number]
-  /** Module ID owning this binding (for lifecycle management) */
-  ownerModuleId?: string
+  /** Extension ID owning this binding (for lifecycle management) */
+  ownerExtensionId?: string
 }
 
 const bindings = new Map<string, SimulationBinding>()
@@ -40,10 +42,10 @@ function notify(): void {
 /**
  * Register a simulation-to-visual binding.
  */
-export function registerBinding(binding: SimulationBinding, ownerModuleId?: string): void {
+export function registerBinding(binding: SimulationBinding, ownerExtensionId?: string): void {
   const entry: SimulationBinding = {
     ...binding,
-    ownerModuleId: ownerModuleId ?? binding.ownerModuleId
+    ownerExtensionId: ownerExtensionId ?? binding.ownerExtensionId
   }
   bindings.set(entry.id, entry)
   notify()
@@ -59,12 +61,12 @@ export function unregisterBinding(id: string): void {
 }
 
 /**
- * Remove all bindings owned by a given module ID.
+ * Remove all bindings owned by a given extension ID.
  */
-export function unregisterBindingsForModule(ownerModuleId: string): void {
+export function unregisterBindingsForExtension(ownerExtensionId: string): void {
   let changed = false
   for (const [id, binding] of bindings.entries()) {
-    if (binding.ownerModuleId === ownerModuleId) {
+    if (binding.ownerExtensionId === ownerExtensionId) {
       bindings.delete(id)
       changed = true
     }
@@ -89,12 +91,14 @@ export function getAllBindings(): SimulationBinding[] {
 }
 
 /**
- * Get all bindings targeting a specific structure key.
+ * Get all bindings targeting a specific structure key (optionally filtered by side).
  */
-export function getBindingsForStructure(structureKey: string): SimulationBinding[] {
+export function getBindingsForStructure(structureKey: string, side?: 'left' | 'right'): SimulationBinding[] {
   const result: SimulationBinding[] = []
   for (const b of bindings.values()) {
-    if (b.structureKey === structureKey) result.push(b)
+    if (b.structureKey === structureKey && (side === undefined || b.side === side)) {
+      result.push(b)
+    }
   }
   return result
 }

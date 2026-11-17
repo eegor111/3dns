@@ -1,0 +1,228 @@
+{
+  "id": "m46473",
+  "number": "10.1",
+  "kind": "section",
+  "title": "Overview of Muscle Tissues",
+  "unit": {
+    "number": 2,
+    "title": "Support and Movement"
+  },
+  "chapter": {
+    "number": 10,
+    "title": "Muscle Tissue"
+  },
+  "source": {
+    "repo": "openstax/osbooks-anatomy-physiology",
+    "repoUrl": "https://github.com/openstax/osbooks-anatomy-physiology",
+    "bookUrl": "https://openstax.org/details/books/anatomy-and-physiology-2e",
+    "file": "modules/m46473/index.cnxml",
+    "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044",
+    "commitDate": "2026-09-08T23:24:50Z",
+    "uuid": "2313ad72-7d31-4cff-9d60-f6ab7db6605a",
+    "retrieved": "2026-11-11"
+  },
+  "licence": "CC-BY-NC-SA-4.0",
+  "licenceName": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "licenceUrl": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "Access for free at https://openstax.org/details/books/anatomy-and-physiology-2e — OpenStax Anatomy and Physiology 2e (Rice University), CC-BY-NC-SA-4.0.",
+  "objectives": [
+    {
+      "type": "paragraph",
+      "text": "By the end of this section, you will be able to:"
+    },
+    {
+      "type": "list",
+      "listType": "bulleted",
+      "items": [
+        "Describe the different types of muscle",
+        "Explain contractibility and extensibility"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Muscle is one of the four primary tissue types of the body, and the body contains three types of muscle tissue: skeletal muscle, cardiac muscle, and smooth muscle (Figure 10.1). All three muscle tissues have some properties in common; they all exhibit a quality called excitability as their plasma membranes can change their electrical states (from polarized to depolarized) and send an electrical wave called an action potential along the entire length of the membrane. While the nervous system can influence the excitability of cardiac and smooth muscle to some degree, skeletal muscle completely depends on signaling from the nervous system to work properly. On the other hand, both cardiac muscle and smooth muscle can respond to other stimuli, such as hormones and local stimuli."
+    },
+    {
+      "type": "figure",
+      "id": "fig-ch10_01_01",
+      "label": "Figure 10.1",
+      "title": "The Three Types of Muscle Tissue",
+      "caption": "The body contains three types of muscle tissue: (a) skeletal muscle, (b) smooth muscle, and (c) cardiac muscle. (Micrographs provided by the Regents of University of Michigan Medical School © 2012)",
+      "alt": "This figure show the micrographs of skeletal muscle, smooth muscle, and cardiac muscle cells."
+    },
+    {
+      "type": "paragraph",
+      "text": "The muscles all begin the actual process of contracting (shortening) when a protein called actin is pulled by a protein called myosin. This occurs in striated muscle (skeletal and cardiac) after specific binding sites on the actin have been exposed in response to the interaction between calcium ions (Ca++) and proteins (troponin and tropomyosin) that “shield” the actin-binding sites. Ca++ also is required for the contraction of smooth muscle, although its role is different: here Ca++ activates enzymes, which in turn activate myosin heads. All muscles require adenosine triphosphate (ATP) to continue the process of contracting, and they all relax when the Ca++ is removed and the actin-binding sites are re-shielded."
+    },
+    {
+      "type": "paragraph",
+      "text": "A muscle can return to its original length when relaxed due to a quality of muscle tissue called elasticity. It can recoil back to its original length due to elastic fibers. Muscle tissue also has the quality of extensibility; it can stretch or extend. Contractility allows muscle tissue to pull on its attachment points and shorten with force."
+    },
+    {
+      "type": "paragraph",
+      "text": "Differences among the three muscle types include the microscopic organization of their contractile proteins—actin and myosin. The actin and myosin proteins are arranged very regularly in the cytoplasm of individual muscle cells (referred to as fibers) in both skeletal muscle and cardiac muscle, which creates a pattern, or stripes, called striations. The striations are visible with a light microscope under high magnification (see Figure 10.1). Skeletal muscle fibers are multinucleated structures that compose the skeletal muscle. Cardiac muscle fibers each have one to two nuclei and are physically and electrically connected to each other so that the entire heart contracts as one unit (called a syncytium)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Because the actin and myosin are not arranged in such regular fashion in smooth muscle, the cytoplasm of a smooth muscle fiber (which has only a single nucleus) has a uniform, nonstriated appearance (resulting in the name smooth muscle). However, the less organized appearance of smooth muscle should not be interpreted as less efficient. Smooth muscle in the walls of arteries is a critical component that regulates blood pressure necessary to push blood through the circulatory system; and smooth muscle in the skin, visceral organs, and internal passageways is essential for moving all materials through the body."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Chapter Review",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Muscle is the tissue in animals that allows for active movement of the body or materials within the body. There are three types of muscle tissue: skeletal muscle, cardiac muscle, and smooth muscle. Most of the body’s skeletal muscle produces movement by acting on the skeleton. Cardiac muscle is found in the wall of the heart and pumps blood through the circulatory system.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "paragraph",
+      "text": "Smooth muscle is found in the skin, where it is associated with hair follicles; it also is found in the walls of internal organs, blood vessels, and internal passageways, where it assists in moving materials.",
+      "sectionClass": "summary"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Review Questions",
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Muscle that has a striped appearance is described as being ________."
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "elastic",
+            "nonstriated",
+            "excitable",
+            "striated"
+          ]
+        }
+      ],
+      "id": "fs-id2025849",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "D"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which element is important in directly triggering contraction?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "sodium (Na+)",
+            "calcium (Ca++)",
+            "potassium (K+)",
+            "chloride (Cl-)"
+          ]
+        }
+      ],
+      "id": "fs-id1604812",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "B"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Which of the following properties is not common to all three muscle tissues?"
+        },
+        {
+          "type": "list",
+          "listType": "enumerated",
+          "items": [
+            "excitability",
+            "the need for ATP",
+            "at rest, uses shielding proteins to cover actin-binding sites",
+            "elasticity"
+          ]
+        }
+      ],
+      "id": "fs-id2168542",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "C"
+        }
+      ],
+      "sectionClass": "multiple-choice"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Critical Thinking Questions",
+      "sectionClass": "free-response"
+    },
+    {
+      "type": "exercise",
+      "problem": [
+        {
+          "type": "paragraph",
+          "text": "Why is elasticity an important quality of muscle tissue?"
+        }
+      ],
+      "id": "fs-id2277173",
+      "solution": [
+        {
+          "type": "paragraph",
+          "text": "It allows muscle to return to its original length during relaxation after contraction."
+        }
+      ],
+      "sectionClass": "free-response"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "cardiac muscle",
+      "meaning": "striated muscle found in the heart; joined to one another at intercalated discs and under the regulation of pacemaker cells, which contract as one unit to pump blood through the circulatory system. Cardiac muscle is under involuntary control."
+    },
+    {
+      "term": "contractility",
+      "meaning": "ability to shorten (contract) forcibly"
+    },
+    {
+      "term": "elasticity",
+      "meaning": "ability to stretch and rebound"
+    },
+    {
+      "term": "excitability",
+      "meaning": "ability to undergo neural stimulation"
+    },
+    {
+      "term": "extensibility",
+      "meaning": "ability to lengthen (extend)"
+    },
+    {
+      "term": "skeletal muscle",
+      "meaning": "striated, multinucleated muscle that requires signaling from the nervous system to trigger contraction; most skeletal muscles are referred to as voluntary muscles that move bones and produce movement"
+    },
+    {
+      "term": "smooth muscle",
+      "meaning": "nonstriated, mononucleated muscle in the skin that is associated with hair follicles; assists in moving materials in the walls of internal organs, blood vessels, and internal passageways"
+    }
+  ]
+}
