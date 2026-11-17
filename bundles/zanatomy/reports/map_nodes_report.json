@@ -1,0 +1,25 @@
+{
+  "nodes": 3265,
+  "structures": 2041,
+  "by_type": {
+    "collection": 7,
+    "folder": 372,
+    "mesh": 2886
+  },
+  "sides": {
+    "none": 451,
+    "left": 1216,
+    "right": 1219
+  },
+  "side_inferred": 6,
+  "merged_names": {
+    "Middle cerebral artery (M3 segment)": [
+      "Middle cerebral artery (M3 segment)",
+      "Middle cerebral artery (M3-segment)"
+    ],
+    "Central canal": [
+      "Central canal",
+      "Central canal'"
+    ]
+  }
+}
