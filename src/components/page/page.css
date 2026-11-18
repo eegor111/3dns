@@ -1,0 +1,158 @@
+/* Full-window page (Settings, Docs). Colors from theme roles only. */
+
+.page-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+/* The top gap every page keeps, so content never sits on the window's top edge */
+.page-root { --page-top: clamp(40px, 12vh, 130px); }
+
+/* ---------- Navigation column ---------- */
+
+.page-nav {
+  overflow: hidden auto;
+  background: var(--bg-shell);
+  border-right: 1px solid var(--ui-border);
+}
+.page-nav-level {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--page-top) 16px 32px;
+  animation: page-nav-in 0.18s ease-out;
+}
+.page-nav-level[data-direction="back"] { animation-name: page-nav-in-back; }
+@keyframes page-nav-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes page-nav-in-back { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .page-nav-level { animation: none; } }
+
+.page-nav-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+}
+.page-nav-back:hover { color: var(--text-strong); }
+.page-nav-back:focus-visible { outline: 1px solid var(--ui-focus); }
+.page-nav-title {
+  color: var(--text-strong);
+  font-size: 22px;
+  font-weight: var(--font-weight-medium);
+}
+
+.page-nav-group { display: flex; flex-direction: column; gap: 2px; }
+.page-nav-group + .page-nav-group { margin-top: 20px; }
+.page-nav-heading {
+  padding: 0 18px 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.page-nav-item {
+  position: relative;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.12s, background-color 0.12s;
+}
+.page-nav-item:hover { background: var(--bg-hover); }
+.page-nav-item:focus-visible { outline: 1px solid var(--ui-focus); outline-offset: -1px; }
+/* Active: accent text and an accent bar on the left edge */
+.page-nav-item[data-on] { color: var(--accent-active); }
+.page-nav-item[data-on]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--accent-active);
+}
+
+/* ---------- Reading column ---------- */
+
+.page-main {
+  overflow-y: auto;
+  min-width: 0;
+}
+.page-column {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--page-top) 48px 96px;
+}
+.page-heading {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+  font-size: 30px;
+  font-weight: var(--font-weight-medium);
+}
+.page-intro {
+  max-width: 720px;
+  margin-bottom: 40px;
+  color: var(--text-primary);
+  font-family: var(--font-reading);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.page-body { container-type: inline-size; }
+
+/* Cards: PageCard, and every control section placed directly on a page */
+.page-card,
+.page-body > .ctl-section {
+  padding: 28px 30px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+.page-card + .page-card,
+.page-body > * + .ctl-section,
+.page-body > .ctl-section + * { margin-top: 32px; }
+.page-card-title,
+.page-body > .ctl-section > .ctl-section-head .ctl-section-title {
+  margin: 0 0 18px;
+  color: var(--accent-active);
+  font-size: 18px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Reading text inside cards (docs) */
+.page-card p { margin: 0 0 10px; font-family: var(--font-reading); line-height: 1.6; }
+.page-card a { color: var(--text-interactive); }
+.page-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.page-muted { color: var(--text-secondary); }
+.page-fields { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; }
+.page-fields dt { color: var(--text-secondary); }
+.page-fields dd { margin: 0; }
+
+/* ---------- Narrow windows: the nav becomes a strip of short labels ---------- */
+
+@media (max-width: 760px) {
+  .page-root { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .page-nav { border-right: none; border-bottom: 1px solid var(--ui-border); max-height: 40vh; }
+  .page-nav-level { padding-top: 16px; }
+  .page-column { padding: 24px 20px 64px; }
+}

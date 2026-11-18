@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { ExtensionTreeItem } from '../../types/engine'
 import { hierarchyData } from '../../store/entityRegistry'
 import { findNodeAndPath } from '../../utils/treeUtils'
 
@@ -9,6 +10,8 @@ import { findNodeAndPath } from '../../utils/treeUtils'
 
 export interface YeoRegion {
   region: string
+  /** Readable Desikan-Killiany region name, e.g. "Precuneus cortex" */
+  label: string
   side: 'left' | 'right'
   /** Network code with the largest share (Vis, SomMot, DorsAttn, SalVentAttn, Limbic, Cont, Default) */
   network: string | null
@@ -68,4 +71,23 @@ export function regionsForEntity(regions: Record<string, YeoRegion>, entityId: s
 /** Meshes that show a region */
 export function regionEntityIds(r: YeoRegion): string[] {
   return r.entity_ids
+}
+
+/** Explorer browse view: the source's own organisation, 7 networks → the regions mostly in each. */
+export async function loadYeoTree(): Promise<ExtensionTreeItem[]> {
+  await useYeoStore.getState().load()
+  const { networks, regions } = useYeoStore.getState()
+  return networks.map(n => ({
+    id: `yeo:${n.id}`,
+    label: `${n.name} (${n.regions.length})`,
+    children: n.regions.map(id => {
+      const r = regions[id]
+      const share = Math.round((r.shares[n.id] ?? 0) * 100)
+      return {
+        id: `yeo:${id}`,
+        label: `${r.label} (${r.side}) · ${share}%${r.entity_ids.length ? '' : ' · not in the 3D model'}`,
+        entityIds: r.entity_ids
+      }
+    })
+  }))
 }

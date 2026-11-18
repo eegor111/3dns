@@ -3,7 +3,7 @@ import { useStore, hoverEntity } from '../../store/useStore'
 import { List, ListItem, Note } from '../../components/controls'
 import { useYeoStore, regionsForEntity, regionEntityIds, type YeoRegion } from './yeoStore'
 
-const regionLabel = (r: YeoRegion) => `${r.names[0] ?? r.region} (${r.side})`
+const regionLabel = (r: YeoRegion) => `${r.label} (${r.side})`
 
 /**
  * Which of the seven Yeo networks the selected brain region belongs to, how much, and the

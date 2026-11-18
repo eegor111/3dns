@@ -1,17 +1,25 @@
 import { Share2 } from 'lucide-react'
 import type { ExtensionManifest } from '../../types/engine'
 import { YeoCard } from './YeoCard'
-import { useYeoStore, regionsForEntity } from './yeoStore'
+import { useYeoStore, regionsForEntity, loadYeoTree } from './yeoStore'
 
 /**
  * Yeo extension (prototype): the seven Yeo 2011 brain networks on the cortical regions.
- * One source; bundle in bundles/yeo/. For now: an Inspector card only.
+ * One source; bundle in bundles/yeo/. Inspector card + Explorer tree (networks → regions).
  */
 export const YeoExtension: ExtensionManifest = {
   id: 'yeo',
   name: 'Yeo brain networks',
   description: 'Seven resting-state brain networks (Yeo et al. 2011) on the cortical regions: default mode, executive, limbic and more.',
   icon: Share2,
+  explorerTrees: [
+    {
+      id: 'yeo-networks',
+      label: 'Yeo 2011 brain networks',
+      order: 20,
+      load: loadYeoTree
+    }
+  ],
   onActivate: () => {
     useYeoStore.getState().load()
   },

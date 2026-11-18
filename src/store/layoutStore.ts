@@ -29,10 +29,14 @@ export interface LayoutState {
   entityContextMenu: { x: number, y: number, entityId: string } | null
   /** Transient (not persisted): latest opaque ref opened in a panel via openPanel(panelId, ref) */
   panelRefs: Record<string, PanelRefEntry>
-  /** Transient: whether the settings modal is open */
+  /** Transient: whether the settings page is open */
   settingsOpen: boolean
-  /** Last viewed settings tab (persisted, so the modal reopens where you left it) */
+  /** Last viewed settings tab (persisted, so the page reopens where you left it) */
   settingsTab: string | null
+  /** Transient: whether the docs page is open */
+  docsOpen: boolean
+  /** Last viewed docs page: 'credits' | 'bundle/<name>/<page>' (persisted) */
+  docsPath: string
 
   setLeftSidebarTabs: (tabs: string[]) => void
   setRightSidebarTabs: (tabs: string[]) => void
@@ -57,9 +61,12 @@ export interface LayoutState {
   openPanel: (panelId: string, ref: string) => void
   openEntityContextMenu: (x: number, y: number, entityId: string) => void
   closeEntityContextMenu: () => void
-  /** Opens the settings modal, optionally at a specific tab id */
+  /** Opens the settings page, optionally at a specific tab id */
   openSettings: (tabId?: string) => void
   closeSettings: () => void
+  /** Opens the docs page, optionally at a path ('credits', 'bundle/yeo/methods') */
+  openDocs: (path?: string) => void
+  closeDocs: () => void
 }
 
 export const useLayoutStore = create<LayoutState>()(
@@ -85,6 +92,8 @@ export const useLayoutStore = create<LayoutState>()(
       panelRefs: {},
       settingsOpen: false,
       settingsTab: null,
+      docsOpen: false,
+      docsPath: 'credits',
 
       setLeftSidebarTabs: (tabs) => set({ leftSidebarTabs: tabs }),
       setRightSidebarTabs: (tabs) => set({ rightSidebarTabs: tabs }),
@@ -161,8 +170,11 @@ export const useLayoutStore = create<LayoutState>()(
       },
       openEntityContextMenu: (x, y, entityId) => set({ entityContextMenu: { x, y, entityId } }),
       closeEntityContextMenu: () => set({ entityContextMenu: null }),
-      openSettings: (tabId) => set((state) => ({ settingsOpen: true, settingsTab: tabId ?? state.settingsTab })),
-      closeSettings: () => set({ settingsOpen: false })
+      // Settings and Docs are full-window pages: opening one closes the other
+      openSettings: (tabId) => set((state) => ({ settingsOpen: true, docsOpen: false, settingsTab: tabId ?? state.settingsTab })),
+      closeSettings: () => set({ settingsOpen: false }),
+      openDocs: (path) => set((state) => ({ docsOpen: true, settingsOpen: false, docsPath: path ?? state.docsPath })),
+      closeDocs: () => set({ docsOpen: false })
     }),
     {
       name: '3dns:layout',
@@ -203,7 +215,8 @@ export const useLayoutStore = create<LayoutState>()(
         canvasSplitMode: state.canvasSplitMode,
         activeBottomTab: state.activeBottomTab,
         collapsedCardIds: state.collapsedCardIds,
-        settingsTab: state.settingsTab
+        settingsTab: state.settingsTab,
+        docsPath: state.docsPath
       })
     }
   )

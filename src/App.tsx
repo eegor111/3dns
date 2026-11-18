@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { Bvh, CameraControls, ContactShadows } from '@react-three/drei'
 import React, { useRef, useState, useEffect, useMemo } from 'react'
-import { SquareTerminal as TerminalSquare, Settings, Layout, Check, Box, ChevronDown, Columns2, Rows2, Square, ArrowLeftRight, X } from 'lucide-react'
+import { SquareTerminal as TerminalSquare, Settings, Layout, Check, Box, ChevronDown, Columns2, Rows2, Square, ArrowLeftRight, X, Library } from 'lucide-react'
 import { Panel, Group as PanelGroup, Separator as PanelResizeHandle, useDefaultLayout } from 'react-resizable-panels'
 import { useStore } from './store/useStore'
 import { useLayoutStore } from './store/layoutStore'
@@ -15,7 +15,8 @@ import { RenderPipeline } from './components/look/RenderPipeline'
 import { useExtensionStore } from './store/extensionStore'
 import type { IconComponent } from './types/engine'
 import { EntityContextMenu } from './components/EntityContextMenu'
-import { SettingsModal } from './components/settings/SettingsModal'
+import { SettingsPage } from './components/settings/SettingsPage'
+import { DocsPage } from './components/docs/DocsPage'
 import { PanelErrorBoundary } from './components/PanelErrorBoundary'
 import { StatusBar } from './components/StatusBar'
 import { TransportBar } from './components/TransportBar'
@@ -353,7 +354,8 @@ export default function App() {
       </div>
 
       <EntityContextMenu />
-      <SettingsModal />
+      <SettingsPage />
+      <DocsPage />
 
 
       <div className="main-body">
@@ -430,6 +432,14 @@ export default function App() {
                 title="Toggle Bottom Panel"
               >
                 <TerminalSquare size={24} />
+              </button>
+              <button
+                className="icon-btn"
+                onClick={() => useLayoutStore.getState().openDocs()}
+                onContextMenuCapture={(e) => handleContextMenu(e, 'left')}
+                title="Docs: credits, datasets, methods"
+              >
+                <Library size={24} />
               </button>
               <button
                 className="icon-btn"

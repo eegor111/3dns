@@ -21,12 +21,14 @@ How:
     orbitofrontal cortex and temporal pole). A Desikan region often spans several networks: the
     shares say how much.
 
-Requires: bundles/enigma (inputs/regions.json).
+Requires: bundles/enigma (inputs/regions.json for meshes, public/data/enigma/graph.json for readable
+region names), bundles/yeo/scripts/fetch.py (the pinned sources).
 
-Sources (in bundles/yeo/sources/, downloaded 2026-11-17 from github.com/MICA-MNI/ENIGMA, master):
-    - aparc_fsa5.csv, schaefer_400_fsa5.csv, strucLabels_ctx.csv, strucLabels_ctx_schaefer_400.csv
-    - ENIGMA Toolbox code: BSD 3-Clause. Schaefer 2018 parcellation: MIT (CBIG). Yeo et al. 2011,
-      J Neurophysiol 106:1125; Schaefer et al. 2018, Cereb Cortex 28:3095.
+Sources:
+    - bundles/yeo/sources/ (pinned by scripts/fetch.py, ENIGMA Toolbox commit b08974b5):
+      aparc_fsa5.csv, schaefer_400_fsa5.csv, strucLabels_ctx.csv, strucLabels_ctx_schaefer_400.csv
+    - ENIGMA Toolbox code and files: BSD 3-Clause. Schaefer 2018 parcellation: MIT (CBIG).
+      Yeo et al. 2011, J Neurophysiol 106:1125; Schaefer et al. 2018, Cereb Cortex 28:3095.
 
 Outputs: public/data/yeo/networks.json, bundles/yeo/reports/build_report.json
 
@@ -51,6 +53,7 @@ STEP = {
         "aparc_names": os.path.join(SRC, "strucLabels_ctx.csv"),
         "schaefer_names": os.path.join(SRC, "strucLabels_ctx_schaefer_400.csv"),
         "regions": os.path.join(ROOT_DIR, "bundles", "enigma", "inputs", "regions.json"),
+        "enigma_graph": os.path.join(ROOT_DIR, "public", "data", "enigma", "graph.json"),
     },
     "outputs": {
         "app": os.path.join(ROOT_DIR, "public", "data", "yeo", "networks.json"),
@@ -107,16 +110,20 @@ def meshes_for(keys, side, index):
 
 
 def read_ints(path):
+    """A whitespace-separated list of numbers (one label per surface point)."""
     with open(path, encoding="utf-8") as f:
         return [int(float(x)) for x in f.read().split()]
 
 
 def read_names(path):
+    """A comma-separated list of names (one per region or parcel, in label order)."""
     with open(path, encoding="utf-8") as f:
         return [x.strip() for x in f.read().strip().split(",")]
 
 
 def main():
+    """Count, per Desikan region, its surface points in each Yeo network; attach meshes; write the
+    app file (regions with shares and main network, networks with their regions) and a report."""
     aparc = read_ints(STEP["sources"]["aparc"])
     schaefer = read_ints(STEP["sources"]["schaefer"])
     dk_names = read_names(STEP["sources"]["aparc_names"])
@@ -136,6 +143,11 @@ def main():
     with open(STEP["sources"]["regions"], encoding="utf-8") as f:
         region_map = json.load(f)["regions"]
 
+    with open(STEP["sources"]["enigma_graph"], encoding="utf-8") as f:
+        # "Banks of superior temporal sulcus.l" -> "Banks of superior temporal sulcus"
+        dk_label = {n["enigma_id"]: n["label"].rsplit(".", 1)[0] if n["label"][-2:] in (".l", ".r") else n["label"]
+                    for n in json.load(f)["nodes"]}
+
     anatomy = index_anatomy()
     regions = {}
     for dk in dk_names:
@@ -146,6 +158,7 @@ def main():
         entry = region_map.get(token, {})
         regions[dk] = {
             "region": token,
+            "label": dk_label.get(dk, token),
             "side": side,
             "network": max(shares, key=shares.get) if shares else None,
             "shares": dict(sorted(shares.items(), key=lambda kv: -kv[1])),

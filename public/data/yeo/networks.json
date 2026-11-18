@@ -116,6 +116,7 @@
   "regions": {
     "L_bankssts": {
       "region": "bankssts",
+      "label": "Banks of superior temporal sulcus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -136,6 +137,7 @@
     },
     "L_caudalanteriorcingulate": {
       "region": "caudalanteriorcingulate",
+      "label": "Caudal anterior cingulate cortex",
       "side": "left",
       "network": "SalVentAttn",
       "shares": {
@@ -157,6 +159,7 @@
     },
     "L_caudalmiddlefrontal": {
       "region": "caudalmiddlefrontal",
+      "label": "Caudal middle frontal gyrus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -178,6 +181,7 @@
     },
     "L_cuneus": {
       "region": "cuneus",
+      "label": "Cuneus cortex",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -197,6 +201,7 @@
     },
     "L_entorhinal": {
       "region": "entorhinal",
+      "label": "Entorhinal cortex",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -216,6 +221,7 @@
     },
     "L_fusiform": {
       "region": "fusiform",
+      "label": "Fusiform gyrus",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -237,6 +243,7 @@
     },
     "L_inferiorparietal": {
       "region": "inferiorparietal",
+      "label": "Inferior parietal lobule",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -260,6 +267,7 @@
     },
     "L_inferiortemporal": {
       "region": "inferiortemporal",
+      "label": "Inferior temporal gyrus",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -283,6 +291,7 @@
     },
     "L_isthmuscingulate": {
       "region": "isthmuscingulate",
+      "label": "Isthmus of cingulate gyrus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -303,6 +312,7 @@
     },
     "L_lateraloccipital": {
       "region": "lateraloccipital",
+      "label": "Lateral occipital cortex",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -326,6 +336,7 @@
     },
     "L_lateralorbitofrontal": {
       "region": "lateralorbitofrontal",
+      "label": "Lateral orbitofrontal cortex",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -348,6 +359,7 @@
     },
     "L_lingual": {
       "region": "lingual",
+      "label": "Lingual gyrus",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -367,6 +379,7 @@
     },
     "L_medialorbitofrontal": {
       "region": "medialorbitofrontal",
+      "label": "Medial orbitofrontal cortex",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -387,6 +400,7 @@
     },
     "L_middletemporal": {
       "region": "middletemporal",
+      "label": "Middle temporal gyrus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -411,6 +425,7 @@
     },
     "L_parahippocampal": {
       "region": "parahippocampal",
+      "label": "Parahippocampal gyrus",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -431,6 +446,7 @@
     },
     "L_paracentral": {
       "region": "paracentral",
+      "label": "Paracentral lobule",
       "side": "left",
       "network": "SomMot",
       "shares": {
@@ -451,6 +467,7 @@
     },
     "L_parsopercularis": {
       "region": "parsopercularis",
+      "label": "Pars opercularis (Inferior frontal gyrus)",
       "side": "left",
       "network": "SalVentAttn",
       "shares": {
@@ -473,6 +490,7 @@
     },
     "L_parsorbitalis": {
       "region": "parsorbitalis",
+      "label": "Pars orbitalis (Inferior frontal gyrus)",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -493,6 +511,7 @@
     },
     "L_parstriangularis": {
       "region": "parstriangularis",
+      "label": "Pars triangularis (Inferior frontal gyrus)",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -514,6 +533,7 @@
     },
     "L_pericalcarine": {
       "region": "pericalcarine",
+      "label": "Pericalcarine cortex",
       "side": "left",
       "network": "Vis",
       "shares": {
@@ -533,6 +553,7 @@
     },
     "L_postcentral": {
       "region": "postcentral",
+      "label": "Postcentral gyrus",
       "side": "left",
       "network": "SomMot",
       "shares": {
@@ -554,6 +575,7 @@
     },
     "L_posteriorcingulate": {
       "region": "posteriorcingulate",
+      "label": "Posterior cingulate cortex",
       "side": "left",
       "network": "SalVentAttn",
       "shares": {
@@ -579,6 +601,7 @@
     },
     "L_precentral": {
       "region": "precentral",
+      "label": "Precentral gyrus",
       "side": "left",
       "network": "SomMot",
       "shares": {
@@ -602,6 +625,7 @@
     },
     "L_precuneus": {
       "region": "precuneus",
+      "label": "Precuneus cortex",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -626,6 +650,7 @@
     },
     "L_rostralanteriorcingulate": {
       "region": "rostralanteriorcingulate",
+      "label": "Rostral anterior cingulate cortex",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -639,6 +664,7 @@
     },
     "L_rostralmiddlefrontal": {
       "region": "rostralmiddlefrontal",
+      "label": "Rostral middle frontal gyrus",
       "side": "left",
       "network": "Cont",
       "shares": {
@@ -661,6 +687,7 @@
     },
     "L_superiorfrontal": {
       "region": "superiorfrontal",
+      "label": "Superior frontal gyrus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -685,6 +712,7 @@
     },
     "L_superiorparietal": {
       "region": "superiorparietal",
+      "label": "Superior parietal lobule",
       "side": "left",
       "network": "DorsAttn",
       "shares": {
@@ -707,6 +735,7 @@
     },
     "L_superiortemporal": {
       "region": "superiortemporal",
+      "label": "Superior temporal gyrus",
       "side": "left",
       "network": "Default",
       "shares": {
@@ -729,6 +758,7 @@
     },
     "L_supramarginal": {
       "region": "supramarginal",
+      "label": "Supramarginal gyrus",
       "side": "left",
       "network": "SalVentAttn",
       "shares": {
@@ -752,6 +782,7 @@
     },
     "L_frontalpole": {
       "region": "frontalpole",
+      "label": "Frontal pole",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -771,6 +802,7 @@
     },
     "L_temporalpole": {
       "region": "temporalpole",
+      "label": "Temporal pole",
       "side": "left",
       "network": "Limbic",
       "shares": {
@@ -790,6 +822,7 @@
     },
     "L_transversetemporal": {
       "region": "transversetemporal",
+      "label": "Transverse temporal cortex (Heschl)",
       "side": "left",
       "network": "SomMot",
       "shares": {
@@ -809,6 +842,7 @@
     },
     "L_insula": {
       "region": "insula",
+      "label": "Insular cortex",
       "side": "left",
       "network": "SalVentAttn",
       "shares": {
@@ -832,6 +866,7 @@
     },
     "R_bankssts": {
       "region": "bankssts",
+      "label": "Banks of superior temporal sulcus",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -853,6 +888,7 @@
     },
     "R_caudalanteriorcingulate": {
       "region": "caudalanteriorcingulate",
+      "label": "Caudal anterior cingulate cortex",
       "side": "right",
       "network": "SalVentAttn",
       "shares": {
@@ -874,6 +910,7 @@
     },
     "R_caudalmiddlefrontal": {
       "region": "caudalmiddlefrontal",
+      "label": "Caudal middle frontal gyrus",
       "side": "right",
       "network": "Cont",
       "shares": {
@@ -896,6 +933,7 @@
     },
     "R_cuneus": {
       "region": "cuneus",
+      "label": "Cuneus cortex",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -915,6 +953,7 @@
     },
     "R_entorhinal": {
       "region": "entorhinal",
+      "label": "Entorhinal cortex",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -934,6 +973,7 @@
     },
     "R_fusiform": {
       "region": "fusiform",
+      "label": "Fusiform gyrus",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -955,6 +995,7 @@
     },
     "R_inferiorparietal": {
       "region": "inferiorparietal",
+      "label": "Inferior parietal lobule",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -978,6 +1019,7 @@
     },
     "R_inferiortemporal": {
       "region": "inferiortemporal",
+      "label": "Inferior temporal gyrus",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -1001,6 +1043,7 @@
     },
     "R_isthmuscingulate": {
       "region": "isthmuscingulate",
+      "label": "Isthmus of cingulate gyrus",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1022,6 +1065,7 @@
     },
     "R_lateraloccipital": {
       "region": "lateraloccipital",
+      "label": "Lateral occipital cortex",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -1044,6 +1088,7 @@
     },
     "R_lateralorbitofrontal": {
       "region": "lateralorbitofrontal",
+      "label": "Lateral orbitofrontal cortex",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -1066,6 +1111,7 @@
     },
     "R_lingual": {
       "region": "lingual",
+      "label": "Lingual gyrus",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -1085,6 +1131,7 @@
     },
     "R_medialorbitofrontal": {
       "region": "medialorbitofrontal",
+      "label": "Medial orbitofrontal cortex",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -1105,6 +1152,7 @@
     },
     "R_middletemporal": {
       "region": "middletemporal",
+      "label": "Middle temporal gyrus",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1129,6 +1177,7 @@
     },
     "R_parahippocampal": {
       "region": "parahippocampal",
+      "label": "Parahippocampal gyrus",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -1149,6 +1198,7 @@
     },
     "R_paracentral": {
       "region": "paracentral",
+      "label": "Paracentral lobule",
       "side": "right",
       "network": "SomMot",
       "shares": {
@@ -1169,6 +1219,7 @@
     },
     "R_parsopercularis": {
       "region": "parsopercularis",
+      "label": "Pars opercularis (Inferior frontal gyrus)",
       "side": "right",
       "network": "SalVentAttn",
       "shares": {
@@ -1191,6 +1242,7 @@
     },
     "R_parsorbitalis": {
       "region": "parsorbitalis",
+      "label": "Pars orbitalis (Inferior frontal gyrus)",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1211,6 +1263,7 @@
     },
     "R_parstriangularis": {
       "region": "parstriangularis",
+      "label": "Pars triangularis (Inferior frontal gyrus)",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1232,6 +1285,7 @@
     },
     "R_pericalcarine": {
       "region": "pericalcarine",
+      "label": "Pericalcarine cortex",
       "side": "right",
       "network": "Vis",
       "shares": {
@@ -1251,6 +1305,7 @@
     },
     "R_postcentral": {
       "region": "postcentral",
+      "label": "Postcentral gyrus",
       "side": "right",
       "network": "SomMot",
       "shares": {
@@ -1272,6 +1327,7 @@
     },
     "R_posteriorcingulate": {
       "region": "posteriorcingulate",
+      "label": "Posterior cingulate cortex",
       "side": "right",
       "network": "SalVentAttn",
       "shares": {
@@ -1297,6 +1353,7 @@
     },
     "R_precentral": {
       "region": "precentral",
+      "label": "Precentral gyrus",
       "side": "right",
       "network": "SomMot",
       "shares": {
@@ -1318,6 +1375,7 @@
     },
     "R_precuneus": {
       "region": "precuneus",
+      "label": "Precuneus cortex",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1342,6 +1400,7 @@
     },
     "R_rostralanteriorcingulate": {
       "region": "rostralanteriorcingulate",
+      "label": "Rostral anterior cingulate cortex",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1356,6 +1415,7 @@
     },
     "R_rostralmiddlefrontal": {
       "region": "rostralmiddlefrontal",
+      "label": "Rostral middle frontal gyrus",
       "side": "right",
       "network": "Cont",
       "shares": {
@@ -1378,6 +1438,7 @@
     },
     "R_superiorfrontal": {
       "region": "superiorfrontal",
+      "label": "Superior frontal gyrus",
       "side": "right",
       "network": "Default",
       "shares": {
@@ -1401,6 +1462,7 @@
     },
     "R_superiorparietal": {
       "region": "superiorparietal",
+      "label": "Superior parietal lobule",
       "side": "right",
       "network": "DorsAttn",
       "shares": {
@@ -1423,6 +1485,7 @@
     },
     "R_superiortemporal": {
       "region": "superiortemporal",
+      "label": "Superior temporal gyrus",
       "side": "right",
       "network": "SomMot",
       "shares": {
@@ -1445,6 +1508,7 @@
     },
     "R_supramarginal": {
       "region": "supramarginal",
+      "label": "Supramarginal gyrus",
       "side": "right",
       "network": "SalVentAttn",
       "shares": {
@@ -1468,6 +1532,7 @@
     },
     "R_frontalpole": {
       "region": "frontalpole",
+      "label": "Frontal pole",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -1488,6 +1553,7 @@
     },
     "R_temporalpole": {
       "region": "temporalpole",
+      "label": "Temporal pole",
       "side": "right",
       "network": "Limbic",
       "shares": {
@@ -1507,6 +1573,7 @@
     },
     "R_transversetemporal": {
       "region": "transversetemporal",
+      "label": "Transverse temporal cortex (Heschl)",
       "side": "right",
       "network": "SomMot",
       "shares": {
@@ -1526,6 +1593,7 @@
     },
     "R_insula": {
       "region": "insula",
+      "label": "Insular cortex",
       "side": "right",
       "network": "SalVentAttn",
       "shares": {

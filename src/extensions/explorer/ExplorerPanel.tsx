@@ -613,7 +613,10 @@ const ContributedTreeRow = React.memo(({
   top: number;
   stuck?: boolean;
 }) => {
-  const keyEntityIds = useMemo(() => (item.key ? getEntityIdsByStructure(item.key) : []), [item.key]);
+  const keyEntityIds = useMemo(
+    () => item.entityIds ?? (item.key ? getEntityIdsByStructure(item.key) : []),
+    [item.entityIds, item.key]
+  );
   const primaryEntityId = keyEntityIds[0] ?? null;
   const hasKey = keyEntityIds.length > 0;
 
@@ -1349,7 +1352,7 @@ export const ExplorerPanel = () => {
           <div style={{ position: 'relative', height: `${contentHeight}px` }}>
             {guides.map(r => {
               const item = r.node as ExtensionTreeItem;
-              const customHoverId = item.key ? (getEntityIdsByStructure(item.key)[0] ?? null) : null;
+              const customHoverId = item.entityIds?.[0] ?? (item.key ? (getEntityIdsByStructure(item.key)[0] ?? null) : null);
               return (
                 <GuideSegment
                   key={r.node.id}

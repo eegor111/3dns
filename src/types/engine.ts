@@ -118,6 +118,9 @@ export interface ExtensionTreeItem {
   loadChildren?: () => Promise<ExtensionTreeItem[]>;
   /** Optional structure key connecting this item to 3D entities */
   key?: string;
+  /** Optional exact 3D entities (mesh ids) for this item; used instead of `key` when given.
+   *  For items that are one side only (a left-hemisphere region), which a key can't express. */
+  entityIds?: string[];
   /** Optional panel destination opened when this item is activated */
   open?: { panel: string; ref: string };
 }
