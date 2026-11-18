@@ -1,4 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { useLayoutStore } from '../../store/layoutStore'
 import { PageCard, PageShell, type PageNav } from '../page/PageShell'
 import { useDocsStore, type DocsBundle, type MethodsPage, type Monument } from './docsStore'
@@ -144,7 +146,7 @@ function Overview({ bundle }: { bundle: DocsBundle }) {
     ['Sources fetched at a pinned version', bundle.has.fetch_script],
     ['Scripts that rebuild the data', bundle.has.scripts],
     ['Reports with counts', bundle.has.reports],
-    ['Hand-made decisions, each with a reason', bundle.has.decisions]
+    ['Judgment calls, each with a reason', bundle.has.decisions]
   ]
   return (
     <>
@@ -166,14 +168,30 @@ function Overview({ bundle }: { bundle: DocsBundle }) {
   )
 }
 
-/** Markdown, shown as plain text until react-markdown is installed (then rendered). */
+/** Markdown (GitHub flavour: tables, links), links open in a new tab. */
 function Markdown({ text }: { text: string }) {
-  return <pre className="page-pre">{text}</pre>
+  return (
+    <div className="page-md">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{ a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> }}
+      >
+        {text}
+      </ReactMarkdown>
+    </div>
+  )
+}
+
+/** DATASET.md without the parts shown elsewhere: the monument (Overview) and the STEP_ORDER line (for scripts). */
+function datasetForReading(text: string): string {
+  return text
+    .replace(/^STEP_ORDER:.*\n?/m, '')
+    .replace(/^## Monument\s*\n[\s\S]*?(?=^## )/m, '')
 }
 
 function Dataset({ page }: { page: MethodsPage }) {
   return page.dataset
-    ? <PageCard><Markdown text={page.dataset} /></PageCard>
+    ? <PageCard><Markdown text={datasetForReading(page.dataset)} /></PageCard>
     : <PageCard><p className="page-muted">This bundle has no DATASET.md yet.</p></PageCard>
 }
 
@@ -191,7 +209,7 @@ function Methods({ page }: { page: MethodsPage }) {
           {step.doc.summary && <p>{step.doc.summary}</p>}
           <dl className="page-fields">
             {Object.entries(step.doc).filter(([k]) => k !== 'summary').map(([k, v]) => (
-              <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd><pre className="page-pre">{v}</pre></dd></div>
+              <div key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd className="page-prose">{v}</dd></div>
             ))}
             {step.step.requires && step.step.requires.length > 0 && (
               <div style={{ display: 'contents' }}><dt>Requires</dt><dd>{step.step.requires.join(', ')}</dd></div>
@@ -214,7 +232,8 @@ function Methods({ page }: { page: MethodsPage }) {
           </dl>
         </PageCard>
       ))}
-      <PageCard title="Decisions made by people">
+      <PageCard title="Judgment calls">
+        <p className="page-muted">Choices the code can't make by itself (hand-made maps and notes, frozen reviews), each with its reason.</p>
         {page.decisions.length === 0
           ? <p className="page-muted">None in this bundle (it may use another bundle's, see Requires).</p>
           : <ul style={{ margin: 0, paddingLeft: 18 }}>
@@ -231,7 +250,16 @@ function Methods({ page }: { page: MethodsPage }) {
           : Object.entries(page.numbers).map(([file, values]) => (
               <div key={file} style={{ marginBottom: 12 }}>
                 <div className="page-muted" style={{ marginBottom: 6 }}>{file}</div>
-                <pre className="page-pre">{JSON.stringify(values, null, 2)}</pre>
+                <dl className="page-fields">
+                  {Object.entries(values).map(([k, v]) => (
+                    <div key={k} style={{ display: 'contents' }}>
+                      <dt>{k.replace(/_/g, ' ')}</dt>
+                      <dd>{typeof v === 'object' && v !== null
+                        ? Object.entries(v as Record<string, unknown>).map(([a, b]) => `${a}: ${b}`).join(' · ')
+                        : String(v)}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             ))}
       </PageCard>

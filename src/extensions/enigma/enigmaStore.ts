@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import type { ExtensionTreeItem } from '../../types/engine'
 
 /**
  * ENIGMA extension bundle (bundles/enigma/). Data: public/data/enigma/, built by
@@ -85,4 +86,34 @@ export function enigmaPartners(node: EnigmaNode, nodes: EnigmaNode[], edges: Eni
     if (partner) partners.push({ partner, weight: e.structural_weight })
   }
   return partners.sort((a, b) => b.weight - a.weight)
+}
+
+/** Readable region name with its side: "Precentral gyrus (left)" */
+export function enigmaRegionLabel(n: EnigmaNode): string {
+  const side = n.hemisphere === 'left' || n.hemisphere === 'right' ? ` (${n.hemisphere})` : ''
+  return n.label.replace(/\.[lr]$/, '') + side
+}
+
+/**
+ * Explorer browse view. ENIGMA has no tree of its own; its regions only carry two fields of their
+ * own, cortex vs deep (subcortical), and side. So: those two groups, each listed alphabetically.
+ */
+export async function loadEnigmaTree(): Promise<ExtensionTreeItem[]> {
+  await useEnigmaStore.getState().load()
+  const { nodes } = useEnigmaStore.getState()
+  const group = (type: EnigmaNode['type'], label: string): ExtensionTreeItem => {
+    const members = nodes.filter(n => n.type === type)
+      .map(n => ({ n, label: enigmaRegionLabel(n) }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+    return {
+      id: `enigma:${type}`,
+      label: `${label} (${members.length})`,
+      children: members.map(({ n, label }) => ({
+        id: `enigma:${n.id}`,
+        label: n.entity_ids.length ? label : `${label} · not in the 3D model`,
+        entityIds: n.entity_ids
+      }))
+    }
+  }
+  return [group('cortical', 'Cortex'), group('subcortical', 'Deep (subcortical) regions')]
 }

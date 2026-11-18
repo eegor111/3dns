@@ -144,9 +144,27 @@
   line-height: 1.55;
 }
 .page-muted { color: var(--text-secondary); }
+/* Docstring text: keeps its line breaks, in the reading font */
+.page-prose { white-space: pre-line; font-family: var(--font-reading); line-height: 1.6; }
 .page-fields { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; }
 .page-fields dt { color: var(--text-secondary); }
 .page-fields dd { margin: 0; }
+
+/* Rendered Markdown (DATASET.md and other docs) */
+.page-md { font-family: var(--font-reading); line-height: 1.65; }
+.page-md h1 { display: none; } /* the page heading already names it */
+.page-md h2 { margin: 32px 0 12px; color: var(--accent-active); font-size: 18px; font-weight: var(--font-weight-medium); }
+.page-md h2:first-of-type { margin-top: 0; }
+.page-md h3 { margin: 20px 0 8px; color: var(--text-strong); font-size: 15px; }
+.page-md p, .page-md ul, .page-md ol { margin: 0 0 12px; }
+.page-md li { margin-bottom: 4px; }
+.page-md code { padding: 1px 5px; background: var(--bg-primary); border-radius: 3px; font-family: var(--font-mono, monospace); font-size: 0.9em; }
+.page-md pre { padding: 12px 14px; background: var(--bg-primary); border-radius: 4px; overflow-x: auto; }
+.page-md pre code { padding: 0; background: none; }
+.page-md table { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: 13px; }
+.page-md th, .page-md td { padding: 8px 10px; border: 1px solid var(--ui-border); text-align: left; vertical-align: top; }
+.page-md th { color: var(--text-secondary); font-weight: var(--font-weight-medium); }
+.page-md a { color: var(--text-interactive); }
 
 /* ---------- Narrow windows: the nav becomes a strip of short labels ---------- */
 

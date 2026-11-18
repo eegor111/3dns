@@ -1,17 +1,25 @@
 import { Waypoints } from 'lucide-react'
 import type { ExtensionManifest } from '../../types/engine'
 import { EnigmaCard } from './EnigmaCard'
-import { useEnigmaStore, findEnigmaNode } from './enigmaStore'
+import { useEnigmaStore, findEnigmaNode, loadEnigmaTree } from './enigmaStore'
 
 /**
  * ENIGMA extension: the brain's structural connections between 82 regions (ENIGMA Toolbox).
- * One source; bundle in bundles/enigma/. For now: an Inspector card only.
+ * One source; bundle in bundles/enigma/. Inspector card + Explorer list of its 82 regions.
  */
 export const EnigmaExtension: ExtensionManifest = {
   id: 'enigma',
   name: 'ENIGMA brain connections',
   description: 'Structural connections between 82 brain regions (ENIGMA Toolbox normative connectome).',
   icon: Waypoints,
+  explorerTrees: [
+    {
+      id: 'enigma-regions',
+      label: 'ENIGMA brain regions',
+      order: 25,
+      load: loadEnigmaTree
+    }
+  ],
   onActivate: () => {
     useEnigmaStore.getState().load()
   },

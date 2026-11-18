@@ -1,34 +1,42 @@
 """
-ENIGMA Toolbox normative connectome → a brain graph on structure keys (82 regions: 68 Desikan-Killiany
-cortex + 14 subcortical), plus a spectrum of density versions for the cutoff slider.
+Builds the brain-connection graph: which of 82 brain regions are wired to which, and how strongly,
+averaged over 207 healthy adults from the Human Connectome Project (via the ENIGMA Toolbox).
+Each region is linked to the 3D meshes that show it, so the app can light them up.
 
 Why:
-    ENIGMA is one source: structural (and functional) connection strengths between brain regions,
-    averaged over Human Connectome Project subjects. The region → mesh map lets the app light the
-    meshes that show each region. Moved here from .zanatomy_import/connectome.py on 2026-11-17
-    (logic unchanged; only paths and the region map's keys changed).
+    A brain region is easier to understand through what it connects to. ENIGMA gives a single,
+    published, averaged answer for 82 standard regions (68 in the cortex, 14 deeper down), measured
+    from diffusion MRI (the white-matter "cables") and resting-state MRI (regions active together).
 
 How:
-    - Regions map to meshes through inputs/regions.json (hand-made; match = exact / approximate /
-      broader / none), via the `structure` key and `side` on anatomy nodes.
-    - A region with no mesh gets a fallback center from CANONICAL_MNI_FALLBACK below.
-      Caveat: those coordinates are hand-typed, with no source recorded (to replace or cite).
-    - Density versions: edges kept above a weight percentile, 0-99 %; "optimal" = cost-efficiency peak.
+    1. Read the region names and the two 82 x 82 connection tables (structural, functional).
+    2. Link each region to meshes through inputs/regions.json, a hand-made map; each entry says how
+       well the mesh fits the region (exact, approximate, broader, none). Regions without a mesh get
+       a fallback position from CANONICAL_MNI_FALLBACK below (hand-typed, no source recorded yet).
+    3. Most regions are weakly connected to most others, so weak links are cut. Instead of one
+       cutoff, it writes 100 versions (keep the strongest 100 %, 99 %, ... 1 %) and marks the
+       "optimal" one: where the network is most efficient for the number of links it keeps.
+    Moved here from .zanatomy_import/connectome.py on 2026-11-17; the logic is unchanged.
+
+Requires: zanatomy (structure keys and sides on the anatomy nodes), fetch.py (the pinned sources).
 
 Sources:
-    - .zanatomy_import/sources/enigma/hcp_core/*.csv (ENIGMA Toolbox, MICA-MNI; licence unchecked)
-    - public/data/anatomy/*.json (structure keys + sides, from bundles/zanatomy)
-    - bundles/enigma/inputs/regions.json
+    - ENIGMA Toolbox, commit b08974b5, matrices/hcp_connectivity (cached by scripts/fetch.py).
+      Toolbox: BSD 3-Clause. The matrices derive from Human Connectome Project data (HCP Open Access
+      Data Use Terms apply to derived data; see DATASET.md).
+    - public/data/anatomy/*.json (structure keys and sides) and bundles/enigma/inputs/regions.json
 
-Outputs: public/data/enigma/{graph.json, manifest.json, variants/graph_p*.json}
+Outputs: public/data/enigma/{graph.json, manifest.json, variants/graph_p*.json},
+         bundles/enigma/reports/build_report.json
 
-Usage: printf '\\n' | python bundles/enigma/scripts/build.py   (Enter = default preset: full spectrum)
+Usage: python bundles/enigma/scripts/build.py
 """
 import os
 import sys
 import json
 import math
 import bisect
+from collections import Counter
 from datetime import datetime, timezone
 
 # Ensure local modules can be loaded regardless of invocation directory
@@ -37,6 +45,9 @@ ROOT_DIR = os.path.abspath(os.path.join(CURRENT_DIR, "..", "..", ".."))
 IMPORT_DIR = os.path.join(ROOT_DIR, ".zanatomy_import")  # shared console UI lives there for now
 if IMPORT_DIR not in sys.path:
     sys.path.insert(0, IMPORT_DIR)
+if CURRENT_DIR not in sys.path:
+    sys.path.insert(0, CURRENT_DIR)
+from fetch import CACHE_DIR  # noqa: E402  (where fetch.py keeps the pinned sources)
 
 try:
     import numpy as np
@@ -47,7 +58,6 @@ except ImportError:
 from modules.runners import ui
 from modules.runners.theme import UIConfig
 from rich.table import Table
-from rich.prompt import Prompt
 
 def compute_percentile(values, pct):
     """Calculates percentile with or without NumPy."""
@@ -225,12 +235,13 @@ def count_connected_components(adj, num_nodes=82):
     return comp_count
 
 # Directory paths
-SOURCES_DIR = os.path.join(IMPORT_DIR, "sources", "enigma", "hcp_core")
+SOURCES_DIR = CACHE_DIR
 ANATOMY_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
 OUTPUT_CONNECTOME_DIR = os.path.join(ROOT_DIR, "public", "data", "enigma")
 OUTPUT_JSON_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "graph.json")
 OUTPUT_VARIANTS_DIR = os.path.join(OUTPUT_CONNECTOME_DIR, "variants")
 OUTPUT_MANIFEST_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "manifest.json")
+REPORT_DIR = os.path.join(CURRENT_DIR, "..", "reports")
 
 # Hand-made map: ENIGMA region -> Z-Anatomy structure keys, with how well they match.
 # Replaces name matching, which put the insula on an artery and all three "pars" regions on one gyrus.
@@ -285,9 +296,10 @@ CANONICAL_MNI_FALLBACK = {
 }
 
 def load_matrix(filename):
+    """One 82 x 82 connection table (comma-separated numbers) from the fetched sources."""
     filepath = os.path.join(SOURCES_DIR, filename)
     if not os.path.exists(filepath):
-        ui.print_fatal(f"Required dataset file not found: {filepath}", "Please run 'npm run sync' first.")
+        ui.print_fatal(f"Required dataset file not found: {filepath}", "Run bundles/enigma/scripts/fetch.py first.")
         sys.exit(1)
     if HAVE_NUMPY:
         return np.loadtxt(filepath, delimiter=",", dtype=float)
@@ -300,9 +312,10 @@ def load_matrix(filename):
     return matrix
 
 def load_labels(filename):
+    """The region names, in table order (one comma-separated line)."""
     filepath = os.path.join(SOURCES_DIR, filename)
     if not os.path.exists(filepath):
-        ui.print_fatal(f"Required label file not found: {filepath}", "Please run 'npm run sync' first.")
+        ui.print_fatal(f"Required label file not found: {filepath}", "Run bundles/enigma/scripts/fetch.py first.")
         sys.exit(1)
     with open(filepath, "r", encoding="utf-8") as f:
         line = f.read().strip()
@@ -372,6 +385,8 @@ def union_sphere(nodes):
 
 
 def main():
+    """Read the tables, link regions to meshes, find the cutoffs, write the 100 graph versions and
+    the catalog."""
     ui.clear_screen()
     ui.print_header("3DNS Connectome Graph Compiler")
     ui.print_info("Source dataset:", SOURCES_DIR)
@@ -514,134 +529,11 @@ def main():
     ui.console.print(f"    [spacer]•[/spacer] [text]Optimal Routing Peak:[/text] [info]{optimal_peak_pct:.1f}%[/info] [spacer](highest global signal efficiency per wire count)[/spacer]")
     ui.print_divider()
 
-    # Available Presets Table
-    ui.console.print()
-    ui.print_step("Available Density Presets:")
-
-    table = Table(show_header=True, header_style="info", border_style="grid")
-    table.add_column("ID", justify="right", style="info", width=4)
-    table.add_column("Preset Configuration", style="text", width=42)
-    table.add_column("Center / Scope", justify="right", style="info", width=16)
-    table.add_column("Spectrum", justify="center", style="text", width=12)
-    table.add_column("Topology & Purpose", style="text", width=38)
-
-    table.add_row(
-        "1",
-        "[bold bright_yellow]Complete 100-Level Spectrum (recommended)[/]",
-        f"{optimal_peak_pct:.1f}% (Peak)",
-        "100 Files",
-        "0% to 99% filtration with persistence scoring (1-100)"
-    )
-    table.add_row(
-        "2",
-        "Balanced 11-File Spectrum",
-        f"{optimal_peak_pct:.1f}%",
-        "11 Files (±5%)",
-        "Cost-efficiency peak (63.5% - 73.5%), unified graph"
-    )
-    table.add_row(
-        "3",
-        "Core Neural Highways",
-        "80.0%",
-        "11 Files (±5%)",
-        "Major trunk tracts only, prunes light bridges"
-    )
-    table.add_row(
-        "4",
-        "Full Exploratory Web",
-        "55.0%",
-        "11 Files (±5%)",
-        "Dense mesh including light associative fibers"
-    )
-    table.add_row(
-        "5",
-        "Custom Configuration",
-        "Custom",
-        "User Defined",
-        "Specify manual center, step increment, and spread"
-    )
-
-    ui.console.print(table)
-
-    preset_choice = Prompt.ask(
-        "\n[info]Select preset ID[/info] [spacer](Press Enter for 1 - Complete 100-Level Spectrum)[/spacer]",
-        console=ui.console,
-        default="1"
-    ).strip()
-
-    if preset_choice == "2":
-        center_pct = optimal_peak_pct
-        step_val = 1.0
-        spread_val = 5
-        total_files_count = 2 * spread_val + 1
-        pct_spectrum = []
-        for offset in range(-spread_val, spread_val + 1):
-            target_p = round(center_pct + offset * step_val, 1)
-            target_p = max(0.0, min(99.9, target_p))
-            pct_spectrum.append((offset, target_p))
-    elif preset_choice == "3":
-        center_pct = 80.0
-        step_val = 1.0
-        spread_val = 5
-        total_files_count = 2 * spread_val + 1
-        pct_spectrum = []
-        for offset in range(-spread_val, spread_val + 1):
-            target_p = round(center_pct + offset * step_val, 1)
-            target_p = max(0.0, min(99.9, target_p))
-            pct_spectrum.append((offset, target_p))
-    elif preset_choice == "4":
-        center_pct = 55.0
-        step_val = 1.0
-        spread_val = 5
-        total_files_count = 2 * spread_val + 1
-        pct_spectrum = []
-        for offset in range(-spread_val, spread_val + 1):
-            target_p = round(center_pct + offset * step_val, 1)
-            target_p = max(0.0, min(99.9, target_p))
-            pct_spectrum.append((offset, target_p))
-    elif preset_choice == "5":
-        center_prompt = Prompt.ask(
-            f"\n[info]?[/info] [text]Enter center percentile[/text] ([primary]0-99%[/primary], default: [info]{optimal_peak_pct:.1f}[/info])",
-            console=ui.console,
-            default=f"{optimal_peak_pct:.1f}"
-        )
-        try:
-            center_pct = float(center_prompt.strip())
-        except Exception:
-            center_pct = optimal_peak_pct
-
-        step_prompt = Prompt.ask(
-            "[info]?[/info] [text]Enter step increment in %[/text] ([primary]e.g. 1.0[/primary], default: [info]1.0[/info])",
-            console=ui.console,
-            default="1.0"
-        )
-        try:
-            step_val = max(0.1, float(step_prompt.strip()))
-        except Exception:
-            step_val = 1.0
-
-        spread_prompt = Prompt.ask(
-            "[info]?[/info] [text]Enter steps on each side[/text] ([primary]default: 5 -> 11 files[/primary])",
-            console=ui.console,
-            default="5"
-        )
-        try:
-            spread_val = max(1, int(spread_prompt.strip()))
-        except Exception:
-            spread_val = 5
-
-        total_files_count = 2 * spread_val + 1
-        pct_spectrum = []
-        for offset in range(-spread_val, spread_val + 1):
-            target_p = round(center_pct + offset * step_val, 1)
-            target_p = max(0.0, min(99.9, target_p))
-            pct_spectrum.append((offset, target_p))
-    else:
-        # Default: 1 - Complete 100-Level Spectrum (0% to 99%)
-        center_pct = optimal_peak_pct
-        step_val = 1.0
-        total_files_count = 100
-        pct_spectrum = [(p - int(round(optimal_peak_pct)), float(p)) for p in range(100)]
+    # Full spectrum: 100 versions, keeping the strongest 100 %, 99 %, ... 1 % of connections
+    center_pct = optimal_peak_pct
+    step_val = 1.0
+    total_files_count = 100
+    pct_spectrum = [(p - int(round(optimal_peak_pct)), float(p)) for p in range(100)]
 
     ui.console.print()
     ui.print_step(
@@ -768,6 +660,22 @@ def main():
 
     with open(OUTPUT_MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(manifest_payload, f, indent=2)
+
+    # Report: the numbers the docs show (the Methods page reads reports/, never typed values)
+    optimal = next((v for v in manifest_variants if v["is_optimal"]), None)
+    report = {
+        "regions": num_nodes,
+        "regions_with_meshes": matched_3d_count,
+        "regions_without_meshes": num_nodes - matched_3d_count,
+        "region_matches": dict(sorted(Counter(n["match"] for n in nodes).items())),
+        "cutoff_versions": len(manifest_variants),
+        "optimal_percentile": optimal_peak_pct,
+        "connections_in_optimal_version": optimal["edge_count"] if optimal else None,
+        "percolation_percentile": percolation_pct,
+    }
+    os.makedirs(REPORT_DIR, exist_ok=True)
+    with open(os.path.join(REPORT_DIR, "build_report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2)
 
     # 7. Stylized Cyberpunk Spectrum Report Table
     ui.console.print()

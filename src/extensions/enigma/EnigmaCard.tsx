@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { CornerUpRight } from 'lucide-react'
 import { useStore, hoverEntity } from '../../store/useStore'
 import { List, ListItem, Note } from '../../components/controls'
-import { useEnigmaStore, findEnigmaNode, enigmaPartners } from './enigmaStore'
+import { useEnigmaStore, findEnigmaNode, enigmaPartners, enigmaRegionLabel } from './enigmaStore'
 
 const SHOWN = 5
 
@@ -44,7 +44,7 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             {shown.map(({ partner, weight }) => (
               <ListItem
                 key={partner.id}
-                title={partner.label.replace(/\.l$/, ' (left)').replace(/\.r$/, ' (right)') + (partner.mesh_id ? '' : ' · not in the 3D model')}
+                title={enigmaRegionLabel(partner) + (partner.mesh_id ? '' : ' · not in the 3D model')}
                 hint={partner.mesh_id ? 'Select this region' : 'The 3D model has no part for this region'}
                 trailing={<>{weight.toFixed(1)}{partner.mesh_id && <CornerUpRight size={12} />}</>}
                 onClick={partner.mesh_id ? () => {

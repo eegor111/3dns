@@ -3,7 +3,7 @@
     "title": "3DNS Human Connectome Graph",
     "source": "ENIGMA Toolbox (Human Connectome Project Normative Connectome)",
     "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
-    "generated_at": "2026-11-17T07:51:30.709036+00:00",
+    "generated_at": "2026-11-18T07:34:41.653148+00:00",
     "percentile": 2.0,
     "cutoff_weight": 2.6556,
     "optimal_percentile": 68.5,

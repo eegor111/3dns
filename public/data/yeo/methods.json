@@ -1,23 +1,23 @@
 {
   "title": "Yeo 2011 brain networks",
-  "dataset": "# Yeo 2011 brain networks\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\n| Built from | People | Years | Scale | Link |\n| :--- | :--- | :--- | :--- | :--- |\n| Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants | 13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner) | 2011 networks; 2018 parcels; 2021 ENIGMA Toolbox | 1,000 resting brains, clustered into 7 networks that tile the whole cortex | [Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4) |\n\nA thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity\nrevealed seven large networks that divide up the cortex. Later work split the same map into 400\nparcels from 1,489 people, so it can be laid over other atlases like ours.\n\n## What the source contains\n\n- **Yeo 2011:** the cortex divided into 7 (and 17) resting-state networks: visual, somatomotor,\n  dorsal attention, salience / ventral attention, limbic, frontoparietal control, default mode.\n- **Schaefer 2018:** 100–1,000 parcels, each labelled with its Yeo network.\n- **ENIGMA Toolbox:** both of the above, plus the Desikan-Killiany atlas, on one shared brain\n  surface (fsaverage5, 20,484 points).\n\n## What we took, and why\n\n- The 400-parcel Schaefer map with Yeo 7-network labels, and the Desikan-Killiany map, both on the\n  shared surface. Overlaying them gives, for each of the 68 Desikan regions (the regions our\n  meshes and the ENIGMA graph use), the share of its surface in each network.\n- **Left out:** the 17-network version (finer, harder to explain), other parcel counts, the\n  confidence maps, everything subcortical (Yeo is cortex only).\n\n## Outputs\n\n- `public/data/yeo/networks.json`: per region: network shares, main network, meshes; per network: its regions.\n- Counts: see the generated methods page (`public/data/yeo/methods.json`) and `reports/`.\n\n## Version\n\nENIGMA Toolbox repository, commit `b08974b55243060cbc1fad12c87048037446e8f7` (2026-01-15),\npinned with SHA-256 checksums in `scripts/fetch.py`.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (licence not chosen yet; see tasks).\n- **ENIGMA Toolbox files:** BSD 3-Clause; notice kept in `sources/LICENSE-ENIGMA-Toolbox`.\n- **Schaefer 2018 parcellation:** MIT (CBIG repository, `ThomasYeoLab/CBIG`).\n- **Output (`networks.json`):** derived numbers; carries the notices above.\n\n## Requires\n\n- `enigma`: the region → mesh map (`bundles/enigma/inputs/regions.json`) and readable region\n  names (`public/data/enigma/graph.json`).\n\n## Rebuild\n\n```\npython bundles/yeo/scripts/fetch.py\npython bundles/yeo/scripts/build.py\npython pipeline/methods.py yeo\n```\n\n## Known gaps\n\n- Cortex only: no amygdala, hippocampus, thalamus. Yeo's \"limbic\" is orbitofrontal cortex and\n  temporal pole, not the textbook limbic system.\n- Region → mesh matches come from ENIGMA's hand-made map (unreviewed); the rostral anterior\n  cingulate has no mesh.\n- Desikan regions are coarse: many span several networks (the shares show how much).\n- The MIT notice text for the Schaefer labels is not copied into `sources/` yet (CBIG licence file).\n",
+  "dataset": "# Yeo 2011 brain networks\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nA thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity\nrevealed seven large networks that divide up the cortex. Later work split the same map into 400\nparcels from 1,489 people, so it can be laid over other atlases like ours.\n\n- **Built from:** Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants\n- **People:** 13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner)\n- **Years:** 2011 networks; 2018 parcels; 2021 ENIGMA Toolbox\n- **Scale:** 1,000 resting brains, clustered into 7 networks that tile the whole cortex\n- **Links:** [Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4)\n\n## What the source contains\n\n- **Yeo 2011:** the cortex divided into 7 (and 17) resting-state networks: visual, somatomotor,\n  dorsal attention, salience / ventral attention, limbic, frontoparietal control, default mode.\n- **Schaefer 2018:** 100–1,000 parcels, each labelled with its Yeo network.\n- **ENIGMA Toolbox:** both of the above, plus the Desikan-Killiany atlas, on one shared brain\n  surface (fsaverage5, 20,484 points).\n\n## What we took, and why\n\n- The 400-parcel Schaefer map with Yeo 7-network labels, and the Desikan-Killiany map, both on the\n  shared surface. Overlaying them gives, for each of the 68 Desikan regions (the regions our\n  meshes and the ENIGMA graph use), the share of its surface in each network.\n- **Left out:** the 17-network version (finer, harder to explain), other parcel counts, the\n  confidence maps, everything subcortical (Yeo is cortex only).\n\n## Outputs\n\n- `public/data/yeo/networks.json`: per region: network shares, main network, meshes; per network: its regions.\n- Counts: see the generated methods page (`public/data/yeo/methods.json`) and `reports/`.\n\n## Version\n\nENIGMA Toolbox repository, commit `b08974b55243060cbc1fad12c87048037446e8f7` (2026-01-15),\npinned with SHA-256 checksums in `scripts/fetch.py`.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (licence not chosen yet; see tasks).\n- **ENIGMA Toolbox files:** BSD 3-Clause; notice kept in `sources/LICENSE-ENIGMA-Toolbox`.\n- **Schaefer 2018 parcellation:** MIT (CBIG repository, `ThomasYeoLab/CBIG`).\n- **Output (`networks.json`):** derived numbers; carries the notices above.\n\n## Requires\n\n- `enigma`: the region → mesh map (`bundles/enigma/inputs/regions.json`) and readable region\n  names (`public/data/enigma/graph.json`).\n\n## Rebuild\n\n```\npython bundles/yeo/scripts/fetch.py\npython bundles/yeo/scripts/build.py\npython pipeline/methods.py yeo\n```\n\n## Known gaps\n\n- Cortex only: no amygdala, hippocampus, thalamus. Yeo's \"limbic\" is orbitofrontal cortex and\n  temporal pole, not the textbook limbic system.\n- Region → mesh matches come from ENIGMA's hand-made map (unreviewed); the rostral anterior\n  cingulate has no mesh.\n- Desikan regions are coarse: many span several networks (the shares show how much).\n- The MIT notice text for the Schaefer labels is not copied into `sources/` yet (CBIG licence file).\n",
   "monument": {
+    "Story": "A thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity revealed seven large networks that divide up the cortex. Later work split the same map into 400 parcels from 1,489 people, so it can be laid over other atlases like ours.",
     "Built from": "Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants",
     "People": "13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner)",
     "Years": "2011 networks; 2018 parcels; 2021 ENIGMA Toolbox",
     "Scale": "1,000 resting brains, clustered into 7 networks that tile the whole cortex",
-    "Link": "[Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4)",
-    "Story": "A thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity revealed seven large networks that divide up the cortex. Later work split the same map into 400 parcels from 1,489 people, so it can be laid over other atlases like ours."
+    "Links": "[Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4)"
   },
   "about": "How the yeo data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "yeo",
-  "generated": "2026-11-17",
-  "commit": "bb28d28c362db0b5cada495621af5e62e6942b8d",
+  "generated": "2026-11-18",
+  "commit": "aa349b8318ce1e43dc918e76c0684f89e591697f",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
       "script": "bundles/yeo/scripts/fetch.py",
-      "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/fetch.py",
       "doc": {
         "summary": "Download the Yeo bundle's four source files from the ENIGMA Toolbox repository, at a pinned commit,\nand check each against its recorded SHA-256. Writes bundles/yeo/sources/.",
         "Why": "Replicable inputs: the same commit gives the same bytes, and the checksums prove it. The files\nare small and their licences allow redistribution (ENIGMA Toolbox: BSD 3-Clause; Schaefer 2018\nparcellation: MIT), so the pinned copies are kept in the bundle too.",
@@ -48,7 +48,7 @@
             58,
             60
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/fetch.py#L58-L60"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/fetch.py#L58-L60"
         },
         {
           "name": "fetch",
@@ -57,7 +57,7 @@
             63,
             78
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/fetch.py#L63-L78"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/fetch.py#L63-L78"
         },
         {
           "name": "main",
@@ -66,13 +66,13 @@
             81,
             84
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/fetch.py#L81-L84"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/fetch.py#L81-L84"
         }
       ]
     },
     {
       "script": "bundles/yeo/scripts/build.py",
-      "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py",
       "doc": {
         "summary": "Yeo 2011 seven brain networks → the 68 cortical ENIGMA (Desikan-Killiany) regions → structure keys.",
         "Why": "The seven resting-state networks (visual, somatomotor, dorsal attention, salience / ventral\nattention, limbic, frontoparietal control, default mode) are how brain function is often\nexplained. Showing which network a region mostly belongs to links anatomy to function.",
@@ -108,7 +108,7 @@
             78,
             91
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py#L78-L91"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py#L78-L91"
         },
         {
           "name": "meshes_for",
@@ -117,7 +117,7 @@
             94,
             109
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py#L94-L109"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py#L94-L109"
         },
         {
           "name": "read_ints",
@@ -126,7 +126,7 @@
             112,
             115
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py#L112-L115"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py#L112-L115"
         },
         {
           "name": "read_names",
@@ -135,7 +135,7 @@
             118,
             121
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py#L118-L121"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py#L118-L121"
         },
         {
           "name": "main",
@@ -144,7 +144,7 @@
             124,
             199
           ],
-          "url": "https://github.com/eegor111/3dns/blob/bb28d28c362db0b5cada495621af5e62e6942b8d/bundles/yeo/scripts/build.py#L124-L199"
+          "url": "https://github.com/eegor111/3dns/blob/aa349b8318ce1e43dc918e76c0684f89e591697f/bundles/yeo/scripts/build.py#L124-L199"
         }
       ]
     }

@@ -15,7 +15,7 @@ What it collects (docs/BUNDLES.md §8):
     - Code links: https://github.com/<repo>/blob/<commit>/<file>#L<a>-L<b>, where <commit> is the
       commit checked out when this runs (read from .git, no git command). Caveat: if the working
       files differ from that commit, the line numbers can be off; generate after committing.
-    - Decisions made by people: every entry in bundles/<name>/inputs/*.json that carries a
+    - Judgment calls (choices the code can't make by itself): every entry in bundles/<name>/inputs/*.json that carries a
       `note` or `reason`, plus frozen files (an inputs file with `model` and `runDate` = AI output).
     - Numbers: top-level numbers and small tables from bundles/<name>/reports/*.json.
 
@@ -74,8 +74,11 @@ def current_commit():
 def split_docstring(doc):
     """Module docstring → {"summary": first paragraph, "<Section>": text, ...}."""
     out, current, buf = {}, "summary", []
+    in_summary = True  # the first paragraph is always the summary, even if a line ends in ':'
     for line in (doc or "").strip().splitlines():
-        m = SECTION_RE.match(line) if not line.startswith((" ", "\t", "-")) else None
+        if in_summary and not line.strip():
+            in_summary = False
+        m = SECTION_RE.match(line) if not in_summary and not line.startswith((" ", "\t", "-")) else None
         if m:
             out[current] = "\n".join(buf).strip()
             current, buf = m.group(1), [m.group(2)] if m.group(2) else []
@@ -179,7 +182,7 @@ def script_order(bundle_dir, scripts):
 
 
 def dataset_doc(bundle_dir):
-    """DATASET.md as text, its title (first '# ' line) and its monument table as fields."""
+    """DATASET.md as text, its title (first '# ' line) and its monument as fields."""
     path = os.path.join(bundle_dir, "DATASET.md")
     if not os.path.exists(path):
         return None, None, None
@@ -189,13 +192,16 @@ def dataset_doc(bundle_dir):
     monument = None
     m = re.search(r"^## Monument\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if m:
-        rows = [l.strip() for l in m.group(1).splitlines() if l.strip().startswith("|")]
-        cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
-        if len(cells) >= 3:  # header, separator, values
-            monument = dict(zip(cells[0], cells[2]))
-            prose = m.group(1)[m.group(1).rfind(rows[-1]) + len(rows[-1]):].strip()
-            if prose:
-                monument["Story"] = " ".join(prose.split())
+        # "- **Field:** value" lines are the fields; the paragraph(s) around them are the story
+        monument, story = {}, []
+        for line in m.group(1).splitlines():
+            f = re.match(r"^- \*\*(.+?):\*\*\s*(.*)$", line.strip())
+            if f:
+                monument[f.group(1)] = f.group(2)
+            elif line.strip() and not line.strip().startswith("-"):
+                story.append(line.strip())
+        if story:
+            monument = {"Story": " ".join(story), **monument}
     return text, title, monument
 
 

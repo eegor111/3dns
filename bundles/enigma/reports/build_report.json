@@ -1,0 +1,15 @@
+{
+  "regions": 82,
+  "regions_with_meshes": 80,
+  "regions_without_meshes": 2,
+  "region_matches": {
+    "approximate": 24,
+    "broader": 8,
+    "exact": 48,
+    "none": 2
+  },
+  "cutoff_versions": 100,
+  "optimal_percentile": 68.5,
+  "connections_in_optimal_version": 381,
+  "percolation_percentile": 75.8
+}

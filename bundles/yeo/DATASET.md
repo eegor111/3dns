@@ -4,13 +4,15 @@ STEP_ORDER: fetch, build
 
 ## Monument
 
-| Built from | People | Years | Scale | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants | 13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner) | 2011 networks; 2018 parcels; 2021 ENIGMA Toolbox | 1,000 resting brains, clustered into 7 networks that tile the whole cortex | [Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4) |
-
 A thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity
 revealed seven large networks that divide up the cortex. Later work split the same map into 400
 parcels from 1,489 people, so it can be laid over other atlases like ours.
+
+- **Built from:** Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants
+- **People:** 13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner)
+- **Years:** 2011 networks; 2018 parcels; 2021 ENIGMA Toolbox
+- **Scale:** 1,000 resting brains, clustered into 7 networks that tile the whole cortex
+- **Links:** [Yeo et al. 2011](https://doi.org/10.1152/jn.00338.2011) · [Schaefer et al. 2018](https://doi.org/10.1093/cercor/bhx179) · [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4)
 
 ## What the source contains
 
