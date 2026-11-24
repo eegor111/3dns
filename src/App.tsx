@@ -1,19 +1,11 @@
-import { Canvas } from '@react-three/fiber'
-import { Bvh, CameraControls, ContactShadows } from '@react-three/drei'
-import React, { useRef, useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { SquareTerminal as TerminalSquare, Settings, Layout, Check, Box, ChevronDown, Columns2, Rows2, Square, ArrowLeftRight, X, Library } from 'lucide-react'
 import { Panel, Group as PanelGroup, Separator as PanelResizeHandle, useDefaultLayout } from 'react-resizable-panels'
+import { useShallow } from 'zustand/react/shallow'
 import { useStore } from './store/useStore'
 import { useLayoutStore } from './store/layoutStore'
-import { Suspense } from 'react'
-import { useShallow } from 'zustand/react/shallow'
-import { GlobalLoader } from './components/GlobalLoader'
-import { CameraController } from './components/CameraController'
-import { EntityRenderer } from './components/EntityRenderer'
-import { RenderPipeline } from './components/look/RenderPipeline'
-
-import { useExtensionStore } from './store/extensionStore'
-import type { IconComponent } from './types/engine'
+import { useActiveExtensions } from './store/extensionStore'
+import type { ExtensionCanvas, IconComponent } from './types/engine'
 import { EntityContextMenu } from './components/EntityContextMenu'
 import { SettingsPage } from './components/settings/SettingsPage'
 import { DocsPage } from './components/docs/DocsPage'
@@ -21,9 +13,6 @@ import { PanelErrorBoundary } from './components/PanelErrorBoundary'
 import { StatusBar } from './components/StatusBar'
 import { TransportBar } from './components/TransportBar'
 import { TopicSearch, TopicCanvasBadge } from './components/TopicSearch'
-import { NavCluster } from './components/controls/NavCluster'
-
-// --- GLOBAL LOADING UI ---
 
 const VSToggleIcon = ({ active, type }: { active: boolean, type: 'left' | 'bottom' | 'right' }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
@@ -34,50 +23,10 @@ const VSToggleIcon = ({ active, type }: { active: boolean, type: 'left' | 'botto
   </svg>
 )
 
-// --- PANEL REGISTRY ---
-const PANELS: Record<string, { icon: IconComponent, label: string, component: React.FC }> = {
-}
-
 export default function App() {
   const [contextMenu, setContextMenu] = useState<{ x: number, y: number, side: 'left' | 'right' } | null>(null)
   const [isCanvasDropdownOpen, setIsCanvasDropdownOpen] = useState(false)
   const [isSecondaryCanvasDropdownOpen, setIsSecondaryCanvasDropdownOpen] = useState(false)
-
-  const controlsRef = useRef<CameraControls | null>(null)
-  const isModifierPressed = useRef(false)
-  const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.key === 'Shift' || e.key === 'Control') && !isModifierPressed.current) {
-        isModifierPressed.current = true
-        if (controlsRef.current) {
-          controlsRef.current.mouseButtons.left = 2 // TRUCK (Pan) on Shift/Ctrl + Left Click
-        }
-      }
-    }
-    const handleKeyUp = (e: KeyboardEvent) => {
-      if ((e.key === 'Shift' || e.key === 'Control') && isModifierPressed.current) {
-        isModifierPressed.current = false
-        if (controlsRef.current) {
-          controlsRef.current.mouseButtons.left = 1 // Back to ROTATE
-        }
-      }
-    }
-    const handleGlobalPointerUp = () => {
-      useStore.getState().setActiveNavAction(null)
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('keyup', handleKeyUp)
-    window.addEventListener('pointerup', handleGlobalPointerUp)
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('keyup', handleKeyUp)
-      window.removeEventListener('pointerup', handleGlobalPointerUp)
-      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
-    }
-  }, [])
 
   useEffect(() => {
     const handleSettingsShortcut = (e: KeyboardEvent) => {
@@ -117,6 +66,7 @@ export default function App() {
     showLeftSidebar,
     showRightSidebar,
     showBottomPanel,
+    revealSelectionPanelOnSelect,
     setShowLeftSidebar,
     setShowRightSidebar,
     setShowBottomPanel,
@@ -145,6 +95,7 @@ export default function App() {
     showLeftSidebar: state.showLeftSidebar,
     showRightSidebar: state.showRightSidebar,
     showBottomPanel: state.showBottomPanel,
+    revealSelectionPanelOnSelect: state.revealSelectionPanelOnSelect,
     setShowLeftSidebar: state.setShowLeftSidebar,
     setShowRightSidebar: state.setShowRightSidebar,
     setShowBottomPanel: state.setShowBottomPanel,
@@ -159,60 +110,70 @@ export default function App() {
     setActiveBottomTab: state.setActiveBottomTab
   })))
 
-  const activeExtensionsRecord = useExtensionStore(state => state.activeExtensions)
-  const registeredExtensions = useExtensionStore(state => state.registeredExtensions)
+  const activeExtensions = useActiveExtensions()
 
-  const activeExtensions = useMemo(() => {
-    return Object.keys(activeExtensionsRecord)
-      .filter(id => activeExtensionsRecord[id])
-      .map(id => registeredExtensions[id])
-      .filter(Boolean)
-  }, [activeExtensionsRecord, registeredExtensions])
+  // Dynamically build available sidebar panels from active extensions
+  const { availablePanels, visibleLeftTabs, visibleRightTabs } = useMemo(() => {
+    const panels: Record<string, { icon: IconComponent, label: string, component: React.FC }> = {}
+    const leftTabs = leftSidebarTabs.filter(id => !hiddenTabs.includes(id))
+    const rightTabs = rightSidebarTabs.filter(id => !hiddenTabs.includes(id))
+    const panelMeta: Record<string, { pinned?: boolean; order?: number }> = {}
 
-  // Dynamically build the available panels by combining default ones with the active extensions' panels
-  const availablePanels = { ...PANELS }
-  const dynamicLeftTabs = leftSidebarTabs.filter(id => !hiddenTabs.includes(id))
-  const dynamicRightTabs = rightSidebarTabs.filter(id => !hiddenTabs.includes(id))
-
-  const panelMeta: Record<string, { pinned?: boolean; order?: number }> = {}
-
-  activeExtensions.forEach(extension => {
-    if (extension.sidebarPanels) {
-      extension.sidebarPanels.forEach(panel => {
-        availablePanels[panel.id] = { icon: panel.icon, label: panel.label, component: panel.component }
-        panelMeta[panel.id] = { pinned: panel.pinned, order: panel.order }
-        if (!hiddenTabs.includes(panel.id) && !dynamicLeftTabs.includes(panel.id) && !dynamicRightTabs.includes(panel.id)) {
-          if (panel.defaultPosition === 'left') {
-            dynamicLeftTabs.push(panel.id)
-          } else if (panel.defaultPosition === 'right') {
-            dynamicRightTabs.push(panel.id)
+    activeExtensions.forEach(extension => {
+      if (extension.sidebarPanels) {
+        extension.sidebarPanels.forEach(panel => {
+          panels[panel.id] = { icon: panel.icon, label: panel.label, component: panel.component }
+          panelMeta[panel.id] = { pinned: panel.pinned, order: panel.order }
+          if (!hiddenTabs.includes(panel.id) && !leftTabs.includes(panel.id) && !rightTabs.includes(panel.id)) {
+            if (panel.defaultPosition === 'left') {
+              leftTabs.push(panel.id)
+            } else if (panel.defaultPosition === 'right') {
+              rightTabs.push(panel.id)
+            }
           }
-        }
-      })
+        })
+      }
+    })
+
+    // Enforce sort order from extension metadata: pinned panels first, then order, then alphabetical
+    const sortTabs = (a: string, b: string) => {
+      const metaA = panelMeta[a]
+      const metaB = panelMeta[b]
+      const pinnedA = metaA?.pinned ?? false
+      const pinnedB = metaB?.pinned ?? false
+      if (pinnedA !== pinnedB) return pinnedA ? -1 : 1
+
+      const orderA = metaA?.order ?? 999
+      const orderB = metaB?.order ?? 999
+      if (orderA !== orderB) return orderA - orderB
+
+      return a.localeCompare(b)
     }
-  })
 
-  // Enforce sort order from extension metadata: pinned panels first, then order, then alphabetical
-  const sortTabs = (a: string, b: string) => {
-    const metaA = panelMeta[a]
-    const metaB = panelMeta[b]
-    const pinnedA = metaA?.pinned ?? false
-    const pinnedB = metaB?.pinned ?? false
-    if (pinnedA !== pinnedB) return pinnedA ? -1 : 1
+    leftTabs.sort(sortTabs)
+    rightTabs.sort(sortTabs)
 
-    const orderA = metaA?.order ?? 999
-    const orderB = metaB?.order ?? 999
-    if (orderA !== orderB) return orderA - orderB
+    return {
+      availablePanels: panels,
+      visibleLeftTabs: leftTabs.filter(id => Boolean(panels[id])),
+      visibleRightTabs: rightTabs.filter(id => Boolean(panels[id]))
+    }
+  }, [activeExtensions, leftSidebarTabs, rightSidebarTabs, hiddenTabs])
 
-    return a.localeCompare(b)
-  }
+  // Reveal the top (pinned) right-side detail panel when a new item is selected
+  const selectedNodeId = useStore(state => state.selectedNodeId)
+  const prevSelectedRef = useRef<string | null>(selectedNodeId)
+  useEffect(() => {
+    const prev = prevSelectedRef.current
+    prevSelectedRef.current = selectedNodeId
+    if (!selectedNodeId || selectedNodeId === prev || !revealSelectionPanelOnSelect) return
+    const firstRightTab = visibleRightTabs[0]
+    if (firstRightTab) {
+      setShowRightSidebar(true)
+      setActiveRightTab(firstRightTab)
+    }
+  }, [selectedNodeId, revealSelectionPanelOnSelect, visibleRightTabs, setShowRightSidebar, setActiveRightTab])
 
-  dynamicLeftTabs.sort(sortTabs)
-  dynamicRightTabs.sort(sortTabs)
-
-  // Ignore unknown/persisted panel IDs gracefully when an extension is absent or disabled
-  const visibleLeftTabs = dynamicLeftTabs.filter(id => Boolean(availablePanels[id]))
-  const visibleRightTabs = dynamicRightTabs.filter(id => Boolean(availablePanels[id]))
   const effectiveLeftTab = activeLeftTab && availablePanels[activeLeftTab] ? activeLeftTab : (visibleLeftTabs[0] ?? null)
   const effectiveRightTab = activeRightTab && availablePanels[activeRightTab] ? activeRightTab : (visibleRightTabs[0] ?? null)
 
@@ -231,11 +192,9 @@ export default function App() {
     storage: localStorage
   })
 
-  // Dynamically build available center viewport Canvases
+  // Dynamically build available center viewport Canvases from active extensions
   const availableCanvases = useMemo(() => {
-    const list: { id: string; label: string; icon?: IconComponent; component?: React.FC }[] = [
-      { id: 'anatomy-3d', label: '3D Anatomy', icon: Box }
-    ]
+    const list: ExtensionCanvas[] = []
     activeExtensions.forEach(extension => {
       if (extension.canvases) {
         extension.canvases.forEach(c => {
@@ -245,6 +204,7 @@ export default function App() {
         })
       }
     })
+    list.sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || a.label.localeCompare(b.label))
     return list
   }, [activeExtensions])
 
@@ -318,7 +278,7 @@ export default function App() {
           className={`icon-btn ${isSidebarVisible && activeTab === tabId ? 'active' : ''}`}
           onClick={() => {
             if (isSidebarVisible && activeTab === tabId) setSidebarVisible(false)
-            else { setSidebarVisible(true); setActiveTab(tabId); }
+            else { setSidebarVisible(true); setActiveTab(tabId) }
           }}
           onContextMenuCapture={(e) => handleContextMenu(e, side)}
           title={panel.label}
@@ -327,6 +287,424 @@ export default function App() {
         </button>
       )
     })
+  }
+
+  const effectivePrimaryCanvasId =
+    activeCanvasId && availableCanvases.some(c => c.id === activeCanvasId)
+      ? activeCanvasId
+      : (availableCanvases[0]?.id ?? null)
+
+  const effectiveSecondaryCanvasId =
+    secondaryCanvasId && availableCanvases.some(c => c.id === secondaryCanvasId)
+      ? secondaryCanvasId
+      : (availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id ?? availableCanvases[0]?.id ?? null)
+
+  const keepMountedCanvases = useMemo(
+    () => availableCanvases.filter(c => c.keepMounted),
+    [availableCanvases]
+  )
+
+  const handleSelectPrimaryCanvas = (canvasId: string) => {
+    if (canvasSplitMode !== 'single' && canvasId === effectiveSecondaryCanvasId) {
+      swapCanvases()
+      return
+    }
+    setActiveCanvasId(canvasId)
+  }
+
+  const handleSelectSecondaryCanvas = (canvasId: string) => {
+    if (canvasId === effectivePrimaryCanvasId) {
+      swapCanvases()
+      return
+    }
+    setSecondaryCanvasId(canvasId)
+  }
+
+  const renderCanvasBody = (canvasId: string | null, includeKeepMountedHidden = false) => {
+    if (availableCanvases.length === 0) {
+      return (
+        <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--text-secondary)', fontSize: '12px', padding: '24px', textAlign: 'center' }}>
+          <div>No viewport canvas extensions are active.</div>
+          <button
+            type="button"
+            onClick={() => useLayoutStore.getState().openSettings('core.extensions')}
+            style={{
+              background: 'var(--bg-input)',
+              border: '1px solid var(--ui-border-input)',
+              borderRadius: '4px',
+              color: 'var(--text-primary)',
+              fontSize: '11px',
+              padding: '4px 10px',
+              cursor: 'pointer'
+            }}
+          >
+            Open Extensions
+          </button>
+        </div>
+      )
+    }
+
+    const activeCanvas = availableCanvases.find(c => c.id === canvasId)
+    const ActiveComponent = activeCanvas && !activeCanvas.keepMounted ? activeCanvas.component : null
+
+    return (
+      <>
+        {includeKeepMountedHidden
+          ? keepMountedCanvases.map(canvas => {
+              const isVisible = canvas.id === canvasId
+              const Comp = canvas.component
+              return (
+                <div
+                  key={canvas.id}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    display: isVisible ? 'block' : 'none'
+                  }}
+                >
+                  <PanelErrorBoundary panelName={canvas.label}>
+                    <Comp />
+                  </PanelErrorBoundary>
+                </div>
+              )
+            })
+          : activeCanvas?.keepMounted && (() => {
+              const Comp = activeCanvas.component
+              return (
+                <div key={activeCanvas.id} style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+                  <PanelErrorBoundary panelName={activeCanvas.label}>
+                    <Comp />
+                  </PanelErrorBoundary>
+                </div>
+              )
+            })()}
+
+        {ActiveComponent && activeCanvas && (
+          <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
+            <PanelErrorBoundary panelName={activeCanvas.label}>
+              <ActiveComponent />
+            </PanelErrorBoundary>
+          </div>
+        )}
+      </>
+    )
+  }
+
+  const renderPrimaryHeader = () => {
+    const activeItem = availableCanvases.find(c => c.id === effectivePrimaryCanvasId) || availableCanvases[0]
+    const Icon = activeItem?.icon || Box
+    return (
+      <div
+        style={{
+          height: '28px',
+          backgroundColor: 'var(--bg-shell)',
+          borderBottom: '1px solid var(--ui-border)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 8px',
+          zIndex: 20,
+          flexShrink: 0
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ position: 'relative' }}>
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                if (availableCanvases.length > 0) setIsCanvasDropdownOpen(!isCanvasDropdownOpen)
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: 'var(--bg-input)',
+                border: '1px solid var(--ui-border-input)',
+                borderRadius: '3px',
+                color: 'var(--text-primary)',
+                fontSize: '11px',
+                fontWeight: 600,
+                padding: '2px 8px',
+                cursor: availableCanvases.length > 0 ? 'pointer' : 'default'
+              }}
+              title="Select Canvas Viewport"
+            >
+              <Icon size={13} color="var(--accent-active)" />
+              <span>{activeItem?.label || 'No Canvas'}</span>
+              {availableCanvases.length > 0 && <ChevronDown size={11} color="var(--text-secondary)" />}
+            </button>
+
+            {isCanvasDropdownOpen && availableCanvases.length > 0 && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '26px',
+                  left: 0,
+                  zIndex: 1000,
+                  backgroundColor: 'var(--bg-elevated)',
+                  border: '1px solid var(--ui-border)',
+                  borderRadius: '4px',
+                  minWidth: '190px',
+                  boxShadow: '0 6px 16px var(--ui-shadow)',
+                  padding: '4px 0'
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {availableCanvases.map(canvas => {
+                  const ItemIcon = canvas.icon || Box
+                  const isActive = canvas.id === effectivePrimaryCanvasId
+                  return (
+                    <div
+                      key={canvas.id}
+                      onClick={() => {
+                        handleSelectPrimaryCanvas(canvas.id)
+                        setIsCanvasDropdownOpen(false)
+                      }}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '6px 10px',
+                        fontSize: '11px',
+                        color: isActive ? 'var(--accent-active)' : 'var(--text-primary)',
+                        backgroundColor: isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent',
+                        cursor: 'pointer'
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent')}
+                    >
+                      <ItemIcon size={13} />
+                      <span style={{ flex: 1 }}>{canvas.label}</span>
+                      {isActive && <Check size={12} color="var(--accent-active)" />}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {activeItem?.subtitle && (
+            <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
+              {activeItem.subtitle}
+            </div>
+          )}
+        </div>
+
+        {/* Canvas Split Controls (Single, Columns/Vertical, Rows/Horizontal, Swap) */}
+        {availableCanvases.length > 0 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+            {canvasSplitMode !== 'single' && (
+              <button
+                type="button"
+                onClick={swapCanvases}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid var(--ui-border)',
+                  borderRadius: '3px',
+                  color: 'var(--text-secondary)',
+                  padding: '3px 5px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center'
+                }}
+                title="Swap split canvases"
+              >
+                <ArrowLeftRight size={12} />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setCanvasSplitMode('single')}
+              style={{
+                background: canvasSplitMode === 'single' ? 'var(--accent-active)' : 'transparent',
+                border: '1px solid var(--ui-border)',
+                borderRadius: '3px',
+                color: canvasSplitMode === 'single' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                padding: '3px 5px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+              title="Single canvas view"
+            >
+              <Square size={12} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCanvasSplitMode('vertical')
+                if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
+                  const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id ?? availableCanvases[0]?.id ?? null
+                  setSecondaryCanvasId(next)
+                }
+              }}
+              style={{
+                background: canvasSplitMode === 'vertical' ? 'var(--accent-active)' : 'transparent',
+                border: '1px solid var(--ui-border)',
+                borderRadius: '3px',
+                color: canvasSplitMode === 'vertical' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                padding: '3px 5px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+              title="Split side-by-side (columns)"
+            >
+              <Columns2 size={12} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCanvasSplitMode('horizontal')
+                if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
+                  const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id ?? availableCanvases[0]?.id ?? null
+                  setSecondaryCanvasId(next)
+                }
+              }}
+              style={{
+                background: canvasSplitMode === 'horizontal' ? 'var(--accent-active)' : 'transparent',
+                border: '1px solid var(--ui-border)',
+                borderRadius: '3px',
+                color: canvasSplitMode === 'horizontal' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                padding: '3px 5px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center'
+              }}
+              title="Split stacked (rows)"
+            >
+              <Rows2 size={12} />
+            </button>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  const renderSecondaryHeader = () => {
+    const item = availableCanvases.find(c => c.id === effectiveSecondaryCanvasId) || availableCanvases[1] || availableCanvases[0]
+    const ItemIcon = item?.icon || Box
+    return (
+      <div
+        style={{
+          height: '28px',
+          backgroundColor: 'var(--bg-shell)',
+          borderBottom: '1px solid var(--ui-border)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 8px',
+          zIndex: 20,
+          flexShrink: 0
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                setIsSecondaryCanvasDropdownOpen(!isSecondaryCanvasDropdownOpen)
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: 'var(--bg-input)',
+                border: '1px solid var(--ui-border-input)',
+                borderRadius: '3px',
+                color: 'var(--text-primary)',
+                fontSize: '11px',
+                fontWeight: 600,
+                padding: '2px 8px',
+                cursor: 'pointer'
+              }}
+              title="Select Split Canvas Viewport"
+            >
+              <ItemIcon size={13} color="var(--accent-active)" />
+              <span>{item?.label || 'Viewport'}</span>
+              <ChevronDown size={11} color="var(--text-secondary)" />
+            </button>
+
+            {isSecondaryCanvasDropdownOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '26px',
+                  left: 0,
+                  zIndex: 1000,
+                  backgroundColor: 'var(--bg-elevated)',
+                  border: '1px solid var(--ui-border)',
+                  borderRadius: '4px',
+                  minWidth: '190px',
+                  boxShadow: '0 6px 16px var(--ui-shadow)',
+                  padding: '4px 0'
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {availableCanvases.map(canvas => {
+                  const Icon = canvas.icon || Box
+                  const isActive = canvas.id === effectiveSecondaryCanvasId
+                  return (
+                    <div
+                      key={canvas.id}
+                      onClick={() => {
+                        handleSelectSecondaryCanvas(canvas.id)
+                        setIsSecondaryCanvasDropdownOpen(false)
+                      }}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '6px 10px',
+                        fontSize: '11px',
+                        color: isActive ? 'var(--accent-active)' : 'var(--text-primary)',
+                        backgroundColor: isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent',
+                        cursor: 'pointer'
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
+                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent')}
+                    >
+                      <Icon size={13} />
+                      <span style={{ flex: 1 }}>{canvas.label}</span>
+                      {isActive && <Check size={12} color="var(--accent-active)" />}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {item?.subtitle && (
+            <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
+              {item.subtitle}
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setCanvasSplitMode('single')}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            color: 'var(--text-secondary)',
+            cursor: 'pointer',
+            padding: '3px 5px',
+            display: 'inline-flex',
+            alignItems: 'center'
+          }}
+          title="Close split canvas (return to single view)"
+        >
+          <X size={13} />
+        </button>
+      </div>
+    )
   }
 
   return (
@@ -357,7 +735,6 @@ export default function App() {
       <SettingsPage />
       <DocsPage />
 
-
       <div className="main-body">
         {contextMenu && (
           <div
@@ -379,8 +756,8 @@ export default function App() {
                   key={panelId}
                   className="context-menu-item"
                   style={{ padding: '6px 12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-primary)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-hover)'; e.currentTarget.style.color = 'var(--text-interactive)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--text-primary)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-hover)'; e.currentTarget.style.color = 'var(--text-interactive)' }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = 'var(--text-primary)' }}
                   onClick={() => {
                     if (contextMenu.side === 'left') {
                       if (isActive) {
@@ -468,547 +845,57 @@ export default function App() {
 
           {/* Center Area */}
           <Panel id="center" defaultSize="55%" className="center-panel" style={{ position: 'relative' }}>
-            <GlobalLoader />
             <PanelGroup id="3dns-center" defaultLayout={centerLayout.defaultLayout} onLayoutChanged={centerLayout.onLayoutChanged} orientation="vertical">
               <Panel id="canvas" defaultSize="75%" className="main-canvas" onContextMenu={(e) => e.preventDefault()} style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
-                {/* 3D WebGL Canvas Layer Definition (Preserved mounted in DOM to prevent WebGL context loss) */}
-                {(() => {
-                  const effectivePrimaryCanvasId = availableCanvases.some(c => c.id === activeCanvasId)
-                    ? activeCanvasId
-                    : (availableCanvases[0]?.id ?? 'anatomy-3d')
-                  const effectiveSecondaryCanvasId = availableCanvases.some(c => c.id === secondaryCanvasId)
-                    ? secondaryCanvasId
-                    : (availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id ?? availableCanvases[0]?.id ?? 'anatomy-3d')
-
-                  const isThreeInPrimary = effectivePrimaryCanvasId === 'anatomy-3d'
-                  const isThreeInSecondary = canvasSplitMode !== 'single' && effectiveSecondaryCanvasId === 'anatomy-3d'
-                  const isThreeActive = isThreeInPrimary || isThreeInSecondary
-
-                  const getEngineDesc = (canvasId: string) => {
-                    if (canvasId === 'anatomy-3d') return 'Three.js R3F Engine'
-                    if (canvasId === 'connectome-2d') return 'Cytoscape.js Connectome'
-                    return '2D Viewport'
-                  }
-
-                  const handleSelectPrimaryCanvas = (canvasId: string) => {
-                    if (canvasSplitMode !== 'single' && canvasId === effectiveSecondaryCanvasId) {
-                      swapCanvases()
-                      return
-                    }
-                    setActiveCanvasId(canvasId)
-                  }
-
-                  const handleSelectSecondaryCanvas = (canvasId: string) => {
-                    if (canvasId === effectivePrimaryCanvasId) {
-                      swapCanvases()
-                      return
-                    }
-                    setSecondaryCanvasId(canvasId)
-                  }
-
-                  const render2DCanvas = (canvasId: string) => {
-                    const selectedCanvas = availableCanvases.find(c => c.id === canvasId)
-                    if (!selectedCanvas || !selectedCanvas.component) {
-                      return (
-                        <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '12px' }}>
-                          Canvas not available.
-                        </div>
-                      )
-                    }
-                    const Component = selectedCanvas.component
-                    return (
-                      <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
-                        <PanelErrorBoundary panelName={selectedCanvas.label}>
-                          <Component />
-                        </PanelErrorBoundary>
-                      </div>
-                    )
-                  }
-
-                  const threeCanvasElement = (
-                    <div
-                      style={{ width: '100%', height: '100%', position: 'relative' }}
-                      onWheelCapture={(e) => {
-                        if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
-
-                        if (e.ctrlKey) {
-                          // Touchpad pinch-to-zoom (arrives as wheel with ctrlKey)
-                          useStore.getState().setActiveNavAction('zoom')
-                        } else {
-                          const isLikelyMouseWheel = e.deltaX === 0 && (e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && (e.deltaY % 100 === 0 || e.deltaY % 120 === 0)))
-                          if (isLikelyMouseWheel && !e.shiftKey) {
-                            useStore.getState().setActiveNavAction('zoom')
-                          } else {
-                            // Touchpad two-finger scroll pan (or Shift + wheel pan)
-                            if (controlsRef.current && !isLikelyMouseWheel) {
-                              controlsRef.current.truck(-e.deltaX * 0.003, e.deltaY * 0.003, true)
-                              e.stopPropagation()
-                            }
-                            useStore.getState().setActiveNavAction('pan')
-                          }
-                        }
-
-                        wheelTimerRef.current = setTimeout(() => {
-                          useStore.getState().setActiveNavAction(null)
-                        }, 180)
-                      }}
-                    >
-                      <Canvas
-                        onContextMenu={(e) => e.preventDefault()}
-                        onPointerDownCapture={(e) => {
-                          if (controlsRef.current) {
-                            if (e.shiftKey || e.ctrlKey || e.button === 1 || e.button === 2) {
-                              controlsRef.current.mouseButtons.left = 2 // TRUCK (Pan)
-                              useStore.getState().setActiveNavAction('pan')
-                            } else if (e.button === 0) {
-                              controlsRef.current.mouseButtons.left = 1 // ROTATE
-                              useStore.getState().setActiveNavAction('orbit')
-                            }
-                          }
-                        }}
-                        onPointerUpCapture={() => {
-                          useStore.getState().setActiveNavAction(null)
-                        }}
-                        camera={{ position: [0, 1.0, 3], near: 0.001, far: 100 }}
-                        onPointerMissed={(e) => {
-                          if (e.type === 'click' && (e as MouseEvent).detail === 2) {
-                            useStore.getState().setTargetBounds({ center: [0, 1.0, 0], radius: 1.0 })
-                          }
-                        }}
-                      >
-                        {/* Standard PBR Lighting */}
-                        <ambientLight intensity={0.6} />
-                        <directionalLight position={[10, 10, 10]} intensity={1.2} />
-                        <directionalLight position={[-10, 5, -10]} intensity={0.5} />
-
-                        <CameraController />
-                        {/* Look effects: material uniforms always; post chain only while a post effect is on */}
-                        <RenderPipeline />
-                        <ContactShadows frames={1} resolution={512} scale={130} blur={2} opacity={0.5} far={10} color="var(--bg-shell, #000000)" />
-
-                        <Suspense fallback={null}>
-                          <Bvh firstHitOnly>
-                            {/* Main Entity Base - Visibility toggled via Settings panel */}
-                            <EntityRenderer />
-
-                            {/* Active Extensions 3D Scenes */}
-                            {activeExtensions.map(extension => {
-                              if (!extension.sceneComponent) return null
-                              return <extension.sceneComponent key={extension.id} />
-                            })}
-                          </Bvh>
-                        </Suspense>
-
-                        <CameraControls
-                          ref={controlsRef}
-                          makeDefault
-                          minPolarAngle={0.05}
-                          maxPolarAngle={Math.PI - 0.05}
-                          mouseButtons={{
-                            left: 1, // ACTION.ROTATE: Left click drag rotates / orbits
-                            right: 2, // ACTION.TRUCK: Right click drag pans
-                            wheel: 16, // ACTION.DOLLY: Wheel zooms
-                            middle: 2, // ACTION.TRUCK: Middle click drag pans
-                          }}
-                          touches={{
-                            one: 64, // ACTION.TOUCH_ROTATE: 1-finger click-drag rotate
-                            two: 4096, // ACTION.TOUCH_DOLLY_TRUCK: 2-finger zoom and pan
-                            three: 0, // ACTION.NONE
-                          }}
-                        />
-                      </Canvas>
-
-                      {/* Blender-style on-canvas 3D navigation cluster */}
-                      <NavCluster controlsRef={controlsRef} />
-
-                      {/* Floating controls on top of 3D canvas */}
-                      {activeExtensions.some(ext => ext.floatingControls) && (
-                        <div
-                          className="canvas-floating-controls"
-                          style={{
-                            position: 'absolute',
-                            bottom: '12px',
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            zIndex: 10,
-                            display: 'flex',
-                            gap: '8px',
-                            alignItems: 'center',
-                            pointerEvents: 'auto',
-                            backgroundColor: 'color-mix(in srgb, var(--bg-elevated) 80%, transparent)',
-                            backdropFilter: 'blur(8px)',
-                            border: '1px solid var(--ui-border)',
-                            borderRadius: '6px',
-                            padding: '4px 8px',
-                            boxShadow: '0 4px 12px var(--ui-shadow)'
-                          }}
-                        >
-                          {activeExtensions.map(extension => {
-                            if (!extension.floatingControls) return null
-                            return <extension.floatingControls key={extension.id} />
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  )
-
-                  const renderPrimaryHeader = () => {
-                    const activeItem = availableCanvases.find(c => c.id === effectivePrimaryCanvasId) || availableCanvases[0]
-                    const Icon = activeItem?.icon || Box
-                    return (
-                      <div
-                        style={{
-                          height: '28px',
-                          backgroundColor: 'var(--bg-shell)',
-                          borderBottom: '1px solid var(--ui-border)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '0 8px',
-                          zIndex: 20,
-                          flexShrink: 0
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{ position: 'relative' }}>
-                            <button
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                setIsCanvasDropdownOpen(!isCanvasDropdownOpen)
-                              }}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                background: 'var(--bg-input)',
-                                border: '1px solid var(--ui-border-input)',
-                                borderRadius: '3px',
-                                color: 'var(--text-primary)',
-                                fontSize: '11px',
-                                fontWeight: 600,
-                                padding: '2px 8px',
-                                cursor: 'pointer'
-                              }}
-                              title="Select Canvas Viewport"
-                            >
-                              <Icon size={13} color="var(--accent-active)" />
-                              <span>{activeItem?.label || '3D Anatomy'}</span>
-                              <ChevronDown size={11} color="var(--text-secondary)" />
-                            </button>
-
-                            {isCanvasDropdownOpen && (
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  top: '26px',
-                                  left: 0,
-                                  zIndex: 1000,
-                                  backgroundColor: 'var(--bg-elevated)',
-                                  border: '1px solid var(--ui-border)',
-                                  borderRadius: '4px',
-                                  minWidth: '190px',
-                                  boxShadow: '0 6px 16px var(--ui-shadow)',
-                                  padding: '4px 0'
-                                }}
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                {availableCanvases.map(canvas => {
-                                  const ItemIcon = canvas.icon || Box
-                                  const isActive = canvas.id === effectivePrimaryCanvasId
-                                  return (
-                                    <div
-                                      key={canvas.id}
-                                      onClick={() => {
-                                        handleSelectPrimaryCanvas(canvas.id)
-                                        setIsCanvasDropdownOpen(false)
-                                      }}
-                                      style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '8px',
-                                        padding: '6px 10px',
-                                        fontSize: '11px',
-                                        color: isActive ? 'var(--accent-active)' : 'var(--text-primary)',
-                                        backgroundColor: isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent',
-                                        cursor: 'pointer'
-                                      }}
-                                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
-                                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent')}
-                                    >
-                                      <ItemIcon size={13} />
-                                      <span style={{ flex: 1 }}>{canvas.label}</span>
-                                      {isActive && <Check size={12} color="var(--accent-active)" />}
-                                    </div>
-                                  )
-                                })}
-                              </div>
-                            )}
-                          </div>
-
-                          <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
-                            {getEngineDesc(effectivePrimaryCanvasId)}
-                          </div>
-                        </div>
-
-                        {/* Canvas Split Controls (Single, Columns/Vertical, Rows/Horizontal, Swap) */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                          {canvasSplitMode !== 'single' && (
-                            <button
-                              type="button"
-                              onClick={swapCanvases}
-                              style={{
-                                background: 'transparent',
-                                border: '1px solid var(--ui-border)',
-                                borderRadius: '3px',
-                                color: 'var(--text-secondary)',
-                                padding: '3px 5px',
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center'
-                              }}
-                              title="Swap split canvases"
-                            >
-                              <ArrowLeftRight size={12} />
-                            </button>
-                          )}
-
-                          <button
-                            type="button"
-                            onClick={() => setCanvasSplitMode('single')}
-                            style={{
-                              background: canvasSplitMode === 'single' ? 'var(--accent-active)' : 'transparent',
-                              border: '1px solid var(--ui-border)',
-                              borderRadius: '3px',
-                              color: canvasSplitMode === 'single' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
-                              padding: '3px 5px',
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center'
-                            }}
-                            title="Single canvas view"
-                          >
-                            <Square size={12} />
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCanvasSplitMode('vertical')
-                              if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
-                                const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id || availableCanvases[0]?.id || 'anatomy-3d'
-                                setSecondaryCanvasId(next)
-                              }
-                            }}
-                            style={{
-                              background: canvasSplitMode === 'vertical' ? 'var(--accent-active)' : 'transparent',
-                              border: '1px solid var(--ui-border)',
-                              borderRadius: '3px',
-                              color: canvasSplitMode === 'vertical' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
-                              padding: '3px 5px',
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center'
-                            }}
-                            title="Split side-by-side (columns)"
-                          >
-                            <Columns2 size={12} />
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setCanvasSplitMode('horizontal')
-                              if (effectiveSecondaryCanvasId === effectivePrimaryCanvasId) {
-                                const next = availableCanvases.find(c => c.id !== effectivePrimaryCanvasId)?.id || availableCanvases[0]?.id || 'anatomy-3d'
-                                setSecondaryCanvasId(next)
-                              }
-                            }}
-                            style={{
-                              background: canvasSplitMode === 'horizontal' ? 'var(--accent-active)' : 'transparent',
-                              border: '1px solid var(--ui-border)',
-                              borderRadius: '3px',
-                              color: canvasSplitMode === 'horizontal' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
-                              padding: '3px 5px',
-                              cursor: 'pointer',
-                              display: 'inline-flex',
-                              alignItems: 'center'
-                            }}
-                            title="Split stacked (rows)"
-                          >
-                            <Rows2 size={12} />
-                          </button>
-                        </div>
-                      </div>
-                    )
-                  }
-
-                  const renderSecondaryHeader = () => {
-                    const item = availableCanvases.find(c => c.id === effectiveSecondaryCanvasId) || availableCanvases[1] || availableCanvases[0]
-                    const ItemIcon = item?.icon || Box
-                    return (
-                      <div
-                        style={{
-                          height: '28px',
-                          backgroundColor: 'var(--bg-shell)',
-                          borderBottom: '1px solid var(--ui-border)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '0 8px',
-                          zIndex: 20,
-                          flexShrink: 0
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <div style={{ position: 'relative' }}>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                setIsSecondaryCanvasDropdownOpen(!isSecondaryCanvasDropdownOpen)
-                              }}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                background: 'var(--bg-input)',
-                                border: '1px solid var(--ui-border-input)',
-                                borderRadius: '3px',
-                                color: 'var(--text-primary)',
-                                fontSize: '11px',
-                                fontWeight: 600,
-                                padding: '2px 8px',
-                                cursor: 'pointer'
-                              }}
-                              title="Select Split Canvas Viewport"
-                            >
-                              <ItemIcon size={13} color="var(--accent-active)" />
-                              <span>{item?.label || '2D Viewport'}</span>
-                              <ChevronDown size={11} color="var(--text-secondary)" />
-                            </button>
-
-                            {isSecondaryCanvasDropdownOpen && (
-                              <div
-                                style={{
-                                  position: 'absolute',
-                                  top: '26px',
-                                  left: 0,
-                                  zIndex: 1000,
-                                  backgroundColor: 'var(--bg-elevated)',
-                                  border: '1px solid var(--ui-border)',
-                                  borderRadius: '4px',
-                                  minWidth: '190px',
-                                  boxShadow: '0 6px 16px var(--ui-shadow)',
-                                  padding: '4px 0'
-                                }}
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                {availableCanvases.map(canvas => {
-                                  const Icon = canvas.icon || Box
-                                  const isActive = canvas.id === effectiveSecondaryCanvasId
-                                  return (
-                                    <div
-                                      key={canvas.id}
-                                      onClick={() => {
-                                        handleSelectSecondaryCanvas(canvas.id)
-                                        setIsSecondaryCanvasDropdownOpen(false)
-                                      }}
-                                      style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '8px',
-                                        padding: '6px 10px',
-                                        fontSize: '11px',
-                                        color: isActive ? 'var(--accent-active)' : 'var(--text-primary)',
-                                        backgroundColor: isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent',
-                                        cursor: 'pointer'
-                                      }}
-                                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
-                                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = isActive ? 'color-mix(in srgb, var(--accent-active) 8%, transparent)' : 'transparent')}
-                                    >
-                                      <Icon size={13} />
-                                      <span style={{ flex: 1 }}>{canvas.label}</span>
-                                      {isActive && <Check size={12} color="var(--accent-active)" />}
-                                    </div>
-                                  )
-                                })}
-                              </div>
-                            )}
-                          </div>
-
-                          <div style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>
-                            {getEngineDesc(effectiveSecondaryCanvasId)}
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setCanvasSplitMode('single')}
-                          style={{
-                            background: 'transparent',
-                            border: 'none',
-                            color: 'var(--text-secondary)',
-                            cursor: 'pointer',
-                            padding: '3px 5px',
-                            display: 'inline-flex',
-                            alignItems: 'center'
-                          }}
-                          title="Close split canvas (return to single view)"
-                        >
-                          <X size={13} />
-                        </button>
-                      </div>
-                    )
-                  }
-
-                  return (
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+                  {canvasSplitMode === 'single' ? (
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-                      {canvasSplitMode === 'single' ? (
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+                      {renderPrimaryHeader()}
+                      <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+                        <TopicCanvasBadge />
+                        {renderCanvasBody(effectivePrimaryCanvasId, true)}
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+                      <PanelGroup
+                        id={`3dns-canvas-split-${canvasSplitMode}`}
+                        orientation={canvasSplitMode === 'vertical' ? 'horizontal' : 'vertical'}
+                      >
+                        <Panel id="split-primary" defaultSize="50%" minSize="20%" style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
                           {renderPrimaryHeader()}
                           <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
                             <TopicCanvasBadge />
-                            {isThreeInPrimary && threeCanvasElement}
-                            {!isThreeInPrimary && render2DCanvas(effectivePrimaryCanvasId)}
+                            {renderCanvasBody(effectivePrimaryCanvasId, false)}
                           </div>
-                        </div>
-                      ) : (
-                        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-                          <PanelGroup
-                            id={`3dns-canvas-split-${canvasSplitMode}`}
-                            orientation={canvasSplitMode === 'vertical' ? 'horizontal' : 'vertical'}
-                          >
-                            <Panel id="split-primary" defaultSize="50%" minSize="20%" style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
-                              {renderPrimaryHeader()}
-                              <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-                                <TopicCanvasBadge />
-                                {isThreeInPrimary && threeCanvasElement}
-                                {!isThreeInPrimary && render2DCanvas(effectivePrimaryCanvasId)}
-                              </div>
-                            </Panel>
+                        </Panel>
 
-                            <PanelResizeHandle className={canvasSplitMode === 'vertical' ? 'resize-handle-vertical' : 'resize-handle-horizontal'} />
+                        <PanelResizeHandle className={canvasSplitMode === 'vertical' ? 'resize-handle-vertical' : 'resize-handle-horizontal'} />
 
-                            <Panel id="split-secondary" defaultSize="50%" minSize="20%" style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
-                              {renderSecondaryHeader()}
-                              <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-                                {isThreeInSecondary && threeCanvasElement}
-                                {!isThreeInSecondary && render2DCanvas(effectiveSecondaryCanvasId)}
-                              </div>
-                            </Panel>
-                          </PanelGroup>
-                        </div>
-                      )}
+                        <Panel id="split-secondary" defaultSize="50%" minSize="20%" style={{ display: 'flex', flexDirection: 'column', position: 'relative' }}>
+                          {renderSecondaryHeader()}
+                          <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+                            {renderCanvasBody(effectiveSecondaryCanvasId, false)}
+                          </div>
+                        </Panel>
+                      </PanelGroup>
 
-                      {/* Preserved hidden Three.js canvas when neither pane displays 3D */}
-                      {!isThreeActive && (
-                        <div style={{ display: 'none' }}>
-                          {threeCanvasElement}
-                        </div>
-                      )}
+                      {/* Preserve hidden keepMounted canvases when neither split pane displays them */}
+                      {keepMountedCanvases
+                        .filter(c => c.id !== effectivePrimaryCanvasId && c.id !== effectiveSecondaryCanvasId)
+                        .map(canvas => {
+                          const Comp = canvas.component
+                          return (
+                            <div key={canvas.id} style={{ display: 'none' }}>
+                              <PanelErrorBoundary panelName={canvas.label}>
+                                <Comp />
+                              </PanelErrorBoundary>
+                            </div>
+                          )
+                        })}
                     </div>
-                  )
-                })()}
+                  )}
+                </div>
 
                 {/* Transport Bar (visible when a loaded extension declares playable content) */}
                 <TransportBar />

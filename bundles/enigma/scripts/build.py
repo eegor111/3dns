@@ -39,12 +39,11 @@ import bisect
 from collections import Counter
 from datetime import datetime, timezone
 
-# Ensure local modules can be loaded regardless of invocation directory
+# Ensure local modules and core pipeline UI can be loaded regardless of invocation directory
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(CURRENT_DIR, "..", "..", ".."))
-IMPORT_DIR = os.path.join(ROOT_DIR, ".zanatomy_import")  # shared console UI lives there for now
-if IMPORT_DIR not in sys.path:
-    sys.path.insert(0, IMPORT_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 if CURRENT_DIR not in sys.path:
     sys.path.insert(0, CURRENT_DIR)
 from fetch import CACHE_DIR  # noqa: E402  (where fetch.py keeps the pinned sources)
@@ -55,9 +54,8 @@ try:
 except ImportError:
     HAVE_NUMPY = False
 
-from modules.runners import ui
-from modules.runners.theme import UIConfig
-from rich.table import Table
+from pipeline import ui  # noqa: E402
+from rich.table import Table  # noqa: E402
 
 def compute_percentile(values, pct):
     """Calculates percentile with or without NumPy."""

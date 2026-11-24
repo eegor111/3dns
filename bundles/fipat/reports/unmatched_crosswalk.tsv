@@ -1,0 +1,750 @@
+id	direction	reason	en	la	parent_en	candidates
+TA2:5363	ta2_nervous_to_tna	unmatched	nervous system	systema nervosum	integrating systems	
+TA2:5365	ta2_nervous_to_tna	unmatched	gray matter	substantia grisea	central nervous system	
+TA2:5366	ta2_nervous_to_tna	unmatched	white matter	substantia alba	central nervous system	
+TA2:5367	ta2_nervous_to_tna	unmatched	reticular formation	formatio reticularis	central nervous system	
+TA2:5368	ta2_nervous_to_tna	unmatched	ependyma	ependyma	central nervous system	
+TA2:5385	ta2_nervous_to_tna	unmatched	leptomeninges	leptomeninges	meninges	
+TA2:5387	ta2_nervous_to_tna	unmatched	subarachnoid space	spatium subarachnoidale	arachnoid	
+TA2:5390	ta2_nervous_to_tna	unmatched	arachnoid trabeculae	trabeculae arachnoideae	arachnoid	
+TA2:5400	ta2_nervous_to_tna	unmatched	pontocerebellar cistern	cisterna pontocerebellaris	cranial subarachnoid cisterns	
+TA2:5407	ta2_nervous_to_tna	unmatched	tenia choroidea	taenia chorioidea	cranial pia	
+TA2:5408	ta2_nervous_to_tna	unmatched	tela choroidea	tela chorioidea	cranial pia	
+TA2:5416	ta2_nervous_to_tna	ambiguous_exact_la	cerebrum	cerebrum	brain	TNA:5262,TNA:5264
+TA2:5423	ta2_nervous_to_tna	unmatched	superior margin of cerebral hemisphere	margo superior hemisphaerii cerebri	cerebral hemisphere	
+TA2:5424	ta2_nervous_to_tna	unmatched	medial surface of cerebral hemisphere	facies medialis hemisphaerii cerebri	cerebral hemisphere	
+TA2:5425	ta2_nervous_to_tna	unmatched	inferomedial margin of cerebral hemisphere	margo inferomedialis hemisphaerii cerebri	cerebral hemisphere	
+TA2:5426	ta2_nervous_to_tna	unmatched	inferior surface of cerebral hemisphere	facies inferior hemisphaerii cerebri	cerebral hemisphere	
+TA2:5427	ta2_nervous_to_tna	unmatched	inferolateral margin of cerebral hemisphere	margo inferolateralis hemisphaerii cerebri	cerebral hemisphere	
+TA2:5448	ta2_nervous_to_tna	unmatched	orbital part of inferior frontal gyrus	pars orbitalis gyri frontalis inferioris	inferior frontal gyrus	
+TA2:5449	ta2_nervous_to_tna	unmatched	anterior ramus of lateral sulcus	ramus anterior sulci lateralis	inferior frontal gyrus	
+TA2:5450	ta2_nervous_to_tna	unmatched	triangular part of inferior frontal gyrus	pars triangularis gyri frontalis inferioris	inferior frontal gyrus	
+TA2:5451	ta2_nervous_to_tna	unmatched	ascending ramus of lateral sulcus	ramus ascendens sulci lateralis	inferior frontal gyrus	
+TA2:5452	ta2_nervous_to_tna	unmatched	opercular part of inferior frontal gyrus	pars opercularis gyri frontalis inferioris	inferior frontal gyrus	
+TA2:5461	ta2_nervous_to_tna	unmatched	medial frontal gyrus	gyrus frontalis medialis	frontal lobe	
+TA2:5474	ta2_nervous_to_tna	unmatched	posterior ramus of lateral sulcus	ramus posterior sulci lateralis	inferior parietal lobule	
+TA2:5482	ta2_nervous_to_tna	unmatched	lateral occipital gyri	gyri occipitales laterales	occipital lobe	
+TA2:5487	ta2_nervous_to_tna	unmatched	lingual gyrus	gyrus lingualis	occipital lobe	
+TA2:5499	ta2_nervous_to_tna	unmatched	occipitotemporal gyri	gyri occipitotemporales	temporal lobe	
+TA2:5505	ta2_nervous_to_tna	unmatched	central sulcus of insula	sulcus centralis insulae	insula	
+TA2:5512	ta2_nervous_to_tna	unmatched	fornicate gyrus	gyrus fornicatus	limbic gyrus	
+TA2:5520	ta2_nervous_to_tna	unmatched	cornu ammonis	cornu ammonis	hippocampus	
+TA2:5529	ta2_nervous_to_tna	unmatched	allocortex	allocortex	cerebral cortex	
+TA2:5530	ta2_nervous_to_tna	unmatched	archicortex	archicortex	allocortex	
+TA2:5531	ta2_nervous_to_tna	unmatched	paleocortex	paleocortex	allocortex	
+TA2:5533	ta2_nervous_to_tna	unmatched	juxtallocortex	juxtallocortex	neocortex	
+TA2:5535	ta2_nervous_to_tna	unmatched	claustrum	claustrum	pallium	
+TA2:5536	ta2_nervous_to_tna	unmatched	basal forebrain	pars basalis telencephali	telencephalon	
+TA2:5545	ta2_nervous_to_tna	unmatched	magnocellular nuclei of basal forebrain	nuclei magnocellulares telencephali basalis	basal forebrain	
+TA2:5552	ta2_nervous_to_tna	unmatched	centromedial amygdaloid nuclei	nuclei centromediales amygdalae	amygdaloid body	
+TA2:5553	ta2_nervous_to_tna	unmatched	transition areas of amygdala	areae transitionis amygdalae	amygdaloid body	
+TA2:5556	ta2_nervous_to_tna	unmatched	ventral pallidum	pallidum ventrale	basal forebrain	
+TA2:5559	ta2_nervous_to_tna	unmatched	corpus striatum	corpus striatum	telencephalon	
+TA2:5569	ta2_nervous_to_tna	unmatched	globus pallidus	globus pallidus	corpus striatum	
+TA2:5573	ta2_nervous_to_tna	unmatched	white matter of telencephalon	substantia alba telencephali	telencephalon	
+TA2:5582	ta2_nervous_to_tna	unmatched	thalamoparietal fibers	fibrae thalamoparietales	posterior limb of internal capsule	
+TA2:5593	ta2_nervous_to_tna	unmatched	association fibers of telencephalon	fibrae associationis telencephali	white matter of telencephalon	
+TA2:5601	ta2_nervous_to_tna	unmatched	inferior occipitofrontal fasciculus	fasciculus occipitofrontalis inferior	long association fibers	
+TA2:5602	ta2_nervous_to_tna	unmatched	superior occipitofrontal fasciculus	fasciculus occipitofrontalis superior	long association fibers	
+TA2:5603	ta2_nervous_to_tna	unmatched	commissural fibers of telencephalon	fibrae commissurales telencephali	white matter of telencephalon	
+TA2:5617	ta2_nervous_to_tna	unmatched	projection fibers of telencephalon	fibrae projectionis telencephali	white matter of telencephalon	
+TA2:5618	ta2_nervous_to_tna	unmatched	corticospinal fibers	fibrae corticospinales	projection fibers of telencephalon	
+TA2:5620	ta2_nervous_to_tna	unmatched	frontopontine fibers	fibrae frontopontinae	corticopontine fibers	
+TA2:5621	ta2_nervous_to_tna	unmatched	parietopontine fibers	fibrae parietopontinae	corticopontine fibers	
+TA2:5622	ta2_nervous_to_tna	unmatched	occipitopontine fibers	fibrae occipitopontinae	corticopontine fibers	
+TA2:5623	ta2_nervous_to_tna	unmatched	temporopontine fibers	fibrae temporopontinae	corticopontine fibers	
+TA2:5624	ta2_nervous_to_tna	unmatched	corticonuclear fibers	fibrae corticonucleares	projection fibers of telencephalon	
+TA2:5625	ta2_nervous_to_tna	unmatched	mesencephalic corticonuclear fibers	fibrae corticonucleares mesencephalli	corticonuclear fibers	
+TA2:5626	ta2_nervous_to_tna	unmatched	pontine corticonuclear fibers	fibrae corticonucleares pontis	corticonuclear fibers	
+TA2:5627	ta2_nervous_to_tna	unmatched	medullary corticonuclear fibers	fibrae corticonucleares bulbi	corticonuclear fibers	
+TA2:5628	ta2_nervous_to_tna	unmatched	corticoreticular fibers	fibrae corticoreticulares	projection fibers of telencephalon	
+TA2:5629	ta2_nervous_to_tna	unmatched	corticomesencephalic fibers	fibrae corticomesencephalicae	projection fibers of telencephalon	
+TA2:5630	ta2_nervous_to_tna	unmatched	corticorubral fibers	fIbrae corticorubrales	corticomesencephalic fibers	
+TA2:5631	ta2_nervous_to_tna	unmatched	corticotectal fibers	fibrae corticotectales	corticomesencephalic fibers	
+TA2:5632	ta2_nervous_to_tna	unmatched	corticothalamic fibers	fibrae corticothalamicae	projection fibers of telencephalon	
+TA2:5637	ta2_nervous_to_tna	unmatched	precommissural fibers	fibrae precommissurales	column of fornix	
+TA2:5638	ta2_nervous_to_tna	unmatched	postcommissural fibers	fibrae postcommissurales	column of fornix	
+TA2:5646	ta2_nervous_to_tna	unmatched	walls of lateral ventricle	parietes ventriculi lateralis	telencephalon	
+TA2:5649	ta2_nervous_to_tna	unmatched	laminae of septum pellucidum	laminae septi pellucidi	septum pellucidum	
+TA2:5651	ta2_nervous_to_tna	unmatched	choroid line of lateral ventricle	taenia chorioidea ventriculi lateralis	walls of lateral ventricle	
+TA2:5653	ta2_nervous_to_tna	unmatched	tenia of fornix	taenia fornicis	walls of lateral ventricle	
+TA2:5661	ta2_nervous_to_tna	unmatched	diencephalon	diencephalon	cerebrum	
+TA2:5662	ta2_nervous_to_tna	unmatched	habenula	habenula	diencephalon	
+TA2:5663	ta2_nervous_to_tna	unmatched	habenular trigone	trigonum habenulare	habenula	
+TA2:5664	ta2_nervous_to_tna	unmatched	habenular sulcus	sulcus habenularis	diencephalon	
+TA2:5665	ta2_nervous_to_tna	unmatched	pulvinar	pulvinar thalami	diencephalon	
+TA2:5666	ta2_nervous_to_tna	unmatched	lateral geniculate body	corpus geniculatum laterale	diencephalon	
+TA2:5667	ta2_nervous_to_tna	unmatched	medial geniculate body	corpus geniculatum mediale	diencephalon	
+TA2:5668	ta2_nervous_to_tna	unmatched	optic chiasm	chiasma opticum	diencephalon	
+TA2:5672	ta2_nervous_to_tna	unmatched	infundibulum of hypothalamus	infundibulum hypothalami	diencephalon	
+TA2:5673	ta2_nervous_to_tna	unmatched	tuber cinereum	tuber cinereum	infundibulum of hypothalamus	
+TA2:5674	ta2_nervous_to_tna	unmatched	mammillary body	corpus mamillare	diencephalon	
+TA2:5675	ta2_nervous_to_tna	unmatched	epithalamus	epithalamus	diencephalon	
+TA2:5678	ta2_nervous_to_tna	unmatched	thalamus	thalamus	diencephalon	
+TA2:5681	ta2_nervous_to_tna	unmatched	mediodorsal nucleus	nucleus mediodorsalis thalami	medial nuclei of thalamus	
+TA2:5682	ta2_nervous_to_tna	unmatched	thalamic medullary laminae	laminae medullares thalami	thalamus	
+TA2:5683	ta2_nervous_to_tna	unmatched	external medullary lamina of thalamus	lamina medullaris externa thalami	thalamic medullary laminae	
+TA2:5684	ta2_nervous_to_tna	unmatched	internal medullary lamina of thalamus	lamina medullaris interna thalami	thalamic medullary laminae	
+TA2:5687	ta2_nervous_to_tna	unmatched	ventral nuclei of thalamus	nuclei ventrales thalami	lateral nuclei of thalamus	
+TA2:5689	ta2_nervous_to_tna	unmatched	ventral lateral nuclei	nuclei ventrales laterales	ventral nuclei of thalamus	
+TA2:5690	ta2_nervous_to_tna	unmatched	ventral medial nuclei	nuclei ventrales mediales	ventral nuclei of thalamus	
+TA2:5694	ta2_nervous_to_tna	unmatched	ventral posterior inferior nucleus	nucleus ventralis posterior inferior	ventral posterior nuclei	
+TA2:5695	ta2_nervous_to_tna	unmatched	dorsal nuclei of thalamus	nuclei dorsales thalami	lateral nuclei of thalamus	
+TA2:5700	ta2_nervous_to_tna	unmatched	nuclei of geniculate bodies	nuclei corporum geniculatorum	thalamus	
+TA2:5703	ta2_nervous_to_tna	unmatched	prethalamus	prethalamus	diencephalon	
+TA2:5707	ta2_nervous_to_tna	unmatched	zona incerta	zona incerta	prethalamus	
+TA2:5708	ta2_nervous_to_tna	unmatched	subthalamus	subthalamus	diencephalon	
+TA2:5714	ta2_nervous_to_tna	unmatched	hypothalamus	hypothalamus	diencephalon	
+TA2:5715	ta2_nervous_to_tna	unmatched	periventricular hypothalamic zone	zona hypothalamica periventricularis	hypothalamus	
+TA2:5716	ta2_nervous_to_tna	unmatched	medial hypothalamic zone	zona hypothalamica medialis	hypothalamus	
+TA2:5719	ta2_nervous_to_tna	unmatched	anterior periventricular hypothalamic nucleus	nucleus periventricularis anterior hypothalami	anterior hypothalamic area	
+TA2:5725	ta2_nervous_to_tna	unmatched	posterior periventricular hypothalamic nucleus	nucleus periventricularis posterior hypothalami	intermediate hypothalamic area	
+TA2:5737	ta2_nervous_to_tna	unmatched	dorsal hypothalalmic area	area hypothalamica dorsalis	posterior hypothalamic area	
+TA2:5743	ta2_nervous_to_tna	unmatched	prerubral tegmentum	tegmentum prerubrale	diencephalon	
+TA2:5746	ta2_nervous_to_tna	unmatched	white matter of diencephalon	substantia alba diencephali	diencephalon	
+TA2:5756	ta2_nervous_to_tna	ambiguous_exact_la	fasciculus thalamicus	fasciculus thalamicus	white matter of diencephalon	TNA:5890,TNA:8654
+TA2:5758	ta2_nervous_to_tna	unmatched	mammillotegmental fasciculus	fasciculus mamillotegmentalis	white matter of diencephalon	
+TA2:5765	ta2_nervous_to_tna	unmatched	hypothalamohypophyseal tract	tractus hypothalamohypophysialis	white matter of diencephalon	
+TA2:5774	ta2_nervous_to_tna	unmatched	superior opening of aqueduct of midbrain	apertura superior aquaeductus mesencephali	third ventricle	
+TA2:5775	ta2_nervous_to_tna	unmatched	walls of third ventricle	parietes ventriculi tertii	diencephalon	
+TA2:5777	ta2_nervous_to_tna	unmatched	anterior thalamic tubercle	tuberculum anterius thalami	walls of third ventricle	
+TA2:5780	ta2_nervous_to_tna	unmatched	periventricular organs of third ventricle	organa periventricularia ventriculi tertii	walls of third ventricle	
+TA2:5789	ta2_nervous_to_tna	unmatched	arbor vitae	arbor vitae	cerebellum	
+TA2:5790	ta2_nervous_to_tna	unmatched	cerebellar fissures	fissurae cerebelli	cerebellum	
+TA2:5791	ta2_nervous_to_tna	unmatched	folia of cerebellum	folia cerebelli	cerebellum	
+TA2:5801	ta2_nervous_to_tna	unmatched	pontocerebellum	pontocerebellum	cerebellum	
+TA2:5802	ta2_nervous_to_tna	unmatched	spinocerebellum	spinocerebellum	cerebellum	
+TA2:5803	ta2_nervous_to_tna	unmatched	vestibulocerebellum	vestibulocerebellum	cerebellum	
+TA2:5806	ta2_nervous_to_tna	unmatched	lobule II of cerebellar hemisphere	lobulus II hemisphaerii cerebelli	wing of central lobule	
+TA2:5807	ta2_nervous_to_tna	unmatched	lobule III of cerebellar hemisphere	lobulus III hemisphaerii cerebelli	wing of central lobule	
+TA2:5809	ta2_nervous_to_tna	unmatched	lobule IV of cerebellar hemisphere	lobulus IV hemisphaerii cerebelli	anterior quadrangular lobule	
+TA2:5810	ta2_nervous_to_tna	unmatched	lobule V of cerebellar hemisphere	lobulus V hemisphaerii cerebelli	anterior quadrangular lobule	
+TA2:5820	ta2_nervous_to_tna	unmatched	lingula of cerebellum	lingula cerebelli	vermis of cerebellum	
+TA2:5822	ta2_nervous_to_tna	unmatched	lobule II of vermis	lobulus II vermis	central lobule	
+TA2:5823	ta2_nervous_to_tna	unmatched	lobule III of vermis	lobulus III vermis	central lobule	
+TA2:5825	ta2_nervous_to_tna	unmatched	lobule IV of vermis	lobulus IV vermis	culmen	
+TA2:5826	ta2_nervous_to_tna	unmatched	lobule V of vermis	lobulus V vermis	culmen	
+TA2:5828	ta2_nervous_to_tna	unmatched	folium of vermis	folium vermis	vermis of cerebellum	
+TA2:5829	ta2_nervous_to_tna	unmatched	tuber of vermis	tuber vermis	vermis of cerebellum	
+TA2:5830	ta2_nervous_to_tna	unmatched	pyramis of vermis	pyramis vermis	vermis of cerebellum	
+TA2:5831	ta2_nervous_to_tna	unmatched	uvula of vermis	uvula vermis	vermis of cerebellum	
+TA2:5832	ta2_nervous_to_tna	unmatched	nodule of vermis	nodulus vermis	vermis of cerebellum	
+TA2:5841	ta2_nervous_to_tna	unmatched	white matter of cerebellum	substantia alba cerebelli	cerebellum	
+TA2:5842	ta2_nervous_to_tna	unmatched	medullary lamellae of cerebellum	laminae albae cerebelli	white matter of cerebellum	
+TA2:5847	ta2_nervous_to_tna	unmatched	dentatothalamic tract	tractus dentatothalamicus	superior cerebellar peduncle	
+TA2:5849	ta2_nervous_to_tna	unmatched	pontocerebellar fibers	fibrae pontocerebellares	middle cerebellar peduncle	
+TA2:5857	ta2_nervous_to_tna	unmatched	nuclei of cranial nerves	nuclei nervorum craniales	brainstem	
+TA2:5858	ta2_nervous_to_tna	unmatched	nucleus of origin of cranial nerve	nucleus originis nervi cranialis	nuclei of cranial nerves	
+TA2:5859	ta2_nervous_to_tna	unmatched	terminal nucleus of cranial nerve	nucleus terminationis nervi cranialis	nuclei of cranial nerves	
+TA2:5860	ta2_nervous_to_tna	unmatched	white matter of brainstem	substantia alba trunci encephali	brainstem	
+TA2:5862	ta2_nervous_to_tna	ambiguous_exact_la	trigeminal lemniscus	lemniscus trigeminalis	white matter of brainstem	TNA:5462,TNA:8454
+TA2:5863	ta2_nervous_to_tna	ambiguous_exact_la	anterior trigeminothalamic tract	tractus trigeminothalamicus anterior	trigeminal lemniscus	TNA:5462,TNA:8454
+TA2:5870	ta2_nervous_to_tna	unmatched	rubroolivary tract	tractus rubroolivaris	central tegmental tract	
+TA2:5871	ta2_nervous_to_tna	unmatched	cerebelloolivary tract	tractus cerebelloolivaris	central tegmental tract	
+TA2:5879	ta2_nervous_to_tna	unmatched	base of peduncle	basis pedunculi	cerebral peduncle	
+TA2:5891	ta2_nervous_to_tna	unmatched	oculomotor complex	complexus oculomotorius	gray matter of tegmentum of midbrain	
+TA2:5896	ta2_nervous_to_tna	unmatched	nuclei of anterior tegmental area	nuclei areae tegmentalis anterioris	gray matter of tegmentum of midbrain	
+TA2:5901	ta2_nervous_to_tna	unmatched	subcuneiform nucleus	nucleus subcuneiformis	reticular formation of midbrain	
+TA2:5904	ta2_nervous_to_tna	unmatched	decussation of superior cerebellar peduncles	decussatio pedunculorum cerebellarium superiorum	white matter of tegmentum of midbrain	
+TA2:5905	ta2_nervous_to_tna	unmatched	tegmental decussations	decussationes tegmenti	white matter of tegmentum of midbrain	
+TA2:5908	ta2_nervous_to_tna	unmatched	central mesencephalic structures	structurae centrales mesencephali	midbrain	
+TA2:5920	ta2_nervous_to_tna	unmatched	trochlear decussation	decussatio trochlearis	tectum of midbrain	
+TA2:5925	ta2_nervous_to_tna	unmatched	basilar part of pons	pars basilaris pontis	pons	
+TA2:5927	ta2_nervous_to_tna	unmatched	longitudinal pontine fibers	fibrae longitudinales pontis	basilar part of pons	
+TA2:5928	ta2_nervous_to_tna	unmatched	transverse pontine fibers	fibrae transversae pontis	basilar part of pons	
+TA2:5929	ta2_nervous_to_tna	unmatched	tegmentum of pons	tegmentum pontis	pons	
+TA2:5930	ta2_nervous_to_tna	unmatched	gray matter of pontine tegmentum	substantia grisea tegmenti pontis	tegmentum of pons	
+TA2:5933	ta2_nervous_to_tna	unmatched	vestibular nuclei	nuclei vestibulares	gray matter of pontine tegmentum	
+TA2:5943	ta2_nervous_to_tna	unmatched	lacrimal nucleus	nucleus lacrimalis	gray matter of pontine tegmentum	
+TA2:5946	ta2_nervous_to_tna	unmatched	pontine central gray matter	substantia grisea centralis pontis	gray matter of pontine tegmentum	
+TA2:5948	ta2_nervous_to_tna	unmatched	pontine reticular formation	formatio reticularis pontis	tegmentum of pons	
+TA2:5953	ta2_nervous_to_tna	unmatched	white matter of pontine tegmentum	substantia alba tegmenti pontis	tegmentum of pons	
+TA2:5954	ta2_nervous_to_tna	unmatched	raphe of pons	raphe pontis	white matter of pontine tegmentum	
+TA2:5961	ta2_nervous_to_tna	unmatched	olivocochlear tract	tractus olivocochlearis	white matter of pontine tegmentum	
+TA2:5965	ta2_nervous_to_tna	unmatched	auditory commissure of pons	commissura cochlearis pontis	white matter of pontine tegmentum	
+TA2:5967	ta2_nervous_to_tna	unmatched	inferior opening of aqueduct of midbrain	apertura inferior aquaeductus mesencephali	fourth ventricle	
+TA2:5969	ta2_nervous_to_tna	unmatched	lateral aperture of fourth ventricle	apertura lateralis ventriculi quarti	fourth ventricle	
+TA2:5970	ta2_nervous_to_tna	unmatched	median aperture of fourth ventricle	apertura mediana ventriculi quarti	fourth ventricle	
+TA2:5983	ta2_nervous_to_tna	unmatched	medulla oblongata	medulla oblongata	brainstem	
+TA2:5984	ta2_nervous_to_tna	unmatched	anterior median fissure of medulla oblongata	fissura mediana anterior medullae oblongatae	medulla oblongata	
+TA2:5986	ta2_nervous_to_tna	unmatched	anterolateral sulcus of medulla oblongata	sulcus anterolateralis medullae oblongatae	medulla oblongata	
+TA2:5987	ta2_nervous_to_tna	unmatched	lateral funiculus of medulla oblongata	funiculus lateralis medullae oblongatae	medulla oblongata	
+TA2:5991	ta2_nervous_to_tna	unmatched	posterolateral sulcus of medulla oblongata	sulcus posterolateralis medullae oblongatae	medulla oblongata	
+TA2:5994	ta2_nervous_to_tna	unmatched	posterior median sulcus of medulla oblongata	sulcus medianus posterior medullae oblongatae	medulla oblongata	
+TA2:5995	ta2_nervous_to_tna	unmatched	superior medulla oblongata	pars superior medullae oblongatae	medulla oblongata	
+TA2:5996	ta2_nervous_to_tna	unmatched	inferfior medulla oblongata	pars inferior medullae oblongatae	medulla oblongata	
+TA2:5997	ta2_nervous_to_tna	unmatched	gray matter of medulla oblongata	substantia grisea medullae oblongatae	medulla oblongata	
+TA2:6016	ta2_nervous_to_tna	unmatched	arcuate nucleus of medulla oblongata	nucleus arcuatus medullae oblongatae	gray matter of medulla oblongata	
+TA2:6022	ta2_nervous_to_tna	unmatched	principal inferior olivary nucleus	nucleus olivaris inferior principalis	inferior olivary complex	
+TA2:6023	ta2_nervous_to_tna	unmatched	hilum of inferior olivary nucleus	hilum nuclei olivaris inferioris	principal inferior olivary nucleus	
+TA2:6026	ta2_nervous_to_tna	unmatched	medullary reticular formation	formatio reticularis medullae oblongatae	medulla oblongata	
+TA2:6033	ta2_nervous_to_tna	unmatched	white matter of medulla oblongata	substantia alba medullae oblongatae	medulla oblongata	
+TA2:6034	ta2_nervous_to_tna	unmatched	raphe of medulla oblongata	raphe medullae oblongatae	white matter of medulla oblongata	
+TA2:6035	ta2_nervous_to_tna	unmatched	raphe nuclei of medulla oblongata	nuclei raphes medullae oblongatae	raphe of medulla oblongata	
+TA2:6036	ta2_nervous_to_tna	unmatched	pallidus raphe nucleus	nucleus pallidus raphes	raphe nuclei of medulla oblongata	
+TA2:6046	ta2_nervous_to_tna	unmatched	medullary striae of fourth ventricle	striae medullares ventriculi quarti	white matter of medulla oblongata	
+TA2:6052	ta2_nervous_to_tna	unmatched	conus medullaris	conus medullaris	spinal cord	
+TA2:6062	ta2_nervous_to_tna	ambiguous_exact_la	coccygeal part of spinal cord	pars coccygea medullae spinalis	spinal cord	TNA:5155,TNA:8026
+TA2:6064	ta2_nervous_to_tna	unmatched	posterior horn of spinal cord	cornu posterius medullae spinalis	gray matter of spinal cord	
+TA2:6069	ta2_nervous_to_tna	unmatched	neck of posterior horn	cervix cornus posterioris	posterior horn of spinal cord	
+TA2:6071	ta2_nervous_to_tna	unmatched	spinal reticular process	processus reticularis spinalis	posterior horn of spinal cord	
+TA2:6072	ta2_nervous_to_tna	unmatched	intermediate zone of spinal cord	zona intermedia medullae spinalis	gray matter of spinal cord	
+TA2:6077	ta2_nervous_to_tna	unmatched	lateral horn of spinal cord	cornu lateralis medullae spinalis	intermediate zone of spinal cord	
+TA2:6079	ta2_nervous_to_tna	unmatched	anterior horn of spinal cord	cornu anterius medullae spinalis	gray matter of spinal cord	
+TA2:6080	ta2_nervous_to_tna	unmatched	medial motor nuclei of spinal nerves	nuclei motorii mediales nervorum spinalium	anterior horn of spinal cord	
+TA2:6081	ta2_nervous_to_tna	unmatched	lateral motor nuclei of spinal nerves	nuclei motorii laterales nervorum spinalium	anterior horn of spinal cord	
+TA2:6087	ta2_nervous_to_tna	unmatched	posterior fasciculus proprius	fasciculus proprius posterior	posterior funiculus	
+TA2:6090	ta2_nervous_to_tna	unmatched	spinogracile fibers	fibrae spinograciles	posterior funiculus	
+TA2:6091	ta2_nervous_to_tna	unmatched	spinocuneate fibers	fibrae spinocuneatae	posterior funiculus	
+TA2:6092	ta2_nervous_to_tna	unmatched	posterolateral tract	fasciculus posterolateralis	white matter of spinal cord	
+TA2:6094	ta2_nervous_to_tna	unmatched	lateral fasciculus proprius	fasciculus proprius lateralis	lateral funiculus	
+TA2:6095	ta2_nervous_to_tna	unmatched	lateral corticospinal tract	tractus corticospinalis lateralis	lateral funiculus	
+TA2:6097	ta2_nervous_to_tna	unmatched	rubrospinal tract	tractus rubrospinalis	lateral funiculus	
+TA2:6098	ta2_nervous_to_tna	unmatched	hypothalamospinal fibers	fibrae hypothalamospinales	lateral funiculus	
+TA2:6099	ta2_nervous_to_tna	unmatched	posterior spinocerebellar tract	tractus spinocerebellaris posterior	lateral funiculus	
+TA2:6100	ta2_nervous_to_tna	unmatched	anterior spinocerebellar tract	tractus spinocerebellaris anterior	lateral funiculus	
+TA2:6105	ta2_nervous_to_tna	unmatched	spinoreticular tract	tractus spinoreticularis	anterolateral fasciculus	
+TA2:6107	ta2_nervous_to_tna	unmatched	spinotectal tract	tractus spinotectalis	spinomesencephalic tract	
+TA2:6111	ta2_nervous_to_tna	unmatched	anterior fasciculus proprius	fasciculus proprius anterior	anterior funiculus	
+TA2:6112	ta2_nervous_to_tna	unmatched	anterior corticospinal tract	tractus corticospinalis anterior	anterior funiculus	
+TA2:6113	ta2_nervous_to_tna	unmatched	lateral vestibulospinal tract	tractus vestibulospinalis lateralis	anterior funiculus	
+TA2:6114	ta2_nervous_to_tna	unmatched	medial vestibulospinal tract	tractus vestibulospinalis medialis	anterior funiculus	
+TA2:6115	ta2_nervous_to_tna	unmatched	reticulospinal fibers of anterior funiculus	fibrae reticulospinales funiculi anterioris	anterior funiculus	
+TA2:6116	ta2_nervous_to_tna	unmatched	anterolateral reticulospinal tract	tractus reticulospinalis anterolateralis	reticulospinal fibers of anterior funiculus	
+TA2:6117	ta2_nervous_to_tna	unmatched	anterior reticulospinal tract	tractus reticulospinalis anterior	reticulospinal fibers of anterior funiculus	
+TA2:6119	ta2_nervous_to_tna	unmatched	tectospinal tract	tractus tectospinalis	anterior funiculus	
+TA2:6120	ta2_nervous_to_tna	unmatched	central structures of spinal cord	structurae centrales medullae spinalis	spinal cord	
+TA2:6123	ta2_nervous_to_tna	unmatched	central gelatinous substance	substantia gelatinosa centralis	spinal area X	
+TA2:6127	ta2_nervous_to_tna	unmatched	central canal	canalis centralis	central structures of spinal cord	
+TA2:6130	ta2_nervous_to_tna	unmatched	nerves	nervi	peripheral nervous system	
+TA2:6131	ta2_nervous_to_tna	unmatched	motor nerve	nervus motorius	nerves	
+TA2:6132	ta2_nervous_to_tna	unmatched	sensory nerve	nervus sensorius	nerves	
+TA2:6133	ta2_nervous_to_tna	unmatched	cutaneous nerve	nervus cutaneus	sensory nerve	
+TA2:6134	ta2_nervous_to_tna	unmatched	mixed nerve	nervus mixtus	nerves	
+TA2:6135	ta2_nervous_to_tna	unmatched	cutaneous branch of nerve	ramus cutaneus nervi	mixed nerve	
+TA2:6136	ta2_nervous_to_tna	unmatched	articular branch of nerve	ramus articularis nervi	mixed nerve	
+TA2:6137	ta2_nervous_to_tna	unmatched	muscular branch of nerve	ramus muscularis nervi	mixed nerve	
+TA2:6138	ta2_nervous_to_tna	unmatched	autonomic branch of nerve	ramus autonomicus nervi	mixed nerve	
+TA2:6139	ta2_nervous_to_tna	unmatched	communicating branch of nerve	ramus communicans nervi	mixed nerve	
+TA2:6140	ta2_nervous_to_tna	unmatched	ganglionic branch of nerve	ramus ganglionicus nervi	mixed nerve	
+TA2:6141	ta2_nervous_to_tna	unmatched	autonomic nerve	nervus autonomicus	nerves	
+TA2:6149	ta2_nervous_to_tna	unmatched	gray communicating branch of spinal nerve	ramus communicans griseus nervi spinalis	anterior ramus of spinal nerve	
+TA2:6150	ta2_nervous_to_tna	unmatched	white communicating branch of spinal nerve	ramus communicans albus nervi spinalis	anterior ramus of spinal nerve	
+TA2:6152	ta2_nervous_to_tna	unmatched	medial branch of posterior ramus of spinal nerve	ramus posterior medialis nervi spinalis	posterior ramus of spinal nerve	
+TA2:6153	ta2_nervous_to_tna	unmatched	lateral branch of posterior ramus of spinal nerve	ramus posterior lateralis nervi spinalis	posterior ramus of spinal nerve	
+TA2:6154	ta2_nervous_to_tna	unmatched	nerve	nervus	nerves	
+TA2:6155	ta2_nervous_to_tna	unmatched	epineurium	epineurium	nerve	
+TA2:6156	ta2_nervous_to_tna	unmatched	perineurium	perineurium	nerve	
+TA2:6157	ta2_nervous_to_tna	unmatched	nerve fascicle	fasciculus nervi	nerve	
+TA2:6158	ta2_nervous_to_tna	unmatched	endoneurium	endoneurium	nerve fascicle	
+TA2:6159	ta2_nervous_to_tna	unmatched	peripheral nerve fibers	neurofibrae periphericae	nerve fascicle	
+TA2:6160	ta2_nervous_to_tna	unmatched	roots of nerves	radices nervorum	peripheral nervous system	
+TA2:6161	ta2_nervous_to_tna	unmatched	root of nerve	radix nervi	roots of nerves	
+TA2:6162	ta2_nervous_to_tna	unmatched	rootlet of nerve	radicula nervi	root of nerve	
+TA2:6164	ta2_nervous_to_tna	unmatched	ganglia	ganglia	peripheral nervous system	
+TA2:6165	ta2_nervous_to_tna	unmatched	sensory ganglia	ganglia sensoria	ganglia	
+TA2:6166	ta2_nervous_to_tna	unmatched	sensory ganglion of cranial nerve	ganglion sensorium nervi cranialis	sensory ganglia	
+TA2:6167	ta2_nervous_to_tna	ambiguous_exact_la	spinal ganglion	ganglion spinale	sensory ganglia	TNA:9090,TNA:9137,TNA:9161,TNA:9175
+TA2:6168	ta2_nervous_to_tna	unmatched	autonomic ganglia	ganglia autonomica	ganglia	
+TA2:6169	ta2_nervous_to_tna	unmatched	sympathetic ganglion	ganglion sympathicum	autonomic ganglia	
+TA2:6170	ta2_nervous_to_tna	unmatched	parasympathetic ganglion	ganglion parasympathicum	autonomic ganglia	
+TA2:6171	ta2_nervous_to_tna	unmatched	visceral ganglion	ganglion viscerale	autonomic ganglia	
+TA2:6172	ta2_nervous_to_tna	unmatched	nerve plexuses	plexus nervosi	peripheral nervous system	
+TA2:6173	ta2_nervous_to_tna	unmatched	spinal nerve plexus	plexus nervorum spinalium	nerve plexuses	
+TA2:6174	ta2_nervous_to_tna	unmatched	autonomic plexuses	plexus autonomici	nerve plexuses	
+TA2:6177	ta2_nervous_to_tna	unmatched	periarterial plexus	plexus periarterialis	perivascular plexus	
+TA2:6213	ta2_nervous_to_tna	unmatched	anterior meningeal branch of anterior ethmoidal nerve	ramus meningeus anterior nervi ethmoidei anterioris	anterior ethmoidal nerve	
+TA2:6218	ta2_nervous_to_tna	unmatched	branches of maxillary nerve to pterygopalatine ganglion	rami ganglionici pterygopalatini nervi maxillaris	maxillary nerve	
+TA2:6219	ta2_nervous_to_tna	unmatched	lateral superior posterior nasal branches of maxillary nerve	rami nasales posteriores superiores laterales nervi maxillaris	maxillary nerve	
+TA2:6220	ta2_nervous_to_tna	unmatched	medial superior posterior nasal branches of maxillary nerve	rami nasales posteriores superiores mediales nervi maxillaris	maxillary nerve	
+TA2:6222	ta2_nervous_to_tna	unmatched	gingival branches of nasopalatine nerve	rami gingivales nervi nasopalatini	nasopalatine nerve	
+TA2:6226	ta2_nervous_to_tna	unmatched	gingival branches of greater palatine nerve	rami gingivales nervi palatini majoris	greater palatine nerve	
+TA2:6228	ta2_nervous_to_tna	unmatched	middle palatine nerve	nervus palatinus medius	lesser palatine nerves	
+TA2:6229	ta2_nervous_to_tna	unmatched	posterior palatine nerve	nervus palatinus posterior	lesser palatine nerves	
+TA2:6233	ta2_nervous_to_tna	unmatched	communicating branch of zygomaticotemporal nerve to lacrimal nerve	ramus communicans lacrimalis nervi zygomaticotemporalis	zygomaticotemporal nerve	
+TA2:6235	ta2_nervous_to_tna	unmatched	posterior superior alveolar nerve	nervus alveolaris superior posterior	maxillary nerve	
+TA2:6240	ta2_nervous_to_tna	unmatched	middle superior alveolar nerve	nervus alveolaris superior medius	infraorbital nerve	
+TA2:6241	ta2_nervous_to_tna	unmatched	anterior superior alveolar nerve	nervus alveolaris superior anterior	infraorbital nerve	
+TA2:6252	ta2_nervous_to_tna	unmatched	nerve to tensor tympani	nervus tensoris tympani	anterior division of mandibular nerve	
+TA2:6255	ta2_nervous_to_tna	unmatched	posterior deep temporal nerve	nervus temporalis profundus posterior	deep temporal nerves	
+TA2:6256	ta2_nervous_to_tna	unmatched	anterior deep temporal nerve	nervus temporalis profundus anterior	deep temporal nerves	
+TA2:6259	ta2_nervous_to_tna	unmatched	gingival branches of buccal nerve	rami gingivales nervi buccalis	buccal nerve	
+TA2:6263	ta2_nervous_to_tna	unmatched	branches of auriculotemporal nerve to tympanic membrane	rami nervi auriculotemporalis membranae tympani	auriculotemporal nerve	
+TA2:6267	ta2_nervous_to_tna	unmatched	lingual nerve	nervus lingualis	posterior division of mandibular nerve	
+TA2:6268	ta2_nervous_to_tna	unmatched	branches of lingual nerve to isthmus of fauces	rami nervi lingualis isthmi facium	lingual nerve	
+TA2:6269	ta2_nervous_to_tna	unmatched	sublingual nerve	nervus sublingualis	lingual nerve	
+TA2:6270	ta2_nervous_to_tna	unmatched	lingual branches of lingual nerve	rami linguales nervi lingualis	lingual nerve	
+TA2:6272	ta2_nervous_to_tna	unmatched	branches of lingual nerve to sublingual ganglion	rami ganglionici sublinguales nervi lingualis	lingual nerve	
+TA2:6273	ta2_nervous_to_tna	unmatched	gingival branches of lingual nerve	rami gingivales nervi lingualis	lingual nerve	
+TA2:6293	ta2_nervous_to_tna	unmatched	branch of chorda tympani to otic ganglion	ramus ganglionicus oticus chordae tympani	chorda tympani	
+TA2:6298	ta2_nervous_to_tna	unmatched	digastric branch of facial nerve	ramus digastricus nervi facialis	facial nerve proper	
+TA2:6299	ta2_nervous_to_tna	unmatched	stylohyoid branch of facial nerve	ramus stylohyoideus nervi facialis	facial nerve proper	
+TA2:6300	ta2_nervous_to_tna	unmatched	lingual branch of facial nerve	ramus lingualis nervi facialis	facial nerve proper	
+TA2:6302	ta2_nervous_to_tna	unmatched	temporal branches of facial nerve	rami temporales nervi facialis	parotid plexus	
+TA2:6303	ta2_nervous_to_tna	unmatched	zygomatic branches of facial nerve	rami zygomatici nervi facialis	parotid plexus	
+TA2:6304	ta2_nervous_to_tna	unmatched	buccal branches of facial nerve	rami buccales nervi facialis	parotid plexus	
+TA2:6305	ta2_nervous_to_tna	unmatched	marginal mandibular branch of facial nerve	ramus marginalis mandibularis nervi facialis	parotid plexus	
+TA2:6306	ta2_nervous_to_tna	unmatched	cervical branch of facial nerve	ramus cervicalis nervi facialis	parotid plexus	
+TA2:6315	ta2_nervous_to_tna	unmatched	inferior branch of vestibular nerve	ramus inferior nervi vestibularis	vestibular nerve	
+TA2:6325	ta2_nervous_to_tna	unmatched	tubal branch of tympanic nerve	ramus tubarius nervi tympanici	tympanic plexus	
+TA2:6331	ta2_nervous_to_tna	unmatched	lingual branches of glossopharyngeal nerve	rami linguales nervi glossopharyngei	glossopharyngeal nerve	
+TA2:6358	ta2_nervous_to_tna	unmatched	superior root of ansa cervicalis	radix superior ansae cervicalis	hypoglossal nerve	
+TA2:6361	ta2_nervous_to_tna	unmatched	lingual branches of hypoglossal nerve	rami linguales nervi hypoglossi	hypoglossal nerve	
+TA2:6364	ta2_nervous_to_tna	unmatched	posterior rami of cervical nerves	rami posteriores nervorum cervicalium	cervical nerves	
+TA2:6368	ta2_nervous_to_tna	unmatched	posterior cervical plexus	plexus cervicalis posterior	posterior rami of cervical nerves	
+TA2:6369	ta2_nervous_to_tna	unmatched	posterior cutaneous branches of fourth cervical nerve	rami cutanei posteriores nervi cervicalis quarti	posterior rami of cervical nerves	
+TA2:6370	ta2_nervous_to_tna	unmatched	posterior cutaneous branches of fifth cervical nerve	rami cutanei posteriores nervi cervicalis quinti	posterior rami of cervical nerves	
+TA2:6371	ta2_nervous_to_tna	unmatched	anterior rami of cervical nerves	rami anteriores nervorum cervicalium	cervical nerves	
+TA2:6372	ta2_nervous_to_tna	unmatched	hypoglossal communicating branch of first cervical nerve	ramus communicans hypoglossus nervi cervicalis primi	anterior rami of cervical nerves	
+TA2:6373	ta2_nervous_to_tna	unmatched	hypoglossal communicating branch of second cervical nerve	ramus communicans hypoglossus nervi cervicalis secundi	anterior rami of cervical nerves	
+TA2:6377	ta2_nervous_to_tna	unmatched	inferior root of ansa cervicalis	radix inferior ansae cervicalis	ansa cervicalis	
+TA2:6378	ta2_nervous_to_tna	unmatched	infrahyoid branches of ansa cervicalis	rami infrahyoidei ansae cervicalis	ansa cervicalis	
+TA2:6381	ta2_nervous_to_tna	unmatched	pericardial branch of phrenic nerve	ramus pericardiacus nervi phrenici	phrenic nerve	
+TA2:6386	ta2_nervous_to_tna	unmatched	posterior branch of great auricular nerve	ramus posterior nervi auricularis magni	great auricular nerve	
+TA2:6387	ta2_nervous_to_tna	unmatched	anterior branch of great auricular nerve	ramus anterior nervi auricularis magni	great auricular nerve	
+TA2:6399	ta2_nervous_to_tna	unmatched	anterior division of superior trunk of brachial plexus	divisio anterior trunci superioris plexus brachialis	superior trunk of brachial plexus	
+TA2:6400	ta2_nervous_to_tna	unmatched	posterior division of superior trunk of brachial plexus	divisio posterior trunci superioris plexus brachialis	superior trunk of brachial plexus	
+TA2:6402	ta2_nervous_to_tna	unmatched	anterior division of middle trunk of brachial plexus	divisio anterior trunci medii plexus brachialis	middle trunk of brachial plexus	
+TA2:6403	ta2_nervous_to_tna	unmatched	posterior division of middle trunk of brachial plexus	divisio posterior trunci medii plexus brachialis	middle trunk of brachial plexus	
+TA2:6405	ta2_nervous_to_tna	unmatched	anterior division of inferior trunk of brachial plexus	divisio anterior trunci inferioris plexus brachialis	inferior trunk of brachial plexus	
+TA2:6406	ta2_nervous_to_tna	unmatched	posterior division of inferior trunk of brachial plexus	divisio posterior trunci inferioris plexus brachialis	inferior trunk of brachial plexus	
+TA2:6415	ta2_nervous_to_tna	unmatched	lateral cord of brachial plexus	fasciculus lateralis plexus brachialis	infraclavicular part of brachial plexus	
+TA2:6416	ta2_nervous_to_tna	unmatched	posterior cord of brachial plexus	fasciculus posterior plexus brachialis	infraclavicular part of brachial plexus	
+TA2:6417	ta2_nervous_to_tna	unmatched	medial cord of brachial plexus	fasciculus medialis plexus brachialis	infraclavicular part of brachial plexus	
+TA2:6420	ta2_nervous_to_tna	unmatched	ansa pectoralis	ansa pectoralis	lateral pectoral nerve	
+TA2:6433	ta2_nervous_to_tna	unmatched	inferior lateral brachial cutaneous nerve	nervus cutaneus lateralis inferior brachii	radial nerve	
+TA2:6439	ta2_nervous_to_tna	unmatched	dorsal digital branches of radial nerve	rami digitales dorsales nervi radialis	superficial branch of radial nerve	
+TA2:6447	ta2_nervous_to_tna	unmatched	anterior branch of medial antebrachial cutaneous nerve	ramus anterior nervi cutanei medialis antebrachii	medial antebrachial cutaneous nerve	
+TA2:6448	ta2_nervous_to_tna	unmatched	posterior branch of medial antebrachial cutaneous nerve	ramus posterior nervi cutanei medialis antebrachii	medial antebrachial cutaneous nerve	
+TA2:6452	ta2_nervous_to_tna	unmatched	dorsal digital branches of ulnar nerve	rami digitales dorsales nervi ulnaris	dorsal branch of ulnar nerve	
+TA2:6455	ta2_nervous_to_tna	unmatched	common palmar digital branches of ulnar nerve	rami digitales palmares communes nervi ulnaris	superficial branch of ulnar nerve	
+TA2:6456	ta2_nervous_to_tna	unmatched	proper palmar digital branches of ulnar nerve	rami digitales palmares proprii nervi ulnaris	common palmar digital branches of ulnar nerve	
+TA2:6463	ta2_nervous_to_tna	unmatched	communicating branch of median nerve with ulnar nerve	ramus communicans ulnaris nervi mediani	median nerve	
+TA2:6465	ta2_nervous_to_tna	unmatched	common palmar digital branches of median nerve	rami digitales palmares communes nervi mediani	median nerve	
+TA2:6466	ta2_nervous_to_tna	unmatched	proper palmar digital branches of median nerve	rami digitales palmares proprii nervi mediani	common palmar digital branches of median nerve	
+TA2:6468	ta2_nervous_to_tna	unmatched	posterior rami of thoracic nerves	rami posteriores nervorum thoracicorum	thoracic nerves	
+TA2:6469	ta2_nervous_to_tna	unmatched	posterior cutaneous branches of thoracic nerves	rami cutanei posteriores nervorum thoracicorum	posterior rami of thoracic nerves	
+TA2:6471	ta2_nervous_to_tna	unmatched	intercostal nerves	nervi intercostales	anterior rami of thoracic nerves	
+TA2:6472	ta2_nervous_to_tna	unmatched	intercostal nerve	nervus intercostalis	intercostal nerves	
+TA2:6473	ta2_nervous_to_tna	unmatched	muscular branches of intercostal nerve	rami musculares nervi intercostalis	intercostal nerve	
+TA2:6474	ta2_nervous_to_tna	unmatched	collateral branch of intercostal nerve	ramus collateralis nervi intercostalis	intercostal nerve	
+TA2:6475	ta2_nervous_to_tna	unmatched	lateral cutaneous branch of intercostal nerve	ramus cutaneus lateralis nervi intercostalis	intercostal nerve	
+TA2:6478	ta2_nervous_to_tna	unmatched	lateral pectoral cutaneous branch of intercostal nerve	ramus cutaneus lateralis pectoralis nervi intercostalis	lateral cutaneous branch of intercostal nerve	
+TA2:6479	ta2_nervous_to_tna	unmatched	lateral mammary branches of intercostal nerve	rami mammarii laterales nervi intercostalis	lateral pectoral cutaneous branch of intercostal nerve	
+TA2:6480	ta2_nervous_to_tna	unmatched	lateral abdominal cutaneous branch of intercostal nerve	ramus cutaneus lateralis abdominalis nervi intercostalis	lateral cutaneous branch of intercostal nerve	
+TA2:6481	ta2_nervous_to_tna	unmatched	anterior cutaneous branch of intercostal nerve	ramus cutaneus anterior nervi intercostalis	intercostal nerve	
+TA2:6482	ta2_nervous_to_tna	unmatched	anterior pectoral cutaneous branch of intercostal nerve	ramus cutaneus anterior pectoralis nervi intercostalis	anterior cutaneous branch of intercostal nerve	
+TA2:6483	ta2_nervous_to_tna	unmatched	medial mammary branches of intercostal nerve	rami mammarii mediales nervi intercostalis	anterior pectoral cutaneous branch of intercostal nerve	
+TA2:6484	ta2_nervous_to_tna	unmatched	anterior abdominal cutaneous branch of intercostal nerve	ramus cutaneus anterior abdominalis nervi intercostalis	anterior cutaneous branch of intercostal nerve	
+TA2:6486	ta2_nervous_to_tna	unmatched	muscular branches of subcostal nerve	rami musculares nervi subcostalis	subcostal nerve	
+TA2:6487	ta2_nervous_to_tna	unmatched	lateral cutaneous branch of subcostal nerve	ramus cutaneus lateralis nervi subcostalis	subcostal nerve	
+TA2:6488	ta2_nervous_to_tna	unmatched	anterior cutaneous branch of subcostal nerve	ramus cutaneus anterior nervi subcostalis	subcostal nerve	
+TA2:6490	ta2_nervous_to_tna	unmatched	furcal nerve	nervus furcalis	lumbar nerves	
+TA2:6491	ta2_nervous_to_tna	unmatched	posterior rami of lumbar nerves	rami posteriores nervorum lumbalium	lumbar nerves	
+TA2:6492	ta2_nervous_to_tna	unmatched	posterior cutaneous branches of lumbar nerves	rami cutanei posteriores nervorum lumbalium	posterior rami of lumbar nerves	
+TA2:6493	ta2_nervous_to_tna	unmatched	superior gluteal cutaneous nerves	nervi cutanei glutei superiores	posterior rami of lumbar nerves	
+TA2:6494	ta2_nervous_to_tna	unmatched	posterior lumbar plexus	plexus lumbalis posterior	posterior rami of lumbar nerves	
+TA2:6495	ta2_nervous_to_tna	unmatched	anterior rami of lumbar nerves	rami anteriores nervorum lumbalium	lumbar nerves	
+TA2:6502	ta2_nervous_to_tna	unmatched	posterior divisions of anterior rami of lumbar nerves	divisiones posteriores ramorum anteriorum nervorum lumbalium	anterior rami of lumbar nerves	
+TA2:6503	ta2_nervous_to_tna	unmatched	anterior divisions of anterior rami of lumbar nerves	divisiones anteriores ramorum anteriorum nervorum lumbalium	anterior rami of lumbar nerves	
+TA2:6508	ta2_nervous_to_tna	unmatched	posterior rami of sacral nerves	rami posteriores nervorum sacralium	sacral nerves	
+TA2:6509	ta2_nervous_to_tna	unmatched	middle gluteal cutaneous nerves	nervi cutanei glutei medii	posterior rami of sacral nerves	
+TA2:6510	ta2_nervous_to_tna	unmatched	anterior rami of sacral nerves	rami anteriores nervorum sacralium	sacral nerves	
+TA2:6511	ta2_nervous_to_tna	unmatched	posterior divisions of anterior rami of sacral nerves	divisiones posteriores ramorum anteriorum nervorum sacralium	anterior rami of sacral nerves	
+TA2:6512	ta2_nervous_to_tna	unmatched	anterior divisions of anterior rami of sacral nerves	divisiones anteriores ramorum anteriorum nervorum sacralium	anterior rami of sacral nerves	
+TA2:6514	ta2_nervous_to_tna	unmatched	posterior ramus of coccygeal nerve	ramus posterior nervi coccygei	coccygeal nerve	
+TA2:6515	ta2_nervous_to_tna	unmatched	anterior ramus of coccygeal nerve	ramus anterior nervi coccygei	coccygeal nerve	
+TA2:6535	ta2_nervous_to_tna	unmatched	anterior muscular branches of obturator nerve	rami musculares anteriores nervi obturatorii	anterior branch of obturator nerve	
+TA2:6537	ta2_nervous_to_tna	unmatched	posterior muscular branches of obturator nerve	rami musculares posteriores nervi obturatorii	posterior branch of obturator nerve	
+TA2:6547	ta2_nervous_to_tna	unmatched	posterior root of posterior femoral cutaneous nerve	radix posterior nervi cutanei posterioris femoris	branches of posterior part of sacral plexus	
+TA2:6548	ta2_nervous_to_tna	unmatched	posterior root of sciatic nerve	radix posterior nervi ischiadici	branches of posterior part of sacral plexus	
+TA2:6550	ta2_nervous_to_tna	unmatched	nerve to obturator internus	nervus obturatoris interni	branches of anterior part of sacral plexus	
+TA2:6551	ta2_nervous_to_tna	unmatched	nerve to quadratus femoris muscle	nervus musculi quadrati femoris	branches of anterior part of sacral plexus	
+TA2:6552	ta2_nervous_to_tna	unmatched	nerve to levator ani	nervus levatoris ani	branches of anterior part of sacral plexus	
+TA2:6553	ta2_nervous_to_tna	unmatched	nerve to coccygeus muscle	nervus musculi coccygei	branches of anterior part of sacral plexus	
+TA2:6557	ta2_nervous_to_tna	unmatched	superficial branch of perineal nerve	ramus superficialis nervi perinealis	perineal nerve	
+TA2:6560	ta2_nervous_to_tna	unmatched	deep branch of perineal nerve	ramus profundus nervi perinealis	perineal nerve	
+TA2:6561	ta2_nervous_to_tna	unmatched	muscular branches of perineal nerve	rami musculares nervi perinealis	deep branch of perineal nerve	
+TA2:6564	ta2_nervous_to_tna	unmatched	anterior root of posterior femoral cutaneous nerve	radix anterior nervi cutanei posterioris femoris	branches of anterior part of sacral plexus	
+TA2:6565	ta2_nervous_to_tna	unmatched	anterior root of sciatic nerve	radix anterior nervi ischiadici	branches of anterior part of sacral plexus	
+TA2:6570	ta2_nervous_to_tna	unmatched	muscular branches of sciatic nerve	rami musculares nervi ischiadici	sciatic nerve	
+TA2:6584	ta2_nervous_to_tna	unmatched	crural interosseous nerve	nervus interosseus cruris	tibial nerve	
+TA2:6591	ta2_nervous_to_tna	unmatched	common plantar digital branches of medial plantar nerve	rami digitales plantares communes nervi plantaris medialis	medial plantar nerve	
+TA2:6592	ta2_nervous_to_tna	unmatched	proper plantar digital branches of medial plantar nerve	rami digitales plantares proprii nervi plantaris medialis	common plantar digital branches of medial plantar nerve	
+TA2:6595	ta2_nervous_to_tna	unmatched	common plantar digital branches of lateral plantar nerve	rami digitales plantares communes nervi plantaris lateralis	superficial branch of lateral plantar nerve	
+TA2:6596	ta2_nervous_to_tna	unmatched	proper plantar digital branches of lateral plantar nerve	rami digitales plantares proprii nervi plantaris lateralis	common plantar digital branches of lateral plantar nerve	
+TA2:6603	ta2_nervous_to_tna	unmatched	interganglionic branches	rami interganglionici	sympathetic trunk	
+TA2:6617	ta2_nervous_to_tna	unmatched	sympathetic nerves	nervi sympathici	thoracolumbar part of autonomic division	
+TA2:6633	ta2_nervous_to_tna	unmatched	renal branch of lesser thoracic splanchnic nerve	ramus renalis nervi splanchnici thoracici minoris	lesser thoracic splanchnic nerve	
+TA2:6640	ta2_nervous_to_tna	unmatched	aorticorenal ganglia	ganglia aorticorenalia	prevertebral ganglia	
+TA2:6653	ta2_nervous_to_tna	unmatched	sympathetic root of sublingual ganglion	radix sympathica ganglii sublingualis	external carotid plexus	
+TA2:6666	ta2_nervous_to_tna	unmatched	orbital branches of maxillary nerve	rami orbitales nervi maxillaris	pterygopalatine ganglion	
+TA2:6668	ta2_nervous_to_tna	unmatched	anterior branch of lingual nerve to submandibular ganglion	ramus anterior ganglionicus submandibularis nervi lingualis	submandibular ganglion	
+TA2:6669	ta2_nervous_to_tna	unmatched	submandibular nerves	nervi glandulares submandibulares	submandibular ganglion	
+TA2:6670	ta2_nervous_to_tna	unmatched	sublingual ganglion	ganglion sublinguale	cranial part	
+TA2:6672	ta2_nervous_to_tna	unmatched	branch of auriculotemporal nerve to otic ganglion	ramus ganglionicus oticus nervi auriculotemporalis	otic ganglion	
+TA2:6676	ta2_nervous_to_tna	unmatched	anterior nerve of lesser curvature	nervus anterior curvaturae minoris	anterior gastric branches of anterior vagal trunk	
+TA2:6681	ta2_nervous_to_tna	unmatched	posterior nerve of lesser curvature	nervus posterior curvaturae minoris	posterior gastric branches of posterior vagal trunk	
+TA2:6717	ta2_nervous_to_tna	unmatched	rectal plexus	plexus rectalis	inferior hypogastric plexus	
+TA2:6729	ta2_sense_to_tna	unmatched	sense organs	organa sensuum	integrating systems	
+TA2:6739	ta2_sense_to_tna	unmatched	meridians of eyeball	meridiani bulbi oculi	eyeball	
+TA2:6782	ta2_sense_to_tna	unmatched	pigmented layer of optical retina	stratum pigmentosum retinae opticae	optic part of retina	
+TA2:6783	ta2_sense_to_tna	unmatched	neural layer of optical retina	stratum nervosum retinae opticae	optic part of retina	
+TA2:6788	ta2_sense_to_tna	unmatched	optic disc	discus nervi optici	intraocular part of optic nerve	
+TA2:6789	ta2_sense_to_tna	unmatched	depression of optic disc	excavatio disci nervi optici	optic disc	
+TA2:6799	ta2_sense_to_tna	unmatched	anterior surface of lens	facies anterior lentis	lens	
+TA2:6801	ta2_sense_to_tna	unmatched	posterior surface of lens	facies posterior lentis	lens	
+TA2:6803	ta2_sense_to_tna	unmatched	axis of lens	axis lentis	lens	
+TA2:6804	ta2_sense_to_tna	unmatched	equator of lens	aequator lentis	lens	
+TA2:6805	ta2_sense_to_tna	unmatched	radii of lens	radii lentis	lens	
+TA2:6820	ta2_sense_to_tna	unmatched	orbitalis muscle	musculus orbitalis	accessory visual structures	
+TA2:6823	ta2_sense_to_tna	ambiguous_parent_qualified_en	anterior surface of eyelid	facies anterior palpebrae	eyelids	TNA:7589,TNA:7602
+TA2:6824	ta2_sense_to_tna	unmatched	anterior palpebral margin	limbus anterior palpebrae	eyelids	
+TA2:6825	ta2_sense_to_tna	unmatched	posterior palpebral margin	limbus posterior palpebrae	eyelids	
+TA2:6826	ta2_sense_to_tna	ambiguous_parent_qualified_en	posterior surface of eyelid	facies posterior palpebrae	eyelids	TNA:7590,TNA:7612
+TA2:6828	ta2_sense_to_tna	unmatched	superior tarsal muscle	musculus tarsalis superior	eyelids	
+TA2:6830	ta2_sense_to_tna	unmatched	inferior tarsal muscle	musculus tarsalis inferior	eyelids	
+TA2:6833	ta2_sense_to_tna	unmatched	tarsal glands	glandulae tarsales	eyelids	
+TA2:6835	ta2_sense_to_tna	unmatched	sebaceous glands of eyelid	glandulae sebaceae palpebrae	eyelids	
+TA2:6849	ta2_sense_to_tna	unmatched	excretory ducts of lacrimal gland	ductuli excretorii glandulae lacrimalis	lacrimal gland	
+TA2:6854	ta2_sense_to_tna	unmatched	lacrimal punctum	punctum lacrimale	lacrimal papilla	
+TA2:6855	ta2_sense_to_tna	unmatched	lacrimal canaliculus	canaliculus lacrimalis	lacrimal apparatus	
+TA2:6856	ta2_sense_to_tna	unmatched	ampulla of lacrimal canaliculus	ampulla canaliculi lacrimalis	lacrimal canaliculus	
+TA2:6866	ta2_sense_to_tna	unmatched	intrinsic auricular muscles	musculi auriculares interni	auricle	
+TA2:6881	ta2_sense_to_tna	unmatched	tympanic cavity proper	cavitas tympani propria	tympanic cavity	
+TA2:6885	ta2_sense_to_tna	unmatched	anterior recess of tympanic membrane	recessus anterior membranae tympanicae	recesses of tympanic membrane	
+TA2:6886	ta2_sense_to_tna	unmatched	superior recess of tympanic membrane	recessus superior membranae tympanicae	recesses of tympanic membrane	
+TA2:6887	ta2_sense_to_tna	unmatched	posterior recess of tympanic membrane	recessus posterior membranae tympanicae	recesses of tympanic membrane	
+TA2:6888	ta2_sense_to_tna	unmatched	walls of tympanic cavity	parietes cavitatis tympani	middle ear	
+TA2:6890	ta2_sense_to_tna	unmatched	tegmental wall of tympanic cavity	paries tegmentalis cavitatis tympani	walls of tympanic cavity	
+TA2:6891	ta2_sense_to_tna	unmatched	jugular wall of tympanic cavity	paries jugularis cavitatis tympani	walls of tympanic cavity	
+TA2:6893	ta2_sense_to_tna	unmatched	tympanic cells	cellulae tympanicae	jugular wall of tympanic cavity	
+TA2:6896	ta2_sense_to_tna	unmatched	labyrinthine wall of tympanic cavity	paries labyrinthicus cavitatis tympani	walls of tympanic cavity	
+TA2:6900	ta2_sense_to_tna	unmatched	groove of promontory	sulcus promontorii	promontory of tympanic cavity	
+TA2:6901	ta2_sense_to_tna	unmatched	subiculum of promontory	subiculum promontorii	promontory of tympanic cavity	
+TA2:6902	ta2_sense_to_tna	unmatched	ponticle of promontory	ponticulus promontorii	promontory of tympanic cavity	
+TA2:6909	ta2_sense_to_tna	unmatched	mastoid wall of tympanic cavity	paries mastoideus cavitatis tympani	walls of tympanic cavity	
+TA2:6915	ta2_sense_to_tna	unmatched	posterior sinus	sinus posterior	mastoid wall of tympanic cavity	
+TA2:6916	ta2_sense_to_tna	unmatched	tympanic aperture of posterior tympanic canaliculus	apertura tympanica canaliculi tympanici posterioris	mastoid wall of tympanic cavity	
+TA2:6917	ta2_sense_to_tna	unmatched	membranous wall of tympanic cavity	paries membranaceus cavitatis tympani	walls of tympanic cavity	
+TA2:6922	ta2_sense_to_tna	unmatched	fold of stapedius	plica stapedialis	membranous wall of tympanic cavity	
+TA2:6929	ta2_sense_to_tna	unmatched	tubal cells	cellulae pneumaticae tubae auditivae	bony part of auditory tube	
+TA2:6932	ta2_sense_to_tna	unmatched	membranous lamina of auditory tube	lamina membranacea tubae auditivae	cartilaginous part of auditory tube	
+TA2:6933	ta2_sense_to_tna	unmatched	mucosa of auditory tube	tunica mucosa tubae auditivae	auditory tube	
+TA2:6944	ta2_sense_to_tna	unmatched	internal opening of vestibular canaliculus	apertura interna canaliculi vestibuli	elliptical recess	
+TA2:6947	ta2_sense_to_tna	unmatched	walls of vestibule	parietes vestibuli	bony labyrinth	
+TA2:6972	ta2_sense_to_tna	unmatched	walls of cochlea	parietes cochleae	bony labyrinth	
+TA2:6977	ta2_sense_to_tna	unmatched	hamulus of spiral lamina	hamulus laminae spiralis	osseous spiral lamina	
+TA2:6994	ta2_sense_to_tna	unmatched	tractus spiralis foraminosus	tractus spiralis foraminosus	cochlear area	
+TNA:10381	tna_vessels_to_ta2	unmatched	cerebrospinal arterial system	systema arteriosum cerebrospinale		
+TNA:3947	tna_vessels_to_ta2	unmatched	cerebral arterial system	systema arteriosum cerebrale	cerebrospinal arterial system	
+TNA:3976	tna_vessels_to_ta2	unmatched	suprachiasmatic branch	ramus suprachiasmaticus	anteromedial central arteries	
+TNA:3977	tna_vessels_to_ta2	unmatched	median commissural branch	ramus commissuralis medianus	anteromedial central arteries	
+TNA:3978	tna_vessels_to_ta2	unmatched	median callosal branch	ramus callosus medianus	anteromedial central arteries	
+TNA:8891	tna_vessels_to_ta2	unmatched	carotid system	systema caroticum	cerebral arterial system	
+TNA:3899	tna_vessels_to_ta2	unmatched	cervical part	pars cervicalis	internal carotid artery	
+TNA:8951	tna_vessels_to_ta2	unmatched	persistent hypoglossal artery	arteria hypoglossa persistens	cervical part	
+TNA:3901	tna_vessels_to_ta2	unmatched	petrosal part	pars petrosa	internal carotid artery	
+TNA:9005	tna_vessels_to_ta2	unmatched	persistent trigeminal artery	arteria trigeminalis persistens	petrosal part	
+TNA:8952	tna_vessels_to_ta2	unmatched	persistent stapedial artery	arteria stapedia persistens	petrosal part	
+TNA:8953	tna_vessels_to_ta2	unmatched	persistent otic artery	arteria otica persistens	petrosal part	
+TNA:8954	tna_vessels_to_ta2	unmatched	lacerum part	pars lacera	internal carotid artery	
+TNA:3904	tna_vessels_to_ta2	unmatched	cavernous part	pars cavernosa	internal carotid artery	
+TNA:8955	tna_vessels_to_ta2	unmatched	posterior caroticocavernous trunk	truncus caroticocavernosus posterior	cavernous part	
+TNA:3907	tna_vessels_to_ta2	unmatched	meningeal branch	ramus meningeus	posterior caroticocavernous trunk	
+TNA:8956	tna_vessels_to_ta2	unmatched	medial caroticocavernous artery	arteria caroticocavernosa medialis	posterior caroticocavernous trunk	
+TNA:3905	tna_vessels_to_ta2	unmatched	basal tentorial branch	ramus tentorius basalis	medial caroticocavernous artery	
+TNA:8957	tna_vessels_to_ta2	unmatched	branch to hypophysial fossa	ramus fossae hypophysialis	medial caroticocavernous artery	
+TNA:8958	tna_vessels_to_ta2	unmatched	branch to dorsum of sella	ramus dorsi sellae	medial caroticocavernous artery	
+TNA:8959	tna_vessels_to_ta2	unmatched	clival branches	rami clivales	medial caroticocavernous artery	
+TNA:8960	tna_vessels_to_ta2	unmatched	medial branch of cavernous sinus	ramus medialis sinus cavernosi	medial caroticocavernous artery	
+TNA:8961	tna_vessels_to_ta2	unmatched	posterior caroticocavernous artery	arteria caroticocavernosa posterior	posterior caroticocavernous trunk	
+TNA:8962	tna_vessels_to_ta2	unmatched	clival branches	rami clivales	posterior caroticocavernous artery	
+TNA:8963	tna_vessels_to_ta2	unmatched	branch to abducens canal	ramus canalis nervi abducentis	posterior caroticocavernous artery	
+TNA:8964	tna_vessels_to_ta2	unmatched	posterior petrosal branches	rami petrosi posteriores	posterior caroticocavernous artery	
+TNA:8965	tna_vessels_to_ta2	unmatched	superior caroticocavernous artery	arteria caroticocavernosa superior	posterior caroticocavernous trunk	
+TNA:8966	tna_vessels_to_ta2	unmatched	anterior petrosal branches	rami petrosi anteriores	superior caroticocavernous artery	
+TNA:8967	tna_vessels_to_ta2	unmatched	posterior petrosal branches	rami petrosi posteriores	superior caroticocavernous artery	
+TNA:8968	tna_vessels_to_ta2	unmatched	branches to trigeminal pore of trigeminal cave	rami pori trigeminalis cavi trigeminalis	superior caroticocavernous artery	
+TNA:8969	tna_vessels_to_ta2	unmatched	lateral branch of cavernous sinus	ramus lateralis sinus cavernosi	superior caroticocavernous artery	
+TNA:8970	tna_vessels_to_ta2	unmatched	lateral caroticocavernous trunk	truncus caroticocavernosus lateralis	cavernous part	
+TNA:3906	tna_vessels_to_ta2	unmatched	marginal tentorial branch	ramus tentorius marginalis	lateral caroticocavernous trunk	
+TNA:8971	tna_vessels_to_ta2	unmatched	anteromedial branch	ramus anteromedialis	lateral caroticocavernous trunk	
+TNA:8972	tna_vessels_to_ta2	unmatched	anterolateral branch	ramus anterolateralis	lateral caroticocavernous trunk	
+TNA:3910	tna_vessels_to_ta2	unmatched	trigeminal ganglionary branches	rami ganglionares trigeminales	cavernous part	
+TNA:3911	tna_vessels_to_ta2	unmatched	branches to nerves	rami nervorum	cavernous part	
+TNA:8973	tna_vessels_to_ta2	unmatched	clinoid part	pars clinoidea	internal carotid artery	
+TNA:3912	tna_vessels_to_ta2	unmatched	ophthalmic part	pars ophthalmica	internal carotid artery	
+TNA:3919	tna_vessels_to_ta2	unmatched	meningeal branch	ramus meningeus	ophthalmic part	
+TNA:3922	tna_vessels_to_ta2	unmatched	extraocular part	pars extraocularis	central retinal artery	
+TNA:3923	tna_vessels_to_ta2	unmatched	intraocular part	pars intraocularis	central retinal artery	
+TNA:6989	tna_vessels_to_ta2	unmatched	superior macular arteriole	arteriola macularis superior	intraocular part	
+TNA:6990	tna_vessels_to_ta2	unmatched	inferior macular arteriole	arteriola macularis inferior	intraocular part	
+TNA:6991	tna_vessels_to_ta2	unmatched	middle macular arteriole	arteriola macularis media	intraocular part	
+TNA:3925	tna_vessels_to_ta2	unmatched	anastomotic branch of middle meningeal artery	ramus anastomoticus arteriae meningeae mediae	lacrimal artery	
+TNA:3927	tna_vessels_to_ta2	unmatched	recurrent meningeal branch	ramus meningeus recurrens	ophthalmic artery	
+TNA:8917	tna_vessels_to_ta2	unmatched	posterior ciliary arteries	arteriae ciliares posteriores	ophthalmic artery	
+TNA:8032	tna_vessels_to_ta2	unmatched	cilioretinal artery	arteria cilioretinalis	vascular circle of optic nerve	
+TNA:3932	tna_vessels_to_ta2	unmatched	anterior conjunctival arteries	arteriae conjunctivales anteriores	muscular arteries	
+TNA:3933	tna_vessels_to_ta2	unmatched	episcleral arteries	arteriae episclerales	muscular arteries	
+TNA:3935	tna_vessels_to_ta2	unmatched	diploic branch	ramus diploicus	supraorbital artery	
+TNA:3939	tna_vessels_to_ta2	unmatched	lateral anterior nasal branches	rami nasales anteriores laterales	anterior ethmoidal artery	
+TNA:13269	tna_vessels_to_ta2	unmatched	superior medial palpebral artery	arteria palpebralis medialis superior	medial palpebral arteries	
+TNA:13272	tna_vessels_to_ta2	unmatched	superior posterior conjunctival arteries	arteriae conjunctivales posteriores superiores	superior medial palpebral artery	
+TNA:13271	tna_vessels_to_ta2	unmatched	inferior medial palpebral artery	arteria palpebralis medialis inferior	medial palpebral arteries	
+TNA:3942	tna_vessels_to_ta2	unmatched	inferior posterior conjunctival arteries	arteriae conjunctivales posteriores inferiores	inferior medial palpebral artery	
+TNA:8974	tna_vessels_to_ta2	unmatched	perforating branches	rami perforantes	ophthalmic part	
+TNA:8975	tna_vessels_to_ta2	unmatched	branches to optic chiasm	rami chiasmatici	perforating branches	
+TNA:8976	tna_vessels_to_ta2	unmatched	branches to optic nerve	rami nervi optici	perforating branches	
+TNA:8977	tna_vessels_to_ta2	unmatched	branches to optic tract	rami tractus optici	perforating branches	
+TNA:8979	tna_vessels_to_ta2	unmatched	perforating branches	rami perforantes	communicating part	
+TNA:8980	tna_vessels_to_ta2	unmatched	branches to optic tract	rami tractus optici	perforating branches	
+TNA:8981	tna_vessels_to_ta2	unmatched	cortical branch	ramus corticalis	communicating part	
+TNA:3917	tna_vessels_to_ta2	unmatched	uncal artery of communicating part	arteria uncalis partis communicantis	cortical branch	
+TNA:3948	tna_vessels_to_ta2	unmatched	choroidal branches to lateral ventricle	rami choroidei ventriculi lateralis	anterior choroidal artery	
+TNA:3949	tna_vessels_to_ta2	unmatched	choroidal branches to third ventricle	rami choroidei ventriculi tertii	anterior choroidal artery	
+TNA:8908	tna_vessels_to_ta2	unmatched	perforating branches	rami perforantes	anterior choroidal artery	
+TNA:3950	tna_vessels_to_ta2	unmatched	branches to anterior perforated substance	rami substantiae perforatae anterioris	perforating branches	
+TNA:3951	tna_vessels_to_ta2	unmatched	chiasmatic branches	rami chiasmatici	perforating branches	
+TNA:3952	tna_vessels_to_ta2	unmatched	branches to optic tract	rami tractus optici	perforating branches	
+TNA:3953	tna_vessels_to_ta2	unmatched	branches to lateral geniculate body	rami corporis geniculati lateralis	perforating branches	
+TNA:8909	tna_vessels_to_ta2	unmatched	branches to optic radiation	rami radiationis opticae	perforating branches	
+TNA:8910	tna_vessels_to_ta2	unmatched	branches to internal capsule	rami capsulae internae	perforating branches	
+TNA:3954	tna_vessels_to_ta2	unmatched	branches to knee of internal capsule	rami genus capsulae internae	branches to internal capsule	
+TNA:3955	tna_vessels_to_ta2	unmatched	branches to posterior limb of internal capsule	rami cruris posterioris capsulae internae	branches to internal capsule	
+TNA:3956	tna_vessels_to_ta2	unmatched	branches to retrolentiform limb of internal capsule	rami partis retrolentiformis capsulae internae	branches to internal capsule	
+TNA:3957	tna_vessels_to_ta2	unmatched	branches to globus pallidus	rami globi pallidalis	perforating branches	
+TNA:3958	tna_vessels_to_ta2	unmatched	branches to tail of caudate nucleus	rami caudae nuclei caudati	perforating branches	
+TNA:3959	tna_vessels_to_ta2	unmatched	hippocampal branches	rami hippocampales	anterior choroidal artery	
+TNA:8911	tna_vessels_to_ta2	unmatched	branches to dentate gyrus	rami gyri dentati	anterior choroidal artery	
+TNA:8912	tna_vessels_to_ta2	unmatched	branches to fornix	rami fornicis	anterior choroidal artery	
+TNA:3960	tna_vessels_to_ta2	unmatched	uncal branches	rami uncales	anterior choroidal artery	
+TNA:8913	tna_vessels_to_ta2	unmatched	branches to piriform cortex	rami corticis piriformis	anterior choroidal artery	
+TNA:3961	tna_vessels_to_ta2	unmatched	branches to amygdaloid body	rami corporis amygdaloidei	anterior choroidal artery	
+TNA:3962	tna_vessels_to_ta2	unmatched	branches to tuber cinereum	rami tuberis cinerei	anterior choroidal artery	
+TNA:3963	tna_vessels_to_ta2	unmatched	branches to nuclei of hypothalamus	rami nucleorum hypothalami	anterior choroidal artery	
+TNA:3964	tna_vessels_to_ta2	unmatched	branches to nuclei of thalamus	rami nucleorum thalami	anterior choroidal artery	
+TNA:3965	tna_vessels_to_ta2	unmatched	branches to substantia nigra	rami substantiae nigrae	anterior choroidal artery	
+TNA:3966	tna_vessels_to_ta2	unmatched	branches to red nucleus	rami nuclei rubri	anterior choroidal artery	
+TNA:3967	tna_vessels_to_ta2	unmatched	branches to cerebral peduncle	rami pedunculi cerebri	anterior choroidal artery	
+TNA:8914	tna_vessels_to_ta2	unmatched	accessory hypophysial arteries	arteriae hypophysiales accessoriae	anterior choroidal artery	
+TNA:3971	tna_vessels_to_ta2	unmatched	short striatal branches	rami striatales breves	anteromedial central arteries	
+TNA:3972	tna_vessels_to_ta2	unmatched	supraoptic branch	ramus supraopticus	anteromedial central arteries	
+TNA:3973	tna_vessels_to_ta2	unmatched	anterior perforating branches	rami perforantes anteriores	anteromedial central arteries	
+TNA:3974	tna_vessels_to_ta2	unmatched	preoptic branches	rami preoptici	anteromedial central arteries	
+TNA:3979	tna_vessels_to_ta2	unmatched	postcommunicating part	pars postcommunicans	anterior cerebral artery	
+TNA:8933	tna_vessels_to_ta2	unmatched	infracallosal part	pars infracallosa	postcommunicating part	
+TNA:3980	tna_vessels_to_ta2	unmatched	long striatal artery	arteria striatalis longa	infracallosal part	
+TNA:8934	tna_vessels_to_ta2	unmatched	posterior orbitofrontal artery	arteria orbitofrontalis posterior	infracallosal part	
+TNA:3982	tna_vessels_to_ta2	unmatched	frontopolar artery	arteria frontopolaris	infracallosal part	
+TNA:8935	tna_vessels_to_ta2	unmatched	perforating branches	rami perforantes	infracallosal part	
+TNA:8936	tna_vessels_to_ta2	unmatched	hypothalamic branches	rami hypothalamici	perforating branches	
+TNA:8937	tna_vessels_to_ta2	unmatched	branches to septum pellucidum	rami septi pellucidi	perforating branches	
+TNA:8938	tna_vessels_to_ta2	unmatched	branches to anterior commissure	rami commissurae anterioris	perforating branches	
+TNA:8939	tna_vessels_to_ta2	unmatched	branches to fornix	rami fornicis	perforating branches	
+TNA:8940	tna_vessels_to_ta2	unmatched	short striatal branches	rami striatales breves	perforating branches	
+TNA:8941	tna_vessels_to_ta2	unmatched	subcallosal artery	arteria subcallosa	infracallosal part	
+TNA:8942	tna_vessels_to_ta2	unmatched	short branches to corpus callosum	rami breves corporis callosi	pericallosal artery	
+TNA:8943	tna_vessels_to_ta2	unmatched	long branches to corpus callosum	rami longi corporis callosi	pericallosal artery	
+TNA:8944	tna_vessels_to_ta2	unmatched	precallosal part	pars precallosa	postcommunicating part	
+TNA:3984	tna_vessels_to_ta2	unmatched	anteromedial frontal branch	ramus frontalis anteromedialis	callosomarginal artery	
+TNA:3985	tna_vessels_to_ta2	unmatched	intermediomedial frontal branch	ramus frontalis intermediomedialis	callosomarginal artery	
+TNA:3986	tna_vessels_to_ta2	unmatched	posteromedial frontal branch	ramus frontalis posteromedialis	callosomarginal artery	
+TNA:3987	tna_vessels_to_ta2	unmatched	cingulate branch	ramus cingularis	callosomarginal artery	
+TNA:3988	tna_vessels_to_ta2	unmatched	paracentral branches	rami paracentrales	callosomarginal artery	
+TNA:8945	tna_vessels_to_ta2	unmatched	supracallosal part	pars supracallosa	postcommunicating part	
+TNA:8946	tna_vessels_to_ta2	unmatched	paracentral branches	rami paracentrales	supracallosal part	
+TNA:3990	tna_vessels_to_ta2	unmatched	precuneate branches	rami precuneati	supracallosal part	
+TNA:8947	tna_vessels_to_ta2	unmatched	postcallosal part	pars postcallosa	postcommunicating part	
+TNA:8948	tna_vessels_to_ta2	unmatched	superior parietal branches	rami parietales superiores	postcallosal part	
+TNA:8949	tna_vessels_to_ta2	unmatched	inferior parietal branches	rami parietales inferiores	postcallosal part	
+TNA:3991	tna_vessels_to_ta2	unmatched	parietooccipital branches	rami parietooccipitales	postcallosal part	
+TNA:8950	tna_vessels_to_ta2	unmatched	inferior branches to corpus callosum	rami inferiores corporis callosi	postcallosal part	
+TNA:3993	tna_vessels_to_ta2	unmatched	sphenoidal part	pars sphenoidalis	middle cerebral artery	
+TNA:3995	tna_vessels_to_ta2	unmatched	medial lenticulostriatal arteries	arteriae lenticulostriatales mediales	anterolateral central arteries	
+TNA:3996	tna_vessels_to_ta2	unmatched	lateral lenticulostriatal arteries	arteriae lenticulostriatales laterales	anterolateral central arteries	
+TNA:3997	tna_vessels_to_ta2	unmatched	temporopolar artery	arteria temporopolaris	sphenoidal part	
+TNA:3998	tna_vessels_to_ta2	unmatched	anterior temporal artery	arteria temporalis anterior	sphenoidal part	
+TNA:8930	tna_vessels_to_ta2	unmatched	uncal artery	arteria uncalis	anterior temporal artery	
+TNA:3999	tna_vessels_to_ta2	unmatched	insular part	pars insularis	middle cerebral artery	
+TNA:8931	tna_vessels_to_ta2	unmatched	opercular part	pars opercularis	middle cerebral artery	
+TNA:8932	tna_vessels_to_ta2	unmatched	cortical part	pars corticalis	middle cerebral artery	
+TNA:4001	tna_vessels_to_ta2	unmatched	inferior cortical part	pars corticalis inferior	cortical part	
+TNA:4002	tna_vessels_to_ta2	unmatched	anterior temporal artery	arteria temporalis anterior	inferior cortical part	
+TNA:4004	tna_vessels_to_ta2	unmatched	posterior temporal artery	arteria temporalis posterior	inferior cortical part	
+TNA:4005	tna_vessels_to_ta2	unmatched	temporooccipital artery	arteria temporooccipitalis	inferior cortical part	
+TNA:4006	tna_vessels_to_ta2	unmatched	artery to angular gyrus	arteria gyri angularis	inferior cortical part	
+TNA:4007	tna_vessels_to_ta2	unmatched	superior cortical part	pars corticalis superior	cortical part	
+TNA:4009	tna_vessels_to_ta2	unmatched	prefrontal artery	arteria prefrontalis	superior cortical part	
+TNA:4010	tna_vessels_to_ta2	unmatched	artery of precentral sulcus	arteria sulci precentralis	superior cortical part	
+TNA:4011	tna_vessels_to_ta2	unmatched	artery of central sulcus	arteria sulci centralis	superior cortical part	
+TNA:4012	tna_vessels_to_ta2	unmatched	artery of postcentral sulcus	arteria sulci postcentralis	superior cortical part	
+TNA:4013	tna_vessels_to_ta2	unmatched	anterior parietal artery	arteria parietalis anterior	superior cortical part	
+TNA:4014	tna_vessels_to_ta2	unmatched	posterior parietal artery	arteria parietalis posterior	superior cortical part	
+TNA:4016	tna_vessels_to_ta2	unmatched	anterior branches	rami anteriores	posterolateral central arteries	
+TNA:4017	tna_vessels_to_ta2	unmatched	posterior branches	rami posteriores	posterolateral central arteries	
+TNA:4018	tna_vessels_to_ta2	unmatched	chiasmatic branch	ramus chiasmaticus	posterior communicating artery	
+TNA:4019	tna_vessels_to_ta2	unmatched	artery of tuber cinereum	arteria tuberis cinerei	posterior communicating artery	
+TNA:4020	tna_vessels_to_ta2	unmatched	medial branches	rami mediales	artery of tuber cinereum	
+TNA:4021	tna_vessels_to_ta2	unmatched	lateral branches	rami laterales	artery of tuber cinereum	
+TNA:4022	tna_vessels_to_ta2	unmatched	tuberothalamic artery	arteria tuberothalamica	posterior communicating artery	
+TNA:4023	tna_vessels_to_ta2	unmatched	hypothalamic branch	ramus hypothalamicus	posterior communicating artery	
+TNA:4024	tna_vessels_to_ta2	unmatched	mammillary branches	rami corporis mammillaris	posterior communicating artery	
+TNA:4025	tna_vessels_to_ta2	unmatched	branch to oculomotor nerve	ramus nervi oculomotorii	posterior communicating artery	
+TNA:8890	tna_vessels_to_ta2	unmatched	vertebrobasilar system	systema vertebrobasilare	cerebral arterial system	
+TNA:4052	tna_vessels_to_ta2	unmatched	prevertebral part	pars prevertebralis	vertebral artery	
+TNA:4053	tna_vessels_to_ta2	unmatched	cervical part	pars cervicalis	vertebral artery	
+TNA:4054	tna_vessels_to_ta2	unmatched	spinal branches	rami spinales	cervical part	
+TNA:9360	tna_vessels_to_ta2	unmatched	radicular branches	rami radiculares	spinal branches	
+TNA:9221	tna_vessels_to_ta2	unmatched	aortic medullary artery	arteria medullaris aortica	spinal branches	
+TNA:4057	tna_vessels_to_ta2	unmatched	muscular branches	rami musculares	cervical part	
+TNA:4058	tna_vessels_to_ta2	unmatched	atlantic part of vertebral artery	pars atlantica arteriae vertebralis	vertebral artery	
+TNA:3818	tna_vessels_to_ta2	unmatched	meningeal branch of atlantic part of vertebral artery	ramus meningeus partis atlanticae arteriae vertebralis	atlantic part of vertebral artery	
+TNA:8905	tna_vessels_to_ta2	unmatched	proatlantic artery	arteria proatlantica	atlantic part of vertebral artery	
+TNA:8906	tna_vessels_to_ta2	unmatched	muscular branches	rami musculares	atlantic part of vertebral artery	
+TNA:4059	tna_vessels_to_ta2	unmatched	intracranial part	pars intracranialis	vertebral artery	
+TNA:4060	tna_vessels_to_ta2	unmatched	meningeal branches	rami meningei	intracranial part	
+TNA:8898	tna_vessels_to_ta2	unmatched	cerebellar cortical branches	rami corticales cerebelli	posterior inferior cerebellar artery	
+TNA:8899	tna_vessels_to_ta2	unmatched	inferior vermian branch	ramus vermis inferior	cerebellar cortical branches	
+TNA:4063	tna_vessels_to_ta2	unmatched	cerebellar tonsillar branch	ramus tonsillae cerebelli	cerebellar cortical branches	
+TNA:8900	tna_vessels_to_ta2	unmatched	meningeal branch	ramus meningeus	posterior inferior cerebellar artery	
+TNA:4066	tna_vessels_to_ta2	unmatched	medial medullary branches	rami medullares mediales	intracranial part	
+TNA:8901	tna_vessels_to_ta2	unmatched	anteromedial medullary branches	rami medullares anteromediales	medial medullary branches	
+TNA:8902	tna_vessels_to_ta2	unmatched	anterolateral medullary branches	rami medullares anterolaterales	medial medullary branches	
+TNA:4067	tna_vessels_to_ta2	unmatched	lateral medullary branches	rami medullares laterales	intracranial part	
+TNA:8903	tna_vessels_to_ta2	unmatched	posterior medullary branches	rami medullares posteriores	intracranial part	
+TNA:8878	tna_vessels_to_ta2	unmatched	cerebellar cortical branches	rami corticales cerebelli	anterior inferior cerebellar artery	
+TNA:8877	tna_vessels_to_ta2	unmatched	subarcuate artery	arteria subarcuata	anterior inferior cerebellar artery	
+TNA:8889	tna_vessels_to_ta2	unmatched	perforating branches	rami perforantes	anterior inferior cerebellar artery	
+TNA:4071	tna_vessels_to_ta2	unmatched	medial branches	rami mediales	pontine arteries	
+TNA:8880	tna_vessels_to_ta2	unmatched	anteromedial branches	rami anteromediales	medial branches	
+TNA:8881	tna_vessels_to_ta2	unmatched	anterolateral branches	rami anterolaterales	medial branches	
+TNA:4072	tna_vessels_to_ta2	unmatched	lateral branches	rami laterales	pontine arteries	
+TNA:8882	tna_vessels_to_ta2	unmatched	posterior branches	rami posteriores	pontine arteries	
+TNA:8883	tna_vessels_to_ta2	unmatched	medial branches	rami mediales	mesencephalic arteries	
+TNA:8884	tna_vessels_to_ta2	unmatched	anteromedial branches	rami anteromediales	medial branches	
+TNA:8886	tna_vessels_to_ta2	unmatched	anterolateral branches	rami anterolaterales	medial branches	
+TNA:8887	tna_vessels_to_ta2	unmatched	lateral branches	rami laterales	mesencephalic arteries	
+TNA:8888	tna_vessels_to_ta2	unmatched	posterior branches	rami posteriores	mesencephalic arteries	
+TNA:4075	tna_vessels_to_ta2	unmatched	medial branch	ramus medialis	superior cerebellar artery	
+TNA:4076	tna_vessels_to_ta2	unmatched	superior vermian branch	ramus vermis superior	medial branch	
+TNA:4077	tna_vessels_to_ta2	unmatched	lateral branch	ramus lateralis	superior cerebellar artery	
+TNA:8857	tna_vessels_to_ta2	unmatched	meningeal branch	ramus meningeus	precommunicating part	
+TNA:4031	tna_vessels_to_ta2	unmatched	short circumferential arteries	arteriae circumferentiales breves	precommunicating part	
+TNA:4032	tna_vessels_to_ta2	unmatched	thalamoperforating artery	arteria thalamoperforans	precommunicating part	
+TNA:4033	tna_vessels_to_ta2	unmatched	collicular artery	arteria collicularis	precommunicating part	
+TNA:4034	tna_vessels_to_ta2	unmatched	postcommunicating part	pars postcommunicans	posterior cerebral artery	
+TNA:4036	tna_vessels_to_ta2	unmatched	thalamogeniculate artery	arteria thalamogeniculata	postcommunicating part	
+TNA:4037	tna_vessels_to_ta2	unmatched	medial posterior choroidal branches	rami choroidei posteriores mediales	postcommunicating part	
+TNA:4038	tna_vessels_to_ta2	unmatched	lateral posterior choroidal branches	rami choroidei posteriores laterales	postcommunicating part	
+TNA:4039	tna_vessels_to_ta2	unmatched	peduncular branches	rami pedunculares	postcommunicating part	
+TNA:8858	tna_vessels_to_ta2	unmatched	dural branch	ramus duralis	postcommunicating part	
+TNA:8859	tna_vessels_to_ta2	unmatched	cortical branches	rami corticales	postcommunicating part	
+TNA:8860	tna_vessels_to_ta2	unmatched	splenial branch	ramus splenialis	cortical branches	
+TNA:8861	tna_vessels_to_ta2	unmatched	calcarine artery	arteria calcarina	cortical branches	
+TNA:8862	tna_vessels_to_ta2	unmatched	inferior temporal arteries	arteriae temporales inferiores	cortical branches	
+TNA:9044	tna_vessels_to_ta2	unmatched	anterior inferior temporal artery	arteria temporalis inferior anterior	inferior temporal arteries	
+TNA:8493	tna_vessels_to_ta2	unmatched	middle inferior temporal artery	arteria temporalis inferior media	inferior temporal arteries	
+TNA:9324	tna_vessels_to_ta2	unmatched	posterior inferior temporal artery	arteria temporalis inferior posterior	inferior temporal arteries	
+TNA:8863	tna_vessels_to_ta2	unmatched	hippocampal arteries	arteriae hippocampales	postcommunicating part	
+TNA:8864	tna_vessels_to_ta2	unmatched	posterior hippocampal artery	arteria hippocampalis posterior	hippocampal arteries	
+TNA:8865	tna_vessels_to_ta2	unmatched	middle hippocampal artery	arteria hippocampalis media	hippocampal arteries	
+TNA:8866	tna_vessels_to_ta2	unmatched	anterior hippocampal artery	arteria hippocampalis anterior	hippocampal arteries	
+TNA:8867	tna_vessels_to_ta2	unmatched	quadrigeminal part	pars quadrigeminalis	posterior cerebral artery	
+TNA:8871	tna_vessels_to_ta2	unmatched	cortical part	pars corticalis	posterior cerebral artery	
+TNA:8872	tna_vessels_to_ta2	unmatched	cortical branches	rami corticales	lateral occipital artery	
+TNA:4041	tna_vessels_to_ta2	unmatched	anterior temporal branches	rami temporales anteriores	cortical branches	
+TNA:4042	tna_vessels_to_ta2	unmatched	middle temporal branches	rami temporales medii	cortical branches	
+TNA:4043	tna_vessels_to_ta2	unmatched	posterior temporal branches	rami temporales posteriores	cortical branches	
+TNA:4045	tna_vessels_to_ta2	unmatched	dorsal branch to corpus callosum	ramus dorsalis corporis callosi	medial occipital artery	
+TNA:8873	tna_vessels_to_ta2	unmatched	cortical branches	rami corticales	medial occipital artery	
+TNA:4046	tna_vessels_to_ta2	unmatched	parietal branch	ramus parietalis	cortical branches	
+TNA:4048	tna_vessels_to_ta2	unmatched	calcarine branch	ramus calcarinus	cortical branches	
+TNA:4049	tna_vessels_to_ta2	unmatched	occipitotemporal branch	ramus occipitotemporalis	cortical branches	
+TNA:8845	tna_vessels_to_ta2	unmatched	spinal arterial system	systema arteriosum spinale	cerebrospinal arterial system	
+TNA:8847	tna_vessels_to_ta2	unmatched	central artery	arteria centralis	anterior spinal artery	
+TNA:8848	tna_vessels_to_ta2	unmatched	pial plexus	plexus pialis	posterior spinal arteries	
+TNA:11350	tna_vessels_to_ta2	unmatched	epididymal branch ♂	ramus epididymalis ♂	pial plexus	
+TNA:8849	tna_vessels_to_ta2	unmatched	spinal branches	rami spinales	posterior spinal arteries	
+TNA:8856	tna_vessels_to_ta2	unmatched	anterior segmental medullary artery	arteria medullaris segmentalis anterior	spinal branches	
+TNA:8876	tna_vessels_to_ta2	unmatched	posterior segmental medullary artery	arteria medullaris segmentalis posterior	spinal branches	
+TNA:10382	tna_vessels_to_ta2	unmatched	cerebrospinal venous system	systema venosum cerebrospinale		
+TNA:4588	tna_vessels_to_ta2	unmatched	cerebral venous system	systema venosum cerebrale	cerebrospinal venous system	
+TNA:8989	tna_vessels_to_ta2	unmatched	precentral vein	vena precentralis	superior cerebral veins	
+TNA:8990	tna_vessels_to_ta2	unmatched	central vein	vena centralis	superior cerebral veins	
+TNA:8991	tna_vessels_to_ta2	unmatched	postcentral vein	vena postcentralis	superior cerebral veins	
+TNA:8996	tna_vessels_to_ta2	unmatched	basal temporal veins	venae temporales basales	inferior cerebral veins	
+TNA:8998	tna_vessels_to_ta2	unmatched	basal occipital veins	venae occipitales basales	inferior cerebral veins	
+TNA:8999	tna_vessels_to_ta2	unmatched	atrial veins	venae atriales	deep middle cerebral vein	
+TNA:9000	tna_vessels_to_ta2	unmatched	middle atrial vein	vena atrialis media	atrial veins	
+TNA:9001	tna_vessels_to_ta2	unmatched	lateral atrial vein	vena atrialis lateralis	atrial veins	
+TNA:4608	tna_vessels_to_ta2	unmatched	inferior thalamostriatal veins	venae thalamostriatales inferiores	basal vein	
+TNA:4609	tna_vessels_to_ta2	unmatched	vein of straight gyrus	vena gyri recti	basal vein	
+TNA:4610	tna_vessels_to_ta2	unmatched	inferior ventricular vein	vena ventricularis inferior	basal vein	
+TNA:9003	tna_vessels_to_ta2	unmatched	anterior caudate veins	venae caudatae anteriores	inferior choroidal vein	
+TNA:9004	tna_vessels_to_ta2	unmatched	septal veins	venae septales	inferior choroidal vein	
+TNA:9007	tna_vessels_to_ta2	unmatched	long hippocampal veins	venae hippocampales longae	inferior choroidal vein	
+TNA:9008	tna_vessels_to_ta2	unmatched	anterior long hippocampal vein	vena hippocampalis longa anterior	long hippocampal veins	
+TNA:9009	tna_vessels_to_ta2	unmatched	posterior long hippocampal vein	vena hippocampalis longa posterior	long hippocampal veins	
+TNA:4612	tna_vessels_to_ta2	unmatched	peduncular veins	venae pedunculares	basal vein	
+TNA:9010	tna_vessels_to_ta2	unmatched	medial atrial vein	vena atrialis medialis	superior choroidal vein	
+TNA:4616	tna_vessels_to_ta2	unmatched	superior thalamostriatal vein	vena thalamostriatalis superior	great cerebral vein	
+TNA:4617	tna_vessels_to_ta2	unmatched	anterior vein of septum pellucidum	vena anterior septi pellucidi	veins of septum pellucidum	
+TNA:4618	tna_vessels_to_ta2	unmatched	posterior vein of septum pellucidum	vena posterior septi pellucidi	veins of septum pellucidum	
+TNA:4619	tna_vessels_to_ta2	unmatched	medial vein of lateral ventricle	vena medialis ventriculi lateralis	superior thalamostriatal vein	
+TNA:4620	tna_vessels_to_ta2	unmatched	lateral vein of lateral ventricle	vena lateralis ventriculi lateralis	superior thalamostriatal vein	
+TNA:4621	tna_vessels_to_ta2	unmatched	veins of caudate nucleus	venae nuclei caudati	superior thalamostriatal vein	
+TNA:4622	tna_vessels_to_ta2	unmatched	lateral direct veins	venae directae laterales	great cerebral vein	
+TNA:4652	tna_vessels_to_ta2	unmatched	ethmoidal veins	venae ethmoidales	superior ophthalmic vein	
+TNA:4657	tna_vessels_to_ta2	unmatched	scleral venous sinus	sinus venosus sclerae	anterior ciliary veins	
+TNA:9870	tna_vessels_to_ta2	unmatched	aqueous venules	venulae aquosae	scleral venous sinus	
+TNA:4658	tna_vessels_to_ta2	unmatched	scleral veins	venae sclerales	anterior ciliary veins	
+TNA:4660	tna_vessels_to_ta2	unmatched	extraocular part	pars extraocularis	central retinal vein	
+TNA:4661	tna_vessels_to_ta2	unmatched	intraocular part	pars intraocularis	central retinal vein	
+TNA:6992	tna_vessels_to_ta2	unmatched	superior temporal retinal venule	venula retinalis temporalis superior	intraocular part	
+TNA:6993	tna_vessels_to_ta2	unmatched	inferior temporal retinal venule	venula retinalis temporalis inferior	intraocular part	
+TNA:6994	tna_vessels_to_ta2	unmatched	superior nasal retinal venule	venula retinalis nasalis superior	intraocular part	
+TNA:6995	tna_vessels_to_ta2	unmatched	inferior nasal retinal venule	venula retinalis nasalis inferior	intraocular part	
+TNA:6996	tna_vessels_to_ta2	unmatched	superior macular venule	venula macularis superior	intraocular part	
+TNA:6997	tna_vessels_to_ta2	unmatched	inferior macular venule	venula macularis inferior	intraocular part	
+TNA:6998	tna_vessels_to_ta2	unmatched	middle macular venule	venula macularis media	intraocular part	
+TNA:14147	tna_vessels_to_ta2	unmatched	lateral superior vorticose vein	vena vorticosa superior lateralis	vorticose veins	
+TNA:14148	tna_vessels_to_ta2	unmatched	medial superior vorticose vein	vena vorticosa superior medialis	vorticose veins	
+TNA:14149	tna_vessels_to_ta2	unmatched	lateral inferior vorticose vein	vena vorticosa inferior lateralis	vorticose veins	
+TNA:14150	tna_vessels_to_ta2	unmatched	medial inferior vorticose vein	vena vorticosa inferior medialis	vorticose veins	
+TNA:4655	tna_vessels_to_ta2	unmatched	ciliary veins	venae ciliares	superior ophthalmic vein	
+TNA:4626	tna_vessels_to_ta2	unmatched	interpeduncular veins	venae interpedunculares	veins of brain stem	
+TNA:9012	tna_vessels_to_ta2	unmatched	anteromedial mesencephalic veins	venae mesencephalicae anteromediales	interpeduncular veins	
+TNA:9013	tna_vessels_to_ta2	unmatched	anterolateral mesencephalic veins	venae mesencephalicae anterolaterales	interpeduncular veins	
+TNA:4627	tna_vessels_to_ta2	unmatched	intercollicular vein	vena intercollicularis	veins of brain stem	
+TNA:9016	tna_vessels_to_ta2	unmatched	posterior mesencephalic veins	venae mesencephalicae posteriores	intercollicular vein	
+TNA:4628	tna_vessels_to_ta2	unmatched	lateral mesencephalic veins	venae mesencephalicae laterales	veins of brain stem	
+TNA:4630	tna_vessels_to_ta2	unmatched	anteromedian pontine vein	vena pontis anteromediana	pontine veins	
+TNA:9017	tna_vessels_to_ta2	unmatched	anteromedial pontine veins	venae pontis anteromediales	anteromedian pontine vein	
+TNA:4631	tna_vessels_to_ta2	unmatched	anterolateral pontine veins	venae pontis anterolaterales	anteromedian pontine vein	
+TNA:4632	tna_vessels_to_ta2	unmatched	transverse pontine veins	venae pontis transversae	pontine veins	
+TNA:4633	tna_vessels_to_ta2	unmatched	lateral pontine veins	venae pontis laterales	pontine veins	
+TNA:4635	tna_vessels_to_ta2	unmatched	anteromedian medullary vein	vena medullaris anteromediana	veins of medulla oblongata	
+TNA:9018	tna_vessels_to_ta2	unmatched	anteromedial medullary veins	venae medullares anteromediales	anteromedian medullary vein	
+TNA:4636	tna_vessels_to_ta2	unmatched	anterolateral medullary veins	venae medullares anterolaterales	anteromedian medullary vein	
+TNA:4637	tna_vessels_to_ta2	unmatched	transverse medullary veins	venae medullares transversae	veins of medulla oblongata	
+TNA:4638	tna_vessels_to_ta2	unmatched	posterior medullary veins	venae medullares posteriores	veins of medulla oblongata	
+TNA:4639	tna_vessels_to_ta2	unmatched	posteromedian medullary vein	vena medullaris posteromediana	veins of medulla oblongata	
+TNA:4641	tna_vessels_to_ta2	unmatched	vein of posterior cerebellomedullary cistern	vena cisternae cerebellomedullaris posterioris	veins of brain stem	
+TNA:4643	tna_vessels_to_ta2	unmatched	superior vermian vein	vena vermis superior	cerebellar veins	
+TNA:4644	tna_vessels_to_ta2	unmatched	inferior vermian vein	vena vermis inferior	cerebellar veins	
+TNA:9019	tna_vessels_to_ta2	unmatched	superior retrotonsillar vein	vena retrotonsillaris superior	inferior vermian vein	
+TNA:9020	tna_vessels_to_ta2	unmatched	inferior retrotonsillar vein	vena retrotonsillaris inferior	inferior vermian vein	
+TNA:4645	tna_vessels_to_ta2	unmatched	superior cerebellar veins	venae cerebelli superiores	cerebellar veins	
+TNA:4646	tna_vessels_to_ta2	unmatched	inferior cerebellar veins	venae cerebelli inferiores	cerebellar veins	
+TNA:9032	tna_vessels_to_ta2	unmatched	tentorial sinus	sinus tentorii	dural venous sinuses	
+TNA:4557	tna_vessels_to_ta2	unmatched	confluence of tentorial sinuses	confluens sinuum tentorii	dural venous sinuses	
+TNA:9034	tna_vessels_to_ta2	unmatched	oblique occipital sinus	sinus occipitalis obliquus	dural venous sinuses	
+TNA:9036	tna_vessels_to_ta2	unmatched	venous plexus of falx cerebri	plexus venosus falcis cerebri	dural venous sinuses	
+TNA:9062	tna_vessels_to_ta2	unmatched	veins of lacerum foramen of cranial base	venae foraminis laceri basis cranii	emissary veins	
+TNA:4688	tna_vessels_to_ta2	unmatched	veins of spinal cord	venae medullae spinalis	cerebrospinal venous system	
+TNA:9065	tna_vessels_to_ta2	unmatched	perimedullary veins	venae perimedullares	veins of spinal cord	
+TNA:9069	tna_vessels_to_ta2	unmatched	anterior central vein	vena centralis anterior	anterior spinal vein	
+TNA:9070	tna_vessels_to_ta2	unmatched	posterior central vein	vena centralis posterior	posterior spinal veins	
+TNA:9072	tna_vessels_to_ta2	unmatched	vertebral venous plexus	plexus venosi vertebrales	veins of vertebral column	
+TNA:4687	tna_vessels_to_ta2	unmatched	basovertebral veins	venae basovertebrales	anterior internal vertebral venous plexus	

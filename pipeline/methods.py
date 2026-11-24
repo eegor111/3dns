@@ -97,6 +97,7 @@ def jsonable(value):
 
 
 def describe_script(path, commit):
+    sys.modules.pop("fetch", None)  # avoid cross-bundle collision when multiple bundles have a fetch.py
     spec = importlib.util.spec_from_file_location(f"_methods_{os.path.basename(path)[:-3]}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

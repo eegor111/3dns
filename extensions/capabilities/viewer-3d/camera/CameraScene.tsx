@@ -4,7 +4,7 @@ import { GizmoHelper, GizmoViewport, Grid, Line } from '@react-three/drei'
 import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
 import { useCameraStore } from './cameraStore'
-import { useStore } from '../../store/useStore'
+import { useStore } from '@core/store'
 
 export const CameraScene: React.FC = () => {
   const {

@@ -36,9 +36,11 @@ import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-sys.path.insert(0, os.path.join(ROOT_DIR, ".zanatomy_import"))
-sys.path.insert(0, ROOT_DIR)
+BUNDLE = os.path.abspath(os.path.join(HERE, ".."))
+ROOT_DIR = os.path.abspath(os.path.join(BUNDLE, "..", ".."))
+for p in (ROOT_DIR, HERE):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from structures import base_name, slugify, own_side, infer_missing_sides, load_json, write_json  # noqa: E402
 from pipeline import keys  # noqa: E402
@@ -47,7 +49,7 @@ STEP = {
     "name": "zanatomy-map-nodes",
     "sources": {
         "anatomy": os.path.join(ROOT_DIR, "public", "data", "anatomy"),
-        "overrides": os.path.join(ROOT_DIR, ".zanatomy_import", "structure_overrides.json"),
+        "overrides": os.path.join(BUNDLE, "inputs", "structure_overrides.json"),
     },
     "outputs": {
         "keys": keys.path_for("structures"),

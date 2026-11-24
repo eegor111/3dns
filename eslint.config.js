@@ -25,7 +25,7 @@ export default defineConfig([
   },
   {
     // Architecture: executable version of the rules in docs/ARCHITECTURE.md
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'extensions/**/*.{ts,tsx}'],
     plugins: { '3dns': { rules: { 'extension-boundaries': extensionBoundaries } } },
     rules: {
       '3dns/extension-boundaries': 'error',

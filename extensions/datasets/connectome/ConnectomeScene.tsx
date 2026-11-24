@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useConnectomeStore, nodeEntityIds, type ConnectomeNode } from './connectomeStore'
 import { buildAnatomicalTractCurve } from './utils/waypointRouter'
-import { useStore } from '../../store/useStore'
+import { useStore } from '@core/store'
 
 // Custom GLSL Shader for Glowing Streamer Action Potentials
 const StreamerShader = {

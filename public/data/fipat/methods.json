@@ -1,0 +1,395 @@
+{
+  "title": "FIPAT anatomical terminology (TA2 & TNA)",
+  "dataset": "# FIPAT anatomical terminology (TA2 & TNA)\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nAnatomists from more than sixty countries have spent over a century agreeing on a single shared\nvocabulary for every named part of the human body, from major organs down to sub-millimetre brain\nnuclei. Through the Federative International Programme for Anatomical Terminology (FIPAT), those\nofficial Latin and English hierarchies are published openly so medicine, teaching, and research can\npoint to the same structure by one unambiguous name and identifier.\n\n- **Built from:** *Terminologia Anatomica*, 2nd edition (TA2 v2.07, whole human body) and *Terminologia Neuroanatomica* (TNA, IFAA partonomy tables for CNS, PNS, sensory organs, and cerebrospinal vessels)\n- **People:** The International Federation of Associations of Anatomists (IFAA) and its Federative International Programme for Anatomical Terminology (FIPAT); TA2Viewer built with the Open Anatomy Project (Brigham and Women's Hospital)\n- **Years:** Basle Nomina Anatomica 1895; TA98 1998; TNA 2017 (live IFAA tables ongoing); TA2 2019 (v2.07)\n- **Scale:** Over seven thousand official whole-body terms in TA2 and over four thousand unique neuroanatomical entities in TNA, linked to Latin, English, synonyms, FMA, TA98, and scholarly footnotes\n- **Links:** [IFAA / FIPAT](https://ifaa.net) · [TA2Viewer (Open Anatomy)](https://ta2viewer.openanatomy.org) · [IFAA TNA Tables (Fribourg)](https://ifaa.unifr.ch/Public/TNAEntryPage/auto/part/LAEN/) · [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)\n\n## What the source contains\n\n- **Terminologia Anatomica (TA2, v2.07):** the official whole-body hierarchy in Latin and English\n  (including US and UK spellings where they differ), with synonyms, related terms, sex/inconstant\n  markers, and scholarly explanatory notes. Includes five top-level vocabulary groups (general terms,\n  reference planes, reference lines, body positions, movements) plus the full human body tree.\n- **Terminologia Neuroanatomica (TNA, IFAA partonomy tables):** the deeper specialist nervous-system\n  hierarchy across five chapters — central nervous system (`TAH5068`), peripheral nervous system\n  (`TAH6322`), sensory organs (`TAH31761`), cerebrospinal arteries (`TAH10381`), and cerebrospinal\n  veins (`TAH10382`) — carrying persistent IFAA **TAH** (*Terminologia Anatomica Humana*) entity\n  UIDs, FMA IDs, TA98 codes, and primary (`F`) vs cross-reference (`T`) placements.\n\n## What we took, and why\n\n- **Both trees unaltered (format-converted only):** TA2 v2.07 and all five TNA chapters are converted\n  to JSON with their full hierarchies and wording intact, respecting CC BY-ND 4.0 (Section 2(a)(4)\n  permits format conversion and sharing whole sections without creating Adapted Material).\n- **Canonical key split:**\n  - `TNA:<uid>` (where `<uid>` is IFAA's persistent TAH entity UID) is canonical for the nervous\n    system and sense organs.\n  - `TA2:<id>` is canonical for the rest of the body, including cerebrospinal vessels.\n  - Lateralized structures support `.l` and `.r` suffixes on canonical keys.\n- **Deterministic crosswalk (`maps/crosswalk.tsv` → `aliases.json`):** links overlapping IDs between\n  TA2's nervous/sensory chapters and TNA's CNS/PNS/sensory chapters, and between TNA's cerebrospinal\n  vessels and TA2's cardiovascular chapter. Every tree node carries its pre-resolved canonical `key`\n  for `O(1)` lookup in the app.\n- **Tagging without deleting:**\n  - TA2's general vocabulary roots (directions, planes, lines, positions, movements) stay in\n    `ta2_tree.json` tagged `kind: \"term\"` so structure datasets skip them.\n  - TNA's cytology and cell-type entries stay in `tna_tree.json` tagged `kind: \"cell\"` so gross\n    structure maps skip them for now while keeping them ready for future cell-type keys.\n- **Left out:** no entries are removed from TA2 v2.07 or the five TNA chapters. Stray non-TNA tables\n  on IFAA's server (such as `TAH5062` and `TAH9611`) are not fetched.\n\n## Outputs\n\n- `public/data/fipat/ta2_tree.json`: unaltered TA2 v2.07 hierarchy and notes map, with canonical `key`\n  and `kind` tags.\n- `public/data/fipat/tna_tree.json`: unaltered five-chapter TNA hierarchy with FMA/TA98 references,\n  canonical `key`, and `kind` tags.\n- `public/data/fipat/aliases.json`: compact `alias_id → { canonical, match }` map generated from\n  `bundles/fipat/maps/crosswalk.tsv`.\n- `bundles/fipat/maps/crosswalk.tsv`: human-inspectable deterministic crosswalk table.\n- `bundles/fipat/reports/build_report.json` and `bundles/fipat/reports/unmatched_crosswalk.tsv`:\n  build counts and every unmatched or ambiguous entry for review.\n- Counts live in `reports/build_report.json` and the generated Methods page.\n\n## Version\n\n- **TA2:** v2.07 from `ta2viewer.openanatomy.org/static/js/main.0f36751c.chunk.js` (retrieved 2026-11-18).\n- **TNA:** IFAA live `P1F`/`P2F` LAEN partonomy tables (`TAH5068`, `TAH6322`, `TAH31761`, `TAH10381`,\n  `TAH10382`), retrieved 2026-11-18.\n- All 9 source files are pinned by SHA-256 checksums in `scripts/fetch.py` and cached locally under\n  `.temp/source_cache/fipat/2026-11-18/` (not committed).\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **FIPAT TA2 & TNA data:** [Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)](https://creativecommons.org/licenses/by-nd/4.0/).\n  Credit: Federative International Programme for Anatomical Terminology (FIPAT), IFAA. Format\n  converted to JSON without modification to content or hierarchy; no endorsement by FIPAT or IFAA is\n  implied.\n- **Crosswalk (`maps/crosswalk.tsv`, `aliases.json`):** factual ID-to-ID equivalence table generated\n  by 3DNS scripts, kept separate from the FIPAT tree files.\n\n## Requires\n\n- None. FIPAT is the anchor bundle that other dataset bundles map onto.\n\n## Rebuild\n\n```\npython bundles/fipat/scripts/fetch.py\npython bundles/fipat/scripts/build.py\npython pipeline/methods.py fipat\n```\n\n## Known gaps\n\n- **Live TNA table licence notice:** the 2017 frozen TNA PDF publication is CC BY-ND 4.0; the live\n  `ifaa.unifr.ch` work-in-progress `P1F`/`P2F` tables do not print the licence text on each page and\n  should be confirmed directly with FIPAT.\n- **Unmatched & ambiguous crosswalk tail:** deterministic matching skips ambiguous ties rather than\n  guessing. Entries logged in `reports/unmatched_crosswalk.tsv` include genuinely TA2-only umbrella\n  terms (e.g. *white matter*, *gray matter*), genuinely TNA-only arterial segments, and a small set\n  of synonym/phrasing gaps awaiting review or `inputs/crosswalk_overrides.tsv` entries.\n- **Cell-type heuristic:** `kind: \"cell\"` in TNA is assigned by deterministic term/subtree rules and\n  has not yet been reviewed by a neuroanatomist.\n- **UID naming:** `TNA:<uid>` uses IFAA's persistent TAH entity UIDs rather than sequential line\n  numbers from the 2017 TNA PDF.\n",
+  "monument": {
+    "Story": "Anatomists from more than sixty countries have spent over a century agreeing on a single shared vocabulary for every named part of the human body, from major organs down to sub-millimetre brain nuclei. Through the Federative International Programme for Anatomical Terminology (FIPAT), those official Latin and English hierarchies are published openly so medicine, teaching, and research can point to the same structure by one unambiguous name and identifier.",
+    "Built from": "*Terminologia Anatomica*, 2nd edition (TA2 v2.07, whole human body) and *Terminologia Neuroanatomica* (TNA, IFAA partonomy tables for CNS, PNS, sensory organs, and cerebrospinal vessels)",
+    "People": "The International Federation of Associations of Anatomists (IFAA) and its Federative International Programme for Anatomical Terminology (FIPAT); TA2Viewer built with the Open Anatomy Project (Brigham and Women's Hospital)",
+    "Years": "Basle Nomina Anatomica 1895; TA98 1998; TNA 2017 (live IFAA tables ongoing); TA2 2019 (v2.07)",
+    "Scale": "Over seven thousand official whole-body terms in TA2 and over four thousand unique neuroanatomical entities in TNA, linked to Latin, English, synonyms, FMA, TA98, and scholarly footnotes",
+    "Links": "[IFAA / FIPAT](https://ifaa.net) · [TA2Viewer (Open Anatomy)](https://ta2viewer.openanatomy.org) · [IFAA TNA Tables (Fribourg)](https://ifaa.unifr.ch/Public/TNAEntryPage/auto/part/LAEN/) · [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)"
+  },
+  "about": "How the fipat data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
+  "bundle": "fipat",
+  "generated": "2026-11-24",
+  "commit": "09ac898845b262fef4d3605c1e338a9da41bb551",
+  "repo": "https://github.com/eegor111/3dns",
+  "steps": [
+    {
+      "script": "bundles/fipat/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/fetch.py",
+      "doc": {
+        "summary": "Download the FIPAT terminology sources (TA2 v2.07 and TNA five chapters) into a local cache\nand verify each file against its recorded SHA-256 fingerprint.",
+        "Why": "The FIPAT publications (Terminologia Anatomica 2nd ed. and Terminologia Neuroanatomica) are\npublished under CC BY-ND 4.0. Caching the exact raw files outside the repository with pinned\nSHA-256 fingerprints makes every build reproducible without redistributing raw upstream bundles\nor hitting FIPAT/IFAA servers on repeat runs.",
+        "How": "- TA2 (v2.07) comes from the TA2Viewer bundle at ta2viewer.openanatomy.org (Open Anatomy\n  Project / IFAA), which embeds the official terms and notes JSON.\n- TNA comes from IFAA's live partonomy tables at ifaa.unifr.ch (CNS, PNS, Sensory organs in\n  both plain-text and HTML; Cerebrospinal arteries and veins in HTML).\n- Any cached file whose SHA-256 matches is kept immediately with zero network requests.\n- A fingerprint mismatch stops the run rather than silently building from changed upstream data.",
+        "Sources": "- TA2 v2.07: https://ta2viewer.openanatomy.org/static/js/main.0f36751c.chunk.js\n- TNA (live P1F/P2F tables, retrieved 2026-11-18):\n  https://ifaa.unifr.ch/Public/TNAEntryPage/auto/part/LAEN/",
+        "Outputs": ".temp/source_cache/fipat/2026-11-18/ (9 pinned raw files)",
+        "Usage": "python bundles/fipat/scripts/fetch.py"
+      },
+      "step": {
+        "name": "fipat-fetch",
+        "requires": [],
+        "sources": {
+          "ta2_v207": "https://ta2viewer.openanatomy.org/static/js/main.0f36751c.chunk.js",
+          "tna_ifaa": "https://ifaa.unifr.ch/Public/TNAEntryPage/auto/part/LAEN/"
+        },
+        "outputs": {
+          "ta2viewer_main.js": ".temp/source_cache/fipat/2026-11-18/ta2viewer_main.js",
+          "TAH5068 P1F EN.txt": ".temp/source_cache/fipat/2026-11-18/TAH5068 P1F EN.txt",
+          "TAH5068 P1F EN.htm": ".temp/source_cache/fipat/2026-11-18/TAH5068 P1F EN.htm",
+          "TAH6322 P1F EN.txt": ".temp/source_cache/fipat/2026-11-18/TAH6322 P1F EN.txt",
+          "TAH6322 P1F EN.htm": ".temp/source_cache/fipat/2026-11-18/TAH6322 P1F EN.htm",
+          "TAH31761 P1F EN.txt": ".temp/source_cache/fipat/2026-11-18/TAH31761 P1F EN.txt",
+          "TAH31761 P1F EN.htm": ".temp/source_cache/fipat/2026-11-18/TAH31761 P1F EN.htm",
+          "TAH10381 P2F EN.htm": ".temp/source_cache/fipat/2026-11-18/TAH10381 P2F EN.htm",
+          "TAH10382 P2F EN.htm": ".temp/source_cache/fipat/2026-11-18/TAH10382 P2F EN.htm"
+        }
+      },
+      "functions": [
+        {
+          "name": "sha256",
+          "does": "SHA-256 fingerprint of raw bytes, as hex.",
+          "lines": [
+            94,
+            96
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/fetch.py#L94-L96"
+        },
+        {
+          "name": "fetch_one",
+          "does": "Keep the cached file if its SHA-256 matches; otherwise download and verify it.",
+          "lines": [
+            99,
+            118
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/fetch.py#L99-L118"
+        },
+        {
+          "name": "main",
+          "does": "Verify (or download) all 9 pinned FIPAT source files.",
+          "lines": [
+            121,
+            126
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/fetch.py#L121-L126"
+        }
+      ]
+    },
+    {
+      "script": "bundles/fipat/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py",
+      "doc": {
+        "summary": "Build the FIPAT anatomical terminology trees (TA2 v2.07 and TNA five chapters) and a deterministic\ncrosswalk linking overlapping TA2 and TNA identifiers to one canonical key.",
+        "Why": "3DNS anchors every dataset onto official FIPAT identifiers instead of inventing custom IDs:\nTNA:<uid> (IFAA's persistent TAH UID) for the nervous system and sense organs, and TA2:<id>\nfor the rest of the body (including brain vessels). Keeping TA2 and TNA in separate unaltered\ntree files respects their CC BY-ND 4.0 licence (format conversion only), while aliases.json\nmaps overlapping IDs between the two lists at O(1) lookup cost.",
+        "How": "1. Parse TA2 v2.07 terms and notes from the cached TA2Viewer JS bundle into ta2_tree.json,\n   preserving all 6 roots (tagging the 95 vocabulary terms as kind=\"term\" and body structures\n   as kind=\"structure\").\n2. Parse TNA's five chapters (CNS, PNS, Sensory organs from .txt + .htm; Cerebrospinal arteries\n   and veins from .htm) into tna_tree.json, enriching entries with FMA and TA98 references and\n   tagging cytology/cell-type rows as kind=\"cell\" without removing them from the tree.\n3. Build a deterministic two-pass crosswalk (bundles/fipat/maps/crosswalk.tsv -> aliases.json):\n   - TA2 Nervous System (5363) and Sense Organs (6729) -> canonical TNA:<uid>\n   - TNA Cerebrospinal Arteries (10381) and Veins (10382) -> canonical TA2:<id> (Cardiovascular)\n   Ambiguous ties are never guessed; they are logged in reports/unmatched_crosswalk.tsv.\n4. Bake the resolved canonical key onto every tree node so runtime hover and selection are O(1),\n   and write counts to bundles/fipat/reports/build_report.json.",
+        "Requires": "fetch.py (the 9 pinned source files in .temp/source_cache/fipat/2026-11-18/).",
+        "Sources": "- TA2 v2.07 (ta2viewer.openanatomy.org, Open Anatomy Project / IFAA, CC BY-ND 4.0)\n- TNA partonomy tables (ifaa.unifr.ch, IFAA/FIPAT, CC BY-ND 4.0)\n- Optional hand-made overrides: bundles/fipat/inputs/crosswalk_overrides.tsv",
+        "Outputs": "- public/data/fipat/ta2_tree.json\n- public/data/fipat/tna_tree.json\n- public/data/fipat/aliases.json\n- bundles/fipat/maps/crosswalk.tsv\n- bundles/fipat/reports/build_report.json\n- bundles/fipat/reports/unmatched_crosswalk.tsv",
+        "Usage": "python bundles/fipat/scripts/build.py"
+      },
+      "step": {
+        "name": "fipat-build",
+        "requires": [
+          "fipat-fetch"
+        ],
+        "sources": {
+          "cache_dir": ".temp/source_cache/fipat/2026-11-18",
+          "overrides": "bundles/fipat/inputs/crosswalk_overrides.tsv"
+        },
+        "outputs": {
+          "ta2_tree": "public/data/fipat/ta2_tree.json",
+          "tna_tree": "public/data/fipat/tna_tree.json",
+          "aliases": "public/data/fipat/aliases.json",
+          "crosswalk_tsv": "bundles/fipat/maps/crosswalk.tsv",
+          "build_report": "bundles/fipat/reports/build_report.json",
+          "unmatched_tsv": "bundles/fipat/reports/unmatched_crosswalk.tsv"
+        }
+      },
+      "functions": [
+        {
+          "name": "_load_local_fetch",
+          "does": "Load this bundle's fetch.py by path so it never collides with other bundles' fetch modules.",
+          "lines": [
+            59,
+            64
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L59-L64"
+        },
+        {
+          "name": "decode_js_single_quoted",
+          "does": "Decode a single-quoted JavaScript string literal into plain text.",
+          "lines": [
+            240,
+            275
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L240-L275"
+        },
+        {
+          "name": "load_ta2_raw",
+          "does": "Extract the embedded TA2 v2.07 terms and notes JSON arrays from cached ta2viewer_main.js.",
+          "lines": [
+            278,
+            291
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L278-L291"
+        },
+        {
+          "name": "split_semicolon_terms",
+          "does": "Split IFAA semicolon-separated synonyms into (primary, extras, paired, exemplar, inconstant).",
+          "lines": [
+            294,
+            327
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L294-L327"
+        },
+        {
+          "name": "parse_tna_htm_metadata",
+          "does": "Extract per-UID FMA IDs and TA98 codes from an IFAA TNA .htm file.",
+          "lines": [
+            330,
+            357
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L330-L357"
+        },
+        {
+          "name": "parse_tna_txt_rows",
+          "does": "Parse an IFAA P1F plain-text TNA table (CNS, PNS, Sensory) into ordered flat rows.",
+          "lines": [
+            360,
+            393
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L360-L393"
+        },
+        {
+          "name": "clean_htm_cell_text",
+          "does": "Strip HTML tags, icons, and IFAA 'P3 10 children' nav suffixes from a TNA HTML cell.",
+          "lines": [
+            396,
+            405
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L396-L405"
+        },
+        {
+          "name": "parse_tna_htm_rows",
+          "does": "Parse an IFAA P2F HTML TNA table (Cerebrospinal arteries or veins) into ordered flat rows.",
+          "lines": [
+            408,
+            456
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L408-L456"
+        },
+        {
+          "name": "is_cell_row",
+          "does": "Decide whether a TNA row represents a cell type or subcellular part (kind='cell').",
+          "lines": [
+            459,
+            493
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L459-L493"
+        },
+        {
+          "name": "build_tna_chapter_tree",
+          "does": "Turn flat depth-indented TNA rows for one chapter into a nested tree, tagging kind='cell'.",
+          "lines": [
+            496,
+            550
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L496-L550"
+        },
+        {
+          "name": "build_ta2_tree",
+          "does": "Build the nested TA2 v2.07 tree preserving all 6 roots, US/UK spellings, and note links.",
+          "lines": [
+            553,
+            621
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L553-L621"
+        },
+        {
+          "name": "normalize_name",
+          "does": "Normalize an anatomical term for deterministic matching (strict or loose singular/US-UK).",
+          "lines": [
+            625,
+            647
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L625-L647"
+        },
+        {
+          "name": "ancestor_tokens",
+          "does": "Significant normalized words from a node's ancestor chain for tie-breaking repeated names.",
+          "lines": [
+            650,
+            659
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L650-L659"
+        },
+        {
+          "name": "walk_tree_with_ancestors",
+          "does": "Yield (node, ancestor_list) in pre-order for a nested FIPAT tree.",
+          "lines": [
+            662,
+            669
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L662-L669"
+        },
+        {
+          "name": "node_names",
+          "does": "Return (strict_en, strict_la, loose_en, loose_la) sets for a node including its synonyms.",
+          "lines": [
+            672,
+            686
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L672-L686"
+        },
+        {
+          "name": "build_target_index",
+          "does": "Index target nodes by strict/loose English, Latin, and parent-qualified names.",
+          "lines": [
+            689,
+            722
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L689-L722"
+        },
+        {
+          "name": "pick_best_candidate",
+          "does": "Deduplicate by canonical target ID and disambiguate ties using ancestor token overlap.",
+          "lines": [
+            725,
+            749
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L725-L749"
+        },
+        {
+          "name": "match_one_entry",
+          "does": "Match a single source entry against the target index using strict then normalized passes.",
+          "lines": [
+            752,
+            799
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L752-L799"
+        },
+        {
+          "name": "load_overrides",
+          "does": "Load optional hand-reviewed crosswalk overrides from bundles/fipat/inputs/crosswalk_overrides.tsv.",
+          "lines": [
+            802,
+            818
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L802-L818"
+        },
+        {
+          "name": "collect_ta2_subtree",
+          "does": "Collect (node, ancestors) entries inside a specific TA2 subtree (e.g. Nervous, Sense, Cardio).",
+          "lines": [
+            821,
+            841
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L821-L841"
+        },
+        {
+          "name": "collect_tna_entries",
+          "does": "Collect (node, ancestors) entries from selected TNA chapters.",
+          "lines": [
+            844,
+            859
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L844-L859"
+        },
+        {
+          "name": "build_crosswalk",
+          "does": "Build the bidirectional FIPAT crosswalk (TA2 ch.14/15 -> TNA; TNA vessels -> TA2 Cardio).",
+          "lines": [
+            862,
+            977
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L862-L977"
+        },
+        {
+          "name": "bake_canonical_keys",
+          "does": "Stamp each tree node's pre-resolved canonical `key` using the alias map.",
+          "lines": [
+            980,
+            985
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L980-L985"
+        },
+        {
+          "name": "count_tree_nodes",
+          "does": "Count total rows, unique IDs, and breakdown by `kind` for a FIPAT tree.",
+          "lines": [
+            988,
+            1005
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L988-L1005"
+        },
+        {
+          "name": "write_tsv",
+          "does": "Write a UTF-8 tab-separated file with Unix newlines.",
+          "lines": [
+            1008,
+            1014
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L1008-L1014"
+        },
+        {
+          "name": "main",
+          "does": "Parse TA2 and TNA sources, build crosswalk and reports, and emit app JSON files.",
+          "lines": [
+            1017,
+            1158
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/fipat/scripts/build.py#L1017-L1158"
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "numbers": {
+    "bundles/fipat/reports/build_report.json": {
+      "ta2_terms": 7112,
+      "ta2_notes": 1004,
+      "ta2_by_kind": {
+        "structure": 7017,
+        "term": 95
+      },
+      "tna_rows": 5003,
+      "tna_unique_uids": 4391,
+      "tna_cross_ref_rows": 612,
+      "tna_rows_by_kind": {
+        "cell": 454,
+        "structure": 4549
+      },
+      "tna_unique_cell_uids": 437,
+      "crosswalk_matched_total": 1405,
+      "crosswalk_unmatched_total": 749,
+      "crosswalk_matched_by_direction": {
+        "ta2_nervous_to_tna": 979,
+        "ta2_sense_to_tna": 261,
+        "tna_vessels_to_ta2": 165
+      },
+      "crosswalk_unmatched_by_direction": {
+        "ta2_nervous_to_tna": 387,
+        "ta2_sense_to_tna": 50,
+        "tna_vessels_to_ta2": 312
+      },
+      "crosswalk_by_method": {
+        "exact_en": 86,
+        "exact_la": 1030,
+        "norm_en": 119,
+        "norm_la": 14,
+        "parent_qualified_en": 149,
+        "src_parent_qualified_en": 7
+      },
+      "crosswalk_unmatched_by_reason": {
+        "ambiguous_exact_la": 6,
+        "ambiguous_parent_qualified_en": 2,
+        "unmatched": 741
+      },
+      "output_bytes": {
+        "ta2_tree.json": 1624567,
+        "tna_tree.json": 895528,
+        "aliases.json": 73317
+      }
+    }
+  }
+}

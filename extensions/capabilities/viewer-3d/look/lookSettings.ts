@@ -1,8 +1,7 @@
 import { Highlighter, PenLine, Focus, Sun, Mountain, Layers2, Aperture, RotateCcw } from 'lucide-react'
-import type { SettingSpec } from '../../types/settings'
-import { bind, read } from '../../store/bind'
-import { useRenderStore } from '../../store/renderStore'
-import type { RenderState } from '../../store/renderStore'
+import type { SettingSpec } from '@core/types'
+import { bind, read } from '@core/store'
+import { useRenderStore, type RenderState } from '../renderStore'
 
 /**
  * Look playground: every visual aid as a setting on the core render store.

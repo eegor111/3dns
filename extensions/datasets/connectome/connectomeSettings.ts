@@ -1,6 +1,6 @@
 import { Network, Spline, Zap } from 'lucide-react'
-import type { ExtensionSettingsSection } from '../../types/engine'
-import { bind } from '../../store/bind'
+import type { ExtensionSettingsSection } from '@core/types'
+import { bind } from '@core/store'
 import { useConnectomeStore } from './connectomeStore'
 
 /** How the connectome is drawn. What is shown (density, direction, tone, circuits) stays in the Connectome panel. */

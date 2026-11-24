@@ -1,6 +1,6 @@
 import { Bot } from 'lucide-react'
-import type { ExtensionSettingsSection } from '../../types/engine'
-import { bind } from '../../store/bind'
+import type { ExtensionSettingsSection } from '@core/types'
+import { bind } from '@core/store'
 import { AGENT_MODELS, useAgentStore } from './agentStore'
 
 export const agentSettings: ExtensionSettingsSection = {

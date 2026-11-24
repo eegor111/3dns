@@ -1,39 +1,35 @@
-import React, { useMemo } from 'react';
-import { useStore } from '../../store/useStore';
-import { hierarchyData } from '../../store/entityRegistry';
-import { findNodeAndPath } from '../../utils/treeUtils';
-import { useExtensionStore } from '../../store/extensionStore';
-import { useLayoutStore } from '../../store/layoutStore';
-import { Note, Telemetry } from '../../components/controls';
-import type { ExtensionManifest, IconComponent } from '../../types/engine';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import React, { useMemo } from 'react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { useStore } from '../../store/useStore'
+import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
+import { useLayoutStore } from '../../store/layoutStore'
+import { resolveEntityMetadata } from '../../store/entityMeta'
+import { useExplorerStore } from '../explorer/explorerStore'
+import { Note, Telemetry } from '../../components/controls'
+import type { ExtensionManifest, IconComponent } from '../../types/engine'
 
 function getDestinationLabel(targetId: string, registeredExtensions: Record<string, ExtensionManifest>): string {
-  const extensions = Object.values(registeredExtensions);
-  // Check canvases
+  const extensions = Object.values(registeredExtensions)
   for (const ext of extensions) {
-    const c = ext.canvases?.find(canvas => canvas.id === targetId);
-    if (c) return c.label;
+    const c = ext.canvases?.find(canvas => canvas.id === targetId)
+    if (c) return c.label
   }
-  if (targetId === 'anatomy-3d') return '3D Anatomy';
-  // Check sidebar panels
   for (const ext of extensions) {
-    const p = ext.sidebarPanels?.find(panel => panel.id === targetId);
-    if (p) return p.label;
+    const p = ext.sidebarPanels?.find(panel => panel.id === targetId)
+    if (p) return p.label
   }
-  // Check extension itself
-  const match = extensions.find(ext => ext.id === targetId);
-  if (match) return match.name || match.label || match.id;
-  return targetId.charAt(0).toUpperCase() + targetId.slice(1);
+  const match = extensions.find(ext => ext.id === targetId)
+  if (match) return match.name || match.label || match.id
+  return targetId.charAt(0).toUpperCase() + targetId.slice(1)
 }
 
 export interface InspectorCardProps {
-  id: string;
-  title: string;
-  icon?: IconComponent;
-  aside?: React.ReactNode;
-  opens?: string;
-  children: React.ReactNode;
+  id: string
+  title: string
+  icon?: IconComponent
+  aside?: React.ReactNode
+  opens?: string
+  children: React.ReactNode
 }
 
 export const InspectorCard: React.FC<InspectorCardProps> = ({
@@ -44,13 +40,13 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
   opens,
   children
 }) => {
-  const collapsedCardIds = useLayoutStore(state => state.collapsedCardIds);
-  const toggleCardCollapsed = useLayoutStore(state => state.toggleCardCollapsed);
-  const openDestination = useLayoutStore(state => state.openDestination);
-  const registeredExtensions = useExtensionStore(state => state.registeredExtensions);
+  const collapsedCardIds = useLayoutStore(state => state.collapsedCardIds)
+  const toggleCardCollapsed = useLayoutStore(state => state.toggleCardCollapsed)
+  const openDestination = useLayoutStore(state => state.openDestination)
+  const registeredExtensions = useExtensionStore(state => state.registeredExtensions)
 
-  const isCollapsed = collapsedCardIds.includes(id);
-  const destLabel = opens ? getDestinationLabel(opens, registeredExtensions) : undefined;
+  const isCollapsed = collapsedCardIds.includes(id)
+  const destLabel = opens ? getDestinationLabel(opens, registeredExtensions) : undefined
 
   return (
     <section className="ctl ctl-section">
@@ -79,14 +75,14 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
                 color: 'var(--text-interactive)'
               }}
               onClick={(e) => {
-                e.stopPropagation();
-                openDestination(opens);
+                e.stopPropagation()
+                openDestination(opens)
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  openDestination(opens);
+                  e.stopPropagation()
+                  e.preventDefault()
+                  openDestination(opens)
                 }
               }}
               onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
@@ -130,30 +126,42 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
         </>
       )}
     </section>
-  );
-};
+  )
+}
 
+/**
+ * Domain-agnostic Inspector host.
+ * Works for ANY selected ID or key — never depends on Z-Anatomy or any single dataset.
+ * Displays resolved metadata (label, optional breadcrumbs, optional details) plus all
+ * matching `inspectorContributions` from active extensions.
+ */
 export const InspectorPanel = () => {
-  const selectedNodeId = useStore(state => state.selectedNodeId);
-  const setSelectedNodeId = useStore(state => state.setSelectedNodeId);
-  const setTargetBounds = useStore(state => state.setTargetBounds);
-
-  const activeExtensionsRecord = useExtensionStore(state => state.activeExtensions);
-  const registeredExtensions = useExtensionStore(state => state.registeredExtensions);
+  const selectedNodeId = useStore(state => state.selectedNodeId)
+  const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
+  const setTargetBounds = useStore(state => state.setTargetBounds)
+  const activeExtensions = useActiveExtensions()
+  const loadedTrees = useExplorerStore(state => state.loadedTrees)
 
   const inspectorContributions = useMemo(() => {
-    return Object.keys(activeExtensionsRecord)
-      .filter(id => activeExtensionsRecord[id])
-      .map(id => registeredExtensions[id])
-      .filter(Boolean)
+    return activeExtensions
       .flatMap(ext => ext.inspectorContributions || [])
-      .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0)); // lower first, like other priority fields
-  }, [activeExtensionsRecord, registeredExtensions]);
+      .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0))
+  }, [activeExtensions])
 
-  const selectionInfo = useMemo(() => {
-    if (!selectedNodeId) return null;
-    return findNodeAndPath(hierarchyData, selectedNodeId);
-  }, [selectedNodeId]);
+  const meta = useMemo(
+    () => resolveEntityMetadata(selectedNodeId, activeExtensions, loadedTrees),
+    [selectedNodeId, activeExtensions, loadedTrees]
+  )
+
+  const matchingCards = useMemo(() => {
+    if (!selectedNodeId) return []
+    return inspectorContributions.filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
+  }, [inspectorContributions, selectedNodeId])
+
+  const visibleDetails = useMemo(() => {
+    if (!meta?.details) return []
+    return meta.details.filter(row => !row.devOnly || import.meta.env.DEV)
+  }, [meta])
 
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
@@ -163,73 +171,65 @@ export const InspectorPanel = () => {
         </h3>
       </div>
       <div style={{ padding: '12px 12px 16px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        {!selectionInfo ? (
-          <Note>Select a structure in the Explorer or 3D view to see its details.</Note>
+        {!meta || !selectedNodeId ? (
+          <Note>Select an item in the Explorer or viewport to see its details.</Note>
         ) : (
           <>
-            {/* Breadcrumb hierarchy and the selected entity's name (selection color, matching its Explorer row) */}
+            {/* Optional breadcrumbs + selection heading */}
             <div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
-                {selectionInfo.path.map((ancestor, i) => {
-                  if (i === 0) return null; // Skip the dataset root for a cleaner trail
-                  return (
-                    <React.Fragment key={ancestor.id}>
+              {meta.breadcrumbs && meta.breadcrumbs.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
+                  {meta.breadcrumbs.map((crumb, i) => (
+                    <React.Fragment key={`${crumb.id}-${i}`}>
                       <span
                         style={{ cursor: 'pointer', color: 'var(--text-interactive)' }}
                         onClick={() => {
-                          setSelectedNodeId(ancestor.id);
-                          if (ancestor.center) {
-                            setTargetBounds({ center: ancestor.center, radius: ancestor.radius || 0.1 });
-                          }
+                          setSelectedNodeId(crumb.id)
+                          if (crumb.bounds) setTargetBounds(crumb.bounds)
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.textDecoration = 'underline'}
-                        onMouseLeave={(e) => e.currentTarget.style.textDecoration = 'none'}
+                        onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                        onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
                       >
-                        {ancestor.name}
+                        {crumb.label}
                       </span>
                       <span>/</span>
                     </React.Fragment>
-                  );
-                })}
-              </div>
+                  ))}
+                </div>
+              )}
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--accent-selection)' }}>
-                {selectionInfo.node.name}
+                {meta.label}
               </h2>
             </div>
 
             {/* Dynamic extension inspector contributions */}
-            {inspectorContributions
-              .filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
-              .map(contrib => (
-                <InspectorCard
-                  key={contrib.id}
-                  id={contrib.id}
-                  title={contrib.label || contrib.id}
-                  icon={contrib.icon}
-                  opens={contrib.opens}
-                >
-                  <contrib.component entityId={selectedNodeId!} />
-                </InspectorCard>
-              ))}
+            {matchingCards.map(contrib => (
+              <InspectorCard
+                key={contrib.id}
+                id={contrib.id}
+                title={contrib.label || contrib.id}
+                icon={contrib.icon}
+                opens={contrib.opens}
+              >
+                <contrib.component entityId={selectedNodeId} />
+              </InspectorCard>
+            ))}
 
-            {/* Model diagnostics: dev builds only (students don't need polygon counts) */}
-            {import.meta.env.DEV && (
-              <InspectorCard id="properties" title="Model details (dev)">
-                <Telemetry label="Type" value={<span style={{ textTransform: 'capitalize' }}>{selectionInfo.node.type}</span>} />
-                {selectionInfo.node.type === 'mesh' && (
-                  <>
-                    <Telemetry label="Raw polygons" value={selectionInfo.node.poly_count?.toLocaleString()} />
-                    <Telemetry label="Raw vertices" value={selectionInfo.node.vert_count?.toLocaleString()} />
-                  </>
-                )}
-                {typeof selectionInfo.node.structure === 'string' && (
-                  <Telemetry label="Structure key" value={selectionInfo.node.structure} />
-                )}
+            {matchingCards.length === 0 && visibleDetails.length === 0 && (
+              <Note>No active extensions have details for this selection.</Note>
+            )}
+
+            {/* Provider-supplied details (e.g. dev model stats, canonical key) */}
+            {visibleDetails.length > 0 && (
+              <InspectorCard id="properties" title={import.meta.env.DEV ? 'Model details (dev)' : 'Details'}>
+                {visibleDetails.map(row => (
+                  <Telemetry key={row.label} label={row.label} value={row.value} />
+                ))}
               </InspectorCard>
             )}
           </>
         )}
       </div>
     </div>
-  );
-};
+  )
+}

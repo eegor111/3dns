@@ -81,7 +81,13 @@ export interface ExtensionCommand {
 export interface ExtensionCanvas {
   id: string;
   label: string;
+  /** Short technical subtitle shown next to the canvas picker (e.g. 'Three.js R3F Engine') */
+  subtitle?: string;
   icon?: IconComponent;
+  /** Display & default selection order in the canvas picker (lower first) */
+  order?: number;
+  /** Keep mounted in a hidden container when inactive (e.g. to preserve WebGL context) */
+  keepMounted?: boolean;
   component: React.FC;
 }
 
@@ -108,7 +114,35 @@ export interface ExtensionStatusBarItem {
   component: React.FC;
 }
 
-/** Node inside a custom hierarchy tree contributed to the Explorer */
+/** Breadcrumb entry returned by an entity metadata resolver */
+export interface EntityBreadcrumb {
+  id: string;
+  label: string;
+  bounds?: { center: [number, number, number]; radius: number };
+}
+
+/** Key-value detail row returned by an entity metadata resolver */
+export interface EntityDetailRow {
+  label: string;
+  value: string;
+  /** Shown only in dev builds when true */
+  devOnly?: boolean;
+}
+
+/** Domain-agnostic metadata for any selected entity or key */
+export interface EntityMetadata {
+  id: string;
+  label: string;
+  /** Optional canonical key (e.g. S000620, TA2:3932, TNA:5068) */
+  key?: string;
+  bounds?: { center: [number, number, number]; radius: number };
+  breadcrumbs?: EntityBreadcrumb[];
+  details?: EntityDetailRow[];
+}
+
+export type EntityMetadataResolver = (entityId: string) => EntityMetadata | null;
+
+/** Node inside a hierarchy tree contributed to the Explorer */
 export interface ExtensionTreeItem {
   id: string;
   label: string;
@@ -116,13 +150,22 @@ export interface ExtensionTreeItem {
   /** Indicates expandable children loaded asynchronously via loadChildren() */
   hasChildren?: boolean;
   loadChildren?: () => Promise<ExtensionTreeItem[]>;
-  /** Optional structure key connecting this item to 3D entities */
+  /** Optional structure/canonical key connecting this item to entities */
   key?: string;
-  /** Optional exact 3D entities (mesh ids) for this item; used instead of `key` when given.
-   *  For items that are one side only (a left-hemisphere region), which a key can't express. */
+  /** Optional exact entity/mesh ids for this item; used instead of `key` when given. */
   entityIds?: string[];
   /** Optional panel destination opened when this item is activated */
   open?: { panel: string; ref: string };
+  /** Visual hint: 'leaf' renders italic + leaf icon, 'group' renders folder icon */
+  kind?: 'group' | 'leaf';
+  /** True when the item's backing data/chunk is not currently loaded */
+  unloaded?: boolean;
+  /** Optional tooltip hint */
+  hint?: string;
+  /** Optional text color token override (e.g. dev mode lock indicators) */
+  color?: string;
+  /** Optional trailing UI element rendered on the right edge of the row */
+  trailing?: React.ReactNode;
 }
 
 /** Tree contributed by an extension to the Explorer tree switcher */
@@ -131,10 +174,18 @@ export interface ExtensionTree {
   label: string;
   /** Static items or initial top-level nodes */
   items?: ExtensionTreeItem[];
+  /** Dynamic getter for reactive trees (called on render when `useRevision` updates) */
+  getItems?: () => ExtensionTreeItem[];
+  /** Optional React hook returning a revision token whenever `getItems()` output changes */
+  useRevision?: () => unknown;
   /** Lazy loader called on first selection in Explorer */
   load?: () => Promise<ExtensionTreeItem[]>;
   /** Display order in the Explorer tree picker (lower first) */
   order?: number;
+  /** Show the header Hide All / Show All visibility toggle when this tree is active */
+  supportsVisibilityAll?: boolean;
+  /** Optional custom Hide All action (defaults to hiding all entityIds in the tree) */
+  hideAll?: () => string[];
 }
 
 /** The unified specification for a 3DNS pluggable extension */
@@ -145,6 +196,10 @@ export interface ExtensionManifest {
   description?: string;
   icon: IconComponent;
   category?: 'core' | 'visualization' | 'analytics' | 'tools';
+  /** Whether the extension starts enabled when the user has no saved preference (defaults to true) */
+  defaultActive?: boolean;
+  /** IDs of other extensions or capabilities this extension depends on */
+  requires?: string[];
 
   // --- UI Slots ---
   /** Custom sidebar panels injected into left or right sidebars */
@@ -189,8 +244,12 @@ export interface ExtensionManifest {
   /** Dynamic cards contributed to the unified Inspector when an entity is selected */
   inspectorContributions?: InspectorContribution[];
 
-  /** Preferences sub-panel contributed to the unified Settings modal */
+  /** Optional resolver returning display label, breadcrumbs, bounds, and details for an entity/key */
+  resolveEntity?: EntityMetadataResolver;
+
+  /** Preferences sub-panel(s) contributed to the unified Settings page */
   settingsSection?: ExtensionSettingsSection;
+  settingsSections?: ExtensionSettingsSection[];
 
   /** Registered commands for context menus, hotkeys, floating HUD, and command palette */
   commands?: ExtensionCommand[];

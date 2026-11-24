@@ -38,10 +38,10 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-sys.path.insert(0, os.path.join(ROOT_DIR, ".zanatomy_import"))
-sys.path.insert(0, ROOT_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
-from match_sources import (  # noqa: E402
+from pipeline.lib.wiki_match import (  # noqa: E402
     ID_PROPS, name_variants, wikidata_by_label, wikidata_by_qid, resolve_titles, pick,
 )
 from pipeline import keys  # noqa: E402

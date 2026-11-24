@@ -12,10 +12,10 @@ import {
   Sparkles
 } from 'lucide-react'
 import { useConnectomeStore, nodeEntityIds } from './connectomeStore'
-import { useStore, hoverEntity } from '../../store/useStore'
+import { useStore, hoverEntity } from '@core/store'
 import { buildCytoscapeElements } from './utils/cytoscapeAdapter'
-import { IconButton } from '../../components/controls'
-import type { IconComponent } from '../../types/engine'
+import { IconButton } from '@core/ui'
+import type { IconComponent } from '@core/types'
 import type { CSSProperties } from 'react'
 
 /**

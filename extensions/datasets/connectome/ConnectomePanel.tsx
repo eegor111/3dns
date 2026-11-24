@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, Compass, CornerUpRight, Database, Eye, Network, Route, Search, Zap } from 'lucide-react'
 import { useConnectomeStore, nodeEntityIds, type NerveBundle, type StreamerDirection } from './connectomeStore'
-import { useStore } from '../../store/useStore'
-import { ActionButton, ActionGrid, Choice, ControlGroup, List, ListItem, Note, Slider, Telemetry, TextField, Toggle } from '../../components/controls'
+import { useStore } from '@core/store'
+import { ActionButton, ActionGrid, Choice, ControlGroup, List, ListItem, Note, Slider, Telemetry, TextField, Toggle } from '@core/ui'
 
 type BodyFilter = 'all' | 'brachial' | 'lumbosacral' | 'thoracic' | 'cranial' | 'visceral'
 type ModalityFilter = 'all' | 'motor' | 'sensory' | 'mixed'

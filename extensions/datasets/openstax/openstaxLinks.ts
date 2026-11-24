@@ -5,10 +5,10 @@
  * Shared helpers for structure-key resolution (via core entityLinks + hierarchyData),
  * links indexing, and Inspector snippet extraction.
  */
-import { getEntityIdsByStructure } from '../../store/entityLinks'
-import { hierarchyData } from '../../store/entityRegistry'
-import { hoverEntity, useStore } from '../../store/useStore'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import { getEntityIdsByStructure } from '@core/store'
+import { hierarchyData } from '@core/store'
+import { hoverEntity, useStore } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 import type {
   OpenStaxLinksFile,
   OpenStaxMention,

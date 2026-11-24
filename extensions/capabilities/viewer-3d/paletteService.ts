@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 // @ts-ignore - Direct json import via Vite
-import paletteSourceRaw from '../../public/data/anatomy/palette.source.json'
+import paletteSourceRaw from '../../../public/data/anatomy/palette.source.json'
 // @ts-ignore
-import paletteOverridesRaw from '../../public/data/anatomy/palette.overrides.json'
+import paletteOverridesRaw from '../../../public/data/anatomy/palette.overrides.json'
 
 export type ColorMode = 'natural' | 'functional' | 'contrast' | 'simplified' | 'custom'
 

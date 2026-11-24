@@ -4,13 +4,13 @@
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, BookOpen } from 'lucide-react'
-import { FlagButton } from '../../components/FlagDialog'
-import { List, ListItem, Note } from '../../components/controls'
-import { useLayoutStore } from '../../store/layoutStore'
+import { FlagButton } from '@core/ui'
+import { List, ListItem, Note } from '@core/ui'
+import { useLayoutStore } from '@core/store'
 import { extractSnippetForSection, getStructureKeyForEntity } from './openstaxLinks'
 import { flattenTocSections, useOpenStaxStore } from './openstaxStore'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 
 const DEFAULT_BOOK_URL = 'https://openstax.org/details/books/anatomy-and-physiology-2e'
 const DEFAULT_LICENCE = 'CC BY-NC-SA 4.0'

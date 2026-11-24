@@ -8,19 +8,19 @@ Written by AI from conversations with the maintainer. Evolves with the project; 
 
 Above everything else in this file. Written by the maintainer, 2026-11-11.
 
-**Who this is for:** poor kids. Curious students with no money, no tutor, and no one to ask. Every other user comes second to them.
+**Who this is for:** struggling, curious young people. Self-taught learners with no money, no tutor, and no one to ask. Every other user comes second to them.
 
-**The decision rule:** for every choice, ask "Does this make the knowledge more or less accessible to those kids?" If it makes it less accessible, we don't do it.
+**The decision rule:** for every choice, ask "Does this make the knowledge more or less accessible to them?" If it makes it less accessible, we don't do it.
 
 **Why:** the internet and free software took me in when I had nothing and no one. This project exists to pay that forward. I believe education is the only real solution to the world's problems: slow, unglamorous, and the only thing that compounds.
 
 **Priorities, in order:**
 1. **Free and open, forever.** No paywalls, no accounts required to learn.
-2. **Runs on cheap hardware.** The kids this is for mostly have old, budget laptops, not good ones.
+2. **Runs on cheap hardware.** The people this is for mostly have old, budget laptops, not good ones.
 3. **Honest about certainty.** Every claim points to a public source and shows how strong the evidence is. Uncertainty is shown, never hidden.
 4. **Show what exists.** Linking to many different resources (datasets, textbooks, atlases, wikis, papers) is a core feature, not a side effect. Many people never find out these resources exist; part of the mission is making them visible and reachable from one place.
 
-**For AI assistants and contributors:** when in doubt, choose the option that a student on a slow connection and an old, cheap laptop would thank you for.
+**For AI assistants and contributors:** when in doubt, choose the option that a self-taught learner on a slow connection and an old, cheap laptop would thank you for.
 
 ## 1. Mission
 

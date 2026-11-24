@@ -19,8 +19,10 @@ export interface LayoutState {
   showRightSidebar: boolean
   showBottomPanel: boolean
   showStatusBar: boolean
-  activeCanvasId: string
-  secondaryCanvasId: string
+  /** Open the pinned right-side detail panel automatically whenever an entity is selected */
+  revealSelectionPanelOnSelect: boolean
+  activeCanvasId: string | null
+  secondaryCanvasId: string | null
   canvasSplitMode: 'single' | 'horizontal' | 'vertical'
   activeBottomTab: string | null
   /** IDs of inspector cards currently collapsed (persisted) */
@@ -49,8 +51,9 @@ export interface LayoutState {
   setShowRightSidebar: (show: boolean) => void
   setShowBottomPanel: (show: boolean) => void
   setShowStatusBar: (show: boolean) => void
-  setActiveCanvasId: (id: string) => void
-  setSecondaryCanvasId: (id: string) => void
+  setRevealSelectionPanelOnSelect: (show: boolean) => void
+  setActiveCanvasId: (id: string | null) => void
+  setSecondaryCanvasId: (id: string | null) => void
   setCanvasSplitMode: (mode: 'single' | 'horizontal' | 'vertical') => void
   swapCanvases: () => void
   setActiveBottomTab: (tab: string | null) => void
@@ -72,19 +75,20 @@ export interface LayoutState {
 export const useLayoutStore = create<LayoutState>()(
   persist(
     (set, get) => ({
-      leftSidebarTabs: ['explorer', 'connectome'],
-      rightSidebarTabs: ['inspector', 'agent'],
+      leftSidebarTabs: [],
+      rightSidebarTabs: [],
       hiddenTabs: [],
-      activeLeftTab: 'explorer',
-      activeRightTab: 'inspector',
+      activeLeftTab: null,
+      activeRightTab: null,
       showLeftActivityBar: true,
       showRightActivityBar: true,
       showLeftSidebar: true,
       showRightSidebar: true,
       showBottomPanel: false,
       showStatusBar: true,
-      activeCanvasId: 'anatomy-3d',
-      secondaryCanvasId: 'anatomy-3d',
+      revealSelectionPanelOnSelect: true,
+      activeCanvasId: null,
+      secondaryCanvasId: null,
       canvasSplitMode: 'single',
       activeBottomTab: null,
       collapsedCardIds: [],
@@ -106,6 +110,7 @@ export const useLayoutStore = create<LayoutState>()(
       setShowRightSidebar: (show) => set({ showRightSidebar: show }),
       setShowBottomPanel: (show) => set({ showBottomPanel: show }),
       setShowStatusBar: (show) => set({ showStatusBar: show }),
+      setRevealSelectionPanelOnSelect: (show) => set({ revealSelectionPanelOnSelect: show }),
       setActiveCanvasId: (id) => set({ activeCanvasId: id }),
       setSecondaryCanvasId: (id) => set({ secondaryCanvasId: id }),
       setCanvasSplitMode: (mode) => set({ canvasSplitMode: mode }),
@@ -115,45 +120,45 @@ export const useLayoutStore = create<LayoutState>()(
       })),
       setActiveBottomTab: (tab) => set({ activeBottomTab: tab }),
       toggleCardCollapsed: (cardId) => set((state) => {
-        const setIds = new Set(state.collapsedCardIds);
-        if (setIds.has(cardId)) setIds.delete(cardId);
-        else setIds.add(cardId);
-        return { collapsedCardIds: Array.from(setIds) };
+        const setIds = new Set(state.collapsedCardIds)
+        if (setIds.has(cardId)) setIds.delete(cardId)
+        else setIds.add(cardId)
+        return { collapsedCardIds: Array.from(setIds) }
       }),
       openDestination: (targetId) => {
-        const extensions = Object.values(useExtensionStore.getState().registeredExtensions);
-        const isCanvas = targetId === 'anatomy-3d' || extensions.some(ext => ext.canvases?.some(c => c.id === targetId));
+        const extensions = Object.values(useExtensionStore.getState().registeredExtensions)
+        const isCanvas = extensions.some(ext => ext.canvases?.some(c => c.id === targetId))
         if (isCanvas) {
           if (get().canvasSplitMode !== 'single') {
             if (get().activeCanvasId === targetId) {
-              return;
+              return
             }
-            set({ secondaryCanvasId: targetId });
+            set({ secondaryCanvasId: targetId })
           } else {
-            set({ activeCanvasId: targetId });
+            set({ activeCanvasId: targetId })
           }
-          return;
+          return
         }
-        const panel = extensions.flatMap(ext => ext.sidebarPanels || []).find(p => p.id === targetId);
-        const isLeft = panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId);
+        const panel = extensions.flatMap(ext => ext.sidebarPanels || []).find(p => p.id === targetId)
+        const isLeft = panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId)
         if (isLeft) {
-          set({ activeLeftTab: targetId, showLeftSidebar: true });
-          return;
+          set({ activeLeftTab: targetId, showLeftSidebar: true })
+          return
         }
-        const isRight = panel ? panel.defaultPosition === 'right' : get().rightSidebarTabs.includes(targetId);
+        const isRight = panel ? panel.defaultPosition === 'right' : get().rightSidebarTabs.includes(targetId)
         if (isRight) {
-          set({ activeRightTab: targetId, showRightSidebar: true });
-          return;
+          set({ activeRightTab: targetId, showRightSidebar: true })
+          return
         }
-        const isBottom = extensions.some(ext => (ext.bottomPanels || []).some(b => typeof b === 'object' && b.id === targetId));
+        const isBottom = extensions.some(ext => (ext.bottomPanels || []).some(b => typeof b === 'object' && b.id === targetId))
         if (isBottom) {
-          set({ activeBottomTab: targetId, showBottomPanel: true });
-          return;
+          set({ activeBottomTab: targetId, showBottomPanel: true })
+          return
         }
         if (get().leftSidebarTabs.includes(targetId)) {
-          set({ activeLeftTab: targetId, showLeftSidebar: true });
+          set({ activeLeftTab: targetId, showLeftSidebar: true })
         } else {
-          set({ activeRightTab: targetId, showRightSidebar: true });
+          set({ activeRightTab: targetId, showRightSidebar: true })
         }
       },
       openPanel: (panelId, ref) => {
@@ -165,8 +170,8 @@ export const useLayoutStore = create<LayoutState>()(
               nonce: (state.panelRefs[panelId]?.nonce ?? 0) + 1
             }
           }
-        }));
-        get().openDestination(panelId);
+        }))
+        get().openDestination(panelId)
       },
       openEntityContextMenu: (x, y, entityId) => set({ entityContextMenu: { x, y, entityId } }),
       closeEntityContextMenu: () => set({ entityContextMenu: null }),
@@ -178,23 +183,24 @@ export const useLayoutStore = create<LayoutState>()(
     }),
     {
       name: '3dns:layout',
-      version: 2,
-      // v1: Settings moved from a sidebar tab into the settings modal
+      version: 3,
       migrate: (persisted, version) => {
-        const state = persisted as Partial<LayoutState>
+        const state = (persisted ?? {}) as Partial<LayoutState>
         if (version < 1) {
-          if (state.activeLeftTab === 'settings') state.activeLeftTab = 'explorer'
-          if (state.activeRightTab === 'settings') state.activeRightTab = 'inspector'
+          if (state.activeLeftTab === 'settings') state.activeLeftTab = null
+          if (state.activeRightTab === 'settings') state.activeRightTab = null
           state.leftSidebarTabs = state.leftSidebarTabs?.filter(id => id !== 'settings')
           state.rightSidebarTabs = state.rightSidebarTabs?.filter(id => id !== 'settings')
         }
-        // v2: the Modules sidebar panel moved into Settings > Modules
         if (version < 2) {
-          if (state.activeLeftTab === 'engines') state.activeLeftTab = 'explorer'
-          if (state.activeRightTab === 'engines') state.activeRightTab = 'inspector'
+          if (state.activeLeftTab === 'engines') state.activeLeftTab = null
+          if (state.activeRightTab === 'engines') state.activeRightTab = null
           state.leftSidebarTabs = state.leftSidebarTabs?.filter(id => id !== 'engines')
           state.rightSidebarTabs = state.rightSidebarTabs?.filter(id => id !== 'engines')
           state.hiddenTabs = state.hiddenTabs?.filter(id => id !== 'engines')
+        }
+        if (version < 3) {
+          state.revealSelectionPanelOnSelect = state.revealSelectionPanelOnSelect ?? true
         }
         return state as LayoutState
       },
@@ -210,6 +216,7 @@ export const useLayoutStore = create<LayoutState>()(
         showRightSidebar: state.showRightSidebar,
         showBottomPanel: state.showBottomPanel,
         showStatusBar: state.showStatusBar,
+        revealSelectionPanelOnSelect: state.revealSelectionPanelOnSelect,
         activeCanvasId: state.activeCanvasId,
         secondaryCanvasId: state.secondaryCanvasId,
         canvasSplitMode: state.canvasSplitMode,

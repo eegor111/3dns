@@ -4,7 +4,7 @@
  */
 import React from 'react'
 import { Crosshair } from 'lucide-react'
-import { Note } from '../../components/controls'
+import { Note } from '@core/ui'
 import {
   hoverStructureByKey,
   refForMention,

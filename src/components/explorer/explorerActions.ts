@@ -1,4 +1,4 @@
-import { hierarchyData } from '../../store/entityRegistry'
+import { hierarchyData, useEntityRegistry } from '../../store/entityRegistry'
 import { useStore } from '../../store/useStore'
 import { findNodeAndPath } from '../../utils/treeUtils'
 import { useExplorerStore } from './explorerStore'
@@ -106,9 +106,10 @@ export const isEntityHidden = (id: string | null | undefined): boolean => {
 export const canToggleEntityVisibility = (id: string | null | undefined): boolean => {
   const node = resolveNode(id)
   if (!node) return false
-  const { chunkMode, editChunkMode } = useStore.getState()
+  const { chunkMode } = useStore.getState()
+  const { allowUnloadedToggle } = useEntityRegistry.getState()
   const isUnloaded = chunkMode === 'core' && getChunkStatus(node) === 'detail'
-  return !isUnloaded || editChunkMode
+  return !isUnloaded || allowUnloadedToggle
 }
 
 /** True if any entity ID in the list can currently have its visibility toggled */
@@ -256,10 +257,10 @@ export const frameEntity = (id: string | null | undefined) => {
 }
 
 export const selectEntity = (id: string | null | undefined) => {
+  if (!id) return
   const node = resolveNode(id)
-  if (!node) return
-  useStore.getState().setSelectedNodeId(node.id)
-  frameEntity(node.id)
+  useStore.getState().setSelectedNodeId(node ? node.id : id)
+  if (node) frameEntity(node.id)
 }
 
 const collectBranchIds = (node: any): string[] => {
@@ -288,16 +289,17 @@ export const toggleEntitiesVisibility = (ids: string[]) => {
 export const expandBranch = (id: string | null | undefined) => {
   const node = resolveNode(id)
   if (!node) return
-  const { expandedNodeIds, setExpandedNodeIds } = useStore.getState()
-  const next = new Set(expandedNodeIds)
-  collectBranchIds(node).forEach(bid => next.add(bid))
-  setExpandedNodeIds(Array.from(next))
+  const { activeTreeId, expandTreeIds } = useExplorerStore.getState()
+  const treeId = activeTreeId ?? 'anatomy'
+  expandTreeIds(treeId, collectBranchIds(node))
 }
 
 export const collapseBranch = (id: string | null | undefined) => {
   const node = resolveNode(id)
   if (!node) return
-  const { expandedNodeIds, setExpandedNodeIds } = useStore.getState()
+  const { activeTreeId, expandedByTree, setTreeExpandedIds } = useExplorerStore.getState()
+  const treeId = activeTreeId ?? 'anatomy'
+  const current = expandedByTree[treeId] ?? []
   const remove = new Set(collectBranchIds(node))
-  setExpandedNodeIds(expandedNodeIds.filter(eid => !remove.has(eid)))
+  setTreeExpandedIds(treeId, current.filter(eid => !remove.has(eid)))
 }

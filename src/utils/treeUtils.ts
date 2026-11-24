@@ -60,6 +60,11 @@ interface TreeIndex {
 const treeIndexCache = new WeakMap<object, TreeIndex>();
 const descendantMeshCache = new WeakMap<object, string[]>();
 
+/** Clear cached tree lookup indexes after a dynamic hierarchy root mutates */
+export const invalidateTreeIndex = (root: object): void => {
+  treeIndexCache.delete(root);
+};
+
 const shouldReplaceEntry = (existing: NodeEntry | undefined, candidate: NodeEntry): boolean => {
   if (!existing) return true;
   // Physical mesh nodes always take priority over folder/collection containers sharing a name

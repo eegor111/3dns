@@ -1,12 +1,10 @@
-import { hierarchyData } from './entityRegistry'
-
 /**
- * Linked entities: nodes that carry the same group key in the data (`structure`, written by
- * the pipeline; ADR 0003), e.g. the left and right copy of one thing. With linking on,
- * selecting or hovering one acts on all of them.
+ * Linked entities: nodes that carry the same group key in the data (`structure`, ADR 0003),
+ * e.g. the left and right copy of one thing. With linking on, selecting or hovering one
+ * acts on all of them.
  *
- * Only nodes of the same kind link (leaf with leaf, group with group), so a leaf never
- * pulls in a whole group that happens to share its key.
+ * Domain-blind: starts empty and re-indexes whenever an entity source registers or unregisters
+ * in `entityRegistry.ts`.
  */
 
 type StructureSide = 'left' | 'right'
@@ -18,25 +16,34 @@ const idsByKey = new Map<string, string[]>()
 const keyById = new Map<string, string>()
 const idsByStructure = new Map<string, { all: string[]; left: string[]; right: string[] }>()
 
-;(function index(node: AnyNode) {
-  if (node.structure) {
-    const k = `${kindOf(node)}:${node.structure}`
-    keyById.set(node.id, k)
-    const ids = idsByKey.get(k)
-    if (ids) ids.push(node.id)
-    else idsByKey.set(k, [node.id])
+/** Rebuild all entity link indexes from the current registered hierarchy root */
+export function rebuildEntityLinks(root: AnyNode): void {
+  idsByKey.clear()
+  keyById.clear()
+  idsByStructure.clear()
 
-    let bucket = idsByStructure.get(node.structure)
-    if (!bucket) {
-      bucket = { all: [], left: [], right: [] }
-      idsByStructure.set(node.structure, bucket)
+  const index = (node: AnyNode) => {
+    if (node.structure) {
+      const k = `${kindOf(node)}:${node.structure}`
+      keyById.set(node.id, k)
+      const ids = idsByKey.get(k)
+      if (ids) ids.push(node.id)
+      else idsByKey.set(k, [node.id])
+
+      let bucket = idsByStructure.get(node.structure)
+      if (!bucket) {
+        bucket = { all: [], left: [], right: [] }
+        idsByStructure.set(node.structure, bucket)
+      }
+      bucket.all.push(node.id)
+      if (node.side === 'left') bucket.left.push(node.id)
+      else if (node.side === 'right') bucket.right.push(node.id)
     }
-    bucket.all.push(node.id)
-    if (node.side === 'left') bucket.left.push(node.id)
-    else if (node.side === 'right') bucket.right.push(node.id)
+    node.children?.forEach(index)
   }
-  node.children?.forEach(index)
-})(hierarchyData as AnyNode)
+
+  index(root)
+}
 
 /** All entity IDs carrying a structure key, optionally filtered by side */
 export const getEntityIdsByStructure = (structureKey: string, side?: StructureSide): string[] => {

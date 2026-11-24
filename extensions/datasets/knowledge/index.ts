@@ -1,7 +1,7 @@
 import { BookOpen } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import type { ExtensionManifest } from '@core/types'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 import { KnowledgeCard } from './KnowledgeCard'
 import { useKnowledgeStore, findGroupArticle } from './knowledgeStore'
 
@@ -34,3 +34,5 @@ export const KnowledgeExtension: ExtensionManifest = {
     }
   ]
 }
+
+export default KnowledgeExtension

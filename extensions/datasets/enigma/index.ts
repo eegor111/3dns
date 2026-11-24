@@ -1,5 +1,5 @@
 import { Waypoints } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
+import type { ExtensionManifest } from '@core/types'
 import { EnigmaCard } from './EnigmaCard'
 import { useEnigmaStore, findEnigmaNode, loadEnigmaTree } from './enigmaStore'
 
@@ -32,3 +32,5 @@ export const EnigmaExtension: ExtensionManifest = {
     }
   ]
 }
+
+export default EnigmaExtension

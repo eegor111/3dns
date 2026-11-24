@@ -44,7 +44,7 @@ const engineDataPlugin = () => ({
       // Handle getting chunk rules
       if (req.url === '/api/chunk-rules' && req.method === 'GET') {
         try {
-          const rulesPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.json')
+          const rulesPath = path.join(import.meta.dirname, 'bundles', 'zanatomy', 'inputs', 'chunk_rules.json')
           const data = fs.readFileSync(rulesPath, 'utf-8')
           res.setHeader('Content-Type', 'application/json')
           res.end(data)
@@ -63,12 +63,12 @@ const engineDataPlugin = () => ({
           try {
             const payload = JSON.parse(body)
             const rules = payload.rules || payload
-            const rulesPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.json')
+            const rulesPath = path.join(import.meta.dirname, 'bundles', 'zanatomy', 'inputs', 'chunk_rules.json')
             fs.writeFileSync(rulesPath, JSON.stringify(rules, null, 2) + '\n', 'utf-8')
 
             // Trigger background bake to keep public/data/anatomy/*.json in sync
-            const venvPython = path.join(import.meta.dirname, '.zanatomy_import', '.venv', 'Scripts', 'python.exe')
-            const scriptPath = path.join(import.meta.dirname, '.zanatomy_import', 'chunk_rules.py')
+            const venvPython = path.join(import.meta.dirname, '.venv', 'Scripts', 'python.exe')
+            const scriptPath = path.join(import.meta.dirname, 'bundles', 'zanatomy', 'scripts', 'chunk_rules.py')
             if (fs.existsSync(venvPython)) {
               execFile(venvPython, [scriptPath], (err) => {
                 if (err) console.error('Failed to bake chunk rules:', err)
@@ -107,4 +107,9 @@ const engineDataPlugin = () => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), engineDataPlugin()],
+  resolve: {
+    alias: {
+      '@core': path.resolve(import.meta.dirname, 'src/core')
+    }
+  }
 })

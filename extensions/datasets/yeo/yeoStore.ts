@@ -1,7 +1,7 @@
 import { create } from 'zustand'
-import type { ExtensionTreeItem } from '../../types/engine'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import type { ExtensionTreeItem } from '@core/types'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 
 /**
  * Yeo extension bundle (bundles/yeo/). Data: public/data/yeo/networks.json, built by

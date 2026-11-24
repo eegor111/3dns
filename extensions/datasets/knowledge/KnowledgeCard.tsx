@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link2, BookOpen } from 'lucide-react'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
-import { ControlGroup, Note, Telemetry } from '../../components/controls'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
+import { ControlGroup, Note, Telemetry } from '@core/ui'
 import { useKnowledgeStore, findGroupArticle } from './knowledgeStore'
-import { findRelatedSources, useTopicRegistry } from '../../store/topicRegistry'
+import { findRelatedSources, useTopicRegistry } from '@core/store'
 
 /**
  * Summary and links for the selected entity's structure (ADR 0003).

@@ -4,10 +4,10 @@
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, ListTree, Search, X } from 'lucide-react'
-import { FlagButton } from '../../components/FlagDialog'
-import { Note } from '../../components/controls'
-import { useLayoutStore } from '../../store/layoutStore'
-import { useStore } from '../../store/useStore'
+import { FlagButton } from '@core/ui'
+import { Note } from '@core/ui'
+import { useLayoutStore } from '@core/store'
+import { useStore } from '@core/store'
 import {
   buildPathMentionsMap,
   getStructureKeyForEntity,

@@ -1,7 +1,7 @@
 import { Activity, Box, Compass, Laptop, RotateCcw, Settings } from 'lucide-react'
-import { ActionButton, ActionGrid, ControlGroup, Telemetry } from '../../components/controls'
-import { useStore } from '../../store/useStore'
-import { useLayoutStore } from '../../store/layoutStore'
+import { ActionButton, ActionGrid, ControlGroup, Telemetry } from '@core/ui'
+import { useStore } from '@core/store'
+import { useLayoutStore } from '@core/store'
 import { useCameraStore } from './cameraStore'
 
 const CARDINAL_VIEWS = [

@@ -1,4 +1,4 @@
-import { SettingsList } from '../../components/settings/SettingsList'
+import { SettingsList } from '@core/ui'
 import { lookSettings } from './lookSettings'
 
 /** Live playground for the visual aids; changes apply instantly and persist */

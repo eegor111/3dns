@@ -4,30 +4,24 @@ import './index.css'
 import App from './App.tsx'
 import { ThemeProvider } from './theme/ThemeProvider.tsx'
 import { useExtensionStore } from './store/extensionStore.ts'
-import { ExplorerExtension } from './extensions/explorer/index.ts'
-import { InspectorExtension } from './extensions/inspector/index.ts'
-import { AgentExtension } from './extensions/agent/index.ts'
-import { CameraExtension } from './extensions/camera/index.ts'
-import { ConnectomeExtension } from './extensions/connectome/index.ts'
-import { LookExtension } from './extensions/look/index.ts'
-import { KnowledgeExtension } from './extensions/knowledge/index.ts'
-import { OpenStaxExtension } from './extensions/openstax/index.ts'
-import { EnigmaExtension } from './extensions/enigma/index.ts'
-import { YeoExtension } from './extensions/yeo/index.ts'
+import { resolveDiscoveredExtensions, type ExtensionModule } from './core/discoverExtensions.ts'
+import { ExplorerExtension } from './components/explorer/index.ts'
+import { InspectorExtension } from './components/inspector/index.ts'
 
-// Auto-register core extensions on boot
+// Built-in core workbench hosts (Explorer tree host & Inspector card host)
 useExtensionStore.getState().registerExtension(ExplorerExtension)
 useExtensionStore.getState().registerExtension(InspectorExtension)
-useExtensionStore.getState().registerExtension(AgentExtension)
-useExtensionStore.getState().registerExtension(CameraExtension)
-// Deprecated (2026-11-17): being split into one extension per dataset (ENIGMA done: enigma extension).
-// Off by default; still available in Settings.
-useExtensionStore.getState().registerExtension(ConnectomeExtension, false)
-useExtensionStore.getState().registerExtension(LookExtension)
-useExtensionStore.getState().registerExtension(KnowledgeExtension)
-useExtensionStore.getState().registerExtension(OpenStaxExtension)
-useExtensionStore.getState().registerExtension(EnigmaExtension)
-useExtensionStore.getState().registerExtension(YeoExtension)
+
+// Auto-discover all extensions from `extensions/<name>/index.ts` and `extensions/<group>/<name>/index.ts`
+// (e.g. `extensions/capabilities/<name>/index.ts` and `extensions/datasets/<name>/index.ts`)
+const discoveredModules = import.meta.glob<ExtensionModule>(
+  ['../extensions/*/index.ts', '../extensions/*/*/index.ts'],
+  { eager: true }
+)
+
+for (const manifest of resolveDiscoveredExtensions(discoveredModules)) {
+  useExtensionStore.getState().registerExtension(manifest, manifest.defaultActive ?? true)
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

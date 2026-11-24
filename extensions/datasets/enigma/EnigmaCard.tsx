@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { CornerUpRight } from 'lucide-react'
-import { useStore, hoverEntity } from '../../store/useStore'
-import { List, ListItem, Note } from '../../components/controls'
+import { useStore, hoverEntity } from '@core/store'
+import { List, ListItem, Note } from '@core/ui'
 import { useEnigmaStore, findEnigmaNode, enigmaPartners, enigmaRegionLabel } from './enigmaStore'
 
 const SHOWN = 5

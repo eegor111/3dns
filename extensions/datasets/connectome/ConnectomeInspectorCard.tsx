@@ -1,11 +1,11 @@
 import React, { useMemo } from 'react';
-import { useStore, hoverEntity } from '../../store/useStore';
-import { useLayoutStore } from '../../store/layoutStore';
-import { hierarchyData } from '../../store/entityRegistry';
-import { findNodeAndPath } from '../../utils/treeUtils';
+import { useStore, hoverEntity } from '@core/store';
+import { useLayoutStore } from '@core/store';
+import { hierarchyData } from '@core/store';
+import { findNodeAndPath } from '@core/store';
 import { useConnectomeStore, nodeEntityIds } from './connectomeStore';
 import { CornerUpRight, Activity } from 'lucide-react';
-import { ControlGroup, List, ListItem, Note, Telemetry } from '../../components/controls';
+import { ControlGroup, List, ListItem, Note, Telemetry } from '@core/ui';
 
 /**
  * Inspector sections for the selected entity: neurochemistry of a matching nerve bundle

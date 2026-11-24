@@ -1,14 +1,24 @@
 import React, { Suspense, useEffect, Component, useRef, useMemo, useState } from 'react'
 import { Bvh, useGLTF, useMatcapTexture } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useStore } from '../store/useStore'
-import { useRenderStore } from '../store/renderStore'
-import { hierarchyData, systemUrls, isSystemVisible } from '../store/entityRegistry'
-import { findNodeAndPath, getDescendantMeshIds } from '../utils/treeUtils'
-import { getLinkedEntityIds, getEntityIdsByStructure } from '../store/entityLinks'
-import { resolveColorArray, applyPaletteToMesh } from '../services/paletteService'
-import { getAllBindings, subscribeToBindings, type SimulationBinding } from '../store/bindingRegistry'
-import { getSimValue, getVariable } from '../store/variableRegistry'
+import {
+  useStore,
+  useEntityRegistry,
+  hierarchyData,
+  systemUrls,
+  isSystemVisible,
+  findNodeAndPath,
+  getDescendantMeshIds,
+  getLinkedEntityIds,
+  getEntityIdsByStructure,
+  getAllBindings,
+  subscribeToBindings,
+  getSimValue,
+  getVariable
+} from '@core/store'
+import type { SimulationBinding } from '@core/types'
+import { useRenderStore } from './renderStore'
+import { resolveColorArray, applyPaletteToMesh } from './paletteService'
 import * as THREE from 'three'
 
 import { FRAME_PADDING } from './CameraController'
@@ -1030,6 +1040,8 @@ const MonolithicSystem = ({ url, hiddenIds, chunkMode, systemId }: { url: string
 }
 
 export function EntityRenderer({ visible = true }: { visible?: boolean }) {
+  // Re-render whenever model sources (e.g. zanatomy) register or unregister
+  useEntityRegistry(state => state.revision)
   const hiddenNodeIds = useStore(state => state.hiddenNodeIds)
   const visibleSystems = useStore(state => state.visibleSystems)
   const chunkMode = useStore(state => state.chunkMode)

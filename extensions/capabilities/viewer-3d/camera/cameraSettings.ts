@@ -1,8 +1,8 @@
 import { Camera, Move, Orbit, Aperture, Eye } from 'lucide-react'
-import type { ExtensionSettingsSection } from '../../types/engine'
-import { bind } from '../../store/bind'
+import type { ExtensionSettingsSection } from '@core/types'
+import { bind } from '@core/store'
+import { useRenderStore } from '../renderStore'
 import { useCameraStore } from './cameraStore'
-import { useStore } from '../../store/useStore'
 
 const setFov = (fov: number) => useCameraStore.getState().setFov(fov)
 
@@ -42,7 +42,7 @@ export const cameraSettings: ExtensionSettingsSection = {
         { kind: 'toggle', id: 'selectionBounds', label: 'Selection bounds', description: 'Bounding box, sphere and centroid of the selection', bind: bind(useCameraStore, 'showSelectionBounds') },
         { kind: 'toggle', id: 'targetReticle', label: 'Orbit pivot reticle', description: 'Ring marking the point the camera orbits', bind: bind(useCameraStore, 'showTargetReticle') },
         { kind: 'toggle', id: 'gizmo', label: 'Orientation gizmo', description: 'Axes in the corner of the viewport', bind: bind(useCameraStore, 'showGizmo') },
-        { kind: 'toggle', id: 'navCluster', label: 'Navigation cluster', description: 'Blender-style on-canvas controls next to the gizmo', bind: bind(useStore, 'showNavCluster') },
+        { kind: 'toggle', id: 'navCluster', label: 'Navigation cluster', description: 'Blender-style on-canvas controls next to the gizmo', bind: bind(useRenderStore, 'showNavCluster') },
         { kind: 'toggle', id: 'axes', label: 'World origin axes', bind: bind(useCameraStore, 'showAxes') },
         { kind: 'toggle', id: 'grid', label: 'Ground grid', bind: bind(useCameraStore, 'showGrid') }
       ]

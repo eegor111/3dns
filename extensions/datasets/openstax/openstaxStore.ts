@@ -3,11 +3,11 @@
  * Adapts openstax/osbooks-anatomy-physiology (public/data/text/openstax/).
  */
 import { create } from 'zustand'
-import type { ExtensionTreeItem } from '../../types/engine'
-import type { ReviewFlag } from '../../types/flag'
-import type { TopicTaggedSource } from '../../types/topic'
-import { useFlagRegistry } from '../../store/flagRegistry'
-import { useTopicRegistry } from '../../store/topicRegistry'
+import type { ExtensionTreeItem } from '@core/types'
+import type { ReviewFlag } from '@core/types'
+import type { TopicTaggedSource } from '@core/types'
+import { useFlagRegistry } from '@core/store'
+import { useTopicRegistry } from '@core/store'
 import {
   buildStructureMatchesIndex,
   buildSubstanceMatchesIndex,

@@ -1,7 +1,7 @@
 import { Network } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import type { ExtensionManifest } from '@core/types'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 import { useConnectomeStore, nodeEntityIds } from './connectomeStore'
 import { ConnectomePanel } from './ConnectomePanel'
 import { ConnectomeScene } from './ConnectomeScene'
@@ -37,6 +37,9 @@ export const ConnectomeExtension: ExtensionManifest = {
   name: 'Connectome',
   description: 'Brain connectome (82 regions, white-matter tracts) and peripheral nerve bundles, with a 2D graph view and density filtering.',
   icon: Network,
+  // Deprecated (2026-11-17): being split into one extension per dataset (ENIGMA done: enigma extension).
+  // Off by default; still available in Settings.
+  defaultActive: false,
   sidebarPanels: [
     {
       id: 'connectome',
@@ -51,7 +54,9 @@ export const ConnectomeExtension: ExtensionManifest = {
     {
       id: 'connectome-2d',
       label: '2D Connectome',
+      subtitle: 'Cytoscape.js Connectome',
       icon: Network,
+      order: 10,
       component: Connectome2DView
     }
   ],
@@ -67,6 +72,8 @@ export const ConnectomeExtension: ExtensionManifest = {
     }
   ]
 }
+
+export default ConnectomeExtension
 
 export * from './connectomeStore'
 export * from './ConnectomePanel'

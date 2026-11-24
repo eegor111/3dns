@@ -85,6 +85,11 @@ export interface RenderState {
   /** MSAA samples while a post effect is active (the post chain replaces the canvas' own anti-aliasing) */
   postMultisampling: 0 | 2 | 4 | 8
 
+  // 3D Viewport Navigation UI State
+  showNavCluster: boolean
+  activeNavAction: 'orbit' | 'pan' | 'zoom' | null
+  resetViewTrigger: number
+
   setWireframeMode: (val: boolean) => void
   setPointsMode: (val: boolean) => void
   setFilterUnmapped: (val: boolean) => void
@@ -95,6 +100,9 @@ export interface RenderState {
   setCutawayGhostColor: (val: string) => void
   setCutawayGhostFullAt: (val: number) => void
   setCutawayGhostGoneAt: (val: number) => void
+  setShowNavCluster: (show: boolean) => void
+  setActiveNavAction: (action: 'orbit' | 'pan' | 'zoom' | null) => void
+  triggerResetView: () => void
 }
 
 export const useRenderStore = create<RenderState>()(
@@ -141,6 +149,10 @@ export const useRenderStore = create<RenderState>()(
       aoHalfRes: true,
       postMultisampling: 4,
 
+      showNavCluster: true,
+      activeNavAction: null,
+      resetViewTrigger: 0,
+
       setWireframeMode: (wireframeMode) => set({ wireframeMode }),
       setPointsMode: (pointsMode) => set({ pointsMode }),
       setFilterUnmapped: (filterUnmapped) => set({ filterUnmapped }),
@@ -150,7 +162,10 @@ export const useRenderStore = create<RenderState>()(
       setCutawayGhostOpacity: (cutawayGhostOpacity) => set({ cutawayGhostOpacity }),
       setCutawayGhostColor: (cutawayGhostColor) => set({ cutawayGhostColor }),
       setCutawayGhostFullAt: (cutawayGhostFullAt) => set({ cutawayGhostFullAt }),
-      setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt })
+      setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt }),
+      setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
+      setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
+      triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 }))
     }),
     {
       name: '3dns:render',
@@ -194,7 +209,8 @@ export const useRenderStore = create<RenderState>()(
         aoRadius: state.aoRadius,
         aoIntensity: state.aoIntensity,
         aoHalfRes: state.aoHalfRes,
-        postMultisampling: state.postMultisampling
+        postMultisampling: state.postMultisampling,
+        showNavCluster: state.showNavCluster
       })
     }
   )

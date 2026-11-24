@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ExtensionTreeItem } from '../../types/engine'
+import type { ExtensionTreeItem } from '@core/types'
 
 /**
  * ENIGMA extension bundle (bundles/enigma/). Data: public/data/enigma/, built by

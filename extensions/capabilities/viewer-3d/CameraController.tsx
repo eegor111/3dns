@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useStore } from '../store/useStore'
+import { useStore } from '@core/store'
+import { useRenderStore } from './renderStore'
 
 /** Padding applied to a target's radius when framing it (also used to predict the fly-in distance) */
 export const FRAME_PADDING = 1.5
@@ -9,7 +10,7 @@ export const FRAME_PADDING = 1.5
 export function CameraController() {
   const targetBounds = useStore(state => state.targetBounds)
   const entityBounds = useStore(state => state.entityBounds)
-  const resetViewTrigger = useStore(state => state.resetViewTrigger)
+  const resetViewTrigger = useRenderStore(state => state.resetViewTrigger)
   const { camera, controls } = useThree()
   const prevResetRef = useRef(0)
 
@@ -94,49 +95,49 @@ export function CameraController() {
       // 1. WASD Pan
       if (e.code === 'KeyW') {
         if (typeof ctrl.truck === 'function') ctrl.truck(0, basePan * speedMult, true)
-        useStore.getState().setActiveNavAction('pan')
+        useRenderStore.getState().setActiveNavAction('pan')
         handled = true
       } else if (e.code === 'KeyS') {
         if (typeof ctrl.truck === 'function') ctrl.truck(0, -basePan * speedMult, true)
-        useStore.getState().setActiveNavAction('pan')
+        useRenderStore.getState().setActiveNavAction('pan')
         handled = true
       } else if (e.code === 'KeyA') {
         if (typeof ctrl.truck === 'function') ctrl.truck(-basePan * speedMult, 0, true)
-        useStore.getState().setActiveNavAction('pan')
+        useRenderStore.getState().setActiveNavAction('pan')
         handled = true
       } else if (e.code === 'KeyD') {
         if (typeof ctrl.truck === 'function') ctrl.truck(basePan * speedMult, 0, true)
-        useStore.getState().setActiveNavAction('pan')
+        useRenderStore.getState().setActiveNavAction('pan')
         handled = true
       }
 
       // 2. Arrows Rotate
       else if (e.code === 'ArrowLeft') {
         if (typeof ctrl.rotate === 'function') ctrl.rotate(-baseRot * speedMult, 0, true)
-        useStore.getState().setActiveNavAction('orbit')
+        useRenderStore.getState().setActiveNavAction('orbit')
         handled = true
       } else if (e.code === 'ArrowRight') {
         if (typeof ctrl.rotate === 'function') ctrl.rotate(baseRot * speedMult, 0, true)
-        useStore.getState().setActiveNavAction('orbit')
+        useRenderStore.getState().setActiveNavAction('orbit')
         handled = true
       } else if (e.code === 'ArrowUp') {
         if (typeof ctrl.rotate === 'function') ctrl.rotate(0, -baseRot * speedMult, true)
-        useStore.getState().setActiveNavAction('orbit')
+        useRenderStore.getState().setActiveNavAction('orbit')
         handled = true
       } else if (e.code === 'ArrowDown') {
         if (typeof ctrl.rotate === 'function') ctrl.rotate(0, baseRot * speedMult, true)
-        useStore.getState().setActiveNavAction('orbit')
+        useRenderStore.getState().setActiveNavAction('orbit')
         handled = true
       }
 
       // 3. +/- Zoom
       else if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
         if (typeof ctrl.dolly === 'function') ctrl.dolly(baseZoom * speedMult, true)
-        useStore.getState().setActiveNavAction('zoom')
+        useRenderStore.getState().setActiveNavAction('zoom')
         handled = true
       } else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') {
         if (typeof ctrl.dolly === 'function') ctrl.dolly(-baseZoom * speedMult, true)
-        useStore.getState().setActiveNavAction('zoom')
+        useRenderStore.getState().setActiveNavAction('zoom')
         handled = true
       }
 
@@ -144,7 +145,7 @@ export function CameraController() {
         e.preventDefault()
         if (keyTimer) clearTimeout(keyTimer)
         keyTimer = setTimeout(() => {
-          useStore.getState().setActiveNavAction(null)
+          useRenderStore.getState().setActiveNavAction(null)
         }, 180)
       }
     }
@@ -154,7 +155,7 @@ export function CameraController() {
       if (navCodes.includes(e.code) || ['+', '-', '=', '_'].includes(e.key)) {
         if (keyTimer) clearTimeout(keyTimer)
         keyTimer = setTimeout(() => {
-          useStore.getState().setActiveNavAction(null)
+          useRenderStore.getState().setActiveNavAction(null)
         }, 80)
       }
     }

@@ -1,0 +1,46 @@
+{
+  "ta2_terms": 7112,
+  "ta2_notes": 1004,
+  "ta2_by_kind": {
+    "structure": 7017,
+    "term": 95
+  },
+  "tna_rows": 5003,
+  "tna_unique_uids": 4391,
+  "tna_cross_ref_rows": 612,
+  "tna_rows_by_kind": {
+    "cell": 454,
+    "structure": 4549
+  },
+  "tna_unique_cell_uids": 437,
+  "crosswalk_matched_total": 1405,
+  "crosswalk_unmatched_total": 749,
+  "crosswalk_matched_by_direction": {
+    "ta2_nervous_to_tna": 979,
+    "ta2_sense_to_tna": 261,
+    "tna_vessels_to_ta2": 165
+  },
+  "crosswalk_unmatched_by_direction": {
+    "ta2_nervous_to_tna": 387,
+    "ta2_sense_to_tna": 50,
+    "tna_vessels_to_ta2": 312
+  },
+  "crosswalk_by_method": {
+    "exact_en": 86,
+    "exact_la": 1030,
+    "norm_en": 119,
+    "norm_la": 14,
+    "parent_qualified_en": 149,
+    "src_parent_qualified_en": 7
+  },
+  "crosswalk_unmatched_by_reason": {
+    "ambiguous_exact_la": 6,
+    "ambiguous_parent_qualified_en": 2,
+    "unmatched": 741
+  },
+  "output_bytes": {
+    "ta2_tree.json": 1624567,
+    "tna_tree.json": 895528,
+    "aliases.json": 73317
+  }
+}

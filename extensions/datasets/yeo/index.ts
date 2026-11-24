@@ -1,5 +1,5 @@
 import { Share2 } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
+import type { ExtensionManifest } from '@core/types'
 import { YeoCard } from './YeoCard'
 import { useYeoStore, regionsForEntity, loadYeoTree } from './yeoStore'
 
@@ -35,3 +35,5 @@ export const YeoExtension: ExtensionManifest = {
     }
   ]
 }
+
+export default YeoExtension

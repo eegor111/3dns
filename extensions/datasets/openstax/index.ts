@@ -3,7 +3,7 @@
  * Adapts openstax/osbooks-anatomy-physiology (public/data/text/openstax/).
  */
 import { BookOpen } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
+import type { ExtensionManifest } from '@core/types'
 import { OpenStaxCard } from './OpenStaxCard'
 import { OpenStaxPanel } from './OpenStaxPanel'
 import { hasOpenStaxContext, useOpenStaxStore } from './openstaxStore'
@@ -44,3 +44,5 @@ export const OpenStaxExtension: ExtensionManifest = {
     }
   ]
 }
+
+export default OpenStaxExtension

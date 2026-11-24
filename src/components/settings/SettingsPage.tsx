@@ -24,7 +24,10 @@ export function SettingsPage() {
   const activeExtensions = useActiveExtensions()
 
   const extensionSections = useMemo(() => activeExtensions
-    .flatMap(ext => (ext.settingsSection ? [ext.settingsSection] : []))
+    .flatMap(ext => [
+      ...(ext.settingsSection ? [ext.settingsSection] : []),
+      ...(ext.settingsSections ?? [])
+    ])
     .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0) || a.label.localeCompare(b.label)),
   [activeExtensions])
 

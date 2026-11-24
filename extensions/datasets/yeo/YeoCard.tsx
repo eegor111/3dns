@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { useStore, hoverEntity } from '../../store/useStore'
-import { List, ListItem, Note } from '../../components/controls'
+import { useStore, hoverEntity } from '@core/store'
+import { List, ListItem, Note } from '@core/ui'
 import { useYeoStore, regionsForEntity, regionEntityIds, type YeoRegion } from './yeoStore'
 
 const regionLabel = (r: YeoRegion) => `${r.label} (${r.side})`

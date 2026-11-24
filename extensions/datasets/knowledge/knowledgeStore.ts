@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import { useTopicRegistry } from '../../store/topicRegistry'
-import type { TopicTag } from '../../types/topic'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import { useTopicRegistry } from '@core/store'
+import type { TopicTag } from '@core/types'
+import { hierarchyData } from '@core/store'
+import { findNodeAndPath } from '@core/store'
 
 /**
  * Knowledge layer data, loaded on first use, not at boot. Each file comes from one bundle

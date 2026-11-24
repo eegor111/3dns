@@ -2,19 +2,18 @@ import { useState, useRef } from 'react'
 import type { RefObject } from 'react'
 import type { CameraControls } from '@react-three/drei'
 import { Orbit, Move, ZoomIn, Focus, RotateCcw } from 'lucide-react'
-import { useStore } from '../../store/useStore'
-import { hierarchyData } from '../../store/entityRegistry'
-import { findNodeAndPath } from '../../utils/treeUtils'
+import { useStore, hierarchyData, findNodeAndPath } from '@core/store'
+import { useRenderStore } from './renderStore'
 
 interface NavClusterProps {
   controlsRef: RefObject<CameraControls | null>
 }
 
 export const NavCluster = ({ controlsRef }: NavClusterProps) => {
-  const showNavCluster = useStore(s => s.showNavCluster)
-  const activeNavAction = useStore(s => s.activeNavAction)
-  const setActiveNavAction = useStore(s => s.setActiveNavAction)
-  const triggerResetView = useStore(s => s.triggerResetView)
+  const showNavCluster = useRenderStore(s => s.showNavCluster)
+  const activeNavAction = useRenderStore(s => s.activeNavAction)
+  const setActiveNavAction = useRenderStore(s => s.setActiveNavAction)
+  const triggerResetView = useRenderStore(s => s.triggerResetView)
 
   const [isHovered, setIsHovered] = useState(false)
   const activeDragRef = useRef<'orbit' | 'pan' | 'zoom' | null>(null)

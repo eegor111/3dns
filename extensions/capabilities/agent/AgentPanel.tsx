@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { askGemini } from '../../services/gemini';
+import { askGemini } from './gemini';
 import { useAgentStore } from './agentStore';
 
 export function AgentPanel() {
