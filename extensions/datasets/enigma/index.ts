@@ -1,7 +1,13 @@
 import { Waypoints } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
 import { EnigmaCard } from './EnigmaCard'
-import { useEnigmaStore, findEnigmaNode, loadEnigmaTree } from './enigmaStore'
+import {
+  useEnigmaStore,
+  findEnigmaNode,
+  loadEnigmaTree,
+  getEnigmaTreeItems,
+  useEnigmaTreeRevision
+} from './enigmaStore'
 
 /**
  * ENIGMA extension: the brain's structural connections between 82 regions (ENIGMA Toolbox).
@@ -17,7 +23,9 @@ export const EnigmaExtension: ExtensionManifest = {
       id: 'enigma-regions',
       label: 'ENIGMA brain regions',
       order: 25,
-      load: loadEnigmaTree
+      load: loadEnigmaTree,
+      getItems: getEnigmaTreeItems,
+      useRevision: useEnigmaTreeRevision
     }
   ],
   onActivate: () => {

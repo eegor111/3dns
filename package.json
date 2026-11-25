@@ -13,7 +13,7 @@
     "zanatomy": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\main.py",
     "chunk-rules": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\chunk_rules.py",
     "pns": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\compile_pns.py",
-    "structures": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\structures.py",
+    "structures": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\map_nodes.py",
     "openstax": ".venv\\Scripts\\python.exe bundles\\openstax\\scripts\\fetch_openstax.py",
     "openstax:link": ".venv\\Scripts\\python.exe bundles\\openstax\\scripts\\link_openstax.py",
     "openstax:ai-prep": ".venv\\Scripts\\python.exe bundles\\openstax\\scripts\\link_openstax_ai.py --export-packets",

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { findNodeAndPath, hierarchyData } from '@core/store'
 import type {
   AliasEntry,
   AliasesFile,
@@ -44,6 +45,21 @@ export function parseSidedKey(rawId: string): { baseId: string; suffix: '.l' | '
 /** True when `id` is a FIPAT canonical or alias key (`TNA:<uid>` or `TA2:<id>`, optional `.l`/`.r`). */
 export function isFipatKey(id: string | null | undefined): id is string {
   return Boolean(id && FIPAT_KEY_RE.test(id))
+}
+
+/**
+ * Resolve any selected entity ID (either a direct FIPAT key like `TNA:5769`
+ * or a spatial model entity ID like `Thalamus.l`) to its canonical FIPAT key,
+ * appending `.l` / `.r` when the entity carries a side.
+ */
+export function resolveFipatKeyForEntity(entityId: string | null | undefined): string | null {
+  if (!entityId) return null
+  if (isFipatKey(entityId)) return entityId
+  const node = findNodeAndPath(hierarchyData, entityId)?.node
+  const structKey = typeof node?.structure === 'string' ? node.structure : null
+  if (!isFipatKey(structKey)) return null
+  const sideSuffix = node?.side === 'left' ? '.l' : node?.side === 'right' ? '.r' : ''
+  return structKey + sideSuffix
 }
 
 // ---------------------------------------------------------------------------

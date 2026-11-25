@@ -1,0 +1,221 @@
+{
+  "_comment": [
+    "Self-contained map for the Yeo 2011 bundle: the 34 cortical Desikan-Killiany regions -> canonical FIPAT keys (TNA:<uid> / TA2:<id>).",
+    "Decoupled from bundles/enigma/ and Z-Anatomy: meshes are resolved at runtime in the app through Core's FIPAT key index.",
+    "match: exact = same region; approximate = overlapping region, different boundaries; broader = FIPAT structure covers multiple DK regions; none = unmapped."
+  ],
+  "regions": {
+    "bankssts": {
+      "label": "Banks of superior temporal sulcus",
+      "structures": ["TNA:6026"],
+      "names": ["Superior temporal sulcus"],
+      "match": "approximate",
+      "note": "DK covers only the posterior banks of the sulcus"
+    },
+    "caudalanteriorcingulate": {
+      "label": "Caudal anterior cingulate cortex",
+      "structures": ["TNA:8718"],
+      "names": ["Anterior cingulate cortex"],
+      "match": "approximate"
+    },
+    "caudalmiddlefrontal": {
+      "label": "Caudal middle frontal gyrus",
+      "structures": ["TNA:5999"],
+      "names": ["Middle frontal gyrus"],
+      "match": "broader",
+      "note": "DK splits middle frontal gyrus into caudal and rostral"
+    },
+    "cuneus": {
+      "label": "Cuneus cortex",
+      "structures": ["TNA:6060"],
+      "names": ["Cuneus"],
+      "match": "exact"
+    },
+    "entorhinal": {
+      "label": "Entorhinal cortex",
+      "structures": ["TNA:6070"],
+      "names": ["Parahippocampal gyrus"],
+      "match": "broader",
+      "note": "Entorhinal cortex sits on the anterior parahippocampal gyrus"
+    },
+    "fusiform": {
+      "label": "Fusiform gyrus",
+      "structures": ["TNA:6063"],
+      "names": ["Fusiform gyrus"],
+      "match": "exact"
+    },
+    "inferiorparietal": {
+      "label": "Inferior parietal lobule",
+      "structures": ["TNA:6005"],
+      "names": ["Angular gyrus"],
+      "match": "approximate",
+      "note": "DK inferior parietal is mostly angular gyrus; supramarginal gyrus is separate"
+    },
+    "inferiortemporal": {
+      "label": "Inferior temporal gyrus",
+      "structures": ["TNA:6029"],
+      "names": ["Inferior temporal gyrus"],
+      "match": "exact"
+    },
+    "isthmuscingulate": {
+      "label": "Isthmus of cingulate gyrus",
+      "structures": ["TNA:6068"],
+      "names": ["Isthmus of cingulate gyrus"],
+      "match": "approximate"
+    },
+    "lateraloccipital": {
+      "label": "Lateral occipital cortex",
+      "structures": ["TNA:8702", "TNA:8703"],
+      "names": ["Middle occipital gyrus", "Inferior occipital gyrus"],
+      "match": "approximate"
+    },
+    "lateralorbitofrontal": {
+      "label": "Lateral orbitofrontal cortex",
+      "structures": ["TNA:6052"],
+      "names": ["Orbital gyri"],
+      "match": "approximate"
+    },
+    "lingual": {
+      "label": "Lingual gyrus",
+      "structures": ["TA2:5487"],
+      "names": ["Lingual gyrus"],
+      "match": "exact"
+    },
+    "medialorbitofrontal": {
+      "label": "Medial orbitofrontal cortex",
+      "structures": ["TNA:6054"],
+      "names": ["Straight gyrus"],
+      "match": "approximate",
+      "note": "DK medial orbitofrontal is mostly gyrus rectus"
+    },
+    "middletemporal": {
+      "label": "Middle temporal gyrus",
+      "structures": ["TNA:6027"],
+      "names": ["Middle temporal gyrus"],
+      "match": "exact"
+    },
+    "parahippocampal": {
+      "label": "Parahippocampal gyrus",
+      "structures": ["TNA:6070"],
+      "names": ["Parahippocampal gyrus"],
+      "match": "exact"
+    },
+    "paracentral": {
+      "label": "Paracentral lobule",
+      "structures": ["TNA:6045"],
+      "names": ["Paracentral lobule"],
+      "match": "exact"
+    },
+    "parsopercularis": {
+      "label": "Pars opercularis (Inferior frontal gyrus)",
+      "structures": ["TNA:5997"],
+      "names": ["Opercular part of inferior frontal gyrus"],
+      "match": "exact"
+    },
+    "parsorbitalis": {
+      "label": "Pars orbitalis (Inferior frontal gyrus)",
+      "structures": ["TNA:5995"],
+      "names": ["Orbital part of inferior frontal gyrus"],
+      "match": "exact"
+    },
+    "parstriangularis": {
+      "label": "Pars triangularis (Inferior frontal gyrus)",
+      "structures": ["TNA:5996"],
+      "names": ["Triangular part of inferior frontal gyrus"],
+      "match": "exact"
+    },
+    "pericalcarine": {
+      "label": "Pericalcarine cortex",
+      "structures": ["TNA:6061"],
+      "names": ["Calcarine sulcus"],
+      "match": "approximate",
+      "note": "DK pericalcarine is the cortex lining the calcarine sulcus"
+    },
+    "postcentral": {
+      "label": "Postcentral gyrus",
+      "structures": ["TNA:6009"],
+      "names": ["Postcentral gyrus"],
+      "match": "exact"
+    },
+    "posteriorcingulate": {
+      "label": "Posterior cingulate cortex",
+      "structures": ["TNA:8720", "TNA:8726"],
+      "names": ["Midcingulate cortex", "Posterior cingulate cortex"],
+      "match": "approximate"
+    },
+    "precentral": {
+      "label": "Precentral gyrus",
+      "structures": ["TNA:6000"],
+      "names": ["Precentral gyrus"],
+      "match": "exact"
+    },
+    "precuneus": {
+      "label": "Precuneus cortex",
+      "structures": ["TNA:6059"],
+      "names": ["Precuneus"],
+      "match": "exact"
+    },
+    "rostralanteriorcingulate": {
+      "label": "Rostral anterior cingulate cortex",
+      "structures": [],
+      "names": [],
+      "match": "none",
+      "note": "No distinct anterior cingulate mesh in current 3D model; caudal anterior cingulate maps to TNA:8718"
+    },
+    "rostralmiddlefrontal": {
+      "label": "Rostral middle frontal gyrus",
+      "structures": ["TNA:5999"],
+      "names": ["Middle frontal gyrus"],
+      "match": "broader",
+      "note": "DK splits middle frontal gyrus into caudal and rostral"
+    },
+    "superiorfrontal": {
+      "label": "Superior frontal gyrus",
+      "structures": ["TNA:6002"],
+      "names": ["Superior frontal gyrus"],
+      "match": "exact"
+    },
+    "superiorparietal": {
+      "label": "Superior parietal lobule",
+      "structures": ["TNA:6011"],
+      "names": ["Superior parietal lobule"],
+      "match": "exact"
+    },
+    "superiortemporal": {
+      "label": "Superior temporal gyrus",
+      "structures": ["TNA:6019"],
+      "names": ["Superior temporal gyrus"],
+      "match": "approximate"
+    },
+    "supramarginal": {
+      "label": "Supramarginal gyrus",
+      "structures": ["TNA:6012"],
+      "names": ["Supramarginal gyrus"],
+      "match": "exact"
+    },
+    "frontalpole": {
+      "label": "Frontal pole",
+      "structures": ["TNA:5992"],
+      "names": ["Frontal pole"],
+      "match": "approximate"
+    },
+    "temporalpole": {
+      "label": "Temporal pole",
+      "structures": ["TNA:6018"],
+      "names": ["Temporal pole"],
+      "match": "exact"
+    },
+    "transversetemporal": {
+      "label": "Transverse temporal cortex (Heschl)",
+      "structures": ["TNA:6021"],
+      "names": ["Transverse temporal gyri"],
+      "match": "exact"
+    },
+    "insula": {
+      "label": "Insular cortex",
+      "structures": ["TNA:6030"],
+      "names": ["Insula"],
+      "match": "approximate"
+    }
+  }
+}

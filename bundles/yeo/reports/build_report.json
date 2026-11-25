@@ -1,5 +1,6 @@
 {
   "regions": 68,
+  "mapped_to_fipat": 66,
   "by_network": {
     "Visual": 12,
     "Somatomotor": 9,
@@ -40,7 +41,7 @@
     "R_superiortemporal",
     "R_supramarginal"
   ],
-  "regions_without_mesh": [
+  "unmapped_regions": [
     "L_rostralanteriorcingulate",
     "R_rostralanteriorcingulate"
   ]

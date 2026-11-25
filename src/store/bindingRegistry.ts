@@ -14,7 +14,7 @@ export interface SimulationBinding {
   id: string
   /** Variable ID registered in variableRegistry */
   variableId: string
-  /** Structure key from data/keys/structures.tsv (e.g. 'S000620' = Heart) */
+  /** Canonical FIPAT structure key (e.g. 'TA2:3932' = Heart, 'TNA:5769' = Thalamus) */
   structureKey: string
   /** Optional side filter; omit to target all meshes of the structure key */
   side?: 'left' | 'right'

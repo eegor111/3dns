@@ -2,7 +2,7 @@
 M6 Pass B (AI) packet exporter and Pass A vs Pass B comparison tool (ADR 0005, M6).
 
 Why:
-    Pass A (.zanatomy_import/link_openstax.py) uses deterministic dictionary matching.
+    Pass A (bundles/openstax/scripts/link_openstax.py) uses deterministic dictionary matching.
     M6 cross-checks Pass A by having an LLM read each section for structures,
     substances, and processes (Pass B), then flagging disagreements for review
     (compatible with src/store/flagRegistry.ts and src/types/flag.ts).
@@ -14,16 +14,18 @@ Caveats:
 
 Sources:
     - public/data/text/openstax/{toc.json,links.json,sections/*.json} (CC BY-NC-SA 4.0)
-    - public/data/structures.json (CC0-1.0)
+    - public/data/fipat/{tna_tree.json, ta2_tree.json} (CC BY-ND 4.0)
     - public/data/substances.json (CC0 / ODbL / CC BY-SA 4.0, when present)
 
 Usage:
-    .zanatomy_import/.venv/Scripts/python.exe .zanatomy_import/link_openstax_ai.py --export-packets
-    .zanatomy_import/.venv/Scripts/python.exe .zanatomy_import/link_openstax_ai.py --compare path/to/pass_b.json
+    python bundles/openstax/scripts/link_openstax_ai.py --export-packets
+    python bundles/openstax/scripts/link_openstax_ai.py --compare path/to/pass_b.json --apply
 """
 import argparse
+import csv
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import date
@@ -36,17 +38,29 @@ for p in (ROOT_DIR, CURRENT_DIR):
         sys.path.insert(0, p)
 
 from fetch_openstax import OUT_DIR, SECTIONS_DIR, write_utf8_json  # noqa: E402
-from link_openstax import STRUCTURES_PATH, iter_section_texts, iter_toc_sections, load_json  # noqa: E402
+from link_openstax import (  # noqa: E402
+    TA2_TREE_PATH,
+    TNA_TREE_PATH,
+    iter_section_texts,
+    iter_toc_sections,
+    load_json,
+    load_structure_keys,
+)
 from pipeline import ui  # noqa: E402
+
+ZANATOMY_FIPAT_MAP_PATH = os.path.join(ROOT_DIR, "bundles", "zanatomy", "maps", "nodes_to_fipat.tsv")
+LEGACY_KEY_RE = re.compile(r"^S\d+$")
 
 STEP = {
     "name": "openstax_link_ai",
-    "after": ["openstax", "openstax:link"],
-    "inputs": {
+    "requires": ["openstax-link", "fipat-build"],
+    "sources": {
         "toc": os.path.join(OUT_DIR, "toc.json"),
         "links_a": os.path.join(OUT_DIR, "links.json"),
         "sections_dir": SECTIONS_DIR,
-        "structures": STRUCTURES_PATH,
+        "tna_tree": TNA_TREE_PATH,
+        "ta2_tree": TA2_TREE_PATH,
+        "legacy_map": ZANATOMY_FIPAT_MAP_PATH,
         "substances": os.path.join(ROOT_DIR, "public", "data", "substances.json"),
     },
     "outputs": {
@@ -58,7 +72,6 @@ STEP = {
         "verified_links": os.path.join(OUT_DIR, "links.json"),
         "published_flags": os.path.join(OUT_DIR, "pass_b_flags.json"),
     },
-    "network": False,
 }
 
 TARGET_KINDS = ("key", "substance", "topic")
@@ -100,7 +113,23 @@ PASS_B_OUTPUT_SCHEMA = {
 }
 
 
+def load_legacy_key_map():
+    """Load legacy S000... -> canonical FIPAT key translation from bundles/zanatomy/maps/nodes_to_fipat.tsv."""
+    out = {}
+    if not os.path.exists(ZANATOMY_FIPAT_MAP_PATH):
+        return out
+    with open(ZANATOMY_FIPAT_MAP_PATH, "r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader((ln for ln in f if not ln.startswith("#")), delimiter="\t")
+        for row in reader:
+            old_k = (row.get("legacy_key") or "").strip()
+            new_k = (row.get("key") or "").strip()
+            if old_k and new_k:
+                out.setdefault(old_k, new_k)
+    return out
+
+
 def target_of(mention):
+    """Extract the (kind, target_id) pair from a Pass A or Pass B mention record."""
     for kind in TARGET_KINDS:
         val = mention.get(kind)
         if isinstance(val, str) and val.strip():
@@ -110,13 +139,13 @@ def target_of(mention):
 
 def export_packets():
     """Write one compact JSONL reading packet per section and estimate corpus size."""
-    toc_doc = load_json(STEP["inputs"]["toc"], None)
+    toc_doc = load_json(STEP["sources"]["toc"], None)
     if not toc_doc:
         ui.print_fatal("OpenStax toc.json not found.", "Run `npm run openstax` first.")
         return False
 
-    structures = (load_json(STEP["inputs"]["structures"], {}) or {}).get("structures", {})
-    substances = (load_json(STEP["inputs"]["substances"], {}) or {}).get("substances", {})
+    structures = load_structure_keys()
+    substances = (load_json(STEP["sources"]["substances"], {}) or {}).get("substances", {})
     toc_sections = list(iter_toc_sections(toc_doc))
 
     out_path = STEP["outputs"]["packets"]
@@ -127,7 +156,7 @@ def export_packets():
     with open(out_path, "w", encoding="utf-8", newline="\n") as out_f:
         for sec_meta in toc_sections:
             sid = sec_meta["id"]
-            sec_doc = load_json(os.path.join(STEP["inputs"]["sections_dir"], f"{sid}.json"), None)
+            sec_doc = load_json(os.path.join(STEP["sources"]["sections_dir"], f"{sid}.json"), None)
             if not sec_doc:
                 continue
             fields = [
@@ -226,8 +255,9 @@ def build_verified_links_doc(links_a, verified_sections, pass_b_meta):
         if k == "pass":
             doc["passB"] = pass_b_meta
     doc["about"] = (
-        "Verified OpenStax Anatomy and Physiology 2e term links (Pass A deterministic + Pass B AI cross-check). "
-        "Generated by .zanatomy_import/link_openstax.py and .zanatomy_import/link_openstax_ai.py."
+        "Verified OpenStax Anatomy and Physiology 2e term links (Pass A deterministic + Pass B AI cross-check) "
+        "keyed by canonical FIPAT IDs (TNA:/TA2:). Generated by bundles/openstax/scripts/link_openstax.py "
+        "and bundles/openstax/scripts/link_openstax_ai.py."
     )
     doc["pass"] = "A+B"
     if "passB" not in doc:
@@ -238,8 +268,8 @@ def build_verified_links_doc(links_a, verified_sections, pass_b_meta):
 
 
 def compare_passes(pass_b_path, apply_verified=False):
-    """Compare Pass A links.json against a verified Pass B output and emit ReviewFlag payloads."""
-    links_a = load_json(STEP["inputs"]["links_a"], None)
+    """Compare Pass A links.json against a verified Pass B output (translating legacy S000... keys if present) and emit ReviewFlag payloads."""
+    links_a = load_json(STEP["sources"]["links_a"], None)
     pass_b = load_json(pass_b_path, None)
     if not links_a:
         ui.print_fatal("Pass A links.json not found.", "Run `npm run openstax:link` first.")
@@ -264,6 +294,10 @@ def compare_passes(pass_b_path, apply_verified=False):
         )
         return False
 
+    legacy_to_fipat = load_legacy_key_map()
+    translated_legacy = 0
+    unmapped_legacy = Counter()
+
     sections_a = links_a.get("sections", {})
     all_section_ids = sorted(set(sections_a.keys()) | set(sections_b.keys()))
     counts = Counter()
@@ -286,8 +320,16 @@ def compare_passes(pass_b_path, apply_verified=False):
         targets_b = {}
         for m in mentions_b:
             kind, val = target_of(m)
-            if kind:
-                targets_b.setdefault((kind, val), m)
+            if not kind:
+                continue
+            if kind == "key" and LEGACY_KEY_RE.match(val):
+                mapped = legacy_to_fipat.get(val)
+                if not mapped:
+                    unmapped_legacy[val] += 1
+                    continue
+                translated_legacy += 1
+                val = mapped
+            targets_b.setdefault((kind, val), m)
 
         agreed_set = set(targets_a) & set(targets_b)
         agreed = sorted(agreed_set)
@@ -356,6 +398,11 @@ def compare_passes(pass_b_path, apply_verified=False):
         "generated": date.today().isoformat(),
         "passA": {"date": links_a.get("generated"), "commit": links_a.get("commit")},
         "passB": {"model": model, "runDate": run_date},
+        "legacyTranslation": {
+            "translatedMentions": translated_legacy,
+            "unmappedLegacyKeys": len(unmapped_legacy),
+            "unmappedLegacyMentions": sum(unmapped_legacy.values()),
+        },
         "counts": dict(counts),
         "sectionsCompared": len(all_section_ids),
         "flagsGenerated": len(flags),
@@ -390,6 +437,7 @@ def compare_passes(pass_b_path, apply_verified=False):
 
 
 def main():
+    """CLI entrypoint for OpenStax Pass B packet export and Pass A vs Pass B comparison."""
     parser = argparse.ArgumentParser(description="OpenStax M6 Pass B packet exporter and Pass A vs B comparator.")
     parser.add_argument("--export-packets", action="store_true", help="Export section reading packets and corpus size estimate.")
     parser.add_argument("--compare", metavar="PASS_B_JSON", help="Compare Pass A links.json against a completed Pass B JSON.")

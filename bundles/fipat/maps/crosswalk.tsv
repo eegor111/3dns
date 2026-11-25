@@ -16,11 +16,13 @@ TA2:5381	TNA:5102	exact	exact_la	ta2_nervous_to_tna	cranial epidural space	crani
 TA2:5382	TNA:5103	exact	exact_la	ta2_nervous_to_tna	spinal dura	spinal dura mater
 TA2:5383	TNA:5104	exact	exact_la	ta2_nervous_to_tna	spinal epidural space	spinal epidural space
 TA2:5384	TNA:5136	exact	exact_la	ta2_nervous_to_tna	filum terminale externum	dural part of filum terminale
+TA2:5385	TNA:5092	exact	exact_la	ta2_nervous_to_tna	leptomeninges	leptomeninxes
 TA2:5386	TNA:5105	exact	exact_la	ta2_nervous_to_tna	arachnoid	arachnoid
 TA2:5388	TNA:5107	exact	exact_la	ta2_nervous_to_tna	cerebrospinal fluid	cerebrospinal fluid
-TA2:5389	TNA:5109	close	norm_en	ta2_nervous_to_tna	arachnoid granulations	arachnoid granulation
-TA2:5391	TNA:5108	exact	exact_la	ta2_nervous_to_tna	cranial arachnoid	cranial arachnoid
-TA2:5392	TNA:5111	close	norm_en	ta2_nervous_to_tna	cranial subarachnoid cisterns	cranial subarachnoid cistern
+TA2:5389	TNA:5109	exact	exact_la	ta2_nervous_to_tna	arachnoid granulations	arachnoid granulations
+TA2:5390	TNA:5110	exact	exact_la	ta2_nervous_to_tna	arachnoid trabeculae	arachnoid trabeculae
+TA2:5391	TNA:5108	exact	exact_en	ta2_nervous_to_tna	cranial arachnoid	cranial arachnoid
+TA2:5392	TNA:5111	exact	exact_la	ta2_nervous_to_tna	cranial subarachnoid cisterns	cranial subarachnoid cisterns
 TA2:5393	TNA:5118	exact	exact_la	ta2_nervous_to_tna	pericallosal cistern	pericallosal cistern
 TA2:5394	TNA:5114	exact	exact_la	ta2_nervous_to_tna	cistern of lateral cerebral fossa	cistern of lateral cerebral fossa
 TA2:5395	TNA:5120	exact	exact_la	ta2_nervous_to_tna	cistern of lamina terminalis	cistern of lamina terminalis
@@ -30,11 +32,10 @@ TA2:5398	TNA:5117	exact	exact_la	ta2_nervous_to_tna	ambient cistern	ambient cist
 TA2:5399	TNA:5121	exact	exact_la	ta2_nervous_to_tna	quadrigeminal cistern	quadrigeminal cistern
 TA2:5401	TNA:5113	exact	exact_la	ta2_nervous_to_tna	lateral cerebellomedullary cistern	lateral cerebellomedullary cistern
 TA2:5402	TNA:5112	exact	exact_la	ta2_nervous_to_tna	posterior cerebellomedullary cistern	posterior cerebellomedullary cistern
-TA2:5403	TNA:5122	exact	exact_la	ta2_nervous_to_tna	spinal arachnoid	spinal arachnoid
+TA2:5403	TNA:5122	exact	exact_en	ta2_nervous_to_tna	spinal arachnoid	spinal arachnoid
 TA2:5404	TNA:5123	exact	exact_la	ta2_nervous_to_tna	lumbar cistern	lumbar cistern
 TA2:5405	TNA:5124	exact	exact_la	ta2_nervous_to_tna	pia	pia mater
 TA2:5406	TNA:5125	exact	exact_la	ta2_nervous_to_tna	cranial pia	cranial pia mater
-TA2:5409	TNA:7769	exact	exact_la	ta2_nervous_to_tna	choroid plexus	choroidal plexus
 TA2:5410	TNA:5132	exact	exact_la	ta2_nervous_to_tna	spinal pia	spinal pia mater
 TA2:5411	TNA:5133	exact	exact_la	ta2_nervous_to_tna	denticulate ligament	denticulate ligament
 TA2:5412	TNA:5134	exact	exact_la	ta2_nervous_to_tna	intermediate cervical septum	intermediate cervical septum
@@ -50,10 +51,10 @@ TA2:5422	TNA:5982	close	parent_qualified_en	ta2_nervous_to_tna	superolateral sur
 TA2:5428	TNA:5977	exact	exact_la	ta2_nervous_to_tna	transverse cerebral fissure	transverse cerebral fissure
 TA2:5429	TNA:5978	exact	exact_la	ta2_nervous_to_tna	lateral cerebral fossa	lateral cerebral fossa
 TA2:5430	TNA:5264	exact	exact_la	ta2_nervous_to_tna	telencephalon	telencephalon
-TA2:5431	TNA:5974	close	norm_en	ta2_nervous_to_tna	cerebral lobes	cerebral lobe
-TA2:5432	TNA:5973	close	norm_la	ta2_nervous_to_tna	cerebral gyri	cerebral gyrus
-TA2:5433	TNA:5975	close	norm_la	ta2_nervous_to_tna	cerebral sulci	cerebral sulcus
-TA2:5434	TNA:13176	close	norm_en	ta2_nervous_to_tna	interlobar sulci	interlobar sulcus
+TA2:5431	TNA:5974	exact	exact_la	ta2_nervous_to_tna	cerebral lobes	cerebral lobes
+TA2:5432	TNA:5973	exact	exact_la	ta2_nervous_to_tna	cerebral gyri	cerebral gyri
+TA2:5433	TNA:5975	exact	exact_la	ta2_nervous_to_tna	cerebral sulci	cerebral sulci
+TA2:5434	TNA:13176	exact	exact_la	ta2_nervous_to_tna	interlobar sulci	interlobar sulci
 TA2:5435	TNA:5984	exact	exact_la	ta2_nervous_to_tna	central sulcus	central sulcus
 TA2:5436	TNA:5985	exact	exact_la	ta2_nervous_to_tna	lateral sulcus	lateral sulcus
 TA2:5437	TNA:5989	exact	exact_la	ta2_nervous_to_tna	parietooccipital sulcus	parietooccipital sulcus
@@ -67,6 +68,9 @@ TA2:5444	TNA:6035	exact	exact_la	ta2_nervous_to_tna	circular sulcus of insula	ci
 TA2:5445	TNA:5991	exact	exact_la	ta2_nervous_to_tna	frontal lobe	frontal lobe
 TA2:5446	TNA:5993	exact	exact_la	ta2_nervous_to_tna	frontal operculum	frontal operculum
 TA2:5447	TNA:5994	exact	exact_la	ta2_nervous_to_tna	inferior frontal gyrus	inferior frontal gyrus
+TA2:5448	TNA:5995	close	parent_qualified_en	ta2_nervous_to_tna	orbital part of inferior frontal gyrus	orbital part
+TA2:5450	TNA:5996	close	parent_qualified_en	ta2_nervous_to_tna	triangular part of inferior frontal gyrus	triangular part
+TA2:5452	TNA:5997	close	parent_qualified_en	ta2_nervous_to_tna	opercular part of inferior frontal gyrus	opercular part
 TA2:5453	TNA:5998	exact	exact_la	ta2_nervous_to_tna	inferior frontal sulcus	inferior frontal sulcus
 TA2:5454	TNA:5999	exact	exact_la	ta2_nervous_to_tna	middle frontal gyrus	middle frontal gyrus
 TA2:5455	TNA:6003	exact	exact_la	ta2_nervous_to_tna	superior frontal sulcus	superior frontal sulcus
@@ -77,8 +81,8 @@ TA2:5459	TNA:6046	exact	exact_la	ta2_nervous_to_tna	anterior paracentral gyrus	a
 TA2:5460	TNA:6044	exact	exact_la	ta2_nervous_to_tna	paracentral sulcus	paracentral sulcus
 TA2:5462	TNA:6054	exact	exact_la	ta2_nervous_to_tna	straight gyrus	straight gyrus
 TA2:5463	TNA:6055	exact	exact_la	ta2_nervous_to_tna	olfactory sulcus	olfactory sulcus
-TA2:5464	TNA:6052	close	norm_en	ta2_nervous_to_tna	orbital gyri	orbital gyrus
-TA2:5465	TNA:6053	close	norm_en	ta2_nervous_to_tna	orbital sulci	orbital sulcus
+TA2:5464	TNA:6052	exact	exact_la	ta2_nervous_to_tna	orbital gyri	orbital gyri
+TA2:5465	TNA:6053	exact	exact_la	ta2_nervous_to_tna	orbital sulci	orbital sulci
 TA2:5466	TNA:6045	exact	exact_la	ta2_nervous_to_tna	paracentral lobule	paracentral lobule
 TA2:5467	TNA:6004	exact	exact_la	ta2_nervous_to_tna	parietal lobe	parietal lobe
 TA2:5468	TNA:6007	exact	exact_la	ta2_nervous_to_tna	parietal operculum	parietal operculum
@@ -101,8 +105,8 @@ TA2:5486	TNA:6061	exact	exact_la	ta2_nervous_to_tna	calcarine sulcus	calcarine s
 TA2:5488	TNA:6017	exact	exact_la	ta2_nervous_to_tna	temporal lobe	temporal lobe
 TA2:5489	TNA:6019	exact	exact_la	ta2_nervous_to_tna	superior temporal gyrus	superior temporal gyrus
 TA2:5490	TNA:6020	exact	exact_la	ta2_nervous_to_tna	temporal operculum	temporal operculum
-TA2:5491	TNA:6021	close	norm_en	ta2_nervous_to_tna	transverse temporal gyri	transverse temporal gyrus
-TA2:5492	TNA:6025	close	norm_en	ta2_nervous_to_tna	transverse temporal sulci	transverse temporal sulcus
+TA2:5491	TNA:6021	exact	exact_la	ta2_nervous_to_tna	transverse temporal gyri	transverse temporal gyri
+TA2:5492	TNA:6025	exact	exact_en	ta2_nervous_to_tna	transverse temporal sulci	transverse temporal sulci
 TA2:5493	TNA:6024	exact	exact_la	ta2_nervous_to_tna	temporal plane	temporal plane
 TA2:5494	TNA:6026	exact	exact_la	ta2_nervous_to_tna	superior temporal sulcus	superior temporal sulcus
 TA2:5495	TNA:6027	exact	exact_la	ta2_nervous_to_tna	middle temporal gyrus	middle temporal gyrus
@@ -113,13 +117,13 @@ TA2:5500	TNA:6063	exact	exact_la	ta2_nervous_to_tna	lateral occipitotemporal gyr
 TA2:5501	TNA:6062	exact	exact_la	ta2_nervous_to_tna	medial occipitotemporal gyrus	lingular gyrus
 TA2:5502	TNA:6030	exact	exact_la	ta2_nervous_to_tna	insula	insula
 TA2:5503	TNA:6036	exact	exact_la	ta2_nervous_to_tna	limen insulae	limen of insula
-TA2:5504	TNA:6033	close	norm_en	ta2_nervous_to_tna	short gyri of insula	short gyrus of insula
-TA2:5506	TNA:6032	exact	exact_la	ta2_nervous_to_tna	long gyrus of insula	long gyrus of insula
+TA2:5504	TNA:6033	exact	exact_la	ta2_nervous_to_tna	short gyri of insula	short gyri of insula
+TA2:5506	TNA:6032	close	norm_en	ta2_nervous_to_tna	long gyrus of insula	long gyri of insula
 TA2:5507	TNA:6066	exact	exact_la	ta2_nervous_to_tna	limbic lobe	limbic lobe
 TA2:5508	TNA:8717	exact	exact_la	ta2_nervous_to_tna	limbic gyrus	limbic gyrus
 TA2:5509	TNA:6047	exact	exact_la	ta2_nervous_to_tna	subcallosal area	subcallosal area
 TA2:5510	TNA:6050	close	norm_en	ta2_nervous_to_tna	paraolfactory gyri	paraolfactory gyrus
-TA2:5511	TNA:6051	close	norm_en	ta2_nervous_to_tna	paraolfactory sulci	paraolfactory sulcus
+TA2:5511	TNA:6051	exact	exact_la	ta2_nervous_to_tna	paraolfactory sulci	paraolfactory sulci
 TA2:5513	TNA:6067	exact	exact_en	ta2_nervous_to_tna	cingulate gyrus	cingulate gyrus
 TA2:5514	TNA:6068	exact	exact_en	ta2_nervous_to_tna	isthmus of cingulate gyrus	isthmus of cingulate gyrus
 TA2:5515	TNA:6070	exact	exact_la	ta2_nervous_to_tna	parahippocampal gyrus	parahippocampal gyrus
@@ -135,9 +139,14 @@ TA2:5525	TNA:6069	exact	exact_la	ta2_nervous_to_tna	fasciolar gyrus	fasciolar gy
 TA2:5526	TNA:6082	exact	exact_la	ta2_nervous_to_tna	indusium griseum	indusium griseum
 TA2:5527	TNA:5972	exact	exact_la	ta2_nervous_to_tna	pallium	pallium
 TA2:5528	TNA:6124	exact	exact_la	ta2_nervous_to_tna	cerebral cortex	cerebral cortex
+TA2:5529	TNA:6128	exact	exact_la	ta2_nervous_to_tna	allocortex	allocortex
+TA2:5530	TNA:6125	exact	exact_la	ta2_nervous_to_tna	archicortex	archicortex
+TA2:5531	TNA:6126	exact	exact_la	ta2_nervous_to_tna	paleocortex	paleocortex
 TA2:5532	TNA:6130	exact	exact_la	ta2_nervous_to_tna	neocortex	isocortex
+TA2:5533	TNA:6129	exact	exact_la	ta2_nervous_to_tna	juxtallocortex	mesocortex
 TA2:5534	TNA:6130	exact	exact_la	ta2_nervous_to_tna	isocortex	isocortex
-TA2:5537	TNA:8683	close	norm_en	ta2_nervous_to_tna	olfactory structures	olfactory structure
+TA2:5535	TNA:6187	exact	exact_la	ta2_nervous_to_tna	claustrum	claustrum
+TA2:5537	TNA:8683	exact	exact_la	ta2_nervous_to_tna	olfactory structures	olfactory structures
 TA2:5538	TNA:6195	exact	exact_la	ta2_nervous_to_tna	olfactory bulb	olfactory bulb
 TA2:5539	TNA:6197	exact	exact_la	ta2_nervous_to_tna	olfactory tract	olfactory tract
 TA2:5540	TNA:6201	exact	exact_la	ta2_nervous_to_tna	medial olfactory stria	medial olfactory stria
@@ -147,23 +156,26 @@ TA2:5543	TNA:8686	exact	exact_la	ta2_nervous_to_tna	anterior olfactory nucleus	r
 TA2:5544	TNA:8682	exact	exact_la	ta2_nervous_to_tna	anterior perforated substance	anterior perforated substance
 TA2:5546	TNA:6184	exact	exact_la	ta2_nervous_to_tna	nucleus basalis	basal nucleus
 TA2:5547	TNA:6188	exact	exact_la	ta2_nervous_to_tna	diagonal band	diagonal band
-TA2:5548	TNA:6209	close	norm_en	ta2_nervous_to_tna	septal nuclei	septal nucleus
+TA2:5548	TNA:6209	exact	exact_la	ta2_nervous_to_tna	septal nuclei	septal nuclei
 TA2:5549	TNA:6168	exact	exact_la	ta2_nervous_to_tna	amygdaloid body	amygdaloid body
 TA2:5550	TNA:6181	exact	exact_la	ta2_nervous_to_tna	periamygdaloid cortex	periamygdaloid cortex
 TA2:5551	TNA:6173	close	norm_en	ta2_nervous_to_tna	basolateral amygdaloid nuclei	basolateral amygdaloid nucleus
 TA2:5554	TNA:6186	exact	exact_la	ta2_nervous_to_tna	sublenticular extended amygdala	sublenticular extended amygdala
 TA2:5555	TNA:6185	exact	exact_la	ta2_nervous_to_tna	bed nucleus of stria terminalis	bed nucleus of stria terminalis
+TA2:5556	TNA:9145	exact	exact_la	ta2_nervous_to_tna	ventral pallidum	ventral pallidum
 TA2:5557	TNA:6205	exact	exact_la	ta2_nervous_to_tna	ventral striatum	ventral striatum
 TA2:5558	TNA:6206	exact	exact_la	ta2_nervous_to_tna	nucleus accumbens	nucleus accumbens
+TA2:5559	TNA:6216	close	parent_qualified_en	ta2_nervous_to_tna	corpus striatum	basal nuclei
 TA2:5560	TNA:6232	exact	exact_la	ta2_nervous_to_tna	dorsal striatum	dorsal striatum
 TA2:5561	TNA:6217	exact	exact_la	ta2_nervous_to_tna	caudate nucleus	caudate nucleus
 TA2:5562	TNA:6218	exact	exact_la	ta2_nervous_to_tna	head of caudate nucleus	head of caudate nucleus
 TA2:5563	TNA:6219	exact	exact_la	ta2_nervous_to_tna	body of caudate nucleus	body of caudate nucleus
 TA2:5564	TNA:6220	exact	exact_la	ta2_nervous_to_tna	tail of caudate nucleus	tail of caudate nucleus
-TA2:5565	TNA:6240	close	norm_en	ta2_nervous_to_tna	caudatolenticular gray bridges	caudatolenticular grey bridge
+TA2:5565	TNA:6240	exact	exact_la	ta2_nervous_to_tna	caudatolenticular gray bridges	caudatolenticular grey bridges
 TA2:5566	TNA:6222	exact	exact_la	ta2_nervous_to_tna	putamen	putamen
 TA2:5567	TNA:6221	exact	exact_la	ta2_nervous_to_tna	lentiform nucleus	lentiform nucleus
 TA2:5568	TNA:6223	exact	exact_la	ta2_nervous_to_tna	lateral medullary lamina	lateral medullary layer
+TA2:5569	TNA:6234	exact	exact_la	ta2_nervous_to_tna	globus pallidus	dorsal pallidum
 TA2:5570	TNA:6224	exact	exact_la	ta2_nervous_to_tna	lateral segment of globus pallidus	lateral segment of globus pallidus
 TA2:5571	TNA:6225	exact	exact_la	ta2_nervous_to_tna	medial medullary lamina	medial medullary layer
 TA2:5572	TNA:6226	exact	exact_la	ta2_nervous_to_tna	medial segment of globus pallidus	medial segment of globus pallidus
@@ -205,7 +217,7 @@ TA2:5613	TNA:5799	exact	exact_la	ta2_nervous_to_tna	anterior commissure	anterior
 TA2:5614	TNA:6089	exact	exact_la	ta2_nervous_to_tna	anterior part of anterior commissure	anterior part of anterior commissure
 TA2:5615	TNA:6090	exact	exact_la	ta2_nervous_to_tna	posterior part of anterior commissure	posterior part of anterior commissure
 TA2:5616	TNA:6286	exact	exact_la	ta2_nervous_to_tna	hippocampal commissure	hippocampal commissure
-TA2:5619	TNA:5437	close	norm_en	ta2_nervous_to_tna	corticopontine fibers	corticopontine fibre
+TA2:5619	TNA:5437	exact	exact_la	ta2_nervous_to_tna	corticopontine fibers	corticopontine fibres
 TA2:5633	TNA:6091	exact	exact_la	ta2_nervous_to_tna	fornix	fornix
 TA2:5634	TNA:6095	exact	exact_la	ta2_nervous_to_tna	crus of fornix	crus of fornix
 TA2:5635	TNA:6094	exact	exact_la	ta2_nervous_to_tna	body of fornix	body of fornix
@@ -219,7 +231,6 @@ TA2:5644	TNA:6122	exact	exact_la	ta2_nervous_to_tna	occipital horn	occipital hor
 TA2:5645	TNA:6123	exact	exact_la	ta2_nervous_to_tna	temporal horn	temporal horn
 TA2:5647	TNA:6098	exact	exact_la	ta2_nervous_to_tna	septum pellucidum	septum pellucidum
 TA2:5648	TNA:6099	close	parent_qualified_en	ta2_nervous_to_tna	cave of septum pellucidum	cave
-TA2:5650	TNA:6112	exact	exact_la	ta2_nervous_to_tna	lamina affixa	attached layer
 TA2:5652	TNA:6114	exact	exact_la	ta2_nervous_to_tna	choroid fissure	choroidal fissure
 TA2:5654	TNA:5130	exact	exact_la	ta2_nervous_to_tna	choroid plexus of lateral ventricle	choroidal plexus of lateral ventricle
 TA2:5655	TNA:5131	exact	exact_la	ta2_nervous_to_tna	choroidal enlargement	choroidal glomus
@@ -228,33 +239,51 @@ TA2:5657	TNA:6116	exact	exact_la	ta2_nervous_to_tna	collateral trigone	collatera
 TA2:5658	TNA:6118	exact	exact_la	ta2_nervous_to_tna	collateral eminence	collateral eminence
 TA2:5659	TNA:6120	exact	exact_la	ta2_nervous_to_tna	bulb of occipital horn	bulb of occipital horn
 TA2:5660	TNA:6121	exact	exact_la	ta2_nervous_to_tna	calcarine spur	calcar avis
+TA2:5661	TNA:5263	exact	exact_la	ta2_nervous_to_tna	diencephalon	diencephalon
+TA2:5662	TNA:5766	exact	exact_la	ta2_nervous_to_tna	habenula	habenula
+TA2:5663	TNA:5768	exact	exact_la	ta2_nervous_to_tna	habenular trigone	habenular trigone
+TA2:5664	TNA:5767	exact	exact_la	ta2_nervous_to_tna	habenular sulcus	sulcus of habenula
+TA2:5665	TNA:5772	exact	exact_en	ta2_nervous_to_tna	pulvinar	pulvinar
+TA2:5666	TNA:5777	exact	exact_la	ta2_nervous_to_tna	lateral geniculate body	lateral geniculate body
+TA2:5667	TNA:5778	exact	exact_la	ta2_nervous_to_tna	medial geniculate body	medial geniculate body
+TA2:5668	TNA:5781	exact	exact_la	ta2_nervous_to_tna	optic chiasm	optic chiasm
 TA2:5669	TNA:5782	exact	exact_la	ta2_nervous_to_tna	optic tract	optic tract
 TA2:5670	TNA:5783	close	parent_qualified_en	ta2_nervous_to_tna	lateral root of optic tract	lateral root
 TA2:5671	TNA:5784	close	parent_qualified_en	ta2_nervous_to_tna	medial root of optic tract	medial root
+TA2:5673	TNA:5786	exact	exact_la	ta2_nervous_to_tna	tuber cinereum	tuber cinereum
+TA2:5674	TNA:5780	exact	exact_en	ta2_nervous_to_tna	mammillary body	mammillary body
+TA2:5675	TNA:5765	exact	exact_la	ta2_nervous_to_tna	epithalamus	epithalamus
 TA2:5676	TNA:5803	exact	exact_la	ta2_nervous_to_tna	lateral habenular nucleus	lateral habenular nucleus
 TA2:5677	TNA:5804	exact	exact_la	ta2_nervous_to_tna	medial habenular nucleus	medial habenular nucleus
-TA2:5679	TNA:5814	close	norm_en	ta2_nervous_to_tna	anterior nuclei of thalamus	anterior nucleus of thalamus
-TA2:5680	TNA:5832	close	norm_en	ta2_nervous_to_tna	medial nuclei of thalamus	medial nucleus of thalamus
-TA2:5685	TNA:5826	close	norm_en	ta2_nervous_to_tna	intralaminar nuclei of thalamus	intralaminar nucleus of thalamus
-TA2:5686	TNA:5850	close	norm_en	ta2_nervous_to_tna	lateral nuclei of thalamus	lateral nucleus of thalamus
+TA2:5678	TNA:5769	exact	exact_la	ta2_nervous_to_tna	thalamus	thalamus
+TA2:5679	TNA:5814	exact	exact_la	ta2_nervous_to_tna	anterior nuclei of thalamus	anterior nuclei of thalamus
+TA2:5680	TNA:5832	exact	exact_la	ta2_nervous_to_tna	medial nuclei of thalamus	medial nuclei of thalamus
+TA2:5685	TNA:5826	exact	exact_la	ta2_nervous_to_tna	intralaminar nuclei of thalamus	intralaminar nuclei of thalamus
+TA2:5686	TNA:5850	exact	exact_la	ta2_nervous_to_tna	lateral nuclei of thalamus	lateral nuclei of thalamus
 TA2:5688	TNA:5863	exact	exact_la	ta2_nervous_to_tna	ventral anterior nucleus	ventral anterior nucleus
-TA2:5691	TNA:5851	exact	exact_en	ta2_nervous_to_tna	ventral posterior nuclei	ventrobasal nucleus
+TA2:5689	TNA:5860	exact	exact_la	ta2_nervous_to_tna	ventral lateral nuclei	lateral ventral nuclei
+TA2:5690	TNA:5855	exact	exact_la	ta2_nervous_to_tna	ventral medial nuclei	medial ventral nuclei
+TA2:5691	TNA:5851	exact	exact_la	ta2_nervous_to_tna	ventral posterior nuclei	ventrobasal nuclei
 TA2:5692	TNA:5852	exact	exact_la	ta2_nervous_to_tna	ventral posterolateral nucleus	posterolateral ventral nucleus
 TA2:5693	TNA:5853	exact	exact_la	ta2_nervous_to_tna	ventral posteromedial nucleus	posteromedial ventral nucleus
 TA2:5696	TNA:5819	exact	exact_la	ta2_nervous_to_tna	lateral dorsal nucleus	dorsal superficial nucleus
 TA2:5697	TNA:5820	exact	exact_la	ta2_nervous_to_tna	lateral posterior nucleus	lateral posterior nucleus
-TA2:5698	TNA:5821	close	norm_la	ta2_nervous_to_tna	pulvinar nuclei	pulvinar nucleus
-TA2:5699	TNA:5838	close	norm_en	ta2_nervous_to_tna	periventricular nuclei of thalamus	periventricular nucleus of thalamus
+TA2:5698	TNA:5821	exact	exact_en	ta2_nervous_to_tna	pulvinar nuclei	pulvinar nuclei
+TA2:5699	TNA:5838	exact	exact_la	ta2_nervous_to_tna	periventricular nuclei of thalamus	periventricular nuclei of thalamus
+TA2:5700	TNA:5776	exact	exact_la	ta2_nervous_to_tna	nuclei of geniculate bodies	metathalamus
 TA2:5701	TNA:5900	exact	exact_la	ta2_nervous_to_tna	lateral geniculate nucleus	dorsal lateral geniculate nucleus
-TA2:5702	TNA:5906	close	norm_la	ta2_nervous_to_tna	medial geniculate nuclei	nucleus of medial geniculate body
+TA2:5702	TNA:5906	exact	exact_la	ta2_nervous_to_tna	medial geniculate nuclei	nuclei of medial geniculate body
+TA2:5703	TNA:5775	exact	exact_la	ta2_nervous_to_tna	prethalamus	prethalamus
 TA2:5704	TNA:5849	exact	exact_la	ta2_nervous_to_tna	reticular nucleus of prethalamus	reticular nucleus of prethalamus
 TA2:5705	TNA:5904	exact	exact_la	ta2_nervous_to_tna	pregeniculate nucleus	ventral lateral geniculate nucleus
-TA2:5706	TNA:5894	close	norm_la	ta2_nervous_to_tna	nuclei of perizonal fields	nucleus of perizonal field
+TA2:5706	TNA:5894	exact	exact_la	ta2_nervous_to_tna	nuclei of perizonal fields	nuclei of perizonal field
+TA2:5707	TNA:5898	exact	exact_la	ta2_nervous_to_tna	zona incerta	zona incerta
 TA2:5709	TNA:5893	exact	exact_la	ta2_nervous_to_tna	subthalamic nucleus	subthalamic nucleus
 TA2:5710	TNA:5785	exact	exact_la	ta2_nervous_to_tna	preoptic area	preoptic area
 TA2:5711	TNA:5919	exact	exact_la	ta2_nervous_to_tna	periventricular preoptic nucleus	periventricular preoptic nucleus
 TA2:5712	TNA:5916	exact	exact_la	ta2_nervous_to_tna	medial preoptic nucleus	medial preoptic nucleus
 TA2:5713	TNA:5915	exact	exact_la	ta2_nervous_to_tna	lateral preoptic nucleus	lateral preoptic nucleus
+TA2:5714	TNA:5779	exact	exact_la	ta2_nervous_to_tna	hypothalamus	hypothalamus
 TA2:5717	TNA:5938	exact	exact_la	ta2_nervous_to_tna	lateral hypothalamic zone	lateral hypothalamic area
 TA2:5718	TNA:5911	exact	exact_la	ta2_nervous_to_tna	anterior hypothalamic area	anterior hypothalamic area
 TA2:5720	TNA:5920	exact	exact_la	ta2_nervous_to_tna	suprachiasmatic nucleus	suprachiasmatic nucleus
@@ -271,13 +300,14 @@ TA2:5731	TNA:5942	exact	exact_la	ta2_nervous_to_tna	posterior hypothalamic area	
 TA2:5732	TNA:5945	exact	exact_la	ta2_nervous_to_tna	medial mammillary nucleus	medial mammillary nucleus
 TA2:5733	TNA:5944	exact	exact_la	ta2_nervous_to_tna	lateral mammillary nucleus	lateral mammillary nucleus
 TA2:5734	TNA:5941	exact	exact_la	ta2_nervous_to_tna	tuberomammillary nucleus	tuberomammillary nucleus
-TA2:5735	TNA:5936	exact	exact_la	ta2_nervous_to_tna	lateral tuberal nucleus	lateral tuberal nucleus
+TA2:5735	TNA:5936	close	norm_en	ta2_nervous_to_tna	lateral tuberal nucleus	lateral tuberal nuclei
 TA2:5736	TNA:8602	exact	exact_la	ta2_nervous_to_tna	posterior part of lateral hypothalamic zone	posterior part of lateral hypothalamic area
 TA2:5738	TNA:5948	exact	exact_la	ta2_nervous_to_tna	posterior hypothalamic nucleus	posterior hypothalamic nucleus
-TA2:5739	TNA:5805	exact	exact_la	ta2_nervous_to_tna	pretectum	pretectal area
-TA2:5740	TNA:5806	close	norm_en	ta2_nervous_to_tna	pretectal nuclei	pretectal nucleus
+TA2:5739	TNA:9185	exact	exact_la	ta2_nervous_to_tna	pretectum	pretectum
+TA2:5740	TNA:5806	exact	exact_la	ta2_nervous_to_tna	pretectal nuclei	pretectal nuclei
 TA2:5741	TNA:8641	exact	exact_la	ta2_nervous_to_tna	nucleus of posterior commissure	nucleus of posterior commissure
-TA2:5742	TNA:5638	close	norm_en	ta2_nervous_to_tna	accessory nuclei of optic tract	accessory nucleus of optic tract
+TA2:5742	TNA:5638	exact	exact_la	ta2_nervous_to_tna	accessory nuclei of optic tract	accessory nuclei of optic tract
+TA2:5743	TNA:8622	exact	exact_la	ta2_nervous_to_tna	prerubral tegmentum	prerubral tegmentum
 TA2:5744	TNA:8144	exact	exact_la	ta2_nervous_to_tna	interstitial nucleus	interstitial nucleus
 TA2:5745	TNA:8150	exact	exact_la	ta2_nervous_to_tna	elliptic nucleus	elliptic nucleus
 TA2:5747	TNA:5774	exact	exact_la	ta2_nervous_to_tna	stria medullaris thalami	stria medullaris of prethalamus
@@ -290,11 +320,11 @@ TA2:5753	TNA:7618	exact	exact_la	ta2_nervous_to_tna	ansa peduncularis	ansa pedun
 TA2:5754	TNA:11898	exact	exact_la	ta2_nervous_to_tna	fasciculus peduncularis	peduncular fasciculus
 TA2:5755	TNA:5888	exact	exact_la	ta2_nervous_to_tna	fasciculus subthalamicus	subthalamic fasciculus
 TA2:5757	TNA:8654	exact	exact_en	ta2_nervous_to_tna	mammillothalamic fasciculus	thalamic fasciculus
-TA2:5759	TNA:7591	close	norm_en	ta2_nervous_to_tna	supraoptic commissures	supraoptic commissure
+TA2:5759	TNA:7591	exact	exact_la	ta2_nervous_to_tna	supraoptic commissures	supraoptic commissures
 TA2:5760	TNA:5956	exact	exact_la	ta2_nervous_to_tna	dorsal supraoptic commissure	dorsal supraoptic commissure
 TA2:5761	TNA:5968	exact	exact_la	ta2_nervous_to_tna	ventral supraoptic commissure	ventral supraoptic commissure
-TA2:5762	TNA:5885	close	norm_en	ta2_nervous_to_tna	periventricular fibers of thalamus	periventricular fibre of thalamus
-TA2:5763	TNA:5966	close	norm_en	ta2_nervous_to_tna	periventricular fibers of hypothalamus	periventricular fibre of hypothalamus
+TA2:5762	TNA:5885	exact	exact_la	ta2_nervous_to_tna	periventricular fibers of thalamus	periventricular fibres of thalamus
+TA2:5763	TNA:5966	exact	exact_la	ta2_nervous_to_tna	periventricular fibers of hypothalamus	periventricular fibres of hypothalamus
 TA2:5764	TNA:7964	exact	exact_en	ta2_nervous_to_tna	medial forebrain bundle	medial fasciculus of prosencephalon
 TA2:5766	TNA:8657	exact	exact_la	ta2_nervous_to_tna	supraopticohypophyseal tract	supraopticohypophysial tract
 TA2:5767	TNA:8656	exact	exact_la	ta2_nervous_to_tna	paraventriculohypophyseal tract	paraventriculohypophysial tract
@@ -305,6 +335,7 @@ TA2:5771	TNA:5793	exact	exact_la	ta2_nervous_to_tna	pineal recess	pineal recess
 TA2:5772	TNA:5795	exact	exact_la	ta2_nervous_to_tna	infundibular recess	infundibular recess
 TA2:5773	TNA:5796	exact	exact_la	ta2_nervous_to_tna	supraoptic recess	supraoptic recess
 TA2:5776	TNA:5797	exact	exact_la	ta2_nervous_to_tna	lamina terminalis	lamina terminalis
+TA2:5777	TNA:5770	exact	exact_la	ta2_nervous_to_tna	anterior thalamic tubercle	anterior thalamic tubercle
 TA2:5778	TNA:5771	exact	exact_la	ta2_nervous_to_tna	interthalamic adhesion	interthalamic adhesion
 TA2:5779	TNA:5800	exact	exact_la	ta2_nervous_to_tna	hypothalamic sulcus	hypothalamic sulcus
 TA2:5781	TNA:5949	exact	exact_la	ta2_nervous_to_tna	vascular organ of lamina terminalis	vascular organ
@@ -315,6 +346,8 @@ TA2:5785	TNA:5773	exact	exact_la	ta2_nervous_to_tna	tenia thalami	taenia thalami
 TA2:5786	TNA:5129	exact	exact_la	ta2_nervous_to_tna	choroid plexus of third ventricle	choroidal plexus of third ventricle
 TA2:5787	TNA:5128	exact	exact_la	ta2_nervous_to_tna	tela choroidea of third ventricle	choroid membrane of third ventricle
 TA2:5788	TNA:5686	exact	exact_la	ta2_nervous_to_tna	cerebellum	cerebellum
+TA2:5789	TNA:5744	exact	exact_la	ta2_nervous_to_tna	arbor vitae	arbor vitae
+TA2:5791	TNA:5688	exact	exact_la	ta2_nervous_to_tna	folia of cerebellum	folia of cerebellum
 TA2:5792	TNA:5698	exact	exact_la	ta2_nervous_to_tna	body of cerebellum	body of cerebellum
 TA2:5793	TNA:5699	exact	exact_la	ta2_nervous_to_tna	anterior lobe of cerebellum	anterior lobe of cerebellum
 TA2:5794	TNA:5716	exact	exact_la	ta2_nervous_to_tna	primary fissure	primary fissure
@@ -324,11 +357,14 @@ TA2:5797	TNA:5736	exact	exact_en	ta2_nervous_to_tna	secondary fissure	secondary 
 TA2:5798	TNA:5739	exact	exact_la	ta2_nervous_to_tna	posterolateral fissure	posterolateral fissure
 TA2:5799	TNA:5740	exact	exact_la	ta2_nervous_to_tna	flocculonodular lobe	flocculonodular lobe
 TA2:5800	TNA:5690	exact	exact_la	ta2_nervous_to_tna	vallecula of cerebellum	vallecula of cerebellum
+TA2:5801	TNA:5694	exact	exact_la	ta2_nervous_to_tna	pontocerebellum	pontocerebellum
+TA2:5802	TNA:5693	exact	exact_la	ta2_nervous_to_tna	spinocerebellum	spinocerebellum
+TA2:5803	TNA:5692	exact	exact_la	ta2_nervous_to_tna	vestibulocerebellum	vestibulocerebellum
 TA2:5804	TNA:5689	exact	exact_la	ta2_nervous_to_tna	hemisphere of cerebellum	cerebellar hemisphere
 TA2:5805	TNA:5705	exact	exact_la	ta2_nervous_to_tna	wing of central lobule	wing of central lobule
 TA2:5808	TNA:5713	exact	exact_la	ta2_nervous_to_tna	anterior quadrangular lobule	anterior quadrangular lobule
 TA2:5811	TNA:5720	exact	exact_la	ta2_nervous_to_tna	posterior quadrangular lobule	posterior quadrangular lobule
-TA2:5812	TNA:5723	exact	exact_la	ta2_nervous_to_tna	semilunar lobules	semilunar lobule
+TA2:5812	TNA:5723	exact	exact_la	ta2_nervous_to_tna	semilunar lobules	semilunar lobules
 TA2:5813	TNA:5724	exact	exact_la	ta2_nervous_to_tna	superior semilunar lobule	superior semilunar lobule
 TA2:5814	TNA:5726	exact	exact_la	ta2_nervous_to_tna	inferior semilunar lobule	inferior semilunar lobule
 TA2:5815	TNA:5729	exact	exact_la	ta2_nervous_to_tna	gracile lobule	gracile lobule
@@ -341,7 +377,7 @@ TA2:5824	TNA:5709	exact	exact_la	ta2_nervous_to_tna	culmen	culmen
 TA2:5827	TNA:5719	exact	exact_la	ta2_nervous_to_tna	declive	declive
 TA2:5833	TNA:9037	exact	exact_la	ta2_nervous_to_tna	gray matter of cerebellum	grey substance of cerebellum
 TA2:5834	TNA:5745	exact	exact_la	ta2_nervous_to_tna	cerebellar cortex	cerebellar cortex
-TA2:5835	TNA:5749	close	norm_la	ta2_nervous_to_tna	cerebellar nuclei	cerebellar nucleus
+TA2:5835	TNA:5749	exact	exact_la	ta2_nervous_to_tna	cerebellar nuclei	cerebellar nuclei
 TA2:5836	TNA:5750	exact	exact_la	ta2_nervous_to_tna	dentate nucleus	dentate nucleus
 TA2:5837	TNA:5751	exact	exact_la	ta2_nervous_to_tna	hilum of dentate nucleus	hilum of dentate nucleus
 TA2:5838	TNA:5752	exact	exact_la	ta2_nervous_to_tna	emboliform nucleus	emboliform nucleus
@@ -349,17 +385,19 @@ TA2:5839	TNA:5753	exact	exact_la	ta2_nervous_to_tna	globose nucleus	globose nucl
 TA2:5840	TNA:5754	exact	exact_la	ta2_nervous_to_tna	fastigial nucleus	fastigial nucleus
 TA2:5843	TNA:5762	exact	exact_la	ta2_nervous_to_tna	cerebellar commissure	cerebellar commissure
 TA2:5844	TNA:5742	exact	exact_la	ta2_nervous_to_tna	peduncle of flocculus	peduncle of flocculus
-TA2:5845	TNA:5755	close	norm_en	ta2_nervous_to_tna	cerebellar peduncles	cerebellar peduncle
+TA2:5845	TNA:5755	exact	exact_la	ta2_nervous_to_tna	cerebellar peduncles	cerebellar peduncles
 TA2:5846	TNA:5760	exact	exact_la	ta2_nervous_to_tna	superior cerebellar peduncle	superior cerebellar peduncle
 TA2:5848	TNA:5759	exact	exact_la	ta2_nervous_to_tna	middle cerebellar peduncle	middle cerebellar peduncle
 TA2:5850	TNA:5756	exact	exact_la	ta2_nervous_to_tna	inferior cerebellar peduncle	inferior cerebellar peduncle
 TA2:5851	TNA:5757	exact	exact_en	ta2_nervous_to_tna	restiform body	restiform body
-TA2:5852	TNA:5320	close	norm_en	ta2_nervous_to_tna	cuneocerebellar fibers	cuneocerebellar fibre
+TA2:5852	TNA:5320	exact	exact_la	ta2_nervous_to_tna	cuneocerebellar fibers	cuneocerebellar fibres
 TA2:5853	TNA:5305	exact	exact_la	ta2_nervous_to_tna	olivocerebellar tract	olivocerebellar tract
 TA2:5854	TNA:5758	exact	exact_en	ta2_nervous_to_tna	juxtarestiform body	juxtarestiform body
 TA2:5855	TNA:5763	exact	exact_la	ta2_nervous_to_tna	uncinate fasciculus of cerebellum	uncinate fasciculus of cerebellum
 TA2:5856	TNA:5265	exact	exact_la	ta2_nervous_to_tna	brainstem	brain stem
 TA2:5861	TNA:12527	exact	exact_la	ta2_nervous_to_tna	medial lemniscus	medial lemniscus
+TA2:5862	TNA:8454	exact	exact_la	ta2_nervous_to_tna	trigeminal lemniscus	anterior trigeminothalamic tract
+TA2:5863	TNA:8454	exact	exact_la	ta2_nervous_to_tna	anterior trigeminothalamic tract	anterior trigeminothalamic tract
 TA2:5864	TNA:5463	exact	exact_la	ta2_nervous_to_tna	posterior trigeminothalamic tract	posterior trigeminothalamic tract
 TA2:5865	TNA:12531	exact	exact_la	ta2_nervous_to_tna	spinal lemniscus	anterolateral tract
 TA2:5866	TNA:5468	exact	exact_la	ta2_nervous_to_tna	lateral lemniscus	lateral lemniscus
@@ -385,7 +423,6 @@ TA2:5888	TNA:9056	exact	exact_la	ta2_nervous_to_tna	nucleus of brachium of infer
 TA2:5889	TNA:5644	exact	exact_la	ta2_nervous_to_tna	parabigeminal nucleus	parabigeminal nucleus
 TA2:5890	TNA:5643	exact	exact_la	ta2_nervous_to_tna	nucleus of trochlear nerve	trochlear nucleus
 TA2:5892	TNA:5626	exact	exact_en	ta2_nervous_to_tna	nucleus of oculomotor nerve	oculomotor nucleus
-TA2:5893	TNA:5627	exact	exact_la	ta2_nervous_to_tna	accessory nucleus of oculomotor nucleus	accessory nucleus of oculomotor nerve
 TA2:5894	TNA:8401	exact	exact_la	ta2_nervous_to_tna	lateroposterior tegmental nucleus	dorsolateral tegmental nucleus
 TA2:5895	TNA:5660	exact	exact_la	ta2_nervous_to_tna	pedunculopontine tegmental nucleus	pedunculopontine tegmental nucleus
 TA2:5897	TNA:5637	exact	exact_la	ta2_nervous_to_tna	interpeduncular nucleus	interpeduncular nucleus
@@ -396,35 +433,36 @@ TA2:5902	TNA:8572	exact	exact_la	ta2_nervous_to_tna	intracuneiform nucleus	intra
 TA2:5903	TNA:5602	exact	exact_la	ta2_nervous_to_tna	white matter of tegmentum of midbrain	white matter of tegmentum of mesencephalon
 TA2:5906	TNA:5623	exact	exact_la	ta2_nervous_to_tna	anterior tegmental decussation	decussation of rubrospinal tract
 TA2:5907	TNA:7503	exact	exact_la	ta2_nervous_to_tna	posterior tegmental decussation	dorsal tegmental decussation
+TA2:5908	TNA:7479	exact	exact_la	ta2_nervous_to_tna	central mesencephalic structures	central structures of mesencephalon
 TA2:5909	TNA:5645	exact	exact_la	ta2_nervous_to_tna	periaqueductal gray substance	periaqueductal grey matter
 TA2:5910	TNA:5667	exact	exact_la	ta2_nervous_to_tna	aqueduct of midbrain	aqueduct of mesencephalon
 TA2:5911	TNA:5669	exact	exact_la	ta2_nervous_to_tna	tectum of midbrain	tectum of mesencephalon
 TA2:5912	TNA:5586	exact	exact_la	ta2_nervous_to_tna	superior colliculus	superior colliculus
-TA2:5913	TNA:8067	close	norm_en	ta2_nervous_to_tna	layers of superior colliculus	layer of superior colliculus
+TA2:5913	TNA:8067	exact	exact_en	ta2_nervous_to_tna	layers of superior colliculus	layers of superior colliculus
 TA2:5914	TNA:5584	exact	exact_la	ta2_nervous_to_tna	brachium of superior colliculus	brachium of superior colliculus
 TA2:5915	TNA:5682	close	norm_en	ta2_nervous_to_tna	commissure of superior colliculi	commissure of superior colliculus
 TA2:5916	TNA:5585	exact	exact_la	ta2_nervous_to_tna	inferior colliculus	inferior colliculus
-TA2:5917	TNA:5670	close	norm_la	ta2_nervous_to_tna	nuclei of inferior colliculus	nucleus of inferior colliculus
+TA2:5917	TNA:5670	exact	exact_la	ta2_nervous_to_tna	nuclei of inferior colliculus	nuclei of inferior colliculus
 TA2:5918	TNA:5583	exact	exact_la	ta2_nervous_to_tna	brachium of inferior colliculus	brachium of inferior colliculus
 TA2:5919	TNA:5681	close	norm_en	ta2_nervous_to_tna	commissure of inferior colliculi	commissure of inferior colliculus
 TA2:5921	TNA:5431	exact	exact_la	ta2_nervous_to_tna	pons	pons
 TA2:5922	TNA:5427	exact	exact_la	ta2_nervous_to_tna	cerebellopontine angle	pontocerebellar angle
 TA2:5923	TNA:5425	exact	exact_la	ta2_nervous_to_tna	basilar sulcus	basilar sulcus
 TA2:5924	TNA:5424	exact	exact_la	ta2_nervous_to_tna	medullopontine sulcus	medullopontine sulcus
-TA2:5926	TNA:5442	close	norm_la	ta2_nervous_to_tna	pontine nuclei	nucleus of pons
+TA2:5926	TNA:5442	exact	exact_la	ta2_nervous_to_tna	pontine nuclei	nuclei of pons
 TA2:5931	TNA:5490	exact	exact_la	ta2_nervous_to_tna	oral part of spinal trigeminal nucleus	oral subnucleus
 TA2:5932	TNA:5491	exact	exact_en	ta2_nervous_to_tna	principal sensory nucleus of trigeminal nerve	principal sensory nucleus of trigeminal nerve
 TA2:5934	TNA:5514	exact	exact_la	ta2_nervous_to_tna	superior vestibular nucleus	superior vestibular nucleus
 TA2:5935	TNA:5512	exact	exact_la	ta2_nervous_to_tna	lateral vestibular nucleus	lateral vestibular nucleus
 TA2:5936	TNA:5507	close	norm_la	ta2_nervous_to_tna	nuclei of trapezoid body	nucleus of trapezoid body
 TA2:5937	TNA:5500	exact	exact_en	ta2_nervous_to_tna	superior olivary nucleus	superior olivary complex
-TA2:5938	TNA:5516	close	norm_la	ta2_nervous_to_tna	nuclei of lateral lemniscus	nucleus of lateral lemniscus
+TA2:5938	TNA:5516	exact	exact_la	ta2_nervous_to_tna	nuclei of lateral lemniscus	nuclei of lateral lemniscus
 TA2:5939	TNA:5497	exact	exact_la	ta2_nervous_to_tna	motor nucleus of facial nerve	facial nucleus
 TA2:5940	TNA:5495	exact	exact_en	ta2_nervous_to_tna	motor nucleus of trigeminal nerve	motor nucleus of trigeminal nerve
 TA2:5941	TNA:5496	exact	exact_la	ta2_nervous_to_tna	nucleus of abducens nerve	nucleus of abducens nerve
 TA2:5942	TNA:5498	exact	exact_en	ta2_nervous_to_tna	superior salivatory nucleus	superior salivatory nucleus
 TA2:5944	TNA:5521	exact	exact_la	ta2_nervous_to_tna	cerulean nucleus	coerulean nucleus
-TA2:5945	TNA:5524	close	norm_en	ta2_nervous_to_tna	parabrachial nuclei	parabrachial nucleus
+TA2:5945	TNA:5524	exact	exact_la	ta2_nervous_to_tna	parabrachial nuclei	parabrachial nuclei
 TA2:5947	TNA:5534	exact	exact_la	ta2_nervous_to_tna	posterior tegmental nucleus	dorsal tegmental nucleus
 TA2:5949	TNA:5537	exact	exact_la	ta2_nervous_to_tna	caudal pontine reticular nucleus	caudal pontine reticular nucleus
 TA2:5950	TNA:5538	exact	exact_en	ta2_nervous_to_tna	rostral pontine reticular nucleus	oral pontine reticular nucleus
@@ -469,7 +507,7 @@ TA2:6004	TNA:5379	exact	exact_la	ta2_nervous_to_tna	medial vestibular nucleus	me
 TA2:6005	TNA:5377	exact	exact_la	ta2_nervous_to_tna	inferior vestibular nucleus	inferior vestibular nucleus
 TA2:6006	TNA:5383	exact	exact_la	ta2_nervous_to_tna	anterior cochlear nucleus	anterior cochlear nucleus
 TA2:6007	TNA:5382	exact	exact_la	ta2_nervous_to_tna	posterior cochlear nucleus	posterior cochlear nucleus
-TA2:6008	TNA:5364	exact	exact_la	ta2_nervous_to_tna	nucleus of solitary tract	nucleus of solitary tract
+TA2:6008	TNA:5364	close	norm_la	ta2_nervous_to_tna	nucleus of solitary tract	nuclei of solitary tract
 TA2:6009	TNA:5392	exact	exact_la	ta2_nervous_to_tna	area postrema	postrema area
 TA2:6010	TNA:5361	exact	exact_la	ta2_nervous_to_tna	nucleus of hypoglossal nerve	hypoglossal nucleus
 TA2:6011	TNA:5387	exact	exact_la	ta2_nervous_to_tna	nucleus ambiguus	nucleus ambiguus
@@ -477,7 +515,7 @@ TA2:6012	TNA:8361	exact	exact_la	ta2_nervous_to_tna	retrofacial nucleus	retrofac
 TA2:6013	TNA:5363	exact	exact_la	ta2_nervous_to_tna	posterior nucleus of vagus nerve	posterior nucleus of vagus nerve
 TA2:6014	TNA:5389	exact	exact_en	ta2_nervous_to_tna	inferior salivatory nucleus	inferior salivatory nucleus
 TA2:6015	TNA:5388	exact	exact_la	ta2_nervous_to_tna	retroambiguus nucleus	retroambiguus nucleus
-TA2:6017	TNA:5396	close	norm_en	ta2_nervous_to_tna	perihypoglossal nuclei	perihypoglossal nucleus
+TA2:6017	TNA:5396	exact	exact_en	ta2_nervous_to_tna	perihypoglossal nuclei	perihypoglossal nuclei
 TA2:6018	TNA:5397	exact	exact_en	ta2_nervous_to_tna	subhypoglossal nucleus	subhypoglossal nucleus
 TA2:6019	TNA:5398	exact	exact_la	ta2_nervous_to_tna	intercalated nucleus	intercalated nucleus
 TA2:6020	TNA:5399	exact	exact_la	ta2_nervous_to_tna	prepositus nucleus	prepositus nucleus
@@ -495,10 +533,11 @@ TA2:6038	TNA:5423	exact	exact_la	ta2_nervous_to_tna	magnus raphe nucleus	raphe m
 TA2:6039	TNA:5362	exact	exact_la	ta2_nervous_to_tna	posterior paramedian nucleus	posterior paramedian nucleus
 TA2:6040	TNA:8526	exact	exact_la	ta2_nervous_to_tna	pyramidal tract	pyramidal tract
 TA2:6041	TNA:5293	exact	exact_la	ta2_nervous_to_tna	decussation of pyramids	decussation of pyramids
-TA2:6042	TNA:5296	close	norm_en	ta2_nervous_to_tna	internal arcuate fibers	internal arcuate fibre
+TA2:6042	TNA:5296	exact	exact_la	ta2_nervous_to_tna	internal arcuate fibers	internal arcuate fibres
 TA2:6043	TNA:5297	exact	exact_en	ta2_nervous_to_tna	decussation of medial lemniscus	decussation of medial lemniscus
-TA2:6044	TNA:5275	close	norm_en	ta2_nervous_to_tna	anterior external arcuate fibers	anterior external arcuate fibre
-TA2:6045	TNA:5308	close	norm_en	ta2_nervous_to_tna	posterior external arcuate fibers	posterior external arcuate fibre
+TA2:6044	TNA:5275	exact	exact_la	ta2_nervous_to_tna	anterior external arcuate fibers	anterior external arcuate fibres
+TA2:6045	TNA:5308	exact	exact_la	ta2_nervous_to_tna	posterior external arcuate fibers	posterior external arcuate fibres
+TA2:6046	TNA:5552	exact	exact_la	ta2_nervous_to_tna	medullary striae of fourth ventricle	medullary striae of fourth ventricle
 TA2:6047	TNA:5303	exact	exact_la	ta2_nervous_to_tna	amiculum of olive	amiculum of olive
 TA2:6048	TNA:5307	exact	exact_la	ta2_nervous_to_tna	solitary tract	solitary tract
 TA2:6049	TNA:5138	exact	exact_la	ta2_nervous_to_tna	spinal cord	spinal cord
@@ -510,9 +549,7 @@ TA2:6055	TNA:5148	close	parent_qualified_en	ta2_nervous_to_tna	posterolateral su
 TA2:6056	TNA:5149	close	parent_qualified_en	ta2_nervous_to_tna	posterior intermediate sulcus of spinal cord	posterior intermediate sulcus
 TA2:6057	TNA:5145	exact	exact_en	ta2_nervous_to_tna	posterior median sulcus of spinal cord	posterior median sulcus
 TA2:6058	TNA:5151	exact	exact_la	ta2_nervous_to_tna	cervical part of spinal cord	cervical part of spinal cord
-TA2:6059	TNA:5152	exact	exact_la	ta2_nervous_to_tna	thoracic part of spinal cord	thoracic part of spinal cord
-TA2:6060	TNA:5153	exact	exact_la	ta2_nervous_to_tna	lumbar part of spinal cord	lumbar part of spinal cord
-TA2:6061	TNA:5154	exact	exact_la	ta2_nervous_to_tna	sacral part of spinal cord	sacral part of spinal cord
+TA2:6062	TNA:5155	exact	exact_la	ta2_nervous_to_tna	coccygeal part of spinal cord	coccygeal part of spinal cord
 TA2:6063	TNA:5157	exact	exact_la	ta2_nervous_to_tna	gray matter of spinal cord	grey matter of spinal cord
 TA2:6065	TNA:5179	exact	exact_la	ta2_nervous_to_tna	apex of posterior horn	apex of posterior horn
 TA2:6066	TNA:18479	exact	exact_la	ta2_nervous_to_tna	head of posterior horn	head of posterior horn
@@ -529,19 +566,18 @@ TA2:6083	TNA:5175	exact	exact_la	ta2_nervous_to_tna	nucleus of phrenic nerve	nuc
 TA2:6084	TNA:5201	exact	exact_en	ta2_nervous_to_tna	nucleus of pudendal nerve	nucleus of pudendal nerve
 TA2:6085	TNA:5204	exact	exact_la	ta2_nervous_to_tna	white matter of spinal cord	white matter of spinal cord
 TA2:6086	TNA:5241	exact	exact_la	ta2_nervous_to_tna	posterior funiculus	posterior funiculus
-TA2:6088	TNA:5245	exact	exact_la	ta2_nervous_to_tna	gracile fasciculus	gracile fasciculus
-TA2:6089	TNA:5246	exact	exact_la	ta2_nervous_to_tna	cuneate fasciculus	cuneate fasciculus
 TA2:6093	TNA:5218	exact	exact_la	ta2_nervous_to_tna	lateral funiculus	lateral funiculus
 TA2:6096	TNA:5224	exact	exact_la	ta2_nervous_to_tna	lateral reticulospinal tract	lateral spinal tract
 TA2:6101	TNA:12531	close	norm_en	ta2_nervous_to_tna	anterolateral fasciculus	anterolateral tract
-TA2:6102	TNA:5325	close	norm_en	ta2_nervous_to_tna	spinothalamic tracts	spinothalamic fibre
+TA2:6102	TNA:5325	exact	exact_la	ta2_nervous_to_tna	spinothalamic tracts	spinothalamic fibres
 TA2:6103	TNA:5217	exact	exact_la	ta2_nervous_to_tna	anterior spinothalamic tract	anterior spinothalamic tract
 TA2:6104	TNA:5227	exact	exact_la	ta2_nervous_to_tna	lateral spinothalamic tract	lateral spinothalamic tract
-TA2:6106	TNA:5327	close	norm_en	ta2_nervous_to_tna	spinomesencephalic tract	spinomesencephalic fibre
-TA2:6108	TNA:5329	close	norm_en	ta2_nervous_to_tna	spinoperiaqueductal fibers	spinoperiaqueductal fibre
+TA2:6106	TNA:5327	exact	exact_la	ta2_nervous_to_tna	spinomesencephalic tract	spinomesencephalic fibres
+TA2:6108	TNA:5329	exact	exact_la	ta2_nervous_to_tna	spinoperiaqueductal fibers	spinoperiaqueductal fibres
 TA2:6109	TNA:12547	exact	exact_la	ta2_nervous_to_tna	spinoolivary tract	spinoolivary tract
 TA2:6110	TNA:5205	exact	exact_la	ta2_nervous_to_tna	anterior funiculus	anterior funiculus
 TA2:6118	TNA:5212	exact	exact_la	ta2_nervous_to_tna	medial reticulospinal tract	medial reticulospinal tract
+TA2:6120	TNA:5251	exact	exact_la	ta2_nervous_to_tna	central structures of spinal cord	central cord structures
 TA2:6121	TNA:5252	exact	exact_la	ta2_nervous_to_tna	spinal area X	spinal area X
 TA2:6122	TNA:5253	exact	exact_la	ta2_nervous_to_tna	anterior gray commissure	anterior grey commissure
 TA2:6124	TNA:5254	exact	exact_la	ta2_nervous_to_tna	posterior gray commissure	posterior grey commissure
@@ -549,22 +585,26 @@ TA2:6125	TNA:5255	exact	exact_la	ta2_nervous_to_tna	anterior white commissure	an
 TA2:6126	TNA:5256	exact	exact_la	ta2_nervous_to_tna	posterior white commissure	posterior white commissure
 TA2:6128	TNA:5143	exact	exact_la	ta2_nervous_to_tna	terminal ventricle	terminal ventricle
 TA2:6129	TNA:6322	exact	exact_la	ta2_nervous_to_tna	peripheral nervous system	peripheral nervous system
-TA2:6142	TNA:6367	exact	exact_la	ta2_nervous_to_tna	cranial nerve	cranial nerve
-TA2:6143	TNA:6348	exact	exact_la	ta2_nervous_to_tna	spinal nerve	spinal nerve
+TA2:6130	TNA:6334	exact	exact_la	ta2_nervous_to_tna	nerves	nerves
 TA2:6144	TNA:6352	exact	exact_la	ta2_nervous_to_tna	trunk of spinal nerve	trunk of spinal nerve
-TA2:6145	TNA:6350	close	parent_qualified_en	ta2_nervous_to_tna	anterior root of spinal nerve	anterior root
-TA2:6146	TNA:6351	close	parent_qualified_en	ta2_nervous_to_tna	posterior root of spinal nerve	posterior root
 TA2:6147	TNA:6355	exact	exact_la	ta2_nervous_to_tna	anterior ramus of spinal nerve	anterior branch of spinal nerve
 TA2:6148	TNA:6353	exact	exact_la	ta2_nervous_to_tna	meningeal branch of spinal nerve	meningeal branch of spinal nerve
 TA2:6151	TNA:6356	exact	exact_la	ta2_nervous_to_tna	posterior ramus of spinal nerve	posterior branch of spinal nerve
+TA2:6154	TNA:6334	close	norm_la	ta2_nervous_to_tna	nerve	nerves
+TA2:6155	TNA:6337	exact	exact_la	ta2_nervous_to_tna	epineurium	epineurium
+TA2:6156	TNA:6336	exact	exact_la	ta2_nervous_to_tna	perineurium	perineurium
+TA2:6157	TNA:15107	close	norm_en	ta2_nervous_to_tna	nerve fascicle	nerve fascicles
+TA2:6158	TNA:6335	exact	exact_la	ta2_nervous_to_tna	endoneurium	endoneurium
+TA2:6159	TNA:19240	exact	exact_la	ta2_nervous_to_tna	peripheral nerve fibers	peripheral nerve fibres
+TA2:6160	TNA:10240	close	norm_en	ta2_nervous_to_tna	roots of nerves	roots of nerve
+TA2:6161	TNA:10240	close	norm_en	ta2_nervous_to_tna	root of nerve	roots of nerve
 TA2:6163	TNA:6357	exact	exact_la	ta2_nervous_to_tna	cauda equina	cauda equina
-TA2:6175	TNA:6817	exact	exact_la	ta2_nervous_to_tna	visceral plexus	visceral plexus
-TA2:6176	TNA:6365	exact	exact_la	ta2_nervous_to_tna	perivascular plexus	perivascular plexus
-TA2:6178	TNA:6367	close	norm_en	ta2_nervous_to_tna	cranial nerves	cranial nerve
+TA2:6175	TNA:6817	exact	exact_en	ta2_nervous_to_tna	visceral plexus	visceral plexus
+TA2:6176	TNA:6365	exact	exact_en	ta2_nervous_to_tna	perivascular plexus	perivascular plexus
+TA2:6178	TNA:6367	exact	exact_la	ta2_nervous_to_tna	cranial nerves	cranial nerves nerves
 TA2:6179	TNA:6368	exact	exact_la	ta2_nervous_to_tna	terminal nerve	terminal nerve
 TA2:6180	TNA:6369	exact	exact_la	ta2_nervous_to_tna	terminal ganglion	terminal ganglion
 TA2:6181	TNA:6370	exact	exact_la	ta2_nervous_to_tna	olfactory nerve	olfactory nerve
-TA2:6182	TNA:6371	exact	exact_la	ta2_nervous_to_tna	olfactory fiber bundle	olfactory fila
 TA2:6183	TNA:6372	exact	exact_la	ta2_nervous_to_tna	optic nerve	optic nerve
 TA2:6184	TNA:6980	close	parent_qualified_en	ta2_nervous_to_tna	outer sheath of optic nerve	external sheath
 TA2:6185	TNA:6981	close	parent_qualified_en	ta2_nervous_to_tna	inner sheath of optic nerve	internal sheath
@@ -588,60 +628,61 @@ TA2:6202	TNA:6389	close	parent_qualified_en	ta2_nervous_to_tna	medial branch of 
 TA2:6203	TNA:6390	exact	exact_la	ta2_nervous_to_tna	supratrochlear nerve	supratrochlear nerve
 TA2:6204	TNA:6391	exact	exact_la	ta2_nervous_to_tna	nasociliary nerve	nasociliary nerve
 TA2:6205	TNA:6392	exact	exact_la	ta2_nervous_to_tna	branch of nasociliary nerve to ciliary ganglion	branch of ciliary ganglion
-TA2:6206	TNA:6393	close	norm_en	ta2_nervous_to_tna	long ciliary nerves	long ciliary nerve
+TA2:6206	TNA:6393	exact	exact_la	ta2_nervous_to_tna	long ciliary nerves	long ciliary nerves
 TA2:6207	TNA:6394	exact	exact_la	ta2_nervous_to_tna	posterior ethmoidal nerve	posterior ethmoidal nerve
 TA2:6208	TNA:6396	exact	exact_la	ta2_nervous_to_tna	anterior ethmoidal nerve	anterior ethmoidal nerve
-TA2:6209	TNA:6397	close	parent_qualified_en	ta2_nervous_to_tna	internal nasal branches of anterior ethmoidal nerve	internal nasal branch
-TA2:6210	TNA:6398	close	parent_qualified_en	ta2_nervous_to_tna	lateral nasal branches of anterior ethmoidal nerve	lateral nasal branch
-TA2:6211	TNA:6399	close	parent_qualified_en	ta2_nervous_to_tna	medial nasal branches of anterior ethmoidal nerve	medial nasal branch
+TA2:6209	TNA:6397	close	parent_qualified_en	ta2_nervous_to_tna	internal nasal branches of anterior ethmoidal nerve	internal nasal branches
+TA2:6210	TNA:6398	close	parent_qualified_en	ta2_nervous_to_tna	lateral nasal branches of anterior ethmoidal nerve	lateral nasal branches
+TA2:6211	TNA:6399	close	parent_qualified_en	ta2_nervous_to_tna	medial nasal branches of anterior ethmoidal nerve	medial nasal branches
 TA2:6212	TNA:6400	close	parent_qualified_en	ta2_nervous_to_tna	external nasal branch of anterior ethmoidal nerve	external nasal branch
 TA2:6214	TNA:6401	exact	exact_la	ta2_nervous_to_tna	infratrochlear nerve	infratrochlear nerve
-TA2:6215	TNA:6402	close	parent_qualified_en	ta2_nervous_to_tna	palpebral branches of infratrochlear nerve	palpebral branch
+TA2:6215	TNA:6402	close	parent_qualified_en	ta2_nervous_to_tna	palpebral branches of infratrochlear nerve	palpebral branches
 TA2:6216	TNA:6403	exact	exact_la	ta2_nervous_to_tna	maxillary nerve	maxillary nerve
 TA2:6217	TNA:6404	exact	exact_la	ta2_nervous_to_tna	meningeal branch of maxillary nerve	meningeal branch of maxillary nerve
+TA2:6218	TNA:6405	exact	exact_la	ta2_nervous_to_tna	branches of maxillary nerve to pterygopalatine ganglion	branches to pterygopalatine ganglion
 TA2:6221	TNA:6409	exact	exact_la	ta2_nervous_to_tna	nasopalatine nerve	nasopalatine nerve
 TA2:6223	TNA:6410	exact	exact_la	ta2_nervous_to_tna	pharyngeal nerve	pharyngeal nerve
 TA2:6224	TNA:6411	exact	exact_la	ta2_nervous_to_tna	greater palatine nerve	greater palatine nerve
-TA2:6225	TNA:6412	close	parent_qualified_en	ta2_nervous_to_tna	inferior posterior nasal branches of greater palatine nerve	inferior posterior nasal branch
-TA2:6227	TNA:6413	exact	exact_en	ta2_nervous_to_tna	lesser palatine nerves	lesser palatine nerves
-TA2:6230	TNA:6414	close	parent_qualified_en	ta2_nervous_to_tna	tonsillar branches of lesser palatine nerves	tonsillar branch
+TA2:6225	TNA:6412	close	parent_qualified_en	ta2_nervous_to_tna	inferior posterior nasal branches of greater palatine nerve	inferior posterior nasal branches
+TA2:6227	TNA:6413	exact	exact_la	ta2_nervous_to_tna	lesser palatine nerves	lesser palatine nerves
+TA2:6230	TNA:6414	close	parent_qualified_en	ta2_nervous_to_tna	tonsillar branches of lesser palatine nerves	tonsillar branches
 TA2:6231	TNA:6422	exact	exact_la	ta2_nervous_to_tna	zygomatic nerve	zygomatic nerve
 TA2:6232	TNA:6423	exact	exact_la	ta2_nervous_to_tna	zygomaticotemporal nerve	zygomaticotemporal nerve
 TA2:6234	TNA:6424	exact	exact_la	ta2_nervous_to_tna	zygomaticofacial nerve	zygomaticofacial nerve
 TA2:6236	TNA:6419	exact	exact_la	ta2_nervous_to_tna	superior dental plexus	superior dental nerve plexus
-TA2:6237	TNA:6420	close	parent_qualified_en	ta2_nervous_to_tna	superior dental branches of superior alveolar nerves	superior dental branch
-TA2:6238	TNA:6421	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of superior alveolar nerves	superior gingival branch
+TA2:6237	TNA:6420	close	parent_qualified_en	ta2_nervous_to_tna	superior dental branches of superior alveolar nerves	superior dental branches
+TA2:6238	TNA:6421	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of superior alveolar nerves	superior gingival branches
 TA2:6239	TNA:6425	exact	exact_la	ta2_nervous_to_tna	infraorbital nerve	infraorbital nerve
-TA2:6242	TNA:6426	close	parent_qualified_en	ta2_nervous_to_tna	palpebral branches of infraorbital nerve	inferior palpebral branch
-TA2:6243	TNA:6427	close	parent_qualified_en	ta2_nervous_to_tna	external nasal branches of infraorbital nerve	external nasal branch
-TA2:6244	TNA:6428	close	parent_qualified_en	ta2_nervous_to_tna	internal nasal branches of infraorbital nerve	internal nasal branch
-TA2:6245	TNA:6429	close	parent_qualified_en	ta2_nervous_to_tna	superior labial branches of infraorbital nerve	superior labial branch
+TA2:6242	TNA:6426	close	parent_qualified_en	ta2_nervous_to_tna	palpebral branches of infraorbital nerve	inferior palpebral branches
+TA2:6243	TNA:6427	close	parent_qualified_en	ta2_nervous_to_tna	external nasal branches of infraorbital nerve	external nasal branches
+TA2:6244	TNA:6428	close	parent_qualified_en	ta2_nervous_to_tna	internal nasal branches of infraorbital nerve	internal nasal branches
+TA2:6245	TNA:6429	close	parent_qualified_en	ta2_nervous_to_tna	superior labial branches of infraorbital nerve	superior labial branches
 TA2:6246	TNA:6430	exact	exact_la	ta2_nervous_to_tna	mandibular nerve	mandibular nerve
 TA2:6247	TNA:6431	exact	exact_la	ta2_nervous_to_tna	meningeal branch of mandibular nerve	meningeal branch of mandibular nerve
-TA2:6248	TNA:6433	close	norm_en	ta2_nervous_to_tna	branches of mandibular nerve to otic ganglion	otic ganglionary branch
+TA2:6248	TNA:6433	exact	exact_la	ta2_nervous_to_tna	branches of mandibular nerve to otic ganglion	otic ganglionary branches
 TA2:6249	TNA:9351	close	parent_qualified_en	ta2_nervous_to_tna	anterior division of mandibular nerve	anterior subdivision
 TA2:6250	TNA:6432	exact	exact_la	ta2_nervous_to_tna	nerve to medial pterygoid muscle	medial pterygoid nerve
 TA2:6251	TNA:6434	exact	exact_la	ta2_nervous_to_tna	nerve to tensor veli palatini	nerve to tensor veli palatini muscle
 TA2:6253	TNA:6436	exact	exact_la	ta2_nervous_to_tna	masseteric nerve	masseteric nerve
-TA2:6254	TNA:6437	close	norm_en	ta2_nervous_to_tna	deep temporal nerves	deep temporal nerve
+TA2:6254	TNA:6437	exact	exact_la	ta2_nervous_to_tna	deep temporal nerves	deep temporal nerves
 TA2:6257	TNA:6438	exact	exact_la	ta2_nervous_to_tna	nerve to lateral pterygoid muscle	lateral pterygoid nerve
 TA2:6258	TNA:6439	exact	exact_la	ta2_nervous_to_tna	buccal nerve	buccal nerve
 TA2:6260	TNA:9352	close	parent_qualified_en	ta2_nervous_to_tna	posterior division of mandibular nerve	posterior subdivision
 TA2:6261	TNA:6440	exact	exact_la	ta2_nervous_to_tna	auriculotemporal nerve	auriculotemporal nerve
 TA2:6262	TNA:6441	exact	exact_la	ta2_nervous_to_tna	nerve to external acoustic meatus	nerve of external acoustic meatus
-TA2:6264	TNA:6443	close	parent_qualified_en	ta2_nervous_to_tna	parotid branches of auriculotemporal nerve	parotid branch
-TA2:6265	TNA:6445	close	norm_en	ta2_nervous_to_tna	anterior auricular nerves	anterior auricular nerve
-TA2:6266	TNA:6446	close	parent_qualified_en	ta2_nervous_to_tna	superficial temporal branches of auriculotemporal nerve	superficial temporal branch
+TA2:6264	TNA:6443	close	parent_qualified_en	ta2_nervous_to_tna	parotid branches of auriculotemporal nerve	parotid branches
+TA2:6265	TNA:6445	exact	exact_la	ta2_nervous_to_tna	anterior auricular nerves	anterior auricular nerves
+TA2:6266	TNA:6446	close	parent_qualified_en	ta2_nervous_to_tna	superficial temporal branches of auriculotemporal nerve	superficial temporal branches
 TA2:6271	TNA:6453	exact	exact_la	ta2_nervous_to_tna	posterior branch of lingual nerve to submandibular ganglion	posterior submandibular ganglionary branch
 TA2:6274	TNA:6455	exact	exact_la	ta2_nervous_to_tna	inferior alveolar nerve	inferior alveolar nerve
 TA2:6275	TNA:6456	exact	exact_la	ta2_nervous_to_tna	nerve to mylohyoid muscle	mylohyoid nerve
 TA2:6276	TNA:6457	exact	exact_la	ta2_nervous_to_tna	inferior dental plexus	inferior dental plexus
-TA2:6277	TNA:6458	close	parent_qualified_en	ta2_nervous_to_tna	dental branches of inferior alveolar nerve	inferior dental branch
-TA2:6278	TNA:6459	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of inferior alveolar nerve	inferior gingival branch
+TA2:6277	TNA:6458	close	parent_qualified_en	ta2_nervous_to_tna	dental branches of inferior alveolar nerve	inferior dental branches
+TA2:6278	TNA:6459	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of inferior alveolar nerve	inferior gingival branches
 TA2:6279	TNA:6460	exact	exact_la	ta2_nervous_to_tna	mental nerve	mental nerve
-TA2:6280	TNA:6461	close	parent_qualified_en	ta2_nervous_to_tna	mental branches of mental nerve	mental branch
-TA2:6281	TNA:6462	close	parent_qualified_en	ta2_nervous_to_tna	inferior labial branches of mental nerve	inferior labial branch
-TA2:6282	TNA:6463	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of mental nerve	inferior gingival branch
+TA2:6280	TNA:6461	close	parent_qualified_en	ta2_nervous_to_tna	mental branches of mental nerve	mental branches
+TA2:6281	TNA:6462	close	parent_qualified_en	ta2_nervous_to_tna	inferior labial branches of mental nerve	inferior labial branches
+TA2:6282	TNA:6463	close	parent_qualified_en	ta2_nervous_to_tna	gingival branches of mental nerve	inferior gingival branches
 TA2:6283	TNA:6464	exact	exact_la	ta2_nervous_to_tna	abducens nerve	abducens nerve
 TA2:6284	TNA:6465	exact	exact_la	ta2_nervous_to_tna	facial nerve	facial nerve
 TA2:6285	TNA:9354	close	parent_qualified_en	ta2_nervous_to_tna	motor root of facial nerve	motor root
@@ -677,8 +718,8 @@ TA2:6324	TNA:6506	exact	exact_la	ta2_nervous_to_tna	tympanic plexus	tympanic ple
 TA2:6326	TNA:6515	exact	exact_la	ta2_nervous_to_tna	lesser petrosal nerve	lesser petrosal nerve
 TA2:6327	TNA:6512	exact	exact_la	ta2_nervous_to_tna	carotid sinus nerve	nerve to carotid sinus
 TA2:6328	TNA:6511	close	parent_qualified_en	ta2_nervous_to_tna	stylopharyngeal branch of glossopharyngeal nerve	stylopharyngeal branch
-TA2:6329	TNA:6510	close	parent_qualified_en	ta2_nervous_to_tna	pharyngeal branches of glossopharyngeal nerve	pharyngeal branch
-TA2:6330	TNA:6513	close	parent_qualified_en	ta2_nervous_to_tna	tonsillar branches of glossopharyngeal nerve	tonsillar branch
+TA2:6329	TNA:6510	close	parent_qualified_en	ta2_nervous_to_tna	pharyngeal branches of glossopharyngeal nerve	pharyngeal branches
+TA2:6330	TNA:6513	close	parent_qualified_en	ta2_nervous_to_tna	tonsillar branches of glossopharyngeal nerve	tonsillar branches
 TA2:6332	TNA:6519	exact	exact_la	ta2_nervous_to_tna	vagus nerve	vagus nerve
 TA2:6333	TNA:6520	exact	exact_la	ta2_nervous_to_tna	superior ganglion of vagus nerve	superior ganglion of vagus nerve
 TA2:6334	TNA:6521	close	parent_qualified_en	ta2_nervous_to_tna	meningeal branch of vagus nerve	meningeal branch
@@ -689,16 +730,16 @@ TA2:6338	TNA:6525	exact	exact_la	ta2_nervous_to_tna	pharyngeal plexus	pharyngeal
 TA2:6339	TNA:6526	exact	exact_la	ta2_nervous_to_tna	superior laryngeal nerve	superior laryngeal nerve
 TA2:6340	TNA:6527	exact	exact_la	ta2_nervous_to_tna	external branch of superior laryngeal nerve	external branch of superior laryngeal nerve
 TA2:6341	TNA:6528	exact	exact_la	ta2_nervous_to_tna	internal branch of superior laryngeal nerve	internal branch of superior laryngeal nerve
-TA2:6342	TNA:6530	close	parent_qualified_en	ta2_nervous_to_tna	superior cervical cardiac branches of vagus nerve	superior cervical cardiac branch
-TA2:6343	TNA:6531	close	parent_qualified_en	ta2_nervous_to_tna	inferior cervical cardiac branches of vagus nerve	inferior cervical cardiac branch
+TA2:6342	TNA:6530	close	parent_qualified_en	ta2_nervous_to_tna	superior cervical cardiac branches of vagus nerve	superior cervical cardiac branches
+TA2:6343	TNA:6531	close	parent_qualified_en	ta2_nervous_to_tna	inferior cervical cardiac branches of vagus nerve	inferior cervical cardiac branches
 TA2:6344	TNA:6532	exact	exact_la	ta2_nervous_to_tna	recurrent laryngeal nerve	recurrent laryngeal nerve
-TA2:6345	TNA:6533	close	norm_en	ta2_nervous_to_tna	tracheal branches of recurrent laryngeal nerve	tracheal branch of recurrent laryngeal nerve
-TA2:6346	TNA:6534	exact	exact_la	ta2_nervous_to_tna	esophageal branches of recurrent laryngeal nerve	œsophageal branch of recurrent laryngeal nerve
-TA2:6347	TNA:6535	close	norm_en	ta2_nervous_to_tna	pharyngeal branches of recurrent laryngeal nerve	pharyngeal branch of recurrent laryngeal nerve
-TA2:6348	TNA:9361	close	norm_en	ta2_nervous_to_tna	laryngeal branches of recurrent laryngeal nerve	laryngeal branch of recurrent laryngeal nerve
-TA2:6349	TNA:6536	close	parent_qualified_en	ta2_nervous_to_tna	thoracic cardiac branches of vagus nerve	thoracic cardiac branch
-TA2:6350	TNA:6537	close	parent_qualified_en	ta2_nervous_to_tna	bronchial branches of vagus nerve	bronchial branch
-TA2:6351	TNA:9362	close	parent_qualified_en	ta2_nervous_to_tna	esophageal branches of vagus nerve	œsophageal branch
+TA2:6345	TNA:6533	exact	exact_la	ta2_nervous_to_tna	tracheal branches of recurrent laryngeal nerve	tracheal branches of recurrent laryngeal nerve
+TA2:6346	TNA:6534	exact	exact_la	ta2_nervous_to_tna	esophageal branches of recurrent laryngeal nerve	œsophageal branches of recurrent laryngeal nerve
+TA2:6347	TNA:6535	exact	exact_la	ta2_nervous_to_tna	pharyngeal branches of recurrent laryngeal nerve	pharyngeal branches of recurrent laryngeal nerve
+TA2:6348	TNA:9361	exact	exact_la	ta2_nervous_to_tna	laryngeal branches of recurrent laryngeal nerve	laryngeal branches of recurrent laryngeal nerve
+TA2:6349	TNA:6536	close	parent_qualified_en	ta2_nervous_to_tna	thoracic cardiac branches of vagus nerve	thoracic cardiac branches
+TA2:6350	TNA:6537	close	parent_qualified_en	ta2_nervous_to_tna	bronchial branches of vagus nerve	bronchial branches
+TA2:6351	TNA:9362	close	parent_qualified_en	ta2_nervous_to_tna	esophageal branches of vagus nerve	œsophageal branches
 TA2:6352	TNA:6550	exact	exact_la	ta2_nervous_to_tna	accessory nerve	accessory nerve
 TA2:6353	TNA:6551	close	parent_qualified_en	ta2_nervous_to_tna	cranial root of accessory nerve	cranial root
 TA2:6354	TNA:6552	close	parent_qualified_en	ta2_nervous_to_tna	spinal root of accessory nerve	spinal root
@@ -707,69 +748,69 @@ TA2:6356	TNA:6555	exact	exact_la	ta2_nervous_to_tna	spinal accessory nerve	exter
 TA2:6357	TNA:6557	exact	exact_la	ta2_nervous_to_tna	hypoglossal nerve	hypoglossal nerve
 TA2:6359	TNA:9371	close	parent_qualified_en	ta2_nervous_to_tna	thyrohyoid branch of hypoglossal nerve	thyrohyoid branch
 TA2:6360	TNA:9372	close	parent_qualified_en	ta2_nervous_to_tna	geniohyoid branch of hypoglossal nerve	geniohyoid branch
-TA2:6362	TNA:6348	close	norm_en	ta2_nervous_to_tna	spinal nerves	spinal nerve
-TA2:6363	TNA:6560	close	norm_en	ta2_nervous_to_tna	cervical nerves	cervical nerve
+TA2:6362	TNA:6348	exact	exact_la	ta2_nervous_to_tna	spinal nerves	spinal nerves nerves
+TA2:6363	TNA:6560	exact	exact_la	ta2_nervous_to_tna	cervical nerves	cervical nerves
 TA2:6365	TNA:6565	exact	exact_la	ta2_nervous_to_tna	suboccipital nerve	suboccipital nerve
 TA2:6366	TNA:6566	exact	exact_la	ta2_nervous_to_tna	greater occipital nerve	greater occipital nerve
 TA2:6367	TNA:6567	exact	exact_la	ta2_nervous_to_tna	third occipital nerve	third occipital nerve
 TA2:6374	TNA:6570	exact	exact_la	ta2_nervous_to_tna	cervical plexus	cervical plexus
-TA2:6375	TNA:9665	close	parent_qualified_en	ta2_nervous_to_tna	deep branches of cervical plexus	deep branch
+TA2:6375	TNA:9665	close	parent_qualified_en	ta2_nervous_to_tna	deep branches of cervical plexus	deep branches
 TA2:6376	TNA:6571	exact	exact_la	ta2_nervous_to_tna	ansa cervicalis	cervical ansa
-TA2:6379	TNA:6721	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of cervical plexus	muscular branch
+TA2:6379	TNA:6721	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of cervical plexus	muscular branches
 TA2:6380	TNA:6586	exact	exact_la	ta2_nervous_to_tna	phrenic nerve	phrenic nerve
-TA2:6382	TNA:6588	close	parent_qualified_en	ta2_nervous_to_tna	phrenicoabdominal branches of phrenic nerve	phrenicoabdominal branch
-TA2:6383	TNA:9666	close	parent_qualified_en	ta2_nervous_to_tna	superficial branches of cervical plexus	superficial branch
+TA2:6382	TNA:6588	close	parent_qualified_en	ta2_nervous_to_tna	phrenicoabdominal branches of phrenic nerve	phrenicoabdominal branches
+TA2:6383	TNA:9666	close	parent_qualified_en	ta2_nervous_to_tna	superficial branches of cervical plexus	superficial branches
 TA2:6384	TNA:6575	exact	exact_la	ta2_nervous_to_tna	lesser occipital nerve	lesser occipital nerve
 TA2:6385	TNA:6576	exact	exact_la	ta2_nervous_to_tna	great auricular nerve	large auricular nerve
 TA2:6388	TNA:6579	exact	exact_la	ta2_nervous_to_tna	transverse cervical nerve	transverse cervical nerve
-TA2:6389	TNA:6581	close	parent_qualified_en	ta2_nervous_to_tna	superior branches of transverse cervical nerve	superior branch
-TA2:6390	TNA:6580	close	parent_qualified_en	ta2_nervous_to_tna	inferior branches of transverse cervical nerve	inferior branch
-TA2:6391	TNA:6582	close	norm_en	ta2_nervous_to_tna	supraclavicular nerves	supraclavicular nerve
-TA2:6392	TNA:6583	close	norm_en	ta2_nervous_to_tna	medial supraclavicular nerves	medial supraclavicular nerve
-TA2:6393	TNA:6584	close	norm_en	ta2_nervous_to_tna	intermediate supraclavicular nerves	intermediate supraclavicular nerve
-TA2:6394	TNA:6585	close	norm_en	ta2_nervous_to_tna	lateral supraclavicular nerves	lateral supraclavicular nerve
+TA2:6389	TNA:6581	close	parent_qualified_en	ta2_nervous_to_tna	superior branches of transverse cervical nerve	superior branches
+TA2:6390	TNA:6580	close	parent_qualified_en	ta2_nervous_to_tna	inferior branches of transverse cervical nerve	inferior branches
+TA2:6391	TNA:6582	exact	exact_la	ta2_nervous_to_tna	supraclavicular nerves	supraclavicular nerves
+TA2:6392	TNA:6583	exact	exact_la	ta2_nervous_to_tna	medial supraclavicular nerves	medial supraclavicular nerves
+TA2:6393	TNA:6584	exact	exact_la	ta2_nervous_to_tna	intermediate supraclavicular nerves	intermediate supraclavicular nerves
+TA2:6394	TNA:6585	exact	exact_la	ta2_nervous_to_tna	lateral supraclavicular nerves	lateral supraclavicular nerves
 TA2:6395	TNA:6590	exact	exact_la	ta2_nervous_to_tna	brachial plexus	brachial plexus
 TA2:6396	TNA:6599	close	parent_qualified_en	ta2_nervous_to_tna	supraclavicular part of brachial plexus	supraclavicular part
-TA2:6397	TNA:6591	close	norm_en	ta2_nervous_to_tna	roots of brachial plexus	root of brachial plexus
+TA2:6397	TNA:6591	exact	exact_la	ta2_nervous_to_tna	roots of brachial plexus	roots of brachial plexus
 TA2:6398	TNA:6593	exact	exact_la	ta2_nervous_to_tna	superior trunk of brachial plexus	superior trunk of brachial plexus
 TA2:6401	TNA:6594	exact	exact_la	ta2_nervous_to_tna	middle trunk of brachial plexus	middle trunk of brachial plexus
 TA2:6404	TNA:6595	exact	exact_la	ta2_nervous_to_tna	inferior trunk of brachial plexus	inferior trunk of brachial plexus
-TA2:6407	TNA:9682	close	parent_qualified_en	ta2_nervous_to_tna	supraclavicular branches of brachial plexus	supraclavicular branch
-TA2:6408	TNA:6624	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of brachial plexus	muscular branch
+TA2:6407	TNA:9682	close	parent_qualified_en	ta2_nervous_to_tna	supraclavicular branches of brachial plexus	supraclavicular branches
+TA2:6408	TNA:6624	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of brachial plexus	muscular branches
 TA2:6409	TNA:6600	exact	exact_la	ta2_nervous_to_tna	dorsal scapular nerve	dorsal scapular nerve
 TA2:6410	TNA:6601	exact	exact_la	ta2_nervous_to_tna	long thoracic nerve	long thoracic nerve
 TA2:6411	TNA:6603	exact	exact_la	ta2_nervous_to_tna	suprascapular nerve	suprascapular nerve
 TA2:6412	TNA:6602	exact	exact_la	ta2_nervous_to_tna	subclavian nerve	subclavian nerve
 TA2:6413	TNA:6589	close	norm_en	ta2_nervous_to_tna	accessory phrenic nerves	accessory phrenic nerve
 TA2:6414	TNA:6609	close	parent_qualified_en	ta2_nervous_to_tna	infraclavicular part of brachial plexus	infraclavicular part
-TA2:6418	TNA:9683	close	parent_qualified_en	ta2_nervous_to_tna	branches of lateral cord of brachial plexus	branch of lateral cord
+TA2:6418	TNA:9683	close	parent_qualified_en	ta2_nervous_to_tna	branches of lateral cord of brachial plexus	branches of lateral cord
 TA2:6419	TNA:6607	exact	exact_la	ta2_nervous_to_tna	lateral pectoral nerve	lateral pectoral nerve
 TA2:6421	TNA:6613	exact	exact_la	ta2_nervous_to_tna	musculocutaneous nerve	musculocutaneous nerve
-TA2:6422	TNA:6614	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of musculocutaneous nerve	muscular branch
+TA2:6422	TNA:6614	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of musculocutaneous nerve	muscular branches
 TA2:6423	TNA:6615	exact	exact_la	ta2_nervous_to_tna	lateral antebrachial cutaneous nerve	lateral antebrachial cutaneous nerve
 TA2:6424	TNA:6622	exact	exact_la	ta2_nervous_to_tna	lateral root of median nerve	lateral root of median nerve
 TA2:6425	TNA:9684	exact	exact_la	ta2_nervous_to_tna	lateral root of ulnar nerve	lateral root of ulnar nerve
-TA2:6426	TNA:9686	close	parent_qualified_en	ta2_nervous_to_tna	branches of posterior cord of brachial plexus	branch of posterior cord
-TA2:6427	TNA:6604	close	norm_en	ta2_nervous_to_tna	subscapular nerves	subscapular nerve
+TA2:6426	TNA:9686	close	parent_qualified_en	ta2_nervous_to_tna	branches of posterior cord of brachial plexus	branches of posterior cord
+TA2:6427	TNA:6604	exact	exact_la	ta2_nervous_to_tna	subscapular nerves	subscapular nerves
 TA2:6428	TNA:9687	exact	exact_la	ta2_nervous_to_tna	superior subscapular nerve	superior subscapular nerve
 TA2:6429	TNA:9688	exact	exact_la	ta2_nervous_to_tna	inferior subscapular nerve	inferior subscapular nerve
 TA2:6430	TNA:6605	exact	exact_la	ta2_nervous_to_tna	thoracodorsal nerve	thoracodorsal nerve
 TA2:6431	TNA:6638	exact	exact_la	ta2_nervous_to_tna	radial nerve	radial nerve
 TA2:6432	TNA:6639	exact	exact_la	ta2_nervous_to_tna	posterior brachial cutaneous nerve	posterior cutaneous nerve of arm
 TA2:6434	TNA:6641	exact	exact_la	ta2_nervous_to_tna	posterior antebrachial cutaneous nerve	posterior cutaneous nerve of forearm
-TA2:6435	TNA:6642	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of radial nerve	muscular branch
+TA2:6435	TNA:6642	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of radial nerve	muscular branches
 TA2:6436	TNA:6643	close	parent_qualified_en	ta2_nervous_to_tna	deep branch of radial nerve	deep branch
 TA2:6437	TNA:6644	exact	exact_en	ta2_nervous_to_tna	posterior interosseous nerve of forearm	posterior interosseous nerve of forearm
 TA2:6438	TNA:6645	close	parent_qualified_en	ta2_nervous_to_tna	superficial branch of radial nerve	superficial branch
 TA2:6440	TNA:6648	exact	exact_la	ta2_nervous_to_tna	axillary nerve	axillary nerve
-TA2:6441	TNA:6649	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of axillary nerve	muscular branch
+TA2:6441	TNA:6649	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of axillary nerve	muscular branches
 TA2:6442	TNA:6640	exact	exact_la	ta2_nervous_to_tna	superior lateral brachial cutaneous nerve	superior lateral cutaneous nerve of arm
-TA2:6443	TNA:9689	close	parent_qualified_en	ta2_nervous_to_tna	branches of medial cord of brachial plexus	branch of medial cord
+TA2:6443	TNA:9689	close	parent_qualified_en	ta2_nervous_to_tna	branches of medial cord of brachial plexus	branches of medial cord
 TA2:6444	TNA:6606	exact	exact_la	ta2_nervous_to_tna	medial pectoral nerve	medial pectoral nerve
 TA2:6445	TNA:6616	exact	exact_la	ta2_nervous_to_tna	medial brachial cutaneous nerve	medial brachial cutaneous nerve
 TA2:6446	TNA:6617	exact	exact_la	ta2_nervous_to_tna	medial antebrachial cutaneous nerve	medial cutaneous antebrachial nerve
 TA2:6449	TNA:6629	exact	exact_la	ta2_nervous_to_tna	ulnar nerve	ulnar nerve
-TA2:6450	TNA:6630	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of ulnar nerve	muscular branch
+TA2:6450	TNA:6630	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of ulnar nerve	muscular branches
 TA2:6451	TNA:6631	close	parent_qualified_en	ta2_nervous_to_tna	dorsal branch of ulnar nerve	dorsal branch
 TA2:6453	TNA:6633	close	parent_qualified_en	ta2_nervous_to_tna	palmar branch of ulnar nerve	palmar branch
 TA2:6454	TNA:6634	close	parent_qualified_en	ta2_nervous_to_tna	superficial branch of ulnar nerve	superficial branch
@@ -777,39 +818,39 @@ TA2:6457	TNA:6637	close	parent_qualified_en	ta2_nervous_to_tna	deep branch of ul
 TA2:6458	TNA:6621	exact	exact_la	ta2_nervous_to_tna	medial root of median nerve	medial root of median nerve
 TA2:6459	TNA:6620	exact	exact_la	ta2_nervous_to_tna	median nerve	median nerve
 TA2:6460	TNA:6623	exact	exact_en	ta2_nervous_to_tna	anterior interosseous nerve of forearm	anterior antebrachial interosseous nerve
-TA2:6461	TNA:6624	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of median nerve	muscular branch
+TA2:6461	TNA:6624	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of median nerve	muscular branches
 TA2:6462	TNA:6625	close	parent_qualified_en	ta2_nervous_to_tna	palmar branch of median nerve	palmar branch
 TA2:6464	TNA:9690	close	parent_qualified_en	ta2_nervous_to_tna	recurrent branch of median nerve	recurrent branch
-TA2:6467	TNA:6651	close	norm_en	ta2_nervous_to_tna	thoracic nerves	thoracic nerve
+TA2:6467	TNA:6651	exact	exact_la	ta2_nervous_to_tna	thoracic nerves	thoracic nerves
 TA2:6470	TNA:6656	close	norm_en	ta2_nervous_to_tna	anterior rami of thoracic nerves	anterior ramus of thoracic nerve
 TA2:6476	TNA:9648	exact	exact_la	ta2_nervous_to_tna	intercostobrachial nerve	lateral cutaneous branch
 TA2:6477	TNA:9662	exact	exact_la	ta2_nervous_to_tna	accessory intercostobrachial nerve	accessory intercostobrachial nerve
 TA2:6485	TNA:6666	exact	exact_la	ta2_nervous_to_tna	subcostal nerve	subcostal nerve
-TA2:6489	TNA:6667	close	norm_en	ta2_nervous_to_tna	lumbar nerves	lumbar nerve
+TA2:6489	TNA:6667	exact	exact_la	ta2_nervous_to_tna	lumbar nerves	lumbar nerves
 TA2:6496	TNA:6684	exact	exact_la	ta2_nervous_to_tna	iliohypogastric nerve	iliohypogastric nerve
 TA2:6497	TNA:6685	close	parent_qualified_en	ta2_nervous_to_tna	lateral cutaneous branch of iliohypogastric nerve	lateral cutaneous branch
 TA2:6498	TNA:6686	close	parent_qualified_en	ta2_nervous_to_tna	anterior cutaneous branch of iliohypogastric nerve	anterior cutaneous branch
 TA2:6499	TNA:6687	exact	exact_la	ta2_nervous_to_tna	ilioinguinal nerve	ilioinguinal nerve
-TA2:6500	TNA:6688	close	norm_en	ta2_nervous_to_tna	anterior labial nerves	anterior labial nerve ♀
-TA2:6501	TNA:6689	close	norm_en	ta2_nervous_to_tna	anterior scrotal nerves	anterior scrotal nerve ♂
+TA2:6500	TNA:6688	exact	exact_la	ta2_nervous_to_tna	anterior labial nerves	anterior labial nerves ♀
+TA2:6501	TNA:6689	exact	exact_la	ta2_nervous_to_tna	anterior scrotal nerves	anterior scrotal nerves ♂
 TA2:6504	TNA:6708	exact	exact_la	ta2_nervous_to_tna	lumbosacral trunk	lumbosacral trunk
 TA2:6505	TNA:10019	close	parent_qualified_en	ta2_nervous_to_tna	posterior division of lumbosacral trunk	posterior subdivision
 TA2:6506	TNA:10020	close	parent_qualified_en	ta2_nervous_to_tna	anterior division of lumbosacral trunk	anterior subdivision
-TA2:6507	TNA:6675	close	norm_en	ta2_nervous_to_tna	sacral nerves	sacral nerve
+TA2:6507	TNA:6675	exact	exact_la	ta2_nervous_to_tna	sacral nerves	sacral nerves
 TA2:6513	TNA:6727	exact	exact_la	ta2_nervous_to_tna	coccygeal nerve	coccygeal nerve
 TA2:6516	TNA:6682	exact	exact_en	ta2_nervous_to_tna	lumbosacral plexus	lumbosacral plexus
 TA2:6517	TNA:6683	exact	exact_la	ta2_nervous_to_tna	lumbar plexus	lumbar plexus
 TA2:6518	TNA:9059	exact	exact_la	ta2_nervous_to_tna	posterior part of lumbar plexus	posterior part of lumbar plexus
 TA2:6519	TNA:9058	exact	exact_la	ta2_nervous_to_tna	anterior part of lumbar plexus	anterior part of lumbar plexus
-TA2:6520	TNA:9692	close	norm_la	ta2_nervous_to_tna	branches of posterior part of lumbar plexus	branch of posterior part of lumbar plexus
+TA2:6520	TNA:9692	exact	exact_la	ta2_nervous_to_tna	branches of posterior part of lumbar plexus	branches of posterior part of lumbar plexus
 TA2:6521	TNA:6693	exact	exact_en	ta2_nervous_to_tna	lateral femoral cutaneous nerve	lateral femoral cutaneous nerve
 TA2:6522	TNA:6702	exact	exact_la	ta2_nervous_to_tna	femoral nerve	femoral nerve
-TA2:6523	TNA:6703	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of femoral nerve	muscular branch
-TA2:6524	TNA:6704	close	parent_qualified_en	ta2_nervous_to_tna	anterior cutaneous branches of femoral nerve	anterior cutaneous branch
+TA2:6523	TNA:6703	close	parent_qualified_en	ta2_nervous_to_tna	muscular branches of femoral nerve	muscular branches
+TA2:6524	TNA:6704	close	parent_qualified_en	ta2_nervous_to_tna	anterior cutaneous branches of femoral nerve	anterior cutaneous branches
 TA2:6525	TNA:6705	exact	exact_la	ta2_nervous_to_tna	saphenous nerve	saphenous nerve
 TA2:6526	TNA:6706	close	parent_qualified_en	ta2_nervous_to_tna	infrapatellar branch of saphenous nerve	infrapatellar branch
-TA2:6527	TNA:6707	close	parent_qualified_en	ta2_nervous_to_tna	medial crural cutaneous branches of saphenous nerve	medial crural cutaneous branch
-TA2:6528	TNA:9691	close	norm_la	ta2_nervous_to_tna	branches of anterior part of lumbar plexus	branch of anterior part of lumbar plexus
+TA2:6527	TNA:6707	close	parent_qualified_en	ta2_nervous_to_tna	medial crural cutaneous branches of saphenous nerve	medial crural cutaneous branches
+TA2:6528	TNA:9691	exact	exact_la	ta2_nervous_to_tna	branches of anterior part of lumbar plexus	branches of anterior part of lumbar plexus
 TA2:6529	TNA:6690	exact	exact_la	ta2_nervous_to_tna	genitofemoral nerve	genitofemoral nerve
 TA2:6530	TNA:6691	close	parent_qualified_en	ta2_nervous_to_tna	genital branch of genitofemoral nerve	genital branch
 TA2:6531	TNA:6692	close	parent_qualified_en	ta2_nervous_to_tna	femoral branch of genitofemoral nerve	femoral branch
@@ -821,41 +862,41 @@ TA2:6538	TNA:6701	exact	exact_la	ta2_nervous_to_tna	accessory obturator nerve	ac
 TA2:6539	TNA:6709	exact	exact_la	ta2_nervous_to_tna	sacral plexus	sacral plexus
 TA2:6540	TNA:9668	exact	exact_la	ta2_nervous_to_tna	posterior part of sacral plexus	posterior part of sacral plexus
 TA2:6541	TNA:9667	close	parent_qualified_en	ta2_nervous_to_tna	anterior part of sacral plexus	anterior part
-TA2:6542	TNA:9700	close	norm_la	ta2_nervous_to_tna	branches of posterior part of sacral plexus	branch of posterior part of sacral plexus
+TA2:6542	TNA:9700	exact	exact_la	ta2_nervous_to_tna	branches of posterior part of sacral plexus	branches of posterior part of sacral plexus
 TA2:6543	TNA:6713	exact	exact_la	ta2_nervous_to_tna	superior gluteal nerve	superior gluteal nerve
 TA2:6544	TNA:6714	exact	exact_la	ta2_nervous_to_tna	inferior gluteal nerve	inferior gluteal nerve
 TA2:6545	TNA:6711	exact	exact_la	ta2_nervous_to_tna	nerve to piriformis muscle	nerve to piriform muscle
 TA2:6546	TNA:6718	exact	exact_la	ta2_nervous_to_tna	perforating cutaneous nerve	perforating cutaneous nerve
-TA2:6549	TNA:9693	close	parent_qualified_en	ta2_nervous_to_tna	branches of anterior part of sacral plexus	branch of anterior part
+TA2:6549	TNA:9693	close	parent_qualified_en	ta2_nervous_to_tna	branches of anterior part of sacral plexus	branches of anterior part
 TA2:6554	TNA:6719	exact	exact_en	ta2_nervous_to_tna	pudendal nerve	pudendal nerve
 TA2:6555	TNA:6720	exact	exact_la	ta2_nervous_to_tna	inferior anal nerve	inferior anal nerve
 TA2:6556	TNA:9698	exact	exact_la	ta2_nervous_to_tna	perineal nerve	perineal nerve
-TA2:6558	TNA:6722	close	norm_en	ta2_nervous_to_tna	posterior labial nerves	posterior labial nerve ♀
-TA2:6559	TNA:6723	close	norm_en	ta2_nervous_to_tna	posterior scrotal nerves	posterior scrotal nerve ♂
+TA2:6558	TNA:6722	exact	exact_la	ta2_nervous_to_tna	posterior labial nerves	posterior labial nerves ♀
+TA2:6559	TNA:6723	exact	exact_la	ta2_nervous_to_tna	posterior scrotal nerves	posterior scrotal nerves ♂
 TA2:6562	TNA:6725	exact	exact_la	ta2_nervous_to_tna	dorsal nerve of clitoris	dorsal nerve of clitoris ♀
 TA2:6563	TNA:6726	exact	exact_la	ta2_nervous_to_tna	dorsal nerve of penis	dorsal nerve of penis ♂
 TA2:6566	TNA:6715	exact	exact_en	ta2_nervous_to_tna	posterior femoral cutaneous nerve	posterior femoral cutaneous nerve
-TA2:6567	TNA:6716	close	norm_en	ta2_nervous_to_tna	inferior gluteal cutaneous nerves	inferior clunial nerve
-TA2:6568	TNA:6717	close	parent_qualified_en	ta2_nervous_to_tna	perineal branches of posterior femoral cutaneous nerve	perineal branch
+TA2:6567	TNA:6716	exact	exact_en	ta2_nervous_to_tna	inferior gluteal cutaneous nerves	inferior clunial nerves
+TA2:6568	TNA:6717	close	parent_qualified_en	ta2_nervous_to_tna	perineal branches of posterior femoral cutaneous nerve	perineal branches
 TA2:6569	TNA:6730	exact	exact_la	ta2_nervous_to_tna	sciatic nerve	ischial nerve
 TA2:6571	TNA:6731	exact	exact_la	ta2_nervous_to_tna	common fibular nerve	common fibular nerve
 TA2:6572	TNA:6732	exact	exact_la	ta2_nervous_to_tna	lateral sural cutaneous nerve	lateral sural cutaneous nerve
 TA2:6573	TNA:6733	close	parent_qualified_en	ta2_nervous_to_tna	sural communicating branch of common fibular nerve	sural communicating branch
 TA2:6574	TNA:6734	exact	exact_la	ta2_nervous_to_tna	superficial fibular nerve	superficial fibular nerve
-TA2:6575	TNA:6735	close	norm_en	ta2_nervous_to_tna	muscular branches of superficial fibular nerve	muscular branch of superficial fibular nerve
+TA2:6575	TNA:6735	exact	exact_la	ta2_nervous_to_tna	muscular branches of superficial fibular nerve	muscular branches of superficial fibular nerve
 TA2:6576	TNA:6736	exact	exact_la	ta2_nervous_to_tna	medial dorsal cutaneous nerve of foot	medial dorsal cutaneous nerve
 TA2:6577	TNA:6737	exact	exact_la	ta2_nervous_to_tna	intermediate dorsal cutaneous nerve of foot	intermediate dorsal cutaneous nerve
-TA2:6578	TNA:6738	close	norm_en	ta2_nervous_to_tna	dorsal digital branches of superficial fibular nerve	dorsal digital nerve of foot
+TA2:6578	TNA:6738	exact	exact_la	ta2_nervous_to_tna	dorsal digital branches of superficial fibular nerve	dorsal digital nerves of foot
 TA2:6579	TNA:6739	exact	exact_la	ta2_nervous_to_tna	deep fibular nerve	deep fibular nerve
-TA2:6580	TNA:6740	close	norm_en	ta2_nervous_to_tna	muscular branches of deep fibular nerve	muscular branch of deep fibular nerve
-TA2:6581	TNA:6741	close	norm_en	ta2_nervous_to_tna	dorsal digital branches of deep fibular nerve	dorsal digital nerve of foot
+TA2:6580	TNA:6740	exact	exact_la	ta2_nervous_to_tna	muscular branches of deep fibular nerve	muscular branches of deep fibular nerve
+TA2:6581	TNA:6741	exact	exact_la	ta2_nervous_to_tna	dorsal digital branches of deep fibular nerve	dorsal digital nerves of foot
 TA2:6582	TNA:6742	exact	exact_la	ta2_nervous_to_tna	tibial nerve	tibial nerve
-TA2:6583	TNA:6743	close	norm_en	ta2_nervous_to_tna	muscular branches of tibial nerve	muscular branch of tibial nerve
+TA2:6583	TNA:6743	exact	exact_la	ta2_nervous_to_tna	muscular branches of tibial nerve	muscular branches of tibial nerve
 TA2:6585	TNA:6745	exact	exact_la	ta2_nervous_to_tna	medial sural cutaneous nerve	medial sural cutaneous nerve
 TA2:6586	TNA:6746	exact	exact_la	ta2_nervous_to_tna	sural nerve	sural nerve
 TA2:6587	TNA:6747	exact	exact_la	ta2_nervous_to_tna	lateral dorsal cutaneous nerve of foot	lateral dorsal cutaneous nerve
-TA2:6588	TNA:6748	close	parent_qualified_en	ta2_nervous_to_tna	lateral calcaneal branches of sural nerve	lateral calcaneal branch
-TA2:6589	TNA:6749	close	parent_qualified_en	ta2_nervous_to_tna	medial calcaneal branches of tibial nerve	medial calcaneal branch
+TA2:6588	TNA:6748	close	parent_qualified_en	ta2_nervous_to_tna	lateral calcaneal branches of sural nerve	lateral calcaneal branches
+TA2:6589	TNA:6749	close	parent_qualified_en	ta2_nervous_to_tna	medial calcaneal branches of tibial nerve	medial calcaneal branches
 TA2:6590	TNA:6750	exact	exact_la	ta2_nervous_to_tna	medial plantar nerve	medial plantar nerve
 TA2:6593	TNA:6753	exact	exact_la	ta2_nervous_to_tna	lateral plantar nerve	lateral plantar nerve
 TA2:6594	TNA:6754	exact	exact_la	ta2_nervous_to_tna	superficial branch of lateral plantar nerve	superficial branch of lateral plantar nerve
@@ -865,48 +906,49 @@ TA2:6599	TNA:6729	exact	exact_en	ta2_nervous_to_tna	anococcygeal nerve	anococcyg
 TA2:6600	TNA:6758	close	parent_qualified_en	ta2_nervous_to_tna	autonomic division of peripheral nervous system	autonomic subdivision
 TA2:6601	TNA:6759	close	parent_qualified_en	ta2_nervous_to_tna	thoracolumbar part of autonomic division	thoracolumbar part
 TA2:6602	TNA:6760	exact	exact_la	ta2_nervous_to_tna	sympathetic trunk	sympathetic trunk
-TA2:6604	TNA:6761	close	norm_en	ta2_nervous_to_tna	paravertebral ganglia	paravertebral ganglion
-TA2:6605	TNA:6766	close	norm_en	ta2_nervous_to_tna	intermediate ganglia	intermediate ganglion
-TA2:6606	TNA:8275	close	norm_la	ta2_nervous_to_tna	ganglia of sympathetic trunk	ganglion of sympathetic trunk
-TA2:6607	TNA:9386	close	norm_en	ta2_nervous_to_tna	cervical ganglia	cervical ganglion
+TA2:6603	TNA:6762	exact	exact_la	ta2_nervous_to_tna	interganglionic branches	interganglionary branches
+TA2:6604	TNA:6761	exact	exact_la	ta2_nervous_to_tna	paravertebral ganglia	paravertebral ganglia
+TA2:6605	TNA:6766	exact	exact_la	ta2_nervous_to_tna	intermediate ganglia	intermediate ganglia
+TA2:6606	TNA:8275	exact	exact_la	ta2_nervous_to_tna	ganglia of sympathetic trunk	ganglia of sympathetic trunk
+TA2:6607	TNA:9386	exact	exact_la	ta2_nervous_to_tna	cervical ganglia	cervical ganglia
 TA2:6608	TNA:6767	exact	exact_la	ta2_nervous_to_tna	superior cervical ganglion	superior cervical ganglion
 TA2:6609	TNA:6774	exact	exact_la	ta2_nervous_to_tna	middle cervical ganglion	middle cervical ganglion
 TA2:6610	TNA:6775	exact	exact_la	ta2_nervous_to_tna	vertebral ganglion	vertebral ganglion
 TA2:6611	TNA:6778	exact	exact_la	ta2_nervous_to_tna	inferior cervical ganglion	cervicothoracic ganglion
 TA2:6612	TNA:6778	exact	exact_la	ta2_nervous_to_tna	cervicothoracic ganglion	cervicothoracic ganglion
-TA2:6613	TNA:6782	close	norm_en	ta2_nervous_to_tna	thoracic ganglia	thoracic ganglion
-TA2:6614	TNA:6791	close	norm_en	ta2_nervous_to_tna	lumbar ganglia	lumbar ganglion
-TA2:6615	TNA:6793	close	norm_en	ta2_nervous_to_tna	sacral ganglia	sacral ganglion
+TA2:6613	TNA:6782	exact	exact_la	ta2_nervous_to_tna	thoracic ganglia	thoracic ganglia
+TA2:6614	TNA:6791	exact	exact_la	ta2_nervous_to_tna	lumbar ganglia	lumbar ganglia
+TA2:6615	TNA:6793	exact	exact_la	ta2_nervous_to_tna	sacral ganglia	sacral ganglia
 TA2:6616	TNA:6795	exact	exact_la	ta2_nervous_to_tna	ganglion impar	ganglion impar
 TA2:6618	TNA:6768	exact	exact_la	ta2_nervous_to_tna	jugular nerve	jugular nerve
 TA2:6619	TNA:6769	exact	exact_la	ta2_nervous_to_tna	internal carotid nerve	internal carotid nerve
-TA2:6620	TNA:6771	close	norm_en	ta2_nervous_to_tna	external carotid nerves	external carotid nerve
-TA2:6621	TNA:6772	close	norm_en	ta2_nervous_to_tna	laryngopharyngeal nerves	laryngopharyngeal branch
+TA2:6620	TNA:6771	exact	exact_la	ta2_nervous_to_tna	external carotid nerves	external carotid nerves
+TA2:6621	TNA:6772	exact	exact_la	ta2_nervous_to_tna	laryngopharyngeal nerves	laryngopharyngeal branches
 TA2:6622	TNA:6773	exact	exact_la	ta2_nervous_to_tna	superior cervical cardiac nerve	superior cervical cardiac nerve
 TA2:6623	TNA:6776	exact	exact_la	ta2_nervous_to_tna	middle cervical cardiac nerve	middle cervical cardiac nerve
 TA2:6624	TNA:6779	exact	exact_en	ta2_nervous_to_tna	ansa subclavia	ansa subclavia
 TA2:6625	TNA:6780	exact	exact_la	ta2_nervous_to_tna	inferior cervical cardiac nerve	inferior cervical cardiac nerve
 TA2:6626	TNA:6781	exact	exact_la	ta2_nervous_to_tna	vertebral nerve	vertebral nerve
-TA2:6627	TNA:9446	close	norm_en	ta2_nervous_to_tna	thoracic visceral nerves	thoracic visceral branch
-TA2:6628	TNA:6783	close	norm_en	ta2_nervous_to_tna	thoracic cardiac nerves	thoracic cardiac branch
-TA2:6629	TNA:6784	close	norm_en	ta2_nervous_to_tna	thoracic pulmonary nerves	thoracic pulmonary branch
-TA2:6630	TNA:6785	close	norm_en	ta2_nervous_to_tna	esophageal nerves	œsophageal branch
+TA2:6627	TNA:9446	exact	exact_la	ta2_nervous_to_tna	thoracic visceral nerves	thoracic visceral branches
+TA2:6628	TNA:6783	exact	exact_la	ta2_nervous_to_tna	thoracic cardiac nerves	thoracic cardiac branches
+TA2:6629	TNA:6784	exact	exact_la	ta2_nervous_to_tna	thoracic pulmonary nerves	thoracic pulmonary branches
+TA2:6630	TNA:6785	close	norm_en	ta2_nervous_to_tna	esophageal nerves	œsophageal branches
 TA2:6631	TNA:6786	exact	exact_la	ta2_nervous_to_tna	greater thoracic splanchnic nerve	greater thoracic splanchnic nerve
 TA2:6632	TNA:6788	exact	exact_la	ta2_nervous_to_tna	lesser thoracic splanchnic nerve	lesser thoracic splanchnic nerve
 TA2:6634	TNA:6790	exact	exact_la	ta2_nervous_to_tna	least thoracic splanchnic nerve	ima thoracic splanchnic nerve
-TA2:6635	TNA:6792	close	norm_en	ta2_nervous_to_tna	lumbar splanchnic nerves	lumbar splanchnic nerve
-TA2:6636	TNA:6794	close	norm_en	ta2_nervous_to_tna	sacral splanchnic nerves	sacral splanchnic nerve
-TA2:6637	TNA:9472	close	norm_en	ta2_nervous_to_tna	prevertebral ganglia	prevertebral ganglion
+TA2:6635	TNA:6792	exact	exact_la	ta2_nervous_to_tna	lumbar splanchnic nerves	lumbar splanchnic nerves
+TA2:6636	TNA:6794	exact	exact_la	ta2_nervous_to_tna	sacral splanchnic nerves	sacral splanchnic nerves
+TA2:6637	TNA:9472	exact	exact_la	ta2_nervous_to_tna	prevertebral ganglia	prevertebral ganglia
 TA2:6638	TNA:6787	exact	exact_en	ta2_nervous_to_tna	thoracic splanchnic ganglion	thoracic splanchnic ganglion
-TA2:6639	TNA:6843	close	norm_en	ta2_nervous_to_tna	celiac ganglia	coeliac ganglion
+TA2:6639	TNA:6843	exact	exact_la	ta2_nervous_to_tna	celiac ganglia	coeliac ganglia
 TA2:6641	TNA:6846	exact	exact_la	ta2_nervous_to_tna	superior mesenteric ganglion	superior mesenteric ganglion
 TA2:6642	TNA:6854	exact	exact_la	ta2_nervous_to_tna	inferior mesenteric ganglion	inferior mesenteric ganglion
-TA2:6643	TNA:6365	close	norm_en	ta2_nervous_to_tna	perivascular plexuses	perivascular plexus
+TA2:6643	TNA:6365	exact	exact_la	ta2_nervous_to_tna	perivascular plexuses	perivascular plexus
 TA2:6644	TNA:6819	exact	exact_la	ta2_nervous_to_tna	common carotid plexus	common carotid plexus
 TA2:6645	TNA:6820	exact	exact_la	ta2_nervous_to_tna	internal carotid plexus	internal carotid plexus
 TA2:6646	TNA:6800	exact	exact_la	ta2_nervous_to_tna	sympathetic root of ciliary ganglion	sympathetic root of ciliary ganglion
 TA2:6647	TNA:6804	exact	exact_la	ta2_nervous_to_tna	deep petrosal nerve	sympathetic root of pterygopalatine ganglion
-TA2:6648	TNA:6508	close	norm_en	ta2_nervous_to_tna	caroticotympanic nerves	caroticotympanic nerve
+TA2:6648	TNA:6508	exact	exact_la	ta2_nervous_to_tna	caroticotympanic nerves	caroticotympanic nerves
 TA2:6649	TNA:6770	exact	exact_la	ta2_nervous_to_tna	pineal nerve	pineal nerve
 TA2:6650	TNA:6822	exact	exact_la	ta2_nervous_to_tna	cavernous plexus	cavernous plexus
 TA2:6651	TNA:6823	exact	exact_la	ta2_nervous_to_tna	external carotid plexus	external carotid plexus
@@ -921,39 +963,39 @@ TA2:6660	TNA:6861	exact	exact_la	ta2_nervous_to_tna	femoral plexus	femoral plexu
 TA2:6661	TNA:6797	close	parent_qualified_en	ta2_nervous_to_tna	craniosacral part of autonomic division	craniosacral part
 TA2:6662	TNA:6798	exact	exact_en	ta2_nervous_to_tna	cranial part	cranial part
 TA2:6663	TNA:6799	exact	exact_la	ta2_nervous_to_tna	ciliary ganglion	ciliary ganglion
-TA2:6664	TNA:6801	close	norm_en	ta2_nervous_to_tna	short ciliary nerves	short ciliary nerve
+TA2:6664	TNA:6801	exact	exact_la	ta2_nervous_to_tna	short ciliary nerves	short ciliary nerves
 TA2:6665	TNA:6802	exact	exact_la	ta2_nervous_to_tna	pterygopalatine ganglion	pterygopalatine ganglion
 TA2:6667	TNA:6805	exact	exact_la	ta2_nervous_to_tna	submandibular ganglion	submandibular ganglion
 TA2:6671	TNA:6810	exact	exact_la	ta2_nervous_to_tna	otic ganglion	otic ganglion
 TA2:6673	TNA:9057	close	parent_qualified_en	ta2_nervous_to_tna	vagal part of autonomic division	vagal part
 TA2:6674	TNA:6540	exact	exact_la	ta2_nervous_to_tna	anterior vagal trunk	anterior vagal trunk
-TA2:6675	TNA:6541	close	parent_qualified_en	ta2_nervous_to_tna	anterior gastric branches of anterior vagal trunk	anterior gastric branch
-TA2:6677	TNA:6543	close	parent_qualified_en	ta2_nervous_to_tna	hepatic branches of anterior vagal trunk	hepatic branch
+TA2:6675	TNA:6541	close	parent_qualified_en	ta2_nervous_to_tna	anterior gastric branches of anterior vagal trunk	anterior gastric branches
+TA2:6677	TNA:6543	close	parent_qualified_en	ta2_nervous_to_tna	hepatic branches of anterior vagal trunk	hepatic branches
 TA2:6678	TNA:6544	close	parent_qualified_en	ta2_nervous_to_tna	pyloric branch of anterior vagal trunk	pyloric branch
 TA2:6679	TNA:6545	exact	exact_la	ta2_nervous_to_tna	posterior vagal trunk	posterior vagal trunk
-TA2:6680	TNA:6546	close	parent_qualified_en	ta2_nervous_to_tna	posterior gastric branches of posterior vagal trunk	posterior gastric branch
-TA2:6682	TNA:6548	close	parent_qualified_en	ta2_nervous_to_tna	celiac branches of posterior vagal trunk	coeliac branch
-TA2:6683	TNA:6549	close	parent_qualified_en	ta2_nervous_to_tna	renal branches of posterior vagal trunk	renal branch
+TA2:6680	TNA:6546	close	parent_qualified_en	ta2_nervous_to_tna	posterior gastric branches of posterior vagal trunk	posterior gastric branches
+TA2:6682	TNA:6548	close	parent_qualified_en	ta2_nervous_to_tna	celiac branches of posterior vagal trunk	coeliac branches
+TA2:6683	TNA:6549	close	parent_qualified_en	ta2_nervous_to_tna	renal branches of posterior vagal trunk	renal branches
 TA2:6684	TNA:6812	close	parent_qualified_en	ta2_nervous_to_tna	sacral part of autonomic division	sacral part
-TA2:6685	TNA:6814	close	norm_en	ta2_nervous_to_tna	pelvic splanchnic nerves	pelvic splanchnic nerve
-TA2:6686	TNA:6817	close	norm_en	ta2_nervous_to_tna	visceral part of autonomic division	visceral plexus
-TA2:6687	TNA:6827	close	norm_en	ta2_nervous_to_tna	thoracic plexuses	thoracic plexus
+TA2:6685	TNA:6814	exact	exact_la	ta2_nervous_to_tna	pelvic splanchnic nerves	pelvic splanchnic nerves
+TA2:6686	TNA:6817	exact	exact_la	ta2_nervous_to_tna	visceral part of autonomic division	visceral plexus
+TA2:6687	TNA:6827	exact	exact_la	ta2_nervous_to_tna	thoracic plexuses	thoracic plexus
 TA2:6688	TNA:6829	exact	exact_la	ta2_nervous_to_tna	cardiac plexus	cardiac plexus
-TA2:6689	TNA:6830	close	norm_en	ta2_nervous_to_tna	cardiac ganglia	cardiac ganglion
+TA2:6689	TNA:6830	exact	exact_la	ta2_nervous_to_tna	cardiac ganglia	cardiac ganglia
 TA2:6690	TNA:6831	exact	exact_en	ta2_nervous_to_tna	esophageal plexus	œsophageal plexus
 TA2:6691	TNA:6832	exact	exact_la	ta2_nervous_to_tna	pulmonary plexus	pulmonary plexus
-TA2:6692	TNA:6834	close	norm_en	ta2_nervous_to_tna	abdominal plexuses	abdominal plexus
+TA2:6692	TNA:6834	exact	exact_la	ta2_nervous_to_tna	abdominal plexuses	abdominal plexus
 TA2:6693	TNA:9550	exact	exact_la	ta2_nervous_to_tna	phrenic plexus	phrenic plexus
-TA2:6694	TNA:6836	close	norm_en	ta2_nervous_to_tna	phrenic ganglia	phrenic ganglion
+TA2:6694	TNA:6836	exact	exact_la	ta2_nervous_to_tna	phrenic ganglia	phrenic ganglia
 TA2:6695	TNA:6847	exact	exact_la	ta2_nervous_to_tna	abdominal aortic plexus	abdominal aortic plexus
 TA2:6696	TNA:6837	exact	exact_la	ta2_nervous_to_tna	celiac plexus	coeliac plexus
 TA2:6697	TNA:6838	exact	exact_la	ta2_nervous_to_tna	hepatic plexus	hepatic plexus
 TA2:6698	TNA:6839	exact	exact_la	ta2_nervous_to_tna	splenic plexus	splenic plexus
-TA2:6699	TNA:6840	close	norm_en	ta2_nervous_to_tna	gastric plexuses	gastric plexus
+TA2:6699	TNA:6840	exact	exact_la	ta2_nervous_to_tna	gastric plexuses	gastric plexus
 TA2:6700	TNA:6841	exact	exact_la	ta2_nervous_to_tna	pancreatic plexus	pancreatic plexus
 TA2:6701	TNA:6842	exact	exact_la	ta2_nervous_to_tna	suprarenal plexus	suprarenal plexus
 TA2:6702	TNA:6848	exact	exact_la	ta2_nervous_to_tna	renal plexus	renal plexus
-TA2:6703	TNA:6849	close	norm_en	ta2_nervous_to_tna	renal ganglia	renal ganglion
+TA2:6703	TNA:6849	exact	exact_la	ta2_nervous_to_tna	renal ganglia	renal ganglia
 TA2:6704	TNA:6850	exact	exact_la	ta2_nervous_to_tna	ureteric plexus	ureteric plexus
 TA2:6705	TNA:6845	exact	exact_la	ta2_nervous_to_tna	superior mesenteric plexus	superior mesenteric plexus
 TA2:6706	TNA:6851	exact	exact_la	ta2_nervous_to_tna	ovarian plexus	ovarian plexus ♀
@@ -962,20 +1004,20 @@ TA2:6708	TNA:6847	exact	exact_la	ta2_nervous_to_tna	intermesenteric plexus	abdom
 TA2:6709	TNA:6853	exact	exact_la	ta2_nervous_to_tna	inferior mesenteric plexus	inferior mesenteric plexus
 TA2:6710	TNA:6855	exact	exact_la	ta2_nervous_to_tna	superior anorectal plexus	superior rectal plexus
 TA2:6711	TNA:6863	exact	exact_la	ta2_nervous_to_tna	superior hypogastric plexus	superior hypogastric plexus
-TA2:6712	TNA:6862	close	norm_en	ta2_nervous_to_tna	pelvic plexuses	pelvic plexus
-TA2:6713	TNA:6813	close	norm_en	ta2_nervous_to_tna	pelvic ganglia	pelvic ganglion
+TA2:6712	TNA:6862	exact	exact_la	ta2_nervous_to_tna	pelvic plexuses	pelvic plexus
+TA2:6713	TNA:6813	exact	exact_la	ta2_nervous_to_tna	pelvic ganglia	pelvic ganglia
 TA2:6714	TNA:6864	exact	exact_la	ta2_nervous_to_tna	hypogastric nerve	hypogastric nerve
 TA2:6715	TNA:6865	exact	exact_la	ta2_nervous_to_tna	inferior hypogastric plexus	inferior hypogastric plexus
 TA2:6716	TNA:6866	exact	exact_la	ta2_nervous_to_tna	middle anorectal plexus	middle rectal plexus
-TA2:6718	TNA:6868	close	norm_en	ta2_nervous_to_tna	superior anal nerves	superior anal nerve
+TA2:6718	TNA:6868	exact	exact_la	ta2_nervous_to_tna	superior anal nerves	superior anal nerves
 TA2:6719	TNA:6873	exact	exact_la	ta2_nervous_to_tna	vesical plexus	vesical plexus
 TA2:6720	TNA:6872	exact	exact_en	ta2_nervous_to_tna	deferential plexus	deferential plexus ♂
 TA2:6721	TNA:6869	exact	exact_la	ta2_nervous_to_tna	uterovaginal plexus	uterovaginal plexus ♀
-TA2:6722	TNA:6871	close	norm_en	ta2_nervous_to_tna	vaginal nerves	vaginal nerve ♀
-TA2:6723	TNA:6874	close	norm_en	ta2_nervous_to_tna	cavernous nerves of clitoris	cavernous nerve of clitoris ♀
+TA2:6722	TNA:6871	exact	exact_la	ta2_nervous_to_tna	vaginal nerves	vaginal nerves ♀
+TA2:6723	TNA:6874	exact	exact_la	ta2_nervous_to_tna	cavernous nerves of clitoris	cavernous nerves of clitoris ♀
 TA2:6724	TNA:6870	exact	exact_la	ta2_nervous_to_tna	prostatic plexus	prostatic plexus ♂
-TA2:6725	TNA:6875	close	norm_en	ta2_nervous_to_tna	cavernous nerves of penis	cavernous nerve of penis ♂
-TA2:6726	TNA:7697	exact	exact_la	ta2_nervous_to_tna	enteric plexus	enteric plexus
+TA2:6725	TNA:6875	exact	exact_la	ta2_nervous_to_tna	cavernous nerves of penis	cavernous nerves of penis ♂
+TA2:6726	TNA:7697	exact	exact_en	ta2_nervous_to_tna	enteric plexus	enteric plexus
 TA2:6727	TNA:6858	close	norm_en	ta2_nervous_to_tna	myenteric plexus	myenteric nervous plexus
 TA2:6728	TNA:6859	close	norm_en	ta2_nervous_to_tna	submucosal plexus	submucosal nervous plexus
 TA2:6730	TNA:6877	exact	exact_la	ta2_sense_to_tna	olfactory organ	olfactory organ
@@ -1221,7 +1263,7 @@ TA2:7018	TNA:7318	exact	exact_la	ta2_sense_to_tna	lateral semicircular duct	late
 TA2:7019	TNA:7319	exact	exact_la	ta2_sense_to_tna	lateral membranous ampulla	lateral membranous ampulla
 TA2:7020	TNA:14007	exact	exact_la	ta2_sense_to_tna	lateral ampullary crest	lateral ampullary crest
 TA2:7021	TNA:7320	exact	exact_la	ta2_sense_to_tna	simple membranous limb	simple membranous limb
-TA2:7022	TNA:7338	exact	exact_la	ta2_sense_to_tna	cochlear duct	cochlear duct
+TA2:7022	TNA:7336	exact	exact_la	ta2_sense_to_tna	cochlear duct	cochlear labyrinth
 TA2:7023	TNA:7338	exact	exact_la	ta2_sense_to_tna	scala media	cochlear duct
 TA2:7024	TNA:7354	exact	exact_la	ta2_sense_to_tna	vestibular cecum	vestibular caecum
 TA2:7025	TNA:7355	exact	exact_la	ta2_sense_to_tna	cupular cecum	cupular caecum

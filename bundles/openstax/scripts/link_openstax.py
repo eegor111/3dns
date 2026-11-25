@@ -2,20 +2,41 @@
 Deterministic Pass A term linking (no AI) for OpenStax Anatomy and Physiology 2e (M3).
 
 Strictly offline: reads only existing repo datasets:
-- structure keys: data/keys/structures.tsv + bundles/wikipedia/maps/structures_links.tsv
-  (names, short-code stripped forms, non-colliding
-  Wikipedia article titles and safe synonym redirects, hyphen/AE->E/plural variants)
+- canonical FIPAT structure keys: public/data/fipat/{tna_tree.json, ta2_tree.json}
+  (official English names, official synonyms, US/UK spellings, short-code stripped forms,
+  hyphen/AE->E/plural variants, plus optional exact Wikidata/Wikipedia article titles)
 - public/data/substances.json (names and synonyms for hormones, neurotransmitters, ions, metabolites)
 - public/data/text/openstax/{toc.json,index.json,sections/*.json}
 
-Outputs:
-- public/data/text/openstax/links.json (section -> sorted non-overlapping key/substance/topic mentions)
-- .zanatomy_import/reports/openstax_links_report.json (coverage + unmatched terms)
+Why:
+    Links OpenStax textbook prose directly onto canonical FIPAT keys (TNA:<uid> / TA2:<id>)
+    so selecting any 3D mesh or FIPAT Explorer item surfaces its matching textbook sections.
 
-Usage: npm run openstax:link
-       npm run openstax:link -- --section m46676
+How:
+    1. Load canonical FIPAT structures (kind="structure") and their official English synonyms,
+       skipping any phrase claimed by more than one structure key at the same rank.
+    2. Build an offline trie over structure phrases, endogenous substances, and OpenStax index terms.
+    3. Scan every textbook section (paragraphs, tables, callouts, glossary, exercises) and emit
+       non-overlapping mentions to links.json plus coverage counts to openstax_links_report.json.
+
+Requires: fipat-build (public/data/fipat/{tna_tree.json, ta2_tree.json}), openstax fetch.
+
+Sources:
+    - public/data/fipat/{tna_tree.json, ta2_tree.json} (FIPAT/IFAA, CC BY-ND 4.0)
+    - bundles/wikidata/maps/structures.sssom.tsv (optional exact enwiki titles, CC0-1.0)
+    - public/data/substances.json (CC0 / ODbL / CC BY-SA 4.0)
+    - public/data/text/openstax/{toc.json, index.json, sections/*.json} (CC BY-NC-SA 4.0)
+
+Outputs:
+    - public/data/text/openstax/links.json (section -> sorted non-overlapping mentions)
+    - bundles/openstax/reports/openstax_links_report.json (coverage + unmatched terms)
+
+Usage:
+    npm run openstax:link
+    npm run openstax:link -- --section m46676
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -33,11 +54,17 @@ for p in (ROOT_DIR, CURRENT_DIR):
 from fetch_openstax import OUT_DIR, SECTIONS_DIR, write_utf8_json  # noqa: E402
 from pipeline import ui  # noqa: E402
 
-STRUCTURES_PATH = os.path.join(ROOT_DIR, "public", "data", "structures.json")
+FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
+TNA_TREE_PATH = os.path.join(FIPAT_DIR, "tna_tree.json")
+TA2_TREE_PATH = os.path.join(FIPAT_DIR, "ta2_tree.json")
+WIKIDATA_MAP_PATH = os.path.join(ROOT_DIR, "bundles", "wikidata", "maps", "structures.sssom.tsv")
+STRUCTURES_PATH = TA2_TREE_PATH  # retained export symbol for legacy imports
 
 
-def load_json(path):
-    """Read a UTF-8 JSON file."""
+def load_json(path, default=None):
+    """Read a UTF-8 JSON file, returning `default` when the file does not exist."""
+    if not os.path.exists(path):
+        return default
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -47,6 +74,23 @@ INDEX_PATH = os.path.join(OUT_DIR, "index.json")
 TOC_PATH = os.path.join(OUT_DIR, "toc.json")
 LINKS_PATH = os.path.join(OUT_DIR, "links.json")
 REPORT_PATH = os.path.join(BUNDLE_DIR, "reports", "openstax_links_report.json")
+
+STEP = {
+    "name": "openstax-link",
+    "requires": ["fipat-build"],
+    "sources": {
+        "tna_tree": TNA_TREE_PATH,
+        "ta2_tree": TA2_TREE_PATH,
+        "wikidata_map": WIKIDATA_MAP_PATH,
+        "substances": SUBSTANCES_PATH,
+        "toc": TOC_PATH,
+        "index": INDEX_PATH,
+    },
+    "outputs": {
+        "links": LINKS_PATH,
+        "report": REPORT_PATH,
+    },
+}
 
 SHORT_CODE_RE = re.compile(r"\s*\([A-Za-z0-9+]{1,6}\)\s*$")
 WIKI_DISAMBIG_RE = re.compile(r"\s*\([^)]+\)\s*$")
@@ -118,6 +162,7 @@ def tokenize_phrase(text):
 
 
 def strip_outer_parens(text):
+    """Remove a single pair of outer parentheses wrapping an entire anatomical term."""
     t = text.strip()
     if t.startswith("(") and t.endswith(")") and t.count("(") == 1 and t.count(")") == 1:
         return t[1:-1].strip()
@@ -259,6 +304,16 @@ def build_structure_candidates(structures):
         label_for_variants = short_name or clean_name
         for vtoks in phrase_variants(label_for_variants, short_tokens):
             nominate(vtoks, key, label_for_variants, "structure-variant", RANK_STRUCTURE_VARIANT)
+
+        # Official FIPAT English synonyms, UK spellings, and crosswalked TA2/TNA names
+        for syn in row.get("synonyms") or ():
+            clean_syn = strip_outer_parens(syn.strip())
+            if not clean_syn or "?" in clean_syn or "_" in clean_syn:
+                continue
+            stoks = tokenize_phrase(clean_syn)
+            nominate(stoks, key, clean_syn, "structure-synonym", RANK_STRUCTURE_SHORT)
+            for vtoks in phrase_variants(clean_syn, stoks):
+                nominate(vtoks, key, clean_syn, "structure-variant", RANK_STRUCTURE_VARIANT)
 
         wiki = row.get("wikipedia") or {}
         w_kind = wiki.get("kind")
@@ -723,27 +778,72 @@ def iter_toc_sections(toc_doc):
 
 
 def load_structure_keys():
-    """{key: {"name", "wikipedia"}} from the key list and the Wikipedia bundle (2026-11-17).
+    """Load canonical FIPAT structures (TNA:<uid> / TA2:<id>) with official names, synonyms, and exact Wikidata article titles."""
+    tna_doc = load_json(TNA_TREE_PATH, {}) or {}
+    ta2_doc = load_json(TA2_TREE_PATH, {}) or {}
+    rows = {}
 
-    Replaces public/data/structures.json: names come from data/keys/structures.tsv (active keys),
-    Wikipedia titles (used for synonym matching) from bundles/wikipedia/maps/structures_links.tsv.
-    """
-    import csv
+    def ensure_row(ckey):
+        return rows.setdefault(ckey, {"name": "", "synonyms": []})
 
-    def read_tsv(path):
-        if not os.path.exists(path):
-            return []
-        with open(path, encoding="utf-8", newline="") as f:
-            return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"))
+    def add_syn(rec, text):
+        t = (text or "").strip()
+        if t and t.lower() != rec["name"].lower() and t not in rec["synonyms"]:
+            rec["synonyms"].append(t)
 
-    rows = {r["key"]: {"name": r["name"]}
-            for r in read_tsv(os.path.join(ROOT_DIR, "data", "keys", "structures.tsv")) if r["status"] == "active"}
-    for r in read_tsv(os.path.join(ROOT_DIR, "bundles", "wikipedia", "maps", "structures_links.tsv")):
-        if r["key"] in rows:
-            link = {"title": r["title"], "kind": r["kind"]}
-            if r["section"]:
-                link["section"] = r["section"]
-            rows[r["key"]]["wikipedia"] = link
+    def walk_tna(nodes):
+        for n in nodes:
+            if n.get("kind") != "cell":
+                ckey = n["key"]
+                rec = ensure_row(ckey)
+                en = (n.get("en") or "").strip()
+                if en and (not rec["name"] or (ckey.startswith("TNA:") and not n.get("crossRef"))):
+                    if rec["name"] and rec["name"].lower() != en.lower():
+                        add_syn(rec, rec["name"])
+                    rec["name"] = en
+                else:
+                    add_syn(rec, en)
+                for syn in (n.get("synonyms") or {}).get("en") or ():
+                    add_syn(rec, syn)
+            for child in n.get("children") or ():
+                walk_tna([child])
+
+    def walk_ta2(nodes):
+        for n in nodes:
+            if n.get("kind") != "term":
+                ckey = n["key"]
+                rec = ensure_row(ckey)
+                en = (n.get("en") or "").strip()
+                if en and (not rec["name"] or ckey.startswith("TA2:")):
+                    if rec["name"] and rec["name"].lower() != en.lower():
+                        add_syn(rec, rec["name"])
+                    rec["name"] = en
+                else:
+                    add_syn(rec, en)
+                if n.get("enGb"):
+                    add_syn(rec, n["enGb"])
+                for syn in (n.get("synonyms") or {}).get("en") or ():
+                    add_syn(rec, syn)
+            for child in n.get("children") or ():
+                walk_ta2([child])
+
+    walk_tna(tna_doc.get("roots") or [])
+    walk_ta2(ta2_doc.get("roots") or [])
+
+    # Optionally add exact Wikipedia article titles from bundles/wikidata SSSOM map (no redirects)
+    if os.path.exists(WIKIDATA_MAP_PATH):
+        with open(WIKIDATA_MAP_PATH, encoding="utf-8", newline="") as f:
+            reader = csv.DictReader((ln for ln in f if not ln.startswith("#")), delimiter="\t")
+            for r in reader:
+                ckey = (r.get("subject_id") or "").strip()
+                if ckey not in rows or not (r.get("object_id") or "").startswith("wikidata:"):
+                    continue
+                if r.get("predicate_id") != "skos:exactMatch":
+                    continue
+                title = (r.get("object_label") or "").strip()
+                if title and title.lower() != rows[ckey]["name"].lower():
+                    rows[ckey]["wikipedia"] = {"title": title, "kind": "article"}
+
     return rows
 
 
@@ -909,8 +1009,8 @@ def run_link(section_filter=None):
     links_doc = {
         "about": (
             "Deterministic term links (Pass A, no AI) matching OpenStax Anatomy and Physiology 2e "
-            "sections against structures.json, substances.json, and OpenStax index.json. "
-            "Generated by .zanatomy_import/link_openstax.py."
+            "sections against canonical FIPAT keys (TNA:/TA2:), substances.json, and OpenStax index.json. "
+            "Generated by bundles/openstax/scripts/link_openstax.py."
         ),
         "title": toc_doc.get("title"),
         "repo": toc_doc.get("repo"),
@@ -975,6 +1075,7 @@ def run_link(section_filter=None):
 
 
 def main():
+    """CLI entrypoint for deterministic Pass A linking of OpenStax A&P 2e sections."""
     parser = argparse.ArgumentParser(description="Pass A (no AI) term linker for OpenStax A&P 2e.")
     parser.add_argument("--section", help="Inspect Pass A output for a single section module ID (e.g. m46676).")
     args = parser.parse_args()

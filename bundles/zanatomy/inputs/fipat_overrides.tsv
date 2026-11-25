@@ -1,0 +1,14 @@
+# Hand-made Z-Anatomy -> canonical FIPAT key overrides (each entry carries an explicit match grade and reason).
+# Used by bundles/zanatomy/scripts/map_nodes.py for Z-Anatomy Destrieux/FreeSurfer cortical mesh labels
+# whose wording does not match FIPAT verbatim.
+system	base_name	key	match	side	reason
+nervous_system_and_sense_organs	Cingulate gyrus (Posteroventral part*)	TNA:6068	approximate		Z-Anatomy Destrieux posteroventral cingulate mesh corresponds to the isthmus of cingulate gyrus
+nervous_system_and_sense_organs	Cingulate gyrus and sulcus (Middle anterior part)	TNA:8718	approximate		Z-Anatomy Destrieux middle-anterior cingulate mesh approximates anterior cingulate cortex
+nervous_system_and_sense_organs	Cingulate gyrus and sulcus (Middle posterior part)	TNA:8720	approximate		Z-Anatomy Destrieux middle-posterior cingulate mesh approximates midcingulate cortex
+nervous_system_and_sense_organs	Cingulate gyrus and sulcus (Posterior dorsal part)	TNA:8726	approximate		Z-Anatomy Destrieux posterior-dorsal cingulate mesh approximates posterior cingulate cortex
+nervous_system_and_sense_organs	Inferior occipital gyrus and sulcus*	TNA:8703	approximate		Z-Anatomy Destrieux combined gyrus+sulcus mesh approximates inferior occipital gyrus
+nervous_system_and_sense_organs	Lateral occipital gyrus (Middle occipital gyrus*)	TNA:8702	approximate		Z-Anatomy Destrieux lateral/middle occipital mesh corresponds to middle occipital gyrus
+nervous_system_and_sense_organs	Medial occipitotemporal gyrus (Parahippocampal*)	TNA:6070	approximate		Z-Anatomy Destrieux parahippocampal mesh corresponds to parahippocampal gyrus
+nervous_system_and_sense_organs	Paracentral gyrus and sulcus*	TNA:6045	approximate		Z-Anatomy Destrieux combined gyrus+sulcus mesh corresponds to paracentral lobule
+nervous_system_and_sense_organs	Superior temporal gyrus (Lateral part)	TNA:6019	approximate		Z-Anatomy lateral part mesh is the main 3D representation of superior temporal gyrus
+nervous_system_and_sense_organs	Transverse frontopolar gyrus and sulcus*	TNA:5992	approximate		Z-Anatomy Destrieux frontopolar gyrus+sulcus mesh corresponds to frontal pole

@@ -133,7 +133,7 @@ export interface EntityDetailRow {
 export interface EntityMetadata {
   id: string;
   label: string;
-  /** Optional canonical key (e.g. S000620, TA2:3932, TNA:5068) */
+  /** Optional canonical FIPAT key (e.g. TA2:3932, TNA:5068) */
   key?: string;
   bounds?: { center: [number, number, number]; radius: number };
   breadcrumbs?: EntityBreadcrumb[];

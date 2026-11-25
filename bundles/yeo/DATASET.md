@@ -32,7 +32,7 @@ parcels from 1,489 people, so it can be laid over other atlases like ours.
 
 ## Outputs
 
-- `public/data/yeo/networks.json`: per region: network shares, main network, meshes; per network: its regions.
+- `public/data/yeo/networks.json`: per region: network shares, main network, canonical FIPAT keys (`TNA:` / `TA2:`); per network: its regions. 3D meshes are resolved at runtime through Core's structure-key index.
 - Counts: see the generated methods page (`public/data/yeo/methods.json`) and `reports/`.
 
 ## Version
@@ -49,8 +49,7 @@ pinned with SHA-256 checksums in `scripts/fetch.py`.
 
 ## Requires
 
-- `enigma`: the region → mesh map (`bundles/enigma/inputs/regions.json`) and readable region
-  names (`public/data/enigma/graph.json`).
+- None (self-contained; uses its own `bundles/yeo/inputs/regions.json` pointing at canonical FIPAT keys `TNA:` / `TA2:` and meets ENIGMA and 3D models only through shared keys at runtime).
 
 ## Rebuild
 
@@ -64,7 +63,7 @@ python pipeline/methods.py yeo
 
 - Cortex only: no amygdala, hippocampus, thalamus. Yeo's "limbic" is orbitofrontal cortex and
   temporal pole, not the textbook limbic system.
-- Region → mesh matches come from ENIGMA's hand-made map (unreviewed); the rostral anterior
-  cingulate has no mesh.
+- Region → FIPAT key matches in `inputs/regions.json` are hand-made and unreviewed; rostral anterior
+  cingulate is currently unmapped (`match: "none"`).
 - Desikan regions are coarse: many span several networks (the shares show how much).
 - The MIT notice text for the Schaefer labels is not copied into `sources/` yet (CBIG licence file).

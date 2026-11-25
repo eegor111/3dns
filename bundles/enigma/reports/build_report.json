@@ -1,7 +1,7 @@
 {
   "regions": 82,
-  "regions_with_meshes": 80,
-  "regions_without_meshes": 2,
+  "regions_mapped_to_fipat": 80,
+  "regions_unmapped": 2,
   "region_matches": {
     "approximate": 24,
     "broader": 8,

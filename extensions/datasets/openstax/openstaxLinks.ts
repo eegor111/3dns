@@ -17,6 +17,13 @@ import type {
   OpenStaxSnippet
 } from './types'
 
+const FIPAT_KEY_RE = /^(TNA|TA2):\d+(?:\.[lr])?$/
+
+/** Strip an optional `.l` / `.r` lateralization suffix from a canonical FIPAT key. */
+function stripSideSuffix(key: string): string {
+  return key.endsWith('.l') || key.endsWith('.r') ? key.slice(0, -2) : key
+}
+
 /**
  * Resolve the primary 3D/Explorer entity ID for a structure key using core's entityLinks index
  * (the exact same lookup used by bindings and contributed Explorer trees).
@@ -27,11 +34,14 @@ export function resolvePrimaryEntityForKey(structureKey?: string | null): string
   return ids[0] ?? null
 }
 
-/** Resolve the structure key for a selected entity ID (matches KnowledgeCard). */
+/** Resolve the unsided canonical structure key for either a 3D entity ID or a direct FIPAT key. */
 export function getStructureKeyForEntity(entityId: string | null | undefined): string | undefined {
   if (!entityId) return undefined
+  if (FIPAT_KEY_RE.test(entityId)) {
+    return stripSideSuffix(entityId)
+  }
   const key = findNodeAndPath(hierarchyData, entityId)?.node?.structure
-  return typeof key === 'string' && key.length > 0 ? key : undefined
+  return typeof key === 'string' && key.length > 0 ? stripSideSuffix(key) : undefined
 }
 
 /** Hover-highlight a structure key in 3D via shared hoverEntity (or clear when null). */
@@ -44,12 +54,17 @@ export function hoverStructureByKey(structureKey: string | null): void {
   if (entityId) hoverEntity(entityId)
 }
 
-/** Select and camera-frame a structure key using the same mechanic as Explorer / TopicSearch selection. */
+/** Select and camera-frame a structure key in 3D, or select its canonical FIPAT key directly when no mesh exists. */
 export function selectStructureByKey(structureKey: string): void {
-  const entityId = resolvePrimaryEntityForKey(structureKey)
-  if (!entityId) return
-
   const { setSelectedNodeId, setTargetBounds } = useStore.getState()
+  const entityId = resolvePrimaryEntityForKey(structureKey)
+  if (!entityId) {
+    if (FIPAT_KEY_RE.test(structureKey)) {
+      setSelectedNodeId(structureKey)
+    }
+    return
+  }
+
   const match = findNodeAndPath(hierarchyData, entityId)
   setSelectedNodeId(entityId)
   if (match?.node?.center) {

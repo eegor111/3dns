@@ -45,13 +45,25 @@ export function rebuildEntityLinks(root: AnyNode): void {
   index(root)
 }
 
-/** All entity IDs carrying a structure key, optionally filtered by side */
+/**
+ * All entity IDs carrying a structure key, optionally filtered by side.
+ * Also accepts sided canonical keys ending in `.l` (left) or `.r` (right).
+ */
 export const getEntityIdsByStructure = (structureKey: string, side?: StructureSide): string[] => {
   if (!structureKey) return []
-  const bucket = idsByStructure.get(structureKey)
+  let lookupKey = structureKey
+  let effectiveSide = side
+  if (!effectiveSide && structureKey.endsWith('.l')) {
+    lookupKey = structureKey.slice(0, -2)
+    effectiveSide = 'left'
+  } else if (!effectiveSide && structureKey.endsWith('.r')) {
+    lookupKey = structureKey.slice(0, -2)
+    effectiveSide = 'right'
+  }
+  const bucket = idsByStructure.get(lookupKey)
   if (!bucket) return []
-  if (side === 'left') return bucket.left
-  if (side === 'right') return bucket.right
+  if (effectiveSide === 'left') return bucket.left
+  if (effectiveSide === 'right') return bucket.right
   return bucket.all
 }
 

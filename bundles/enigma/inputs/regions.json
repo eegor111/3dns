@@ -1,18 +1,18 @@
 {
   "_comment": [
-    "Hand-made map: ENIGMA region (Desikan-Killiany cortex + 7 subcortical) -> Z-Anatomy structure keys (structures.json).",
+    "Hand-made map: ENIGMA region (Desikan-Killiany cortex + 7 subcortical) -> canonical FIPAT structure keys (TNA:<uid> / TA2:<id>).",
     "Z-Anatomy's cortex follows a different parcellation (Destrieux-style gyri and sulci), so many regions only overlap.",
     "match: exact = same region; approximate = overlapping region, different boundaries;",
     "broader = the structure is larger than the region (several regions share it); none = no mesh in the model.",
     "Side is taken from the region (L_/R_); a structure without sides resolves to its descendant meshes on that side.",
     "Unreviewed: made by reading both parcellations' region names, not by comparing the surfaces.",
-    "2026-11-17: structure slugs converted one-to-one to keys from data/keys/structures.tsv (old file: archive/2026-11-17-before-keys/connectome_regions.json).",
-    "`names` is only for reading: the script uses `structures` (keys)."
+    "2026-11-25: converted from legacy S000... keys to canonical FIPAT keys (TNA:/TA2:).",
+    "`names` is only for reading: the script uses `structures` (canonical FIPAT keys)."
   ],
   "regions": {
     "bankssts": {
       "structures": [
-        "S001799"
+        "TNA:6026"
       ],
       "names": [
         "Superior temporal sulcus"
@@ -22,16 +22,16 @@
     },
     "caudalanteriorcingulate": {
       "structures": [
-        "S000281"
+        "TNA:8718"
       ],
       "names": [
-        "Cingulate gyrus and sulcus (Middle anterior part)"
+        "Anterior cingulate cortex"
       ],
       "match": "approximate"
     },
     "caudalmiddlefrontal": {
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "names": [
         "Middle frontal gyrus"
@@ -41,7 +41,7 @@
     },
     "cuneus": {
       "structures": [
-        "S000372"
+        "TNA:6060"
       ],
       "names": [
         "Cuneus"
@@ -50,27 +50,27 @@
     },
     "entorhinal": {
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "names": [
-        "Medial occipitotemporal gyrus (Parahippocampal*)"
+        "Parahippocampal gyrus"
       ],
       "match": "broader",
       "note": "Entorhinal cortex is the anterior part of the parahippocampal gyrus; no separate mesh"
     },
     "fusiform": {
       "structures": [
-        "S000891"
+        "TNA:6063"
       ],
       "names": [
-        "Lateral occipitotemporal gyrus"
+        "Fusiform gyrus"
       ],
       "match": "exact",
       "note": "Fusiform gyrus = lateral occipitotemporal gyrus"
     },
     "inferiorparietal": {
       "structures": [
-        "S000050"
+        "TNA:6005"
       ],
       "names": [
         "Angular gyrus"
@@ -80,7 +80,7 @@
     },
     "inferiortemporal": {
       "structures": [
-        "S000716"
+        "TNA:6029"
       ],
       "names": [
         "Inferior temporal gyrus"
@@ -89,27 +89,27 @@
     },
     "isthmuscingulate": {
       "structures": [
-        "S000280"
+        "TNA:6068"
       ],
       "names": [
-        "Cingulate gyrus (Posteroventral part*)"
+        "Isthmus of cingulate gyrus"
       ],
       "match": "approximate"
     },
     "lateraloccipital": {
       "structures": [
-        "S000890",
-        "S000696"
+        "TNA:8702",
+        "TNA:8703"
       ],
       "names": [
-        "Lateral occipital gyrus (Middle occipital gyrus*)",
-        "Inferior occipital gyrus and sulcus*"
+        "Middle occipital gyrus",
+        "Inferior occipital gyrus"
       ],
       "match": "approximate"
     },
     "lateralorbitofrontal": {
       "structures": [
-        "S001243"
+        "TNA:6052"
       ],
       "names": [
         "Orbital gyri"
@@ -118,7 +118,7 @@
     },
     "lingual": {
       "structures": [
-        "S000969"
+        "TA2:5487"
       ],
       "names": [
         "Lingual gyrus"
@@ -127,17 +127,17 @@
     },
     "medialorbitofrontal": {
       "structures": [
-        "S001663"
+        "TNA:6054"
       ],
       "names": [
-        "Straight gyrus (Gyrus rectus)"
+        "Straight gyrus"
       ],
       "match": "approximate",
       "note": "DK medial orbitofrontal is mostly the gyrus rectus"
     },
     "middletemporal": {
       "structures": [
-        "S001120"
+        "TNA:6027"
       ],
       "names": [
         "Middle temporal gyrus"
@@ -146,25 +146,25 @@
     },
     "parahippocampal": {
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "names": [
-        "Medial occipitotemporal gyrus (Parahippocampal*)"
+        "Parahippocampal gyrus"
       ],
       "match": "exact"
     },
     "paracentral": {
       "structures": [
-        "S001277"
+        "TNA:6045"
       ],
       "names": [
-        "Paracentral gyrus and sulcus*"
+        "Paracentral lobule"
       ],
       "match": "exact"
     },
     "parsopercularis": {
       "structures": [
-        "S001234"
+        "TNA:5997"
       ],
       "names": [
         "Opercular part of inferior frontal gyrus"
@@ -173,16 +173,16 @@
     },
     "parsorbitalis": {
       "structures": [
-        "S001245"
+        "TNA:5995"
       ],
       "names": [
-        "Orbital part of  inferior frontal gyrus"
+        "Orbital part of inferior frontal gyrus"
       ],
       "match": "exact"
     },
     "parstriangularis": {
       "structures": [
-        "S001948"
+        "TNA:5996"
       ],
       "names": [
         "Triangular part of inferior frontal gyrus"
@@ -191,7 +191,7 @@
     },
     "pericalcarine": {
       "structures": [
-        "S000247"
+        "TNA:6061"
       ],
       "names": [
         "Calcarine sulcus"
@@ -201,7 +201,7 @@
     },
     "postcentral": {
       "structures": [
-        "S001356"
+        "TNA:6009"
       ],
       "names": [
         "Postcentral gyrus"
@@ -210,18 +210,18 @@
     },
     "posteriorcingulate": {
       "structures": [
-        "S000282",
-        "S000283"
+        "TNA:8720",
+        "TNA:8726"
       ],
       "names": [
-        "Cingulate gyrus and sulcus (Middle posterior part)",
-        "Cingulate gyrus and sulcus (Posterior dorsal part)"
+        "Midcingulate cortex",
+        "Posterior cingulate cortex"
       ],
       "match": "approximate"
     },
     "precentral": {
       "structures": [
-        "S001441"
+        "TNA:6000"
       ],
       "names": [
         "Precentral gyrus"
@@ -230,7 +230,7 @@
     },
     "precuneus": {
       "structures": [
-        "S001444"
+        "TNA:6059"
       ],
       "names": [
         "Precuneus"
@@ -245,7 +245,7 @@
     },
     "rostralmiddlefrontal": {
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "names": [
         "Middle frontal gyrus"
@@ -255,7 +255,7 @@
     },
     "superiorfrontal": {
       "structures": [
-        "S001753"
+        "TNA:6002"
       ],
       "names": [
         "Superior frontal gyrus"
@@ -264,7 +264,7 @@
     },
     "superiorparietal": {
       "structures": [
-        "S001783"
+        "TNA:6011"
       ],
       "names": [
         "Superior parietal lobule"
@@ -273,17 +273,17 @@
     },
     "superiortemporal": {
       "structures": [
-        "S001798"
+        "TNA:6019"
       ],
       "names": [
-        "Superior temporal gyrus (Lateral part)"
+        "Superior temporal gyrus"
       ],
       "match": "approximate",
       "note": "Only the lateral part has a mesh"
     },
     "supramarginal": {
       "structures": [
-        "S001817"
+        "TNA:6012"
       ],
       "names": [
         "Supramarginal gyrus"
@@ -292,16 +292,16 @@
     },
     "frontalpole": {
       "structures": [
-        "S001927"
+        "TNA:5992"
       ],
       "names": [
-        "Transverse frontopolar gyrus and sulcus*"
+        "Frontal pole"
       ],
       "match": "approximate"
     },
     "temporalpole": {
       "structures": [
-        "S001858"
+        "TNA:6018"
       ],
       "names": [
         "Temporal pole"
@@ -310,7 +310,7 @@
     },
     "transversetemporal": {
       "structures": [
-        "S001937"
+        "TNA:6021"
       ],
       "names": [
         "Transverse temporal gyri"
@@ -320,7 +320,7 @@
     },
     "insula": {
       "structures": [
-        "S000738"
+        "TNA:6030"
       ],
       "names": [
         "Insula"
@@ -330,8 +330,8 @@
     },
     "accumb": {
       "structures": [
-        "S000258",
-        "S001485"
+        "TNA:6217",
+        "TNA:6222"
       ],
       "names": [
         "Caudate nucleus",
@@ -342,7 +342,7 @@
     },
     "amyg": {
       "structures": [
-        "S000047"
+        "TNA:6168"
       ],
       "names": [
         "Amygdaloid body"
@@ -351,7 +351,7 @@
     },
     "caud": {
       "structures": [
-        "S000258"
+        "TNA:6217"
       ],
       "names": [
         "Caudate nucleus"
@@ -360,25 +360,25 @@
     },
     "hippo": {
       "structures": [
-        "S000628"
+        "TNA:8721"
       ],
       "names": [
-        "Hippocampus"
+        "Hippocampal formation"
       ],
       "match": "exact"
     },
     "pal": {
       "structures": [
-        "S000601"
+        "TNA:6234"
       ],
       "names": [
-        "Globus pallidus"
+        "Dorsal pallidum"
       ],
       "match": "exact"
     },
     "put": {
       "structures": [
-        "S001485"
+        "TNA:6222"
       ],
       "names": [
         "Putamen"
@@ -387,7 +387,7 @@
     },
     "thal": {
       "structures": [
-        "S001882"
+        "TNA:5769"
       ],
       "names": [
         "Thalamus"

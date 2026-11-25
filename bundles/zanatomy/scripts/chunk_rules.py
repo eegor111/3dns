@@ -1,7 +1,7 @@
 """
 Chunk rules pre-production baker (ADR 0003, ADR 0006).
 
-Applies .zanatomy_import/chunk_rules.json to public/data/anatomy/*.json at build time,
+Applies bundles/zanatomy/inputs/chunk_rules.json to public/data/anatomy/*.json at build time,
 ensuring each node carries its final `chunk` ('core' | 'detail'), `lock`, and `locked` status.
 
 Live builds (web, desktop) consume only the pre-baked JSON, avoiding runtime build steps.
@@ -9,7 +9,7 @@ The chunk editor in dev mode modifies chunk_rules.json and re-runs this logic.
 
 Usage:
   npm run chunk-rules
-  (also runs automatically in `npm run import` and `npm run structures`)
+  (also runs automatically in `npm run import`)
 """
 import os
 import re
@@ -30,6 +30,7 @@ RULES_PATH = os.path.join(BUNDLE_DIR, "inputs", "chunk_rules.json")
 
 
 def load_json(path, default=None):
+    """Load a UTF-8 JSON file, returning `default` if the path does not exist."""
     if not os.path.exists(path):
         return default
     with open(path, encoding="utf-8") as f:
@@ -140,6 +141,7 @@ def apply_chunk_rules_to_node(node, system_name, rules, parent_lock=None):
 
 
 def run_chunk_rules(anatomy_dir=DEFAULT_ANATOMY_DIR, rules_path=RULES_PATH, quiet=False):
+    """Bake core/detail chunk rules into every anatomy JSON in `anatomy_dir`."""
     rules = load_json(rules_path)
     if not rules:
         ui.print_warning(f"Could not load chunk rules from {rules_path}")

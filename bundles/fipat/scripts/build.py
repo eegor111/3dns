@@ -13,9 +13,10 @@ How:
     1. Parse TA2 v2.07 terms and notes from the cached TA2Viewer JS bundle into ta2_tree.json,
        preserving all 6 roots (tagging the 95 vocabulary terms as kind="term" and body structures
        as kind="structure").
-    2. Parse TNA's five chapters (CNS, PNS, Sensory organs from .txt + .htm; Cerebrospinal arteries
-       and veins from .htm) into tna_tree.json, enriching entries with FMA and TA98 references and
-       tagging cytology/cell-type rows as kind="cell" without removing them from the tree.
+    2. Parse TNA's five chapters (CNS, PNS, Sensory organs from P1F .htm; Cerebrospinal arteries
+       and veins from P2F .htm) into tna_tree.json using the non-wrapping HTML depth classes
+       (LAa..LAm), enriching entries with FMA and TA98 references and tagging cytology/cell-type
+       rows as kind="cell" without removing them from the tree.
     3. Build a deterministic two-pass crosswalk (bundles/fipat/maps/crosswalk.tsv -> aliases.json):
        - TA2 Nervous System (5363) and Sense Organs (6729) -> canonical TNA:<uid>
        - TNA Cerebrospinal Arteries (10381) and Veins (10382) -> canonical TA2:<id> (Cardiovascular)
@@ -327,86 +328,21 @@ def split_semicolon_terms(raw):
     return primary, extras, paired, exemplar, inconstant
 
 
-def parse_tna_htm_metadata(htm_path):
-    """Extract per-UID FMA IDs and TA98 codes from an IFAA TNA .htm file."""
-    with open(htm_path, "r", encoding="utf-8", errors="replace") as f:
-        text = f.read()
-    meta = {}
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S | re.I):
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S | re.I)
-        if len(tds) < 7 or "Unit EN.htm" not in tds[2]:
-            continue
-        uid_m = re.search(r"TAH(\d+)\s+Unit\s+EN\.htm", tds[2])
-        if not uid_m:
-            continue
-        uid = uid_m.group(1)
-        fma_m = re.search(r"fma(\d+)", tds[0], re.I)
-        fma = fma_m.group(1) if fma_m else ""
-        ta_m = re.search(r"title=[\"']([^\"']*)[\"']", tds[1], re.I)
-        ta98 = ""
-        if ta_m:
-            code_m = re.search(r"([A-Za-z]?\d+\.\d+\.\d+\.\d+)", ta_m.group(1))
-            if code_m:
-                code = code_m.group(1)
-                ta98 = ("A" + code) if code[0].isdigit() else code.upper()
-        cur = meta.setdefault(uid, {})
-        if fma and not cur.get("fma"):
-            cur["fma"] = fma
-        if ta98 and not cur.get("ta98"):
-            cur["ta98"] = ta98
-    return meta
-
-
-def parse_tna_txt_rows(txt_path, htm_meta, chapter):
-    """Parse an IFAA P1F plain-text TNA table (CNS, PNS, Sensory) into ordered flat rows."""
-    with open(txt_path, "r", encoding="utf-8-sig", errors="replace") as f:
-        lines = f.read().splitlines()
-    rows = []
-    for line in lines:
-        if not line.strip():
-            continue
-        parts = line.split("¦")
-        if len(parts) != 5:
-            continue
-        uid, flag, indent, la_raw, en_raw = parts
-        uid = uid.strip()
-        flag = flag.strip()
-        depth = len(indent) // 2
-        la, la_alt, la_paired, la_ex, la_inc = split_semicolon_terms(la_raw)
-        en, en_alt, en_paired, en_ex, en_inc = split_semicolon_terms(en_raw)
-        ref = htm_meta.get(uid, {})
-        rows.append({
-            "uid": uid,
-            "flag": flag,
-            "depth": depth,
-            "chapter": chapter,
-            "en": en or la,
-            "en_alt": en_alt,
-            "la": la,
-            "la_alt": la_alt,
-            "paired": en_paired or la_paired,
-            "exemplar": en_ex or la_ex,
-            "inconstant": en_inc or la_inc,
-            "fma": ref.get("fma", ""),
-            "ta98": ref.get("ta98", ""),
-        })
-    return rows
-
-
 def clean_htm_cell_text(td_html):
-    """Strip HTML tags, icons, and IFAA 'P3 10 children' nav suffixes from a TNA HTML cell."""
+    """Strip HTML tags, icons, IFAA jump arrows, and 'P3 10 children' suffixes from a TNA HTML cell."""
     # Remove IFAA sublist navigation suffixes like "P3 10 children" or "P4 5 children"
     cleaned = re.sub(r"<img[^>]*>", "", td_html, flags=re.I)
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html_lib.unescape(cleaned).replace("\xa0", " ")
     cleaned = re.sub(r"\bP\d+\s+\d+\s+children\b", "", cleaned)
     cleaned = re.sub(r"\bP\d+\s+1\s+child\b", "", cleaned)
+    cleaned = re.sub(r"[▲▼↑↓]", "", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
 
 def parse_tna_htm_rows(htm_path, chapter):
-    """Parse an IFAA P2F HTML TNA table (Cerebrospinal arteries or veins) into ordered flat rows."""
+    """Parse an IFAA P1F or P2F HTML TNA table into ordered flat rows with exact non-wrapping depths."""
     with open(htm_path, "r", encoding="utf-8", errors="replace") as f:
         text = f.read()
     rows = []
@@ -1020,24 +956,13 @@ def main():
     ta2_terms, ta2_notes = load_ta2_raw()
     ta2_roots, ta2_notes_map = build_ta2_tree(ta2_terms, ta2_notes)
 
-    # 2. TNA 5 chapters
+    # 2. TNA 5 chapters (parsed from HTML so depth classes LAa..LAm never wrap at depth 10)
     tna_roots = []
     uid_occ = Counter()
     for chapter, stem in (
         ("cns", "TAH5068 P1F EN"),
         ("pns", "TAH6322 P1F EN"),
         ("sensory", "TAH31761 P1F EN"),
-    ):
-        txt_path = os.path.join(CACHE_DIR, f"{stem}.txt")
-        htm_path = os.path.join(CACHE_DIR, f"{stem}.htm")
-        for p in (txt_path, htm_path):
-            if not os.path.exists(p):
-                raise SystemExit(f"Missing {p}. Run python bundles/fipat/scripts/fetch.py first.")
-        meta = parse_tna_htm_metadata(htm_path)
-        rows = parse_tna_txt_rows(txt_path, meta, chapter)
-        tna_roots.extend(build_tna_chapter_tree(rows, uid_occ))
-
-    for chapter, stem in (
         ("arteries", "TAH10381 P2F EN"),
         ("veins", "TAH10382 P2F EN"),
     ):

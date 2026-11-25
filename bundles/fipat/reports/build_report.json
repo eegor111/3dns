@@ -5,42 +5,42 @@
     "structure": 7017,
     "term": 95
   },
-  "tna_rows": 5003,
-  "tna_unique_uids": 4391,
-  "tna_cross_ref_rows": 612,
+  "tna_rows": 4995,
+  "tna_unique_uids": 4411,
+  "tna_cross_ref_rows": 547,
   "tna_rows_by_kind": {
-    "cell": 454,
-    "structure": 4549
+    "cell": 367,
+    "structure": 4628
   },
-  "tna_unique_cell_uids": 437,
-  "crosswalk_matched_total": 1405,
-  "crosswalk_unmatched_total": 749,
+  "tna_unique_cell_uids": 367,
+  "crosswalk_matched_total": 1447,
+  "crosswalk_unmatched_total": 707,
   "crosswalk_matched_by_direction": {
-    "ta2_nervous_to_tna": 979,
+    "ta2_nervous_to_tna": 1021,
     "ta2_sense_to_tna": 261,
     "tna_vessels_to_ta2": 165
   },
   "crosswalk_unmatched_by_direction": {
-    "ta2_nervous_to_tna": 387,
+    "ta2_nervous_to_tna": 345,
     "ta2_sense_to_tna": 50,
     "tna_vessels_to_ta2": 312
   },
   "crosswalk_by_method": {
-    "exact_en": 86,
-    "exact_la": 1030,
-    "norm_en": 119,
-    "norm_la": 14,
-    "parent_qualified_en": 149,
+    "exact_en": 96,
+    "exact_la": 1162,
+    "norm_en": 28,
+    "norm_la": 3,
+    "parent_qualified_en": 151,
     "src_parent_qualified_en": 7
   },
   "crosswalk_unmatched_by_reason": {
-    "ambiguous_exact_la": 6,
+    "ambiguous_exact_la": 9,
     "ambiguous_parent_qualified_en": 2,
-    "unmatched": 741
+    "unmatched": 696
   },
   "output_bytes": {
-    "ta2_tree.json": 1624567,
-    "tna_tree.json": 895528,
-    "aliases.json": 73317
+    "ta2_tree.json": 1624571,
+    "tna_tree.json": 888931,
+    "aliases.json": 75505
   }
 }

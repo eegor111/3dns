@@ -1,11 +1,17 @@
 import { Share2 } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
 import { YeoCard } from './YeoCard'
-import { useYeoStore, regionsForEntity, loadYeoTree } from './yeoStore'
+import {
+  getYeoTreeItems,
+  loadYeoTree,
+  regionsForEntity,
+  useYeoStore,
+  useYeoTreeRevision
+} from './yeoStore'
 
 /**
- * Yeo extension (prototype): the seven Yeo 2011 brain networks on the cortical regions.
- * One source; bundle in bundles/yeo/. Inspector card + Explorer tree (networks → regions).
+ * Yeo extension: the seven Yeo 2011 brain networks on the cortical regions.
+ * One source; bundle in bundles/yeo/. Anchored purely to canonical FIPAT keys.
  */
 export const YeoExtension: ExtensionManifest = {
   id: 'yeo',
@@ -17,7 +23,9 @@ export const YeoExtension: ExtensionManifest = {
       id: 'yeo-networks',
       label: 'Yeo 2011 brain networks',
       order: 20,
-      load: loadYeoTree
+      load: loadYeoTree,
+      getItems: getYeoTreeItems,
+      useRevision: useYeoTreeRevision
     }
   ],
   onActivate: () => {

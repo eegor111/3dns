@@ -1,0 +1,121 @@
+{
+  "dry_run": true,
+  "nodes_total": 3266,
+  "nodes_matched": 2960,
+  "nodes_unmatched": 306,
+  "meshes_total": 2887,
+  "meshes_matched": 2585,
+  "meshes_unmatched": 302,
+  "unique_structures": 2043,
+  "unique_matched": 1850,
+  "unique_unmatched": 193,
+  "unique_ambiguous": 0,
+  "unique_canonical_keys": 1844,
+  "by_match_grade": {
+    "exact": 2854,
+    "none": 306,
+    "close": 86,
+    "approximate": 20
+  },
+  "by_method": {
+    "ta2:exact_en": 2438,
+    "tna:exact_en": 356,
+    "unmatched": 306,
+    "tna:fipat_parent_qualified": 58,
+    "ta2:strip_code_en": 29,
+    "tna:strip_code_en": 24,
+    "override": 20,
+    "tna:norm_en": 9,
+    "ta2:side_prefix+exact_en": 8,
+    "tna:exact_la": 5,
+    "tna:compact_en": 3,
+    "tna:paren_reorder_en": 2,
+    "ta2:norm_en": 2,
+    "ta2:suffix_en": 2,
+    "tna:paren_synonym": 2,
+    "tna:za_parent_qualified": 2
+  },
+  "by_key_namespace": {
+    "TNA": 536,
+    "TA2": 2424,
+    "unmatched": 306
+  },
+  "sides_on_meshes": {
+    "none": 445,
+    "left": 1220,
+    "right": 1222
+  },
+  "side_inferred_pairs": 6,
+  "by_system": {
+    "cardiovascular_system": {
+      "nodes": 704,
+      "nodes_matched": 680,
+      "meshes": 676,
+      "meshes_matched": 654,
+      "unique_names": 447,
+      "unique_matched": 429,
+      "tna_keys": 7,
+      "ta2_keys": 422
+    },
+    "joints": {
+      "nodes": 472,
+      "nodes_matched": 383,
+      "meshes": 409,
+      "meshes_matched": 320,
+      "unique_names": 297,
+      "unique_matched": 229,
+      "tna_keys": 0,
+      "ta2_keys": 229
+    },
+    "lymphoid_organs": {
+      "nodes": 203,
+      "nodes_matched": 202,
+      "meshes": 158,
+      "meshes_matched": 158,
+      "unique_names": 150,
+      "unique_matched": 149,
+      "tna_keys": 0,
+      "ta2_keys": 149
+    },
+    "muscular_system": {
+      "nodes": 766,
+      "nodes_matched": 760,
+      "meshes": 669,
+      "meshes_matched": 663,
+      "unique_names": 432,
+      "unique_matched": 429,
+      "tna_keys": 2,
+      "ta2_keys": 427
+    },
+    "nervous_system_and_sense_organs": {
+      "nodes": 662,
+      "nodes_matched": 633,
+      "meshes": 580,
+      "meshes_matched": 552,
+      "unique_names": 393,
+      "unique_matched": 378,
+      "tna_keys": 303,
+      "ta2_keys": 75
+    },
+    "skeletal_system": {
+      "nodes": 309,
+      "nodes_matched": 152,
+      "meshes": 277,
+      "meshes_matched": 120,
+      "unique_names": 191,
+      "unique_matched": 103,
+      "tna_keys": 0,
+      "ta2_keys": 103
+    },
+    "visceral_systems": {
+      "nodes": 150,
+      "nodes_matched": 150,
+      "meshes": 118,
+      "meshes_matched": 118,
+      "unique_names": 133,
+      "unique_matched": 133,
+      "tna_keys": 0,
+      "ta2_keys": 133
+    }
+  }
+}

@@ -23,7 +23,7 @@ through shared keys, on screen.
 | `bundles/<name>/maps/` | if any | links to keys, as TSV for people (SSSOM style for outside IDs) |
 | `bundles/<name>/reports/` | yes | generated counts; the only place numbers in docs come from |
 | `public/data/<name>/` | if the app uses it | generated app data; never edited by hand |
-| `src/extensions/<name>/` | optional | the app part (§6); some bundles only feed others |
+| `extensions/datasets/<name>/` | optional | the app part (§6); some bundles only feed others |
 
 `<name>` is the dataset's name (`enigma`, `wikipedia`), the same everywhere.
 
@@ -63,10 +63,10 @@ Sections, in this order. Keep each short. First line after the title: `STEP_ORDE
 
 ## 5. Keys and links
 
-- Point at keys (`data/keys/*.tsv`, e.g. `S000620`); never at names or old slugs.
+- Point at canonical FIPAT structure keys (`TNA:<uid>` for nervous system & sense organs, `TA2:<id>` for the rest of the body including brain vessels, with optional `.l`/`.r` side suffixes; see `bundles/fipat/`). Never point at raw 3D mesh IDs, legacy `S000…` keys, or old slugs.
 - Every link to a key says how well it matches: `exact` / `close` / `broader` / `narrower` /
   `approximate` / `none`.
-- New things are proposed to the key list by the bundle; the key list mints numbers.
+- 3D meshes are resolved dynamically at runtime through Core's structure-key index (`getEntityIdsByStructure`), never baked into non-model dataset outputs.
 
 ## 6. App extension (optional)
 
@@ -116,21 +116,16 @@ A checker would report, per bundle, **missing** (required) and **not provided** 
 
 Agent instruction: run the check, fix until it shows nothing missing.
 
-## 10. Where the bundles stand (2026-11-17)
+## 10. Where the bundles stand (2026-11-25)
 
-Yeo was the first bundle brought up to this contract, ENIGMA the second; the amendments they
-caused are folded in above. Yeo: no counts in DATASET.md, STEP_ORDER, function docstrings, pinned
-fetch with checksums, licence notices with sources, reading other bundles' outputs, `entityIds` on
-tree items. ENIGMA: sources with redistribution limits are cached, not committed; the first
-docstring paragraph is written for people; every bundle writes a report; lists may be split by the
-source's own fields.
+All seven dataset bundles are anchored onto canonical FIPAT keys (`TNA:` / `TA2:` + `.l`/`.r`), each has its own `DATASET.md` and standalone extension under `extensions/datasets/`, and none couple to Z-Anatomy or ENIGMA at build time.
 
-
-| Bundle | Scripts in bundle | DATASET.md | App part | Gaps |
+| Bundle | Scripts in bundle | DATASET.md | App part | Remaining gaps |
 | :--- | :--- | :--- | :--- | :--- |
-| zanatomy | key map only; import (Blender), chunk rules, palettes still in `.zanatomy_import/` | no | core (`entityRegistry`) + Explorer | core loads anatomy (old debt) |
-| wikidata | yes | no | shares the `knowledge` card | no own card |
-| wikipedia | yes | no | `knowledge` card | `knowledge` mixes Wikipedia + Wikidata |
-| openstax | no (in `.zanatomy_import/`); frozen Pass B in `inputs/` | `BUNDLE.md` in extension | yes (card, tree, reader) | move scripts and docs into the bundle |
-| enigma | yes: `fetch.py` (pinned, cached, not committed) + `build.py` (no prompts, report) | **yes** | yes (card + list) | HCP data terms for the published graph unchecked; hand-typed fallback centres; region map unreviewed |
-| yeo | yes: `fetch.py` (pinned, checksums) + `build.py` | **yes** | yes (card + tree) | methods page not shown in the app yet; Schaefer MIT notice not copied |
+| fipat | `fetch.py` + `build.py` (HTML depth parser, crosswalk) | **yes** | yes (TNA & TA2 trees + card) | live TNA table licence confirmation with FIPAT; crosswalk tail |
+| zanatomy | `main.py`, `chunk_rules.py`, `map_nodes.py` | **yes** | yes (3D meshes + Explorer tree) | ~193 unmatched fine/FreeSurfer meshes; 10 cortical overrides unreviewed |
+| wikidata | `map_structures.py` (TA2/FMA IDs + label/title) | **yes** | yes (card + alphabetical list) | automated matches unreviewed; 69 toss-up ties logged in SSSOM |
+| wikipedia | `build.py` (FIPAT + Wikidata sitelinks) | **yes** | yes (card + alphabetical list) | lead-only extracts; planned redesign for relevant body sections + reader view |
+| openstax | `fetch_openstax.py`, `link_openstax.py`, `link_openstax_ai.py` | **yes** | yes (card, TOC tree, reader) | Pass B frozen on 2026-11-12 set; needs re-run for full FIPAT vocabulary |
+| enigma | `fetch.py` + `build.py` (decoupled from Z-Anatomy) | **yes** | yes (card + cortex/deep list) | HCP data terms unchecked; hand-typed MNI fallback centres; region map unreviewed |
+| yeo | `fetch.py` + `build.py` (decoupled from ENIGMA & Z-Anatomy) | **yes** | yes (card + 7-network tree) | Schaefer MIT notice not copied into `sources/` yet; region map unreviewed |

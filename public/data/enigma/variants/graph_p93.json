@@ -3,7 +3,7 @@
     "title": "3DNS Human Connectome Graph",
     "source": "ENIGMA Toolbox (Human Connectome Project Normative Connectome)",
     "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
-    "generated_at": "2026-11-18T07:34:49.351403+00:00",
+    "generated_at": "2026-11-25T10:29:35.891117+00:00",
     "percentile": 93.0,
     "cutoff_weight": 10.2517,
     "optimal_percentile": 68.5,
@@ -14,7 +14,7 @@
     "density": 0.0253,
     "is_connected": false,
     "is_optimal": false,
-    "matched_3d_meshes": 80
+    "mapped_fipat_regions": 80
   },
   "nodes": [
     {
@@ -24,20 +24,16 @@
       "index": 0,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Superior temporal sulcus.l",
-      "entity_ids": [
-        "Superior temporal sulcus.l"
-      ],
       "structures": [
-        "S001799"
+        "TNA:6026"
       ],
       "match": "approximate",
       "center": [
-        0.04703,
-        1.63028,
-        -0.0324
+        0.047,
+        1.63,
+        -0.032
       ],
-      "radius": 0.05845
+      "radius": 0.03
     },
     {
       "id": "l_caudalanteriorcingulate_node",
@@ -46,20 +42,16 @@
       "index": 1,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Cingulate gyrus and sulcus (Middle anterior part).l",
-      "entity_ids": [
-        "Cingulate gyrus and sulcus (Middle anterior part).l"
-      ],
       "structures": [
-        "S000281"
+        "TNA:8718"
       ],
       "match": "approximate",
       "center": [
-        0.00728,
-        1.66158,
-        0.0171
+        0.009,
+        1.625,
+        -0.04
       ],
-      "radius": 0.02447
+      "radius": 0.02
     },
     {
       "id": "l_caudalmiddlefrontal_node",
@@ -68,20 +60,16 @@
       "index": 2,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Middle frontal gyrus.l",
-      "entity_ids": [
-        "Middle frontal gyrus.l"
-      ],
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "match": "broader",
       "center": [
-        0.03182,
-        1.65966,
-        0.03349
+        0.032,
+        1.66,
+        0.033
       ],
-      "radius": 0.05832
+      "radius": 0.035
     },
     {
       "id": "l_cuneus_node",
@@ -90,20 +78,16 @@
       "index": 3,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Cuneus.l",
-      "entity_ids": [
-        "Cuneus.l"
-      ],
       "structures": [
-        "S000372"
+        "TNA:6060"
       ],
       "match": "exact",
       "center": [
-        0.00976,
-        1.63029,
-        -0.07427
+        0.01,
+        1.63,
+        -0.074
       ],
-      "radius": 0.03102
+      "radius": 0.031
     },
     {
       "id": "l_entorhinal_node",
@@ -112,20 +96,16 @@
       "index": 4,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).l",
-      "entity_ids": [
-        "Medial occipitotemporal gyrus (Parahippocampal*).l"
-      ],
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "match": "broader",
       "center": [
-        0.02714,
-        1.60162,
-        -0.01023
+        0.025,
+        1.59,
+        -0.017
       ],
-      "radius": 0.03881
+      "radius": 0.022
     },
     {
       "id": "l_fusiform_node",
@@ -134,20 +114,16 @@
       "index": 5,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Lateral occipitotemporal gyrus.l",
-      "entity_ids": [
-        "Lateral occipitotemporal gyrus.l"
-      ],
       "structures": [
-        "S000891"
+        "TNA:6063"
       ],
       "match": "exact",
       "center": [
-        0.03666,
-        1.60014,
-        -0.03526
+        0.037,
+        1.6,
+        -0.035
       ],
-      "radius": 0.03548
+      "radius": 0.035
     },
     {
       "id": "l_inferiorparietal_node",
@@ -156,20 +132,16 @@
       "index": 6,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Angular gyrus.l",
-      "entity_ids": [
-        "Angular gyrus.l"
-      ],
       "structures": [
-        "S000050"
+        "TNA:6005"
       ],
       "match": "approximate",
       "center": [
-        0.03713,
-        1.6532,
-        -0.06515
+        0.044,
+        1.652,
+        -0.067
       ],
-      "radius": 0.04121
+      "radius": 0.035
     },
     {
       "id": "l_inferiortemporal_node",
@@ -178,20 +150,16 @@
       "index": 7,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Inferior temporal gyrus.l",
-      "entity_ids": [
-        "Inferior temporal gyrus.l"
-      ],
       "structures": [
-        "S000716"
+        "TNA:6029"
       ],
       "match": "exact",
       "center": [
-        0.05117,
-        1.60455,
-        -0.02592
+        0.051,
+        1.605,
+        -0.026
       ],
-      "radius": 0.05158
+      "radius": 0.04
     },
     {
       "id": "l_isthmuscingulate_node",
@@ -200,20 +168,16 @@
       "index": 8,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Cingulate gyrus (Posteroventral part*).l",
-      "entity_ids": [
-        "Cingulate gyrus (Posteroventral part*).l"
-      ],
       "structures": [
-        "S000280"
+        "TNA:6068"
       ],
       "match": "approximate",
       "center": [
-        0.00867,
-        1.62535,
-        -0.03957
+        0.008,
+        1.632,
+        -0.053
       ],
-      "radius": 0.01836
+      "radius": 0.022
     },
     {
       "id": "l_lateraloccipital_node",
@@ -222,22 +186,17 @@
       "index": 9,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Lateral occipital gyrus (Middle occipital gyrus*).l",
-      "entity_ids": [
-        "Lateral occipital gyrus (Middle occipital gyrus*).l",
-        "Inferior occipital gyrus and sulcus*.l"
-      ],
       "structures": [
-        "S000890",
-        "S000696"
+        "TNA:8702",
+        "TNA:8703"
       ],
       "match": "approximate",
       "center": [
-        0.03495,
-        1.61267,
-        -0.0742
+        0.032,
+        1.624,
+        -0.091
       ],
-      "radius": 0.0404
+      "radius": 0.035
     },
     {
       "id": "l_lateralorbitofrontal_node",
@@ -246,20 +205,16 @@
       "index": 10,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Orbital gyri.l",
-      "entity_ids": [
-        "Orbital gyri.l"
-      ],
       "structures": [
-        "S001243"
+        "TNA:6052"
       ],
       "match": "approximate",
       "center": [
-        0.02824,
-        1.62075,
-        0.04716
+        0.028,
+        1.621,
+        0.047
       ],
-      "radius": 0.04149
+      "radius": 0.03
     },
     {
       "id": "l_lingual_node",
@@ -268,20 +223,16 @@
       "index": 11,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Lingual gyrus.l",
-      "entity_ids": [
-        "Lingual gyrus.l"
-      ],
       "structures": [
-        "S000969"
+        "TA2:5487"
       ],
       "match": "exact",
       "center": [
-        0.01692,
-        1.60991,
-        -0.06588
+        0.017,
+        1.61,
+        -0.066
       ],
-      "radius": 0.0382
+      "radius": 0.038
     },
     {
       "id": "l_medialorbitofrontal_node",
@@ -290,20 +241,16 @@
       "index": 12,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Straight gyrus (Gyrus rectus).l",
-      "entity_ids": [
-        "Straight gyrus (Gyrus rectus).l"
-      ],
       "structures": [
-        "S001663"
+        "TNA:6054"
       ],
       "match": "approximate",
       "center": [
-        0.00629,
-        1.622,
-        0.04891
+        0.015,
+        1.615,
+        0.045
       ],
-      "radius": 0.03474
+      "radius": 0.028
     },
     {
       "id": "l_middletemporal_node",
@@ -312,20 +259,16 @@
       "index": 13,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Middle temporal gyrus.l",
-      "entity_ids": [
-        "Middle temporal gyrus.l"
-      ],
       "structures": [
-        "S001120"
+        "TNA:6027"
       ],
       "match": "exact",
       "center": [
-        0.05312,
-        1.61474,
-        -0.02304
+        0.053,
+        1.615,
+        -0.023
       ],
-      "radius": 0.05682
+      "radius": 0.045
     },
     {
       "id": "l_parahippocampal_node",
@@ -334,20 +277,16 @@
       "index": 14,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).l",
-      "entity_ids": [
-        "Medial occipitotemporal gyrus (Parahippocampal*).l"
-      ],
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "match": "exact",
       "center": [
-        0.02714,
-        1.60162,
-        -0.01023
+        0.024,
+        1.6,
+        -0.039
       ],
-      "radius": 0.03881
+      "radius": 0.025
     },
     {
       "id": "l_paracentral_node",
@@ -356,20 +295,16 @@
       "index": 15,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Paracentral gyrus and sulcus*.l",
-      "entity_ids": [
-        "Paracentral gyrus and sulcus*.l"
-      ],
       "structures": [
-        "S001277"
+        "TNA:6045"
       ],
       "match": "exact",
       "center": [
-        0.01204,
-        1.68086,
-        -0.03365
+        0.008,
+        1.672,
+        -0.035
       ],
-      "radius": 0.0286
+      "radius": 0.028
     },
     {
       "id": "l_parsopercularis_node",
@@ -378,20 +313,16 @@
       "index": 16,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Opercular part of inferior frontal gyrus.l",
-      "entity_ids": [
-        "Opercular part of inferior frontal gyrus.l"
-      ],
       "structures": [
-        "S001234"
+        "TNA:5997"
       ],
       "match": "exact",
       "center": [
-        0.04691,
-        1.64435,
-        0.02195
+        0.045,
+        1.635,
+        0.018
       ],
-      "radius": 0.03018
+      "radius": 0.025
     },
     {
       "id": "l_parsorbitalis_node",
@@ -400,20 +331,16 @@
       "index": 17,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Orbital part of  inferior frontal gyrus.l",
-      "entity_ids": [
-        "Orbital part of  inferior frontal gyrus.l"
-      ],
       "structures": [
-        "S001245"
+        "TNA:5995"
       ],
       "match": "exact",
       "center": [
-        0.04463,
-        1.62683,
-        0.03736
+        0.04,
+        1.618,
+        0.042
       ],
-      "radius": 0.0163
+      "radius": 0.022
     },
     {
       "id": "l_parstriangularis_node",
@@ -422,20 +349,16 @@
       "index": 18,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Triangular part of inferior frontal gyrus.l",
-      "entity_ids": [
-        "Triangular part of inferior frontal gyrus.l"
-      ],
       "structures": [
-        "S001948"
+        "TNA:5996"
       ],
       "match": "exact",
       "center": [
-        0.04785,
-        1.64341,
-        0.03622
+        0.046,
+        1.63,
+        0.035
       ],
-      "radius": 0.0233
+      "radius": 0.025
     },
     {
       "id": "l_pericalcarine_node",
@@ -444,20 +367,16 @@
       "index": 19,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Calcarine sulcus.l",
-      "entity_ids": [
-        "Calcarine sulcus.l"
-      ],
       "structures": [
-        "S000247"
+        "TNA:6061"
       ],
       "match": "approximate",
       "center": [
-        0.01274,
-        1.61817,
-        -0.06536
+        0.013,
+        1.618,
+        -0.065
       ],
-      "radius": 0.03377
+      "radius": 0.025
     },
     {
       "id": "l_postcentral_node",
@@ -466,20 +385,16 @@
       "index": 20,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Postcentral gyrus.l",
-      "entity_ids": [
-        "Postcentral gyrus.l"
-      ],
       "structures": [
-        "S001356"
+        "TNA:6009"
       ],
       "match": "exact",
       "center": [
-        0.03932,
-        1.6683,
-        -0.01877
+        0.039,
+        1.668,
+        -0.019
       ],
-      "radius": 0.04624
+      "radius": 0.042
     },
     {
       "id": "l_posteriorcingulate_node",
@@ -488,22 +403,17 @@
       "index": 21,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Cingulate gyrus and sulcus (Middle posterior part).l",
-      "entity_ids": [
-        "Cingulate gyrus and sulcus (Middle posterior part).l",
-        "Cingulate gyrus and sulcus (Posterior dorsal part).l"
-      ],
       "structures": [
-        "S000282",
-        "S000283"
+        "TNA:8720",
+        "TNA:8726"
       ],
       "match": "approximate",
       "center": [
-        0.00781,
-        1.65747,
-        -0.02426
+        0.009,
+        1.638,
+        -0.042
       ],
-      "radius": 0.03802
+      "radius": 0.025
     },
     {
       "id": "l_precentral_node",
@@ -512,20 +422,16 @@
       "index": 22,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Precentral gyrus.l",
-      "entity_ids": [
-        "Precentral gyrus.l"
-      ],
       "structures": [
-        "S001441"
+        "TNA:6000"
       ],
       "match": "exact",
       "center": [
-        0.03578,
-        1.66794,
-        -0.00564
+        0.036,
+        1.668,
+        -0.006
       ],
-      "radius": 0.04798
+      "radius": 0.045
     },
     {
       "id": "l_precuneus_node",
@@ -534,20 +440,16 @@
       "index": 23,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Precuneus.l",
-      "entity_ids": [
-        "Precuneus.l"
-      ],
       "structures": [
-        "S001444"
+        "TNA:6059"
       ],
       "match": "exact",
       "center": [
-        0.00823,
-        1.6575,
-        -0.06032
+        0.008,
+        1.658,
+        -0.06
       ],
-      "radius": 0.04409
+      "radius": 0.038
     },
     {
       "id": "l_rostralanteriorcingulate_node",
@@ -556,8 +458,6 @@
       "index": 24,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": null,
-      "entity_ids": [],
       "structures": [],
       "match": "none",
       "center": [
@@ -574,20 +474,16 @@
       "index": 25,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Middle frontal gyrus.l",
-      "entity_ids": [
-        "Middle frontal gyrus.l"
-      ],
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "match": "broader",
       "center": [
-        0.03182,
-        1.65966,
-        0.03349
+        0.032,
+        1.65,
+        0.048
       ],
-      "radius": 0.05832
+      "radius": 0.038
     },
     {
       "id": "l_superiorfrontal_node",
@@ -596,20 +492,16 @@
       "index": 26,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Superior frontal gyrus.l",
-      "entity_ids": [
-        "Superior frontal gyrus.l"
-      ],
       "structures": [
-        "S001753"
+        "TNA:6002"
       ],
       "match": "exact",
       "center": [
-        0.0141,
-        1.66362,
-        0.02426
+        0.014,
+        1.664,
+        0.024
       ],
-      "radius": 0.06887
+      "radius": 0.05
     },
     {
       "id": "l_superiorparietal_node",
@@ -618,20 +510,16 @@
       "index": 27,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Superior parietal lobule.l",
-      "entity_ids": [
-        "Superior parietal lobule.l"
-      ],
       "structures": [
-        "S001783"
+        "TNA:6011"
       ],
       "match": "exact",
       "center": [
-        0.02049,
-        1.67055,
-        -0.06483
+        0.02,
+        1.671,
+        -0.065
       ],
-      "radius": 0.03564
+      "radius": 0.036
     },
     {
       "id": "l_superiortemporal_node",
@@ -640,20 +528,16 @@
       "index": 28,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Superior temporal gyrus (Lateral part).l",
-      "entity_ids": [
-        "Superior temporal gyrus (Lateral part).l"
-      ],
       "structures": [
-        "S001798"
+        "TNA:6019"
       ],
       "match": "approximate",
       "center": [
-        0.05618,
-        1.62234,
-        -0.00651
+        0.056,
+        1.622,
+        -0.007
       ],
-      "radius": 0.04812
+      "radius": 0.045
     },
     {
       "id": "l_supramarginal_node",
@@ -662,20 +546,16 @@
       "index": 29,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Supramarginal gyrus.l",
-      "entity_ids": [
-        "Supramarginal gyrus.l"
-      ],
       "structures": [
-        "S001817"
+        "TNA:6012"
       ],
       "match": "exact",
       "center": [
-        0.05301,
-        1.65552,
-        -0.03502
+        0.053,
+        1.656,
+        -0.035
       ],
-      "radius": 0.03622
+      "radius": 0.036
     },
     {
       "id": "l_frontalpole_node",
@@ -684,20 +564,16 @@
       "index": 30,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Transverse frontopolar gyrus and sulcus*.l",
-      "entity_ids": [
-        "Transverse frontopolar gyrus and sulcus*.l"
-      ],
       "structures": [
-        "S001927"
+        "TNA:5992"
       ],
       "match": "approximate",
       "center": [
-        0.0136,
-        1.64072,
-        0.07289
+        0.012,
+        1.608,
+        0.053
       ],
-      "radius": 0.01649
+      "radius": 0.02
     },
     {
       "id": "l_temporalpole_node",
@@ -706,20 +582,16 @@
       "index": 31,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Temporal pole.l",
-      "entity_ids": [
-        "Temporal pole.l"
-      ],
       "structures": [
-        "S001858"
+        "TNA:6018"
       ],
       "match": "exact",
       "center": [
         0.037,
-        1.59651,
-        0.01617
+        1.597,
+        0.016
       ],
-      "radius": 0.02916
+      "radius": 0.025
     },
     {
       "id": "l_transversetemporal_node",
@@ -728,20 +600,16 @@
       "index": 32,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Transverse temporal gyri.l",
-      "entity_ids": [
-        "Transverse temporal gyri.l"
-      ],
       "structures": [
-        "S001937"
+        "TNA:6021"
       ],
       "match": "exact",
       "center": [
-        0.04623,
-        1.63277,
-        -0.01119
+        0.042,
+        1.626,
+        -0.027
       ],
-      "radius": 0.01808
+      "radius": 0.02
     },
     {
       "id": "l_insula_node",
@@ -750,20 +618,16 @@
       "index": 33,
       "type": "cortical",
       "hemisphere": "left",
-      "mesh_id": "Insula (Subcentral gyrus and ant. and post. sulci*).l",
-      "entity_ids": [
-        "Insula (Subcentral gyrus and ant. and post. sulci*).l"
-      ],
       "structures": [
-        "S000738"
+        "TNA:6030"
       ],
       "match": "approximate",
       "center": [
-        0.05408,
-        1.63718,
-        -0.00187
+        0.041,
+        1.643,
+        -0.01
       ],
-      "radius": 0.02594
+      "radius": 0.035
     },
     {
       "id": "r_bankssts_node",
@@ -772,20 +636,16 @@
       "index": 34,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Superior temporal sulcus.r",
-      "entity_ids": [
-        "Superior temporal sulcus.r"
-      ],
       "structures": [
-        "S001799"
+        "TNA:6026"
       ],
       "match": "approximate",
       "center": [
-        -0.04703,
-        1.63028,
-        -0.0324
+        -0.047,
+        1.63,
+        -0.032
       ],
-      "radius": 0.05845
+      "radius": 0.03
     },
     {
       "id": "r_caudalanteriorcingulate_node",
@@ -794,20 +654,16 @@
       "index": 35,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Cingulate gyrus and sulcus (Middle anterior part).r",
-      "entity_ids": [
-        "Cingulate gyrus and sulcus (Middle anterior part).r"
-      ],
       "structures": [
-        "S000281"
+        "TNA:8718"
       ],
       "match": "approximate",
       "center": [
-        -0.00728,
-        1.66158,
-        0.0171
+        -0.009,
+        1.625,
+        -0.04
       ],
-      "radius": 0.02447
+      "radius": 0.02
     },
     {
       "id": "r_caudalmiddlefrontal_node",
@@ -816,20 +672,16 @@
       "index": 36,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Middle frontal gyrus.r",
-      "entity_ids": [
-        "Middle frontal gyrus.r"
-      ],
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "match": "broader",
       "center": [
-        -0.03182,
-        1.65966,
-        0.03349
+        -0.032,
+        1.66,
+        0.033
       ],
-      "radius": 0.05832
+      "radius": 0.035
     },
     {
       "id": "r_cuneus_node",
@@ -838,20 +690,16 @@
       "index": 37,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Cuneus.r",
-      "entity_ids": [
-        "Cuneus.r"
-      ],
       "structures": [
-        "S000372"
+        "TNA:6060"
       ],
       "match": "exact",
       "center": [
-        -0.00976,
-        1.63029,
-        -0.07427
+        -0.01,
+        1.63,
+        -0.074
       ],
-      "radius": 0.03102
+      "radius": 0.031
     },
     {
       "id": "r_entorhinal_node",
@@ -860,20 +708,16 @@
       "index": 38,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).r",
-      "entity_ids": [
-        "Medial occipitotemporal gyrus (Parahippocampal*).r"
-      ],
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "match": "broader",
       "center": [
-        -0.02714,
-        1.60162,
-        -0.01023
+        -0.025,
+        1.59,
+        -0.017
       ],
-      "radius": 0.03881
+      "radius": 0.022
     },
     {
       "id": "r_fusiform_node",
@@ -882,20 +726,16 @@
       "index": 39,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Lateral occipitotemporal gyrus.r",
-      "entity_ids": [
-        "Lateral occipitotemporal gyrus.r"
-      ],
       "structures": [
-        "S000891"
+        "TNA:6063"
       ],
       "match": "exact",
       "center": [
-        -0.03666,
-        1.60014,
-        -0.03526
+        -0.037,
+        1.6,
+        -0.035
       ],
-      "radius": 0.03548
+      "radius": 0.035
     },
     {
       "id": "r_inferiorparietal_node",
@@ -904,20 +744,16 @@
       "index": 40,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Angular gyrus.r",
-      "entity_ids": [
-        "Angular gyrus.r"
-      ],
       "structures": [
-        "S000050"
+        "TNA:6005"
       ],
       "match": "approximate",
       "center": [
-        -0.03713,
-        1.6532,
-        -0.06515
+        -0.044,
+        1.652,
+        -0.067
       ],
-      "radius": 0.04121
+      "radius": 0.035
     },
     {
       "id": "r_inferiortemporal_node",
@@ -926,20 +762,16 @@
       "index": 41,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Inferior temporal gyrus.r",
-      "entity_ids": [
-        "Inferior temporal gyrus.r"
-      ],
       "structures": [
-        "S000716"
+        "TNA:6029"
       ],
       "match": "exact",
       "center": [
-        -0.05117,
-        1.60455,
-        -0.02592
+        -0.051,
+        1.605,
+        -0.026
       ],
-      "radius": 0.05158
+      "radius": 0.04
     },
     {
       "id": "r_isthmuscingulate_node",
@@ -948,20 +780,16 @@
       "index": 42,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Cingulate gyrus (Posteroventral part*).r",
-      "entity_ids": [
-        "Cingulate gyrus (Posteroventral part*).r"
-      ],
       "structures": [
-        "S000280"
+        "TNA:6068"
       ],
       "match": "approximate",
       "center": [
-        -0.00867,
-        1.62535,
-        -0.03957
+        -0.008,
+        1.632,
+        -0.053
       ],
-      "radius": 0.01836
+      "radius": 0.022
     },
     {
       "id": "r_lateraloccipital_node",
@@ -970,22 +798,17 @@
       "index": 43,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Lateral occipital gyrus (Middle occipital gyrus*).r",
-      "entity_ids": [
-        "Lateral occipital gyrus (Middle occipital gyrus*).r",
-        "Inferior occipital gyrus and sulcus*.r"
-      ],
       "structures": [
-        "S000890",
-        "S000696"
+        "TNA:8702",
+        "TNA:8703"
       ],
       "match": "approximate",
       "center": [
-        -0.03495,
-        1.61267,
-        -0.0742
+        -0.032,
+        1.624,
+        -0.091
       ],
-      "radius": 0.0404
+      "radius": 0.035
     },
     {
       "id": "r_lateralorbitofrontal_node",
@@ -994,20 +817,16 @@
       "index": 44,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Orbital gyri.r",
-      "entity_ids": [
-        "Orbital gyri.r"
-      ],
       "structures": [
-        "S001243"
+        "TNA:6052"
       ],
       "match": "approximate",
       "center": [
-        -0.02824,
-        1.62075,
-        0.04716
+        -0.028,
+        1.621,
+        0.047
       ],
-      "radius": 0.04149
+      "radius": 0.03
     },
     {
       "id": "r_lingual_node",
@@ -1016,20 +835,16 @@
       "index": 45,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Lingual gyrus.r",
-      "entity_ids": [
-        "Lingual gyrus.r"
-      ],
       "structures": [
-        "S000969"
+        "TA2:5487"
       ],
       "match": "exact",
       "center": [
-        -0.01692,
-        1.60991,
-        -0.06588
+        -0.017,
+        1.61,
+        -0.066
       ],
-      "radius": 0.0382
+      "radius": 0.038
     },
     {
       "id": "r_medialorbitofrontal_node",
@@ -1038,20 +853,16 @@
       "index": 46,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Straight gyrus (Gyrus rectus).r",
-      "entity_ids": [
-        "Straight gyrus (Gyrus rectus).r"
-      ],
       "structures": [
-        "S001663"
+        "TNA:6054"
       ],
       "match": "approximate",
       "center": [
-        -0.00629,
-        1.622,
-        0.04891
+        -0.015,
+        1.615,
+        0.045
       ],
-      "radius": 0.03474
+      "radius": 0.028
     },
     {
       "id": "r_middletemporal_node",
@@ -1060,20 +871,16 @@
       "index": 47,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Middle temporal gyrus.r",
-      "entity_ids": [
-        "Middle temporal gyrus.r"
-      ],
       "structures": [
-        "S001120"
+        "TNA:6027"
       ],
       "match": "exact",
       "center": [
-        -0.05312,
-        1.61474,
-        -0.02304
+        -0.053,
+        1.615,
+        -0.023
       ],
-      "radius": 0.05682
+      "radius": 0.045
     },
     {
       "id": "r_parahippocampal_node",
@@ -1082,20 +889,16 @@
       "index": 48,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Medial occipitotemporal gyrus (Parahippocampal*).r",
-      "entity_ids": [
-        "Medial occipitotemporal gyrus (Parahippocampal*).r"
-      ],
       "structures": [
-        "S001055"
+        "TNA:6070"
       ],
       "match": "exact",
       "center": [
-        -0.02714,
-        1.60162,
-        -0.01023
+        -0.024,
+        1.6,
+        -0.039
       ],
-      "radius": 0.03881
+      "radius": 0.025
     },
     {
       "id": "r_paracentral_node",
@@ -1104,20 +907,16 @@
       "index": 49,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Paracentral gyrus and sulcus*.r",
-      "entity_ids": [
-        "Paracentral gyrus and sulcus*.r"
-      ],
       "structures": [
-        "S001277"
+        "TNA:6045"
       ],
       "match": "exact",
       "center": [
-        -0.01204,
-        1.68086,
-        -0.03365
+        -0.008,
+        1.672,
+        -0.035
       ],
-      "radius": 0.0286
+      "radius": 0.028
     },
     {
       "id": "r_parsopercularis_node",
@@ -1126,20 +925,16 @@
       "index": 50,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Opercular part of inferior frontal gyrus.r",
-      "entity_ids": [
-        "Opercular part of inferior frontal gyrus.r"
-      ],
       "structures": [
-        "S001234"
+        "TNA:5997"
       ],
       "match": "exact",
       "center": [
-        -0.04691,
-        1.64435,
-        0.02195
+        -0.045,
+        1.635,
+        0.018
       ],
-      "radius": 0.03018
+      "radius": 0.025
     },
     {
       "id": "r_parsorbitalis_node",
@@ -1148,20 +943,16 @@
       "index": 51,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Orbital part of  inferior frontal gyrus.r",
-      "entity_ids": [
-        "Orbital part of  inferior frontal gyrus.r"
-      ],
       "structures": [
-        "S001245"
+        "TNA:5995"
       ],
       "match": "exact",
       "center": [
-        -0.04463,
-        1.62683,
-        0.03736
+        -0.04,
+        1.618,
+        0.042
       ],
-      "radius": 0.0163
+      "radius": 0.022
     },
     {
       "id": "r_parstriangularis_node",
@@ -1170,20 +961,16 @@
       "index": 52,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Triangular part of inferior frontal gyrus.r",
-      "entity_ids": [
-        "Triangular part of inferior frontal gyrus.r"
-      ],
       "structures": [
-        "S001948"
+        "TNA:5996"
       ],
       "match": "exact",
       "center": [
-        -0.04785,
-        1.64341,
-        0.03622
+        -0.046,
+        1.63,
+        0.035
       ],
-      "radius": 0.0233
+      "radius": 0.025
     },
     {
       "id": "r_pericalcarine_node",
@@ -1192,20 +979,16 @@
       "index": 53,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Calcarine sulcus.r",
-      "entity_ids": [
-        "Calcarine sulcus.r"
-      ],
       "structures": [
-        "S000247"
+        "TNA:6061"
       ],
       "match": "approximate",
       "center": [
-        -0.01274,
-        1.61817,
-        -0.06536
+        -0.013,
+        1.618,
+        -0.065
       ],
-      "radius": 0.03377
+      "radius": 0.025
     },
     {
       "id": "r_postcentral_node",
@@ -1214,20 +997,16 @@
       "index": 54,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Postcentral gyrus.r",
-      "entity_ids": [
-        "Postcentral gyrus.r"
-      ],
       "structures": [
-        "S001356"
+        "TNA:6009"
       ],
       "match": "exact",
       "center": [
-        -0.03932,
-        1.6683,
-        -0.01877
+        -0.039,
+        1.668,
+        -0.019
       ],
-      "radius": 0.04624
+      "radius": 0.042
     },
     {
       "id": "r_posteriorcingulate_node",
@@ -1236,22 +1015,17 @@
       "index": 55,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Cingulate gyrus and sulcus (Middle posterior part).r",
-      "entity_ids": [
-        "Cingulate gyrus and sulcus (Middle posterior part).r",
-        "Cingulate gyrus and sulcus (Posterior dorsal part).r"
-      ],
       "structures": [
-        "S000282",
-        "S000283"
+        "TNA:8720",
+        "TNA:8726"
       ],
       "match": "approximate",
       "center": [
-        -0.00781,
-        1.65747,
-        -0.02426
+        -0.009,
+        1.638,
+        -0.042
       ],
-      "radius": 0.03802
+      "radius": 0.025
     },
     {
       "id": "r_precentral_node",
@@ -1260,20 +1034,16 @@
       "index": 56,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Precentral gyrus.r",
-      "entity_ids": [
-        "Precentral gyrus.r"
-      ],
       "structures": [
-        "S001441"
+        "TNA:6000"
       ],
       "match": "exact",
       "center": [
-        -0.03578,
-        1.66794,
-        -0.00564
+        -0.036,
+        1.668,
+        -0.006
       ],
-      "radius": 0.04798
+      "radius": 0.045
     },
     {
       "id": "r_precuneus_node",
@@ -1282,20 +1052,16 @@
       "index": 57,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Precuneus.r",
-      "entity_ids": [
-        "Precuneus.r"
-      ],
       "structures": [
-        "S001444"
+        "TNA:6059"
       ],
       "match": "exact",
       "center": [
-        -0.00823,
-        1.6575,
-        -0.06032
+        -0.008,
+        1.658,
+        -0.06
       ],
-      "radius": 0.04409
+      "radius": 0.038
     },
     {
       "id": "r_rostralanteriorcingulate_node",
@@ -1304,8 +1070,6 @@
       "index": 58,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": null,
-      "entity_ids": [],
       "structures": [],
       "match": "none",
       "center": [
@@ -1322,20 +1086,16 @@
       "index": 59,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Middle frontal gyrus.r",
-      "entity_ids": [
-        "Middle frontal gyrus.r"
-      ],
       "structures": [
-        "S001103"
+        "TNA:5999"
       ],
       "match": "broader",
       "center": [
-        -0.03182,
-        1.65966,
-        0.03349
+        -0.032,
+        1.65,
+        0.048
       ],
-      "radius": 0.05832
+      "radius": 0.038
     },
     {
       "id": "r_superiorfrontal_node",
@@ -1344,20 +1104,16 @@
       "index": 60,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Superior frontal gyrus.r",
-      "entity_ids": [
-        "Superior frontal gyrus.r"
-      ],
       "structures": [
-        "S001753"
+        "TNA:6002"
       ],
       "match": "exact",
       "center": [
-        -0.0141,
-        1.66362,
-        0.02426
+        -0.014,
+        1.664,
+        0.024
       ],
-      "radius": 0.06887
+      "radius": 0.05
     },
     {
       "id": "r_superiorparietal_node",
@@ -1366,20 +1122,16 @@
       "index": 61,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Superior parietal lobule.r",
-      "entity_ids": [
-        "Superior parietal lobule.r"
-      ],
       "structures": [
-        "S001783"
+        "TNA:6011"
       ],
       "match": "exact",
       "center": [
-        -0.02049,
-        1.67055,
-        -0.06483
+        -0.02,
+        1.671,
+        -0.065
       ],
-      "radius": 0.03564
+      "radius": 0.036
     },
     {
       "id": "r_superiortemporal_node",
@@ -1388,20 +1140,16 @@
       "index": 62,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Superior temporal gyrus (Lateral part).r",
-      "entity_ids": [
-        "Superior temporal gyrus (Lateral part).r"
-      ],
       "structures": [
-        "S001798"
+        "TNA:6019"
       ],
       "match": "approximate",
       "center": [
-        -0.05618,
-        1.62234,
-        -0.00651
+        -0.056,
+        1.622,
+        -0.007
       ],
-      "radius": 0.04812
+      "radius": 0.045
     },
     {
       "id": "r_supramarginal_node",
@@ -1410,20 +1158,16 @@
       "index": 63,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Supramarginal gyrus.r",
-      "entity_ids": [
-        "Supramarginal gyrus.r"
-      ],
       "structures": [
-        "S001817"
+        "TNA:6012"
       ],
       "match": "exact",
       "center": [
-        -0.05301,
-        1.65552,
-        -0.03502
+        -0.053,
+        1.656,
+        -0.035
       ],
-      "radius": 0.03622
+      "radius": 0.036
     },
     {
       "id": "r_frontalpole_node",
@@ -1432,20 +1176,16 @@
       "index": 64,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Transverse frontopolar gyrus and sulcus*.r",
-      "entity_ids": [
-        "Transverse frontopolar gyrus and sulcus*.r"
-      ],
       "structures": [
-        "S001927"
+        "TNA:5992"
       ],
       "match": "approximate",
       "center": [
-        -0.0136,
-        1.64072,
-        0.07289
+        -0.012,
+        1.608,
+        0.053
       ],
-      "radius": 0.01649
+      "radius": 0.02
     },
     {
       "id": "r_temporalpole_node",
@@ -1454,20 +1194,16 @@
       "index": 65,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Temporal pole.r",
-      "entity_ids": [
-        "Temporal pole.r"
-      ],
       "structures": [
-        "S001858"
+        "TNA:6018"
       ],
       "match": "exact",
       "center": [
         -0.037,
-        1.59651,
-        0.01617
+        1.597,
+        0.016
       ],
-      "radius": 0.02916
+      "radius": 0.025
     },
     {
       "id": "r_transversetemporal_node",
@@ -1476,20 +1212,16 @@
       "index": 66,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Transverse temporal gyri.r",
-      "entity_ids": [
-        "Transverse temporal gyri.r"
-      ],
       "structures": [
-        "S001937"
+        "TNA:6021"
       ],
       "match": "exact",
       "center": [
-        -0.04623,
-        1.63277,
-        -0.01119
+        -0.042,
+        1.626,
+        -0.027
       ],
-      "radius": 0.01808
+      "radius": 0.02
     },
     {
       "id": "r_insula_node",
@@ -1498,20 +1230,16 @@
       "index": 67,
       "type": "cortical",
       "hemisphere": "right",
-      "mesh_id": "Insula (Subcentral gyrus and ant. and post. sulci*).r",
-      "entity_ids": [
-        "Insula (Subcentral gyrus and ant. and post. sulci*).r"
-      ],
       "structures": [
-        "S000738"
+        "TNA:6030"
       ],
       "match": "approximate",
       "center": [
-        -0.05408,
-        1.63718,
-        -0.00187
+        -0.041,
+        1.643,
+        -0.01
       ],
-      "radius": 0.02594
+      "radius": 0.035
     },
     {
       "id": "laccumb_node",
@@ -1520,22 +1248,17 @@
       "index": 68,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Caudate nucleus.l",
-      "entity_ids": [
-        "Caudate nucleus.l",
-        "Putamen.l"
-      ],
       "structures": [
-        "S000258",
-        "S001485"
+        "TNA:6217",
+        "TNA:6222"
       ],
       "match": "broader",
       "center": [
-        0.02161,
-        1.63021,
-        0.0059
+        0.01,
+        1.609,
+        0.007
       ],
-      "radius": 0.04324
+      "radius": 0.012
     },
     {
       "id": "lamyg_node",
@@ -1544,20 +1267,16 @@
       "index": 69,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Amygdaloid body.l",
-      "entity_ids": [
-        "Amygdaloid body.l"
-      ],
       "structures": [
-        "S000047"
+        "TNA:6168"
       ],
       "match": "exact",
       "center": [
-        0.02474,
-        1.61045,
-        0.00958
+        0.025,
+        1.61,
+        0.01
       ],
-      "radius": 0.01365
+      "radius": 0.014
     },
     {
       "id": "lcaud_node",
@@ -1566,20 +1285,16 @@
       "index": 70,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Caudate nucleus.l",
-      "entity_ids": [
-        "Caudate nucleus.l"
-      ],
       "structures": [
-        "S000258"
+        "TNA:6217"
       ],
       "match": "exact",
       "center": [
-        0.01795,
-        1.63035,
-        0.00359
+        0.018,
+        1.63,
+        0.004
       ],
-      "radius": 0.03891
+      "radius": 0.025
     },
     {
       "id": "lhippo_node",
@@ -1588,20 +1303,16 @@
       "index": 71,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Hippocampus.l",
-      "entity_ids": [
-        "Hippocampus.l"
-      ],
       "structures": [
-        "S000628"
+        "TNA:8721"
       ],
       "match": "exact",
       "center": [
-        0.02649,
-        1.61234,
-        -0.00729
+        0.026,
+        1.612,
+        -0.007
       ],
-      "radius": 0.02531
+      "radius": 0.025
     },
     {
       "id": "lpal_node",
@@ -1610,20 +1321,16 @@
       "index": 72,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Globus pallidus.l",
-      "entity_ids": [
-        "Globus pallidus.l"
-      ],
       "structures": [
-        "S000601"
+        "TNA:6234"
       ],
       "match": "exact",
       "center": [
-        0.02072,
-        1.62661,
-        0.00622
+        0.021,
+        1.627,
+        0.006
       ],
-      "radius": 0.01839
+      "radius": 0.018
     },
     {
       "id": "lput_node",
@@ -1632,20 +1339,16 @@
       "index": 73,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Putamen.l",
-      "entity_ids": [
-        "Putamen.l"
-      ],
       "structures": [
-        "S001485"
+        "TNA:6222"
       ],
       "match": "exact",
       "center": [
-        0.02527,
-        1.63007,
-        0.00821
+        0.025,
+        1.63,
+        0.008
       ],
-      "radius": 0.02589
+      "radius": 0.022
     },
     {
       "id": "lthal_node",
@@ -1654,20 +1357,16 @@
       "index": 74,
       "type": "subcortical",
       "hemisphere": "left",
-      "mesh_id": "Thalamus.l",
-      "entity_ids": [
-        "Thalamus.l"
-      ],
       "structures": [
-        "S001882"
+        "TNA:5769"
       ],
       "match": "exact",
       "center": [
-        0.01195,
-        1.6256,
-        -0.00809
+        0.012,
+        1.626,
+        -0.008
       ],
-      "radius": 0.02395
+      "radius": 0.024
     },
     {
       "id": "raccumb_node",
@@ -1676,22 +1375,17 @@
       "index": 75,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Caudate nucleus.r",
-      "entity_ids": [
-        "Caudate nucleus.r",
-        "Putamen.r"
-      ],
       "structures": [
-        "S000258",
-        "S001485"
+        "TNA:6217",
+        "TNA:6222"
       ],
       "match": "broader",
       "center": [
-        -0.02161,
-        1.63021,
-        0.0059
+        -0.01,
+        1.609,
+        0.007
       ],
-      "radius": 0.04324
+      "radius": 0.012
     },
     {
       "id": "ramyg_node",
@@ -1700,20 +1394,16 @@
       "index": 76,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Amygdaloid body.r",
-      "entity_ids": [
-        "Amygdaloid body.r"
-      ],
       "structures": [
-        "S000047"
+        "TNA:6168"
       ],
       "match": "exact",
       "center": [
-        -0.02474,
-        1.61045,
-        0.00958
+        -0.025,
+        1.61,
+        0.01
       ],
-      "radius": 0.01365
+      "radius": 0.014
     },
     {
       "id": "rcaud_node",
@@ -1722,20 +1412,16 @@
       "index": 77,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Caudate nucleus.r",
-      "entity_ids": [
-        "Caudate nucleus.r"
-      ],
       "structures": [
-        "S000258"
+        "TNA:6217"
       ],
       "match": "exact",
       "center": [
-        -0.01795,
-        1.63035,
-        0.00359
+        -0.018,
+        1.63,
+        0.004
       ],
-      "radius": 0.03891
+      "radius": 0.025
     },
     {
       "id": "rhippo_node",
@@ -1744,20 +1430,16 @@
       "index": 78,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Hippocampus.r",
-      "entity_ids": [
-        "Hippocampus.r"
-      ],
       "structures": [
-        "S000628"
+        "TNA:8721"
       ],
       "match": "exact",
       "center": [
-        -0.02649,
-        1.61234,
-        -0.00729
+        -0.026,
+        1.612,
+        -0.007
       ],
-      "radius": 0.02531
+      "radius": 0.025
     },
     {
       "id": "rpal_node",
@@ -1766,20 +1448,16 @@
       "index": 79,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Globus pallidus.r",
-      "entity_ids": [
-        "Globus pallidus.r"
-      ],
       "structures": [
-        "S000601"
+        "TNA:6234"
       ],
       "match": "exact",
       "center": [
-        -0.02072,
-        1.62661,
-        0.00622
+        -0.021,
+        1.627,
+        0.006
       ],
-      "radius": 0.01839
+      "radius": 0.018
     },
     {
       "id": "rput_node",
@@ -1788,20 +1466,16 @@
       "index": 80,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Putamen.r",
-      "entity_ids": [
-        "Putamen.r"
-      ],
       "structures": [
-        "S001485"
+        "TNA:6222"
       ],
       "match": "exact",
       "center": [
-        -0.02527,
-        1.63007,
-        0.00821
+        -0.025,
+        1.63,
+        0.008
       ],
-      "radius": 0.02589
+      "radius": 0.022
     },
     {
       "id": "rthal_node",
@@ -1810,20 +1484,16 @@
       "index": 81,
       "type": "subcortical",
       "hemisphere": "right",
-      "mesh_id": "Thalamus.r",
-      "entity_ids": [
-        "Thalamus.r"
-      ],
       "structures": [
-        "S001882"
+        "TNA:5769"
       ],
       "match": "exact",
       "center": [
-        -0.01195,
-        1.6256,
-        -0.00809
+        -0.012,
+        1.626,
+        -0.008
       ],
-      "radius": 0.02395
+      "radius": 0.024
     }
   ],
   "edges": [

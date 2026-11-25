@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo } from 'react'
+import { useEntityRegistry } from '@core/store'
 import { Note } from '@core/ui'
 import {
   formatFipatLabel,
-  isFipatKey,
   lookupFipatRecord,
+  resolveFipatKeyForEntity,
   useFipatStore
 } from './fipatStore'
 
@@ -55,30 +56,36 @@ const valueCellStyle: React.CSSProperties = {
  */
 export const FipatCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const revision = useFipatStore(s => s.revision)
+  const entityRev = useEntityRegistry(s => s.revision)
   const tnaStatus = useFipatStore(s => s.tnaStatus)
   const ta2Status = useFipatStore(s => s.ta2Status)
   const loadAll = useFipatStore(s => s.loadAll)
 
+  const fipatKey = useMemo(() => {
+    void entityRev
+    return resolveFipatKeyForEntity(entityId)
+  }, [entityId, entityRev])
+
   // Lazy-load both trees on first inspection of any FIPAT key so crosswalked counterparts appear too
   useEffect(() => {
-    if (isFipatKey(entityId)) {
+    if (fipatKey) {
       void loadAll()
     }
-  }, [entityId, loadAll])
+  }, [fipatKey, loadAll])
 
   const record = useMemo(() => {
     void revision
-    return lookupFipatRecord(entityId)
-  }, [entityId, revision])
+    return fipatKey ? lookupFipatRecord(fipatKey) : null
+  }, [fipatKey, revision])
 
-  if (!isFipatKey(entityId)) return null
+  if (!fipatKey) return null
 
   const loadingAny = tnaStatus === 'loading' || ta2Status === 'loading'
   if (!record) {
     if (loadingAny || tnaStatus === 'idle' || ta2Status === 'idle') {
       return <Note>Loading FIPAT terminology…</Note>
     }
-    return <Note>No FIPAT record found for {entityId}.</Note>
+    return <Note>No FIPAT record found for {fipatKey}.</Note>
   }
 
   const primary = record.baseKey.startsWith('TNA:')

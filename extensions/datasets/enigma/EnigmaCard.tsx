@@ -2,7 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { CornerUpRight } from 'lucide-react'
 import { useStore, hoverEntity } from '@core/store'
 import { List, ListItem, Note } from '@core/ui'
-import { useEnigmaStore, findEnigmaNode, enigmaPartners, enigmaRegionLabel } from './enigmaStore'
+import {
+  useEnigmaStore,
+  findEnigmaNode,
+  enigmaPartners,
+  enigmaRegionLabel,
+  enigmaNodeEntityIds,
+  enigmaNodeBounds
+} from './enigmaStore'
 
 const SHOWN = 5
 
@@ -41,20 +48,27 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             Strongest connections of {region} ({node.hemisphere}) · hover to light up, click to select
           </div>
           <List maxHeight={expandedFor === entityId ? 320 : 160}>
-            {shown.map(({ partner, weight }) => (
-              <ListItem
-                key={partner.id}
-                title={enigmaRegionLabel(partner) + (partner.mesh_id ? '' : ' · not in the 3D model')}
-                hint={partner.mesh_id ? 'Select this region' : 'The 3D model has no part for this region'}
-                trailing={<>{weight.toFixed(1)}{partner.mesh_id && <CornerUpRight size={12} />}</>}
-                onClick={partner.mesh_id ? () => {
-                  setSelectedNodeId(partner.mesh_id!)
-                  setTargetBounds({ center: partner.center, radius: partner.radius || 0.05 })
-                } : () => { /* no 3D part to select */ }}
-                onMouseEnter={() => hoverEntity(partner.mesh_id)}
-                onMouseLeave={() => hoverEntity(null)}
-              />
-            ))}
+            {shown.map(({ partner, weight }) => {
+              const meshes = enigmaNodeEntityIds(partner)
+              const primaryMesh = meshes[0] ?? null
+              const suffix = partner.hemisphere === 'left' ? '.l' : partner.hemisphere === 'right' ? '.r' : ''
+              const fallbackKey = partner.structures.length === 1 ? `${partner.structures[0]}${suffix}` : null
+              const clickTarget = primaryMesh ?? fallbackKey
+              return (
+                <ListItem
+                  key={partner.id}
+                  title={enigmaRegionLabel(partner) + (primaryMesh ? '' : ' · not in the 3D model')}
+                  hint={primaryMesh ? 'Select this region' : 'The 3D model has no part for this region'}
+                  trailing={<>{weight.toFixed(1)}{primaryMesh && <CornerUpRight size={12} />}</>}
+                  onClick={clickTarget ? () => {
+                    setSelectedNodeId(clickTarget)
+                    if (primaryMesh) setTargetBounds(enigmaNodeBounds(partner))
+                  } : () => { /* no target to select */ }}
+                  onMouseEnter={() => hoverEntity(primaryMesh)}
+                  onMouseLeave={() => hoverEntity(null)}
+                />
+              )
+            })}
           </List>
           {partners.length > SHOWN && (
             <button

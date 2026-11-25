@@ -39,7 +39,7 @@ comparable worldwide, and packaged an averaged one anyone can use.
 
 ## Outputs
 
-- `public/data/enigma/graph.json`: the default graph (regions, connections, meshes).
+- `public/data/enigma/graph.json`: the default graph (regions with canonical FIPAT keys `TNA:` / `TA2:` and connections). 3D meshes are resolved at runtime through Core's structure-key index.
 - `public/data/enigma/variants/graph_p*.json`: the 100 cutoff versions; `manifest.json` lists them.
 - Counts and every hand-made decision: the generated Methods page.
 
@@ -65,7 +65,7 @@ pinned with SHA-256 fingerprints in `scripts/fetch.py`.
 
 ## Requires
 
-- `zanatomy`: structure keys and sides on the anatomy nodes, to find each region's meshes.
+- None (self-contained; maps regions to canonical FIPAT keys `TNA:` / `TA2:` in `inputs/regions.json` and resolves 3D meshes dynamically at runtime).
 
 ## Rebuild
 

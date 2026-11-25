@@ -2,7 +2,7 @@ import { BookOpen } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
 import { FipatCard } from './FipatCard'
 import { fipatSettings } from './fipatSettings'
-import { isFipatKey } from './fipatStore'
+import { resolveFipatKeyForEntity } from './fipatStore'
 import {
   getTa2TreeItems,
   getTnaTreeItems,
@@ -49,7 +49,7 @@ export const FipatExtension: ExtensionManifest = {
       label: 'Terminology · FIPAT',
       icon: BookOpen,
       priority: 10,
-      predicate: (entityId) => isFipatKey(entityId),
+      predicate: (entityId) => Boolean(resolveFipatKeyForEntity(entityId)),
       component: FipatCard
     }
   ],

@@ -1,16 +1,538 @@
 {
-  "title": "openstax",
-  "dataset": null,
-  "monument": null,
+  "title": "OpenStax Anatomy and Physiology 2e",
+  "dataset": "# OpenStax Anatomy and Physiology 2e\n\nSTEP_ORDER: fetch_openstax, link_openstax, link_openstax_ai\n\n## Monument\n\nA complete, peer-reviewed university anatomy and physiology textbook written by faculty and published\nfree for students worldwide by Rice University's OpenStax initiative. Linking its prose directly to\ncanonical anatomical keys lets learners jump straight from any 3D structure or FIPAT entry to the\nexact textbook paragraph explaining how it works.\n\n- **Built from:** *Anatomy and Physiology 2e* CNXML source repository (`openstax/osbooks-anatomy-physiology`)\n- **People:** J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix, and OpenStax (Rice University)\n- **Years:** 1st edition 2013; 2nd edition 2022 (ongoing open updates)\n- **Scale:** Six units, 28 chapters, and nearly 200 sections covering gross anatomy, physiology, glossary terms, and review exercises\n- **Links:** [OpenStax A&P 2e](https://openstax.org/details/books/anatomy-and-physiology-2e) · [GitHub CNXML source](https://github.com/openstax/osbooks-anatomy-physiology) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)\n\n## What the source contains\n\n- Full CNXML textbook chapters: headings, paragraphs, notes, lists, tables, equations, figure captions,\n  section glossaries, learning objectives, review problems, and a book-wide subject index.\n\n## What we took, and why\n\n- Every section parsed into structured lazy-loadable JSON (`public/data/text/openstax/sections/*.json`)\n  plus table of contents (`toc.json`) and book index (`index.json`), preserving exact text and wording.\n- Deterministic Pass A (`scripts/link_openstax.py`) links textbook mentions against canonical FIPAT\n  structure keys (`TNA:` / `TA2:`) and endogenous substances (`public/data/substances.json`).\n- Frozen AI Pass B (`inputs/pass_b_2026-11-12.json`, Gemini 3.8 Flash, 2026-11-12) cross-checks Pass A\n  via `scripts/link_openstax_ai.py --compare --apply`, publishing verified links and disagreement flags.\n- **Left out:** textbook figure image files (not bundled yet; captions are kept).\n\n## Outputs\n\n- `public/data/text/openstax/{toc.json, index.json, sections/*.json, LICENSE}`: structured textbook text.\n- `public/data/text/openstax/links.json`: verified Pass A+B structure, substance, and topic mentions keyed by canonical FIPAT IDs.\n- `public/data/text/openstax/pass_b_flags.json`: machine-discrepancy review flags for Pass A vs Pass B.\n- `bundles/openstax/reports/`: Pass A link coverage and Pass A vs B comparison reports.\n\n## Version\n\nPinned to `openstax/osbooks-anatomy-physiology` commit `5ae32b3f4bc24ed003e91dc38bf47dba80751044`,\ncached locally under `.temp/source_cache/`.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **Textbook content:** [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/),\n  verbatim `LICENSE` shipped in `public/data/text/openstax/LICENSE`.\n\n## Requires\n\n- `fipat`: canonical FIPAT trees (`public/data/fipat/{tna_tree.json, ta2_tree.json}`).\n- Optional: `wikidata` (`bundles/wikidata/maps/structures.sssom.tsv` for exact Wikipedia title synonyms)\n  and `zanatomy` (`bundles/zanatomy/maps/nodes_to_fipat.tsv` for translating frozen 2026-11-12 Pass B legacy keys).\n\n## Rebuild\n\n```\nnpm run openstax\nnpm run openstax:link\npython bundles/openstax/scripts/link_openstax_ai.py --compare bundles/openstax/inputs/pass_b_2026-11-12.json --apply\npython pipeline/methods.py openstax\n```\n\n## Known gaps\n\n- Frozen Pass B (`inputs/pass_b_2026-11-12.json`) was originally run against Z-Anatomy's ~2,041 structures\n  and translated deterministically onto canonical FIPAT keys; Pass A matches on FIPAT-only structures\n  outside that set remain flagged as `A-only` in `pass_b_flags.json` until a fresh Pass B run covers\n  the full FIPAT vocabulary.\n- Textbook figures are referenced by caption only (no images shipped yet).\n",
+  "monument": {
+    "Story": "A complete, peer-reviewed university anatomy and physiology textbook written by faculty and published free for students worldwide by Rice University's OpenStax initiative. Linking its prose directly to canonical anatomical keys lets learners jump straight from any 3D structure or FIPAT entry to the exact textbook paragraph explaining how it works.",
+    "Built from": "*Anatomy and Physiology 2e* CNXML source repository (`openstax/osbooks-anatomy-physiology`)",
+    "People": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix, and OpenStax (Rice University)",
+    "Years": "1st edition 2013; 2nd edition 2022 (ongoing open updates)",
+    "Scale": "Six units, 28 chapters, and nearly 200 sections covering gross anatomy, physiology, glossary terms, and review exercises",
+    "Links": "[OpenStax A&P 2e](https://openstax.org/details/books/anatomy-and-physiology-2e) · [GitHub CNXML source](https://github.com/openstax/osbooks-anatomy-physiology) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+  },
   "about": "How the openstax data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "openstax",
-  "generated": "2026-11-24",
-  "commit": "09ac898845b262fef4d3605c1e338a9da41bb551",
+  "generated": "2026-11-25",
+  "commit": "d0ef3bbc63cfaa70537e7e6c8907b700e76aac20",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
+      "script": "bundles/openstax/scripts/fetch_openstax.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py",
+      "doc": {
+        "summary": "Fetch OpenStax Anatomy and Physiology 2e (ADR 0012) into public/data/text/openstax/.\n\n- Fetches the pinned GitHub repository archive from openstax/osbooks-anatomy-physiology,\n  caching both the resolved commit metadata and zipball under .temp/source_cache.\n- Records exact commit SHA, commit date, source URL, and the dataset's CC BY-NC-SA 4.0\n  licence (writing the upstream LICENSE verbatim into the bundle output folder).\n- Outputs table of contents (toc.json), book author index (index.json), and one lazy-loadable\n  JSON per section (sections/<module_id>.json) containing headings, paragraphs, notes, lists,\n  tables, equations, exercises, figure titles/captions (no images yet), and section glossary.",
+        "Usage": "npm run openstax\n   npm run openstax -- --refresh   (re-check GitHub main branch HEAD)"
+      },
+      "step": {},
+      "functions": [
+        {
+          "name": "local_name",
+          "does": "Return local XML tag name without namespace URI.",
+          "lines": [
+            57,
+            59
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L57-L59"
+        },
+        {
+          "name": "write_utf8_json",
+          "does": "Write deterministic readable UTF-8 JSON with Unix line endings.",
+          "lines": [
+            62,
+            67
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L62-L67"
+        },
+        {
+          "name": "collapse_ws",
+          "does": "Collapse XML formatting newlines/tabs/spaces while preserving explicit line breaks.",
+          "lines": [
+            70,
+            73
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L70-L73"
+        },
+        {
+          "name": "http_get_bytes",
+          "does": "Fetch raw bytes using the shared pipeline User-Agent.",
+          "lines": [
+            76,
+            80
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L76-L80"
+        },
+        {
+          "name": "resolve_head",
+          "does": "Resolve and cache the upstream main branch commit SHA and commit date.",
+          "lines": [
+            83,
+            98
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L83-L98"
+        },
+        {
+          "name": "ensure_archive",
+          "does": "Return local path to the cached GitHub archive zipball for commit SHA.",
+          "lines": [
+            101,
+            114
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L101-L114"
+        },
+        {
+          "name": "extract_math_text",
+          "does": "Render minimal readable text from a MathML element.",
+          "lines": [
+            117,
+            132
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L117-L132"
+        },
+        {
+          "name": "extract_inline_text",
+          "does": "Extract clean inline text from a CNXML element, resolving empty figure/table cross-links.",
+          "lines": [
+            135,
+            160
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L135-L160"
+        },
+        {
+          "name": "parse_collection",
+          "does": "Parse collection.xml metadata and unit/chapter/module spine order.",
+          "lines": [
+            163,
+            200
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L163-L200"
+        },
+        {
+          "name": "collect_target_labels",
+          "does": "Assign OpenStax chapter-wide Figure/Table labels (`Figure C.N`, `Table C.N`) in reading order.",
+          "lines": [
+            203,
+            231
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L203-L231"
+        },
+        {
+          "name": "parse_figure",
+          "does": "Extract figure metadata/title/caption without binary media.",
+          "lines": [
+            234,
+            257
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L234-L257"
+        },
+        {
+          "name": "parse_list",
+          "does": "Extract ordered/bulleted list block.",
+          "lines": [
+            260,
+            281
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L260-L281"
+        },
+        {
+          "name": "parse_table",
+          "does": "Extract rows and header count from a CNXML CALS table.",
+          "lines": [
+            284,
+            316
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L284-L316"
+        },
+        {
+          "name": "parse_exercise",
+          "does": "Extract problem and optional solution from an exercise element.",
+          "lines": [
+            319,
+            340
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L319-L340"
+        },
+        {
+          "name": "parse_note",
+          "does": "Extract a pedagogical callout note with optional title and inner blocks.",
+          "lines": [
+            343,
+            359
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L343-L359"
+        },
+        {
+          "name": "parse_container",
+          "does": "Recursively convert CNXML section/note/content children into ordered blocks.",
+          "lines": [
+            362,
+            410
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L362-L410"
+        },
+        {
+          "name": "parse_module",
+          "does": "Build structured section payload plus extracted inline terms and glossary entries.",
+          "lines": [
+            413,
+            475
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L413-L475"
+        },
+        {
+          "name": "add_index_term",
+          "does": "Accumulate an author-tagged term occurrence or glossary meaning into the index map.",
+          "lines": [
+            478,
+            496
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L478-L496"
+        },
+        {
+          "name": "run_fetch",
+          "does": "Fetch OpenStax A&P 2e from GitHub, extract TOC/sections/index, and write bundle outputs.",
+          "lines": [
+            499,
+            660
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L499-L660"
+        },
+        {
+          "name": "main",
+          "does": "",
+          "lines": [
+            663,
+            667
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/fetch_openstax.py#L663-L667"
+        }
+      ]
+    },
+    {
+      "script": "bundles/openstax/scripts/link_openstax.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py",
+      "doc": {
+        "summary": "Deterministic Pass A term linking (no AI) for OpenStax Anatomy and Physiology 2e (M3).",
+        "Strictly offline": "reads only existing repo datasets:\n- canonical FIPAT structure keys: public/data/fipat/{tna_tree.json, ta2_tree.json}\n  (official English names, official synonyms, US/UK spellings, short-code stripped forms,\n  hyphen/AE->E/plural variants, plus optional exact Wikidata/Wikipedia article titles)\n- public/data/substances.json (names and synonyms for hormones, neurotransmitters, ions, metabolites)\n- public/data/text/openstax/{toc.json,index.json,sections/*.json}",
+        "Why": "Links OpenStax textbook prose directly onto canonical FIPAT keys (TNA:<uid> / TA2:<id>)\nso selecting any 3D mesh or FIPAT Explorer item surfaces its matching textbook sections.",
+        "How": "1. Load canonical FIPAT structures (kind=\"structure\") and their official English synonyms,\n   skipping any phrase claimed by more than one structure key at the same rank.\n2. Build an offline trie over structure phrases, endogenous substances, and OpenStax index terms.\n3. Scan every textbook section (paragraphs, tables, callouts, glossary, exercises) and emit\n   non-overlapping mentions to links.json plus coverage counts to openstax_links_report.json.",
+        "Requires": "fipat-build (public/data/fipat/{tna_tree.json, ta2_tree.json}), openstax fetch.",
+        "Sources": "- public/data/fipat/{tna_tree.json, ta2_tree.json} (FIPAT/IFAA, CC BY-ND 4.0)\n- bundles/wikidata/maps/structures.sssom.tsv (optional exact enwiki titles, CC0-1.0)\n- public/data/substances.json (CC0 / ODbL / CC BY-SA 4.0)\n- public/data/text/openstax/{toc.json, index.json, sections/*.json} (CC BY-NC-SA 4.0)",
+        "Outputs": "- public/data/text/openstax/links.json (section -> sorted non-overlapping mentions)\n- bundles/openstax/reports/openstax_links_report.json (coverage + unmatched terms)",
+        "Usage": "npm run openstax:link\nnpm run openstax:link -- --section m46676"
+      },
+      "step": {
+        "name": "openstax-link",
+        "requires": [
+          "fipat-build"
+        ],
+        "sources": {
+          "tna_tree": "public/data/fipat/tna_tree.json",
+          "ta2_tree": "public/data/fipat/ta2_tree.json",
+          "wikidata_map": "bundles/wikidata/maps/structures.sssom.tsv",
+          "substances": "public/data/substances.json",
+          "toc": "public/data/text/openstax/toc.json",
+          "index": "public/data/text/openstax/index.json"
+        },
+        "outputs": {
+          "links": "public/data/text/openstax/links.json",
+          "report": "bundles/openstax/reports/openstax_links_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "load_json",
+          "does": "Read a UTF-8 JSON file, returning `default` when the file does not exist.",
+          "lines": [
+            64,
+            69
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L64-L69"
+        },
+        {
+          "name": "tokenize_phrase",
+          "does": "Split text into normalized lowercase token tuple for dictionary lookup.",
+          "lines": [
+            159,
+            161
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L159-L161"
+        },
+        {
+          "name": "strip_outer_parens",
+          "does": "Remove a single pair of outer parentheses wrapping an entire anatomical term.",
+          "lines": [
+            164,
+            169
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L164-L169"
+        },
+        {
+          "name": "spelling_variants",
+          "does": "Yield safe British->American ae/oe->e variants on anatomical tokens.",
+          "lines": [
+            172,
+            179
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L172-L179"
+        },
+        {
+          "name": "plural_variants",
+          "does": "Yield regular plural/singular variants on the final token (>= 4 chars).",
+          "lines": [
+            182,
+            214
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L182-L214"
+        },
+        {
+          "name": "phrase_variants",
+          "does": "Yield safe orthographic / inflectional variants (dehyphenated, US spelling, plural).",
+          "lines": [
+            217,
+            232
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L217-L232"
+        },
+        {
+          "name": "is_safe_redirect",
+          "does": "Allow Wikipedia redirect synonyms while rejecting broader parent/unsided redirects.",
+          "lines": [
+            235,
+            266
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L235-L266"
+        },
+        {
+          "name": "build_structure_candidates",
+          "does": "Build disambiguated token-tuple -> structure candidate map from structures.json.",
+          "lines": [
+            269,
+            349
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L269-L349"
+        },
+        {
+          "name": "classify_substance_form",
+          "does": "Return (allowed, exact_case) for a candidate substance name or synonym.",
+          "lines": [
+            352,
+            385
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L352-L385"
+        },
+        {
+          "name": "build_substance_candidates",
+          "does": "Build disambiguated token-tuple -> substance candidate map from substances.json.",
+          "lines": [
+            388,
+            479
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L388-L479"
+        },
+        {
+          "name": "index_term_token_forms",
+          "does": "Return raw and parenthetical-stripped token tuples for an OpenStax index term.",
+          "lines": [
+            482,
+            493
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L482-L493"
+        },
+        {
+          "name": "build_dictionary",
+          "does": "Build trie for structure + substance keys and cross-reference OpenStax index.json.",
+          "lines": [
+            496,
+            594
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L496-L594"
+        },
+        {
+          "name": "iter_section_texts",
+          "does": "Yield (path, main_block_index_or_none, text) matching OpenStaxPanel.tsx layout.",
+          "lines": [
+            597,
+            650
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L597-L650"
+        },
+        {
+          "name": "scan_tokens",
+          "does": "Extract normalized lowercase token spans, trimming trailing 's possessives.",
+          "lines": [
+            653,
+            660
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L653-L660"
+        },
+        {
+          "name": "match_text",
+          "does": "Find longest non-overlapping resolved matches inside one text field.",
+          "lines": [
+            663,
+            717
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L663-L717"
+        },
+        {
+          "name": "find_unmapped_index_hits",
+          "does": "Record which unmapped index.json terms occur cleanly in section text (for coverage reporting).",
+          "lines": [
+            720,
+            737
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L720-L737"
+        },
+        {
+          "name": "link_section",
+          "does": "Scan every renderable string in a section document and return sorted resolved mentions.",
+          "lines": [
+            740,
+            767
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L740-L767"
+        },
+        {
+          "name": "iter_toc_sections",
+          "does": "Yield sections in reading order from toc.json.",
+          "lines": [
+            770,
+            777
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L770-L777"
+        },
+        {
+          "name": "load_structure_keys",
+          "does": "Load canonical FIPAT structures (TNA:<uid> / TA2:<id>) with official names, synonyms, and exact Wikidata article titles.",
+          "lines": [
+            780,
+            847
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L780-L847"
+        },
+        {
+          "name": "run_link",
+          "does": "Run Pass A linking across all OpenStax sections (or inspect one section with --section).",
+          "lines": [
+            850,
+            1074
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L850-L1074"
+        },
+        {
+          "name": "main",
+          "does": "CLI entrypoint for deterministic Pass A linking of OpenStax A&P 2e sections.",
+          "lines": [
+            1077,
+            1082
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax.py#L1077-L1082"
+        }
+      ]
+    },
+    {
+      "script": "bundles/openstax/scripts/link_openstax_ai.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py",
+      "doc": {
+        "summary": "M6 Pass B (AI) packet exporter and Pass A vs Pass B comparison tool (ADR 0005, M6).",
+        "Why": "Pass A (bundles/openstax/scripts/link_openstax.py) uses deterministic dictionary matching.\nM6 cross-checks Pass A by having an LLM read each section for structures,\nsubstances, and processes (Pass B), then flagging disagreements for review\n(compatible with src/store/flagRegistry.ts and src/types/flag.ts).",
+        "Caveats": "- Does NOT call any LLM API itself until the maintainer picks a model/API key.\n- Never fabricates Pass B output: `--compare` rejects inputs missing a real\n  `model` name, `runDate`, or `sections` map.",
+        "Sources": "- public/data/text/openstax/{toc.json,links.json,sections/*.json} (CC BY-NC-SA 4.0)\n- public/data/fipat/{tna_tree.json, ta2_tree.json} (CC BY-ND 4.0)\n- public/data/substances.json (CC0 / ODbL / CC BY-SA 4.0, when present)",
+        "Usage": "python bundles/openstax/scripts/link_openstax_ai.py --export-packets\npython bundles/openstax/scripts/link_openstax_ai.py --compare path/to/pass_b.json --apply"
+      },
+      "step": {
+        "name": "openstax_link_ai",
+        "requires": [
+          "openstax-link",
+          "fipat-build"
+        ],
+        "sources": {
+          "toc": "public/data/text/openstax/toc.json",
+          "links_a": "public/data/text/openstax/links.json",
+          "sections_dir": "public/data/text/openstax/sections",
+          "tna_tree": "public/data/fipat/tna_tree.json",
+          "ta2_tree": "public/data/fipat/ta2_tree.json",
+          "legacy_map": "bundles/zanatomy/maps/nodes_to_fipat.tsv",
+          "substances": "public/data/substances.json"
+        },
+        "outputs": {
+          "packets": ".temp/openstax_pass_b/packets.jsonl",
+          "vocabulary": ".temp/openstax_pass_b/vocabulary.json",
+          "prompt_schema": ".temp/openstax_pass_b/prompt_schema.json",
+          "report": "bundles/openstax/reports/openstax_pass_b_comparison.json",
+          "flags": "bundles/openstax/reports/openstax_pass_b_flags.json",
+          "verified_links": "public/data/text/openstax/links.json",
+          "published_flags": "public/data/text/openstax/pass_b_flags.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "load_legacy_key_map",
+          "does": "Load legacy S000... -> canonical FIPAT key translation from bundles/zanatomy/maps/nodes_to_fipat.tsv.",
+          "lines": [
+            116,
+            128
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L116-L128"
+        },
+        {
+          "name": "target_of",
+          "does": "Extract the (kind, target_id) pair from a Pass A or Pass B mention record.",
+          "lines": [
+            131,
+            137
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L131-L137"
+        },
+        {
+          "name": "export_packets",
+          "does": "Write one compact JSONL reading packet per section and estimate corpus size.",
+          "lines": [
+            140,
+            203
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L140-L203"
+        },
+        {
+          "name": "write_compact_json",
+          "does": "Write deterministic single-line UTF-8 JSON for compact runtime browser assets.",
+          "lines": [
+            206,
+            211
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L206-L211"
+        },
+        {
+          "name": "build_verified_links_doc",
+          "does": "Assemble links.json after Pass A+B pruning with updated counts and clean key order.",
+          "lines": [
+            214,
+            267
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L214-L267"
+        },
+        {
+          "name": "compare_passes",
+          "does": "Compare Pass A links.json against a verified Pass B output (translating legacy S000... keys if present) and emit ReviewFlag payloads.",
+          "lines": [
+            270,
+            436
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L270-L436"
+        },
+        {
+          "name": "main",
+          "does": "CLI entrypoint for OpenStax Pass B packet export and Pass A vs Pass B comparison.",
+          "lines": [
+            439,
+            451
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/link_openstax_ai.py#L439-L451"
+        }
+      ]
+    },
+    {
       "script": "bundles/openstax/scripts/extract_openstax_dynamics.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py",
       "doc": {
         "summary": "OpenStax M7: deterministic Pass A scan for physiological variables and dynamic processes.",
         "Why": "Builds a ranked backlog of biological/physiological models 3DNS needs across\nOpenStax Anatomy and Physiology 2e sections before selecting published models.",
@@ -43,7 +565,7 @@
             280,
             284
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py#L280-L284"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py#L280-L284"
         },
         {
           "name": "path_priority",
@@ -52,7 +574,7 @@
             287,
             296
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py#L287-L296"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py#L287-L296"
         },
         {
           "name": "compile_domain_patterns",
@@ -61,7 +583,7 @@
             299,
             308
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py#L299-L308"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py#L299-L308"
         },
         {
           "name": "run_extract",
@@ -70,7 +592,7 @@
             311,
             494
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py#L311-L494"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py#L311-L494"
         },
         {
           "name": "main",
@@ -79,491 +601,7 @@
             497,
             500
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/extract_openstax_dynamics.py#L497-L500"
-        }
-      ]
-    },
-    {
-      "script": "bundles/openstax/scripts/fetch_openstax.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py",
-      "doc": {
-        "summary": "Fetch OpenStax Anatomy and Physiology 2e (ADR 0012) into public/data/text/openstax/.\n\n- Fetches the pinned GitHub repository archive from openstax/osbooks-anatomy-physiology,\n  caching both the resolved commit metadata and zipball under .temp/source_cache.\n- Records exact commit SHA, commit date, source URL, and the dataset's CC BY-NC-SA 4.0\n  licence (writing the upstream LICENSE verbatim into the bundle output folder).\n- Outputs table of contents (toc.json), book author index (index.json), and one lazy-loadable\n  JSON per section (sections/<module_id>.json) containing headings, paragraphs, notes, lists,\n  tables, equations, exercises, figure titles/captions (no images yet), and section glossary.",
-        "Usage": "npm run openstax\n   npm run openstax -- --refresh   (re-check GitHub main branch HEAD)"
-      },
-      "step": {},
-      "functions": [
-        {
-          "name": "local_name",
-          "does": "Return local XML tag name without namespace URI.",
-          "lines": [
-            57,
-            59
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L57-L59"
-        },
-        {
-          "name": "write_utf8_json",
-          "does": "Write deterministic readable UTF-8 JSON with Unix line endings.",
-          "lines": [
-            62,
-            67
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L62-L67"
-        },
-        {
-          "name": "collapse_ws",
-          "does": "Collapse XML formatting newlines/tabs/spaces while preserving explicit line breaks.",
-          "lines": [
-            70,
-            73
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L70-L73"
-        },
-        {
-          "name": "http_get_bytes",
-          "does": "Fetch raw bytes using the shared pipeline User-Agent.",
-          "lines": [
-            76,
-            80
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L76-L80"
-        },
-        {
-          "name": "resolve_head",
-          "does": "Resolve and cache the upstream main branch commit SHA and commit date.",
-          "lines": [
-            83,
-            98
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L83-L98"
-        },
-        {
-          "name": "ensure_archive",
-          "does": "Return local path to the cached GitHub archive zipball for commit SHA.",
-          "lines": [
-            101,
-            114
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L101-L114"
-        },
-        {
-          "name": "extract_math_text",
-          "does": "Render minimal readable text from a MathML element.",
-          "lines": [
-            117,
-            132
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L117-L132"
-        },
-        {
-          "name": "extract_inline_text",
-          "does": "Extract clean inline text from a CNXML element, resolving empty figure/table cross-links.",
-          "lines": [
-            135,
-            160
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L135-L160"
-        },
-        {
-          "name": "parse_collection",
-          "does": "Parse collection.xml metadata and unit/chapter/module spine order.",
-          "lines": [
-            163,
-            200
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L163-L200"
-        },
-        {
-          "name": "collect_target_labels",
-          "does": "Assign OpenStax chapter-wide Figure/Table labels (`Figure C.N`, `Table C.N`) in reading order.",
-          "lines": [
-            203,
-            231
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L203-L231"
-        },
-        {
-          "name": "parse_figure",
-          "does": "Extract figure metadata/title/caption without binary media.",
-          "lines": [
-            234,
-            257
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L234-L257"
-        },
-        {
-          "name": "parse_list",
-          "does": "Extract ordered/bulleted list block.",
-          "lines": [
-            260,
-            281
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L260-L281"
-        },
-        {
-          "name": "parse_table",
-          "does": "Extract rows and header count from a CNXML CALS table.",
-          "lines": [
-            284,
-            316
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L284-L316"
-        },
-        {
-          "name": "parse_exercise",
-          "does": "Extract problem and optional solution from an exercise element.",
-          "lines": [
-            319,
-            340
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L319-L340"
-        },
-        {
-          "name": "parse_note",
-          "does": "Extract a pedagogical callout note with optional title and inner blocks.",
-          "lines": [
-            343,
-            359
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L343-L359"
-        },
-        {
-          "name": "parse_container",
-          "does": "Recursively convert CNXML section/note/content children into ordered blocks.",
-          "lines": [
-            362,
-            410
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L362-L410"
-        },
-        {
-          "name": "parse_module",
-          "does": "Build structured section payload plus extracted inline terms and glossary entries.",
-          "lines": [
-            413,
-            475
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L413-L475"
-        },
-        {
-          "name": "add_index_term",
-          "does": "Accumulate an author-tagged term occurrence or glossary meaning into the index map.",
-          "lines": [
-            478,
-            496
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L478-L496"
-        },
-        {
-          "name": "run_fetch",
-          "does": "Fetch OpenStax A&P 2e from GitHub, extract TOC/sections/index, and write bundle outputs.",
-          "lines": [
-            499,
-            660
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L499-L660"
-        },
-        {
-          "name": "main",
-          "does": "",
-          "lines": [
-            663,
-            667
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/fetch_openstax.py#L663-L667"
-        }
-      ]
-    },
-    {
-      "script": "bundles/openstax/scripts/link_openstax.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py",
-      "doc": {
-        "summary": "Deterministic Pass A term linking (no AI) for OpenStax Anatomy and Physiology 2e (M3).",
-        "Strictly offline": "reads only existing repo datasets:\n- structure keys: data/keys/structures.tsv + bundles/wikipedia/maps/structures_links.tsv\n  (names, short-code stripped forms, non-colliding\n  Wikipedia article titles and safe synonym redirects, hyphen/AE->E/plural variants)\n- public/data/substances.json (names and synonyms for hormones, neurotransmitters, ions, metabolites)\n- public/data/text/openstax/{toc.json,index.json,sections/*.json}",
-        "Outputs": "- public/data/text/openstax/links.json (section -> sorted non-overlapping key/substance/topic mentions)\n- .zanatomy_import/reports/openstax_links_report.json (coverage + unmatched terms)",
-        "Usage": "npm run openstax:link\n   npm run openstax:link -- --section m46676"
-      },
-      "step": {},
-      "functions": [
-        {
-          "name": "load_json",
-          "does": "Read a UTF-8 JSON file.",
-          "lines": [
-            39,
-            42
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L39-L42"
-        },
-        {
-          "name": "tokenize_phrase",
-          "does": "Split text into normalized lowercase token tuple for dictionary lookup.",
-          "lines": [
-            115,
-            117
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L115-L117"
-        },
-        {
-          "name": "strip_outer_parens",
-          "does": "",
-          "lines": [
-            120,
-            124
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L120-L124"
-        },
-        {
-          "name": "spelling_variants",
-          "does": "Yield safe British->American ae/oe->e variants on anatomical tokens.",
-          "lines": [
-            127,
-            134
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L127-L134"
-        },
-        {
-          "name": "plural_variants",
-          "does": "Yield regular plural/singular variants on the final token (>= 4 chars).",
-          "lines": [
-            137,
-            169
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L137-L169"
-        },
-        {
-          "name": "phrase_variants",
-          "does": "Yield safe orthographic / inflectional variants (dehyphenated, US spelling, plural).",
-          "lines": [
-            172,
-            187
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L172-L187"
-        },
-        {
-          "name": "is_safe_redirect",
-          "does": "Allow Wikipedia redirect synonyms while rejecting broader parent/unsided redirects.",
-          "lines": [
-            190,
-            221
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L190-L221"
-        },
-        {
-          "name": "build_structure_candidates",
-          "does": "Build disambiguated token-tuple -> structure candidate map from structures.json.",
-          "lines": [
-            224,
-            294
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L224-L294"
-        },
-        {
-          "name": "classify_substance_form",
-          "does": "Return (allowed, exact_case) for a candidate substance name or synonym.",
-          "lines": [
-            297,
-            330
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L297-L330"
-        },
-        {
-          "name": "build_substance_candidates",
-          "does": "Build disambiguated token-tuple -> substance candidate map from substances.json.",
-          "lines": [
-            333,
-            424
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L333-L424"
-        },
-        {
-          "name": "index_term_token_forms",
-          "does": "Return raw and parenthetical-stripped token tuples for an OpenStax index term.",
-          "lines": [
-            427,
-            438
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L427-L438"
-        },
-        {
-          "name": "build_dictionary",
-          "does": "Build trie for structure + substance keys and cross-reference OpenStax index.json.",
-          "lines": [
-            441,
-            539
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L441-L539"
-        },
-        {
-          "name": "iter_section_texts",
-          "does": "Yield (path, main_block_index_or_none, text) matching OpenStaxPanel.tsx layout.",
-          "lines": [
-            542,
-            595
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L542-L595"
-        },
-        {
-          "name": "scan_tokens",
-          "does": "Extract normalized lowercase token spans, trimming trailing 's possessives.",
-          "lines": [
-            598,
-            605
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L598-L605"
-        },
-        {
-          "name": "match_text",
-          "does": "Find longest non-overlapping resolved matches inside one text field.",
-          "lines": [
-            608,
-            662
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L608-L662"
-        },
-        {
-          "name": "find_unmapped_index_hits",
-          "does": "Record which unmapped index.json terms occur cleanly in section text (for coverage reporting).",
-          "lines": [
-            665,
-            682
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L665-L682"
-        },
-        {
-          "name": "link_section",
-          "does": "Scan every renderable string in a section document and return sorted resolved mentions.",
-          "lines": [
-            685,
-            712
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L685-L712"
-        },
-        {
-          "name": "iter_toc_sections",
-          "does": "Yield sections in reading order from toc.json.",
-          "lines": [
-            715,
-            722
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L715-L722"
-        },
-        {
-          "name": "load_structure_keys",
-          "does": "{key: {\"name\", \"wikipedia\"}} from the key list and the Wikipedia bundle (2026-11-17).",
-          "lines": [
-            725,
-            747
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L725-L747"
-        },
-        {
-          "name": "run_link",
-          "does": "Run Pass A linking across all OpenStax sections (or inspect one section with --section).",
-          "lines": [
-            750,
-            974
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L750-L974"
-        },
-        {
-          "name": "main",
-          "does": "",
-          "lines": [
-            977,
-            981
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax.py#L977-L981"
-        }
-      ]
-    },
-    {
-      "script": "bundles/openstax/scripts/link_openstax_ai.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py",
-      "doc": {
-        "summary": "M6 Pass B (AI) packet exporter and Pass A vs Pass B comparison tool (ADR 0005, M6).",
-        "Why": "Pass A (.zanatomy_import/link_openstax.py) uses deterministic dictionary matching.\nM6 cross-checks Pass A by having an LLM read each section for structures,\nsubstances, and processes (Pass B), then flagging disagreements for review\n(compatible with src/store/flagRegistry.ts and src/types/flag.ts).",
-        "Caveats": "- Does NOT call any LLM API itself until the maintainer picks a model/API key.\n- Never fabricates Pass B output: `--compare` rejects inputs missing a real\n  `model` name, `runDate`, or `sections` map.",
-        "Sources": "- public/data/text/openstax/{toc.json,links.json,sections/*.json} (CC BY-NC-SA 4.0)\n- public/data/structures.json (CC0-1.0)\n- public/data/substances.json (CC0 / ODbL / CC BY-SA 4.0, when present)",
-        "Usage": ".zanatomy_import/.venv/Scripts/python.exe .zanatomy_import/link_openstax_ai.py --export-packets\n.zanatomy_import/.venv/Scripts/python.exe .zanatomy_import/link_openstax_ai.py --compare path/to/pass_b.json"
-      },
-      "step": {
-        "name": "openstax_link_ai",
-        "after": [
-          "openstax",
-          "openstax:link"
-        ],
-        "inputs": {
-          "toc": "public/data/text/openstax/toc.json",
-          "links_a": "public/data/text/openstax/links.json",
-          "sections_dir": "public/data/text/openstax/sections",
-          "structures": "public/data/structures.json",
-          "substances": "public/data/substances.json"
-        },
-        "outputs": {
-          "packets": ".temp/openstax_pass_b/packets.jsonl",
-          "vocabulary": ".temp/openstax_pass_b/vocabulary.json",
-          "prompt_schema": ".temp/openstax_pass_b/prompt_schema.json",
-          "report": "bundles/openstax/reports/openstax_pass_b_comparison.json",
-          "flags": "bundles/openstax/reports/openstax_pass_b_flags.json",
-          "verified_links": "public/data/text/openstax/links.json",
-          "published_flags": "public/data/text/openstax/pass_b_flags.json"
-        },
-        "network": false
-      },
-      "functions": [
-        {
-          "name": "target_of",
-          "does": "",
-          "lines": [
-            103,
-            108
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L103-L108"
-        },
-        {
-          "name": "export_packets",
-          "does": "Write one compact JSONL reading packet per section and estimate corpus size.",
-          "lines": [
-            111,
-            174
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L111-L174"
-        },
-        {
-          "name": "write_compact_json",
-          "does": "Write deterministic single-line UTF-8 JSON for compact runtime browser assets.",
-          "lines": [
-            177,
-            182
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L177-L182"
-        },
-        {
-          "name": "build_verified_links_doc",
-          "does": "Assemble links.json after Pass A+B pruning with updated counts and clean key order.",
-          "lines": [
-            185,
-            237
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L185-L237"
-        },
-        {
-          "name": "compare_passes",
-          "does": "Compare Pass A links.json against a verified Pass B output and emit ReviewFlag payloads.",
-          "lines": [
-            240,
-            389
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L240-L389"
-        },
-        {
-          "name": "main",
-          "does": "",
-          "lines": [
-            392,
-            403
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/openstax/scripts/link_openstax_ai.py#L392-L403"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/openstax/scripts/extract_openstax_dynamics.py#L497-L500"
         }
       ]
     }
@@ -588,28 +626,33 @@
       "sections (count)": 198
     },
     "bundles/openstax/reports/openstax_links_report.json": {
-      "ambiguousAliasesSkipped (count)": 12,
+      "ambiguousAliasesSkipped (count)": 928,
       "ambiguousSubstanceAliasesSkipped (count)": 1011,
       "topMentionedKeys (count)": 40,
       "topMentionedSubstances (count)": 40,
       "sectionCoverage (count)": 198,
-      "unmatchedStructureKeys (count)": 1471,
-      "indexTermsWithoutKeyOrTopic (count)": 2703,
-      "indexTermsWithoutTarget (count)": 2592,
+      "unmatchedStructureKeys (count)": 8152,
+      "indexTermsWithoutKeyOrTopic (count)": 2146,
+      "indexTermsWithoutTarget (count)": 2035,
       "indexTermsMatchedNothing (count)": 1
     },
     "bundles/openstax/reports/openstax_pass_b_comparison.json": {
+      "legacyTranslation": {
+        "translatedMentions": 3296,
+        "unmappedLegacyKeys": 53,
+        "unmappedLegacyMentions": 81
+      },
       "counts": {
-        "agreed": 3827,
-        "passAOnly": 520,
-        "passBOnly": 1771
+        "agreed": 3683,
+        "passAOnly": 4841,
+        "passBOnly": 1824
       },
       "sectionsCompared": 198,
-      "flagsGenerated": 2291,
+      "flagsGenerated": 6665,
       "perSection (count)": 198
     },
     "bundles/openstax/reports/openstax_pass_b_flags.json": {
-      "flags (count)": 2291
+      "flags (count)": 6665
     }
   }
 }

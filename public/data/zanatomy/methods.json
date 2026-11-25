@@ -1,63 +1,303 @@
 {
-  "title": "zanatomy",
-  "dataset": null,
-  "monument": null,
+  "title": "Z-Anatomy 3D human anatomy model",
+  "dataset": "# Z-Anatomy 3D human anatomy model\n\nSTEP_ORDER: main, chunk_rules, map_nodes\n\n## Monument\n\nAn open-source 3D atlas of the entire human body built in Blender by volunteers and anatomists on top\nof the BodyParts3D project, freely shared so anyone can study and build on real three-dimensional\nanatomy without paywalls. Its meshes give 3DNS a physical body that every terminology, textbook, and\nbrain-network dataset can light up.\n\n- **Built from:** Z-Anatomy Blender scene (`Z-Anatomy.blend`), derived from BodyParts3D (DBCLS, Japan) and extended by the Z-Anatomy community\n- **People:** Gauthier Kervyn and the Z-Anatomy open-source contributors; BodyParts3D team at the Database Center for Life Science (DBCLS)\n- **Years:** BodyParts3D since 2009; Z-Anatomy since 2021\n- **Scale:** Seven whole-body anatomical systems spanning thousands of sculpted 3D meshes, folders, and tissue materials\n- **Links:** [Z-Anatomy](https://www.z-anatomy.com) · [Z-Anatomy on GitHub](https://github.com/LluisV/Z-Anatomy) · [BodyParts3D](https://lifesciencedb.jp/bp3d/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\n## What the source contains\n\n- A full Blender hierarchy of seven human body systems: nervous system & sense organs, cardiovascular,\n  muscular, skeletal, joints, lymphoid organs, and visceral systems.\n- Hidden `.g` / `.j` meshes acting as structural folders, left/right `.l`/`.r` mesh pairs, and 188\n  tissue materials.\n\n## What we took, and why\n\n- All seven systems exported as modular `core` and `detail` meshopt-compressed GLB chunks (`public/models/anatomy/`)\n  plus per-system hierarchy JSONs (`public/data/anatomy/*.json`) with pre-calculated bounding spheres,\n  harvested tissue palettes (`palette.source.json`), and baked `_tissue_id` vertex attributes.\n- Every node mapped deterministically onto canonical FIPAT keys (`TNA:<uid>` / `TA2:<id>` + `side`) via\n  `scripts/map_nodes.py` and documented overrides in `inputs/fipat_overrides.tsv`.\n- **Left out:** Collection `2: Muscular insertions` and unmodeled micro-structures.\n\n## Outputs\n\n- `public/data/anatomy/*.json`: per-system hierarchies with canonical FIPAT `structure` keys, sides,\n  chunks, and bounding spheres, plus `palette.source.json` and `palette.overrides.json`.\n- `public/models/anatomy/*.glb`: meshopt-compressed `core` and `detail` 3D chunks.\n- `bundles/zanatomy/maps/nodes_to_fipat.tsv`: full node → canonical FIPAT key map.\n- `bundles/zanatomy/reports/map_fipat_report.json` and `unmatched_fipat.tsv`: counts and unmatched list.\n\n## Version\n\nLocal `Z-Anatomy.blend` configured via `bundles/zanatomy/.env` (`SOURCE_BLEND_FILE`, not committed).\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **3D model & hierarchy data:** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)\n  (derived from Z-Anatomy / BodyParts3D).\n\n## Requires\n\n- `fipat`: canonical FIPAT trees and crosswalk (`public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}`)\n  for `scripts/map_nodes.py`.\n\n## Rebuild\n\n```\nnpm run zanatomy\npython bundles/zanatomy/scripts/map_nodes.py\npython pipeline/methods.py zanatomy\n```\n\n## Known gaps\n\n- Some Z-Anatomy meshes (individual finger/toe phalanges, per-rib costal cartilages, per-joint capsules,\n  and a small set of FreeSurfer cortical labels) remain unmatched in `reports/unmatched_fipat.tsv`\n  because TA2/TNA only list generic parent concepts or use different subdivisions.\n- Two raw source mesh names (`????????`, `?x`) have corrupted labels in the upstream `.blend`.\n- The 10 cortical overrides in `inputs/fipat_overrides.tsv` are hand-made (`approximate`) and unreviewed.\n",
+  "monument": {
+    "Story": "An open-source 3D atlas of the entire human body built in Blender by volunteers and anatomists on top of the BodyParts3D project, freely shared so anyone can study and build on real three-dimensional anatomy without paywalls. Its meshes give 3DNS a physical body that every terminology, textbook, and brain-network dataset can light up.",
+    "Built from": "Z-Anatomy Blender scene (`Z-Anatomy.blend`), derived from BodyParts3D (DBCLS, Japan) and extended by the Z-Anatomy community",
+    "People": "Gauthier Kervyn and the Z-Anatomy open-source contributors; BodyParts3D team at the Database Center for Life Science (DBCLS)",
+    "Years": "BodyParts3D since 2009; Z-Anatomy since 2021",
+    "Scale": "Seven whole-body anatomical systems spanning thousands of sculpted 3D meshes, folders, and tissue materials",
+    "Links": "[Z-Anatomy](https://www.z-anatomy.com) · [Z-Anatomy on GitHub](https://github.com/LluisV/Z-Anatomy) · [BodyParts3D](https://lifesciencedb.jp/bp3d/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+  },
   "about": "How the zanatomy data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "zanatomy",
-  "generated": "2026-11-24",
-  "commit": "09ac898845b262fef4d3605c1e338a9da41bb551",
+  "generated": "2026-11-25",
+  "commit": "d0ef3bbc63cfaa70537e7e6c8907b700e76aac20",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
-      "script": "bundles/zanatomy/scripts/chunk_rules.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/chunk_rules.py",
+      "script": "bundles/zanatomy/scripts/main.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/main.py",
       "doc": {
-        "summary": "Chunk rules pre-production baker (ADR 0003, ADR 0006).\n\nApplies .zanatomy_import/chunk_rules.json to public/data/anatomy/*.json at build time,\nensuring each node carries its final `chunk` ('core' | 'detail'), `lock`, and `locked` status.\n\nLive builds (web, desktop) consume only the pre-baked JSON, avoiding runtime build steps.\nThe chunk editor in dev mode modifies chunk_rules.json and re-runs this logic.",
-        "Usage": "npm run chunk-rules\n  (also runs automatically in `npm run import` and `npm run structures`)"
+        "summary": "Orchestrate the Z-Anatomy extraction, FIPAT tagging, and GLB optimization pipeline.\n\nRuns outside Blender and launches isolated headless Blender subprocesses for\neach extraction phase so Blender's memory and console noise stay contained."
+      },
+      "step": {},
+      "functions": [
+        {
+          "name": "main",
+          "does": "Run the interactive Z-Anatomy extraction, tagging, and GLB build pipeline.",
+          "lines": [
+            54,
+            146
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/main.py#L54-L146"
+        }
+      ]
+    },
+    {
+      "script": "bundles/zanatomy/scripts/chunk_rules.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/chunk_rules.py",
+      "doc": {
+        "summary": "Chunk rules pre-production baker (ADR 0003, ADR 0006).\n\nApplies bundles/zanatomy/inputs/chunk_rules.json to public/data/anatomy/*.json at build time,\nensuring each node carries its final `chunk` ('core' | 'detail'), `lock`, and `locked` status.\n\nLive builds (web, desktop) consume only the pre-baked JSON, avoiding runtime build steps.\nThe chunk editor in dev mode modifies chunk_rules.json and re-runs this logic.",
+        "Usage": "npm run chunk-rules\n  (also runs automatically in `npm run import`)"
       },
       "step": {},
       "functions": [
         {
           "name": "load_json",
-          "does": "",
+          "does": "Load a UTF-8 JSON file, returning `default` if the path does not exist.",
           "lines": [
             32,
-            36
+            37
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/chunk_rules.py#L32-L36"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/chunk_rules.py#L32-L37"
         },
         {
           "name": "write_json",
           "does": "Write with indent=2, preserving line endings of the probe/original file.",
           "lines": [
-            39,
-            49
+            40,
+            50
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/chunk_rules.py#L39-L49"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/chunk_rules.py#L40-L50"
         },
         {
           "name": "apply_chunk_rules_to_node",
           "does": "Applies chunk rules recursively to a node and its children.",
           "lines": [
-            52,
-            139
+            53,
+            140
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/chunk_rules.py#L52-L139"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/chunk_rules.py#L53-L140"
         },
         {
           "name": "run_chunk_rules",
-          "does": "",
+          "does": "Bake core/detail chunk rules into every anatomy JSON in `anatomy_dir`.",
           "lines": [
-            142,
-            198
+            143,
+            200
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/chunk_rules.py#L142-L198"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/chunk_rules.py#L143-L200"
+        }
+      ]
+    },
+    {
+      "script": "bundles/zanatomy/scripts/map_nodes.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py",
+      "doc": {
+        "summary": "Map Z-Anatomy 3D model nodes onto canonical FIPAT structure keys (TNA:<uid> for nervous system\nand sense organs, TA2:<id> for the rest of the body including brain vessels), with .l/.r sides.",
+        "Why": "3DNS anchors every dataset onto official FIPAT identifiers rather than Z-Anatomy's own node\nnames or custom S000001... keys. Mapping Z-Anatomy deterministically onto FIPAT keys lets the\nTNA/TA2 Explorer trees light up 3D meshes and lets clicking any 3D mesh open its FIPAT card.\nAmbiguous ties and unmatched names are never guessed; they are logged for inspection.",
+        "How": "1. Load all Z-Anatomy system trees from public/data/anatomy/*.json (ignoring palette files)\n   and infer missing sides for single-missing-suffix left/right pairs.\n2. Load public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}, excluding TA2 general\n   vocabulary terms (kind=\"term\") and TNA cytology rows (kind=\"cell\").\n3. Match each Z-Anatomy node deterministically in strict -> close tiers, routing\n   nervous_system_and_sense_organs to TNA first and the other 6 systems to TA2 first, and\n   resolving every matched ID to its canonical FIPAT key via aliases.json:\n   - exact: normalized English/Latin name or official synonym (incl. US/UK & hyphenation)\n   - close: singular/plural, standard class suffixes (\"muscle\", \"bone\", \"nodes\" <-> \"lymph nodes\"),\n     \"A (B)\" -> \"B of A\" reordering, parent-qualified names, TA2 related terms, and\n     \"Left/Right X\" -> X + side (only when the full sided name has no FIPAT entry).\n   - Tie-breaking uses body-system alignment and ancestor-path overlap; ties without a clear\n     winner are left unmatched (status=\"ambiguous\") with candidates listed in the report.\n4. Write bundles/zanatomy/maps/nodes_to_fipat.tsv, bundles/zanatomy/reports/unmatched_fipat.tsv,\n   and bundles/zanatomy/reports/map_fipat_report.json. Unless --dry-run is passed, also write\n   the canonical `structure` key (and inferred `side`) back onto public/data/anatomy/*.json.",
+        "Requires": "fipat (public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}).",
+        "Sources": "- public/data/anatomy/*.json (Z-Anatomy, CC BY-SA 4.0)\n- public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json} (FIPAT/IFAA, CC BY-ND 4.0)\n- bundles/zanatomy/inputs/structure_overrides.json (name typo/merge overrides)\n- Optional: bundles/zanatomy/inputs/fipat_overrides.tsv (hand-made key overrides with reasons)",
+        "Outputs": "- bundles/zanatomy/maps/nodes_to_fipat.tsv\n- bundles/zanatomy/reports/unmatched_fipat.tsv\n- bundles/zanatomy/reports/map_fipat_report.json\n- public/data/anatomy/*.json (updated `structure` keys when run without --dry-run)",
+        "Usage": "python bundles/zanatomy/scripts/map_nodes.py --dry-run   # inspect map & report only\npython bundles/zanatomy/scripts/map_nodes.py             # write map, report, and anatomy JSONs"
+      },
+      "step": {
+        "name": "zanatomy-map-nodes",
+        "requires": [
+          "fipat-build"
+        ],
+        "sources": {
+          "anatomy": "public/data/anatomy",
+          "tna_tree": "public/data/fipat/tna_tree.json",
+          "ta2_tree": "public/data/fipat/ta2_tree.json",
+          "aliases": "public/data/fipat/aliases.json",
+          "overrides": "bundles/zanatomy/inputs/structure_overrides.json",
+          "fipat_overrides": "bundles/zanatomy/inputs/fipat_overrides.tsv"
+        },
+        "outputs": {
+          "map": "bundles/zanatomy/maps/nodes_to_fipat.tsv",
+          "unmatched": "bundles/zanatomy/reports/unmatched_fipat.tsv",
+          "report": "bundles/zanatomy/reports/map_fipat_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "base_name",
+          "does": "Return display name without Z-Anatomy's .l / .r / .g suffix.",
+          "lines": [
+            70,
+            72
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L70-L72"
+        },
+        {
+          "name": "own_side",
+          "does": "Extract 'left' or 'right' from a Z-Anatomy .l / .r node ID suffix.",
+          "lines": [
+            75,
+            78
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L75-L78"
+        },
+        {
+          "name": "load_json",
+          "does": "Load a UTF-8 JSON file, returning `default` if the path does not exist.",
+          "lines": [
+            81,
+            86
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L81-L86"
+        },
+        {
+          "name": "write_json",
+          "does": "Write JSON with indent=2, keeping the line endings of the existing file.",
+          "lines": [
+            89,
+            99
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L89-L99"
+        },
+        {
+          "name": "set_tags",
+          "does": "Place `structure` and `side` right after `name` for clean diffs, dropping stale values.",
+          "lines": [
+            102,
+            115
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L102-L115"
+        },
+        {
+          "name": "infer_missing_sides",
+          "does": "Infer the missing side when a pair has one sided mesh and one bare mesh.",
+          "lines": [
+            118,
+            128
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L118-L128"
+        },
+        {
+          "name": "normalize_name",
+          "does": "Normalize an anatomical term for deterministic matching (strict or loose).",
+          "lines": [
+            369,
+            394
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L369-L394"
+        },
+        {
+          "name": "strip_hyphens_compact",
+          "does": "Remove spaces inside common anatomical compound words (e.g. 'meso appendix' -> 'mesoappendix').",
+          "lines": [
+            397,
+            399
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L397-L399"
+        },
+        {
+          "name": "write_tsv",
+          "does": "Write a UTF-8 TSV file with optional `# ` comment header lines.",
+          "lines": [
+            402,
+            411
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L402-L411"
+        },
+        {
+          "name": "load_legacy_keys",
+          "does": "Read node_id -> legacy S000... key from existing nodes_to_fipat.tsv or legacy nodes_to_structures.tsv.",
+          "lines": [
+            414,
+            427
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L414-L427"
+        },
+        {
+          "name": "load_fipat_overrides",
+          "does": "Read optional hand-made Z-Anatomy -> FIPAT overrides from inputs/fipat_overrides.tsv.",
+          "lines": [
+            430,
+            447
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L430-L447"
+        },
+        {
+          "name": "tokens_from_texts",
+          "does": "Extract significant normalized tokens for ancestor overlap tie-breaking.",
+          "lines": [
+            450,
+            459
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L450-L459"
+        },
+        {
+          "name": "load_fipat_index",
+          "does": "Load TNA and TA2 trees + aliases.json and build deterministic lookup indexes.",
+          "lines": [
+            462,
+            593
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L462-L593"
+        },
+        {
+          "name": "suffix_variants",
+          "does": "Generate deterministic anatomical class-word variants (muscle, bone, lymph node, etc.).",
+          "lines": [
+            596,
+            614
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L596-L614"
+        },
+        {
+          "name": "pick_best_candidate",
+          "does": "Deduplicate by canonical_key and disambiguate ties using system + ancestor overlap.",
+          "lines": [
+            617,
+            654
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L617-L654"
+        },
+        {
+          "name": "match_against_index",
+          "does": "Run deterministic strict -> close passes for one name against a single FIPAT source index.",
+          "lines": [
+            657,
+            781
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L657-L781"
+        },
+        {
+          "name": "match_structure",
+          "does": "Match one Z-Anatomy structure name onto a canonical FIPAT key, routing by body system.",
+          "lines": [
+            784,
+            819
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L784-L819"
+        },
+        {
+          "name": "load_systems",
+          "does": "{path: tree} for every anatomy JSON except palettes, in sorted order.",
+          "lines": [
+            822,
+            825
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L822-L825"
+        },
+        {
+          "name": "walk_nodes_with_ancestors",
+          "does": "Yield (system, node, ancestor_names) in deterministic pre-order.",
+          "lines": [
+            828,
+            839
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L828-L839"
+        },
+        {
+          "name": "main",
+          "does": "Run deterministic Z-Anatomy -> FIPAT mapping and optionally apply keys to anatomy JSONs.",
+          "lines": [
+            842,
+            1038
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/map_nodes.py#L842-L1038"
         }
       ]
     },
     {
       "script": "bundles/zanatomy/scripts/compile_pns.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py",
+      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py",
       "doc": {},
       "step": {},
       "functions": [
@@ -68,7 +308,7 @@
             83,
             92
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L83-L92"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L83-L92"
         },
         {
           "name": "is_valid_point",
@@ -77,7 +317,7 @@
             101,
             104
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L101-L104"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L101-L104"
         },
         {
           "name": "get_anatomical_nerve_root_level",
@@ -86,7 +326,7 @@
             106,
             144
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L106-L144"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L106-L144"
         },
         {
           "name": "extract_nerve_chains",
@@ -95,7 +335,7 @@
             146,
             178
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L146-L178"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L146-L178"
         },
         {
           "name": "extract_true_intercostal_nerves",
@@ -104,7 +344,7 @@
             180,
             265
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L180-L265"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L180-L265"
         },
         {
           "name": "main",
@@ -113,198 +353,61 @@
             267,
             705
           ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/compile_pns.py#L267-L705"
-        }
-      ]
-    },
-    {
-      "script": "bundles/zanatomy/scripts/main.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/main.py",
-      "doc": {},
-      "step": {},
-      "functions": [
-        {
-          "name": "main",
-          "does": "",
-          "lines": [
-            48,
-            139
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/main.py#L48-L139"
-        }
-      ]
-    },
-    {
-      "script": "bundles/zanatomy/scripts/map_nodes.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/map_nodes.py",
-      "doc": {
-        "summary": "Z-Anatomy → structure keys. Proposes one structure per distinct node name and writes the\nmap from every Z-Anatomy node (mesh, folder, collection) to its key and side.",
-        "Why": "Z-Anatomy is one mesh provider, not the owner of the keys. Its names seed the key list\n(it is the first source), and its nodes attach to keys through this map. Swapping the\nmodel means writing a new map, not new keys.",
-        "How": "- Name = node name without Z-Anatomy's .l / .r / .g suffix (structures.base_name).\n- Names that are the same thing (typos, renames) are merged through\n  .zanatomy_import/structure_overrides.json; the merged group proposes one name:\n  the variant whose slug equals the group, used by the most nodes, then alphabetical.\n- Side: from the .l / .r suffix; a pair where one mesh lost its suffix gets the\n  opposite side (structures.infer_missing_sides). Sides live here, not in the key list.",
-        "Sources": "- public/data/anatomy/*.json (Z-Anatomy, generated by .zanatomy_import; CC BY-SA 4.0)\n- .zanatomy_import/structure_overrides.json (hand-made merges)",
-        "Outputs": "- data/keys/structures.tsv and public/data/keys/structures.json (via pipeline/keys.py)\n- public/data/anatomy/*.json: `structure` on every node set to its key (the app reads this).\n  Caveat: .zanatomy_import/structures.py (old pipeline) writes name slugs into the same\n  field; if it runs (npm run import / structures), run this script again afterwards.\n- bundles/zanatomy/maps/nodes_to_structures.tsv\n- bundles/zanatomy/reports/map_nodes_report.json",
-        "Usage": "python bundles/zanatomy/scripts/map_nodes.py"
-      },
-      "step": {
-        "name": "zanatomy-map-nodes",
-        "sources": {
-          "anatomy": "public/data/anatomy",
-          "overrides": "bundles/zanatomy/inputs/structure_overrides.json"
-        },
-        "outputs": {
-          "keys": "data/keys/structures.tsv",
-          "map": "bundles/zanatomy/maps/nodes_to_structures.tsv",
-          "report": "bundles/zanatomy/reports/map_nodes_report.json"
-        }
-      },
-      "functions": [
-        {
-          "name": "load_systems",
-          "does": "{path: tree} for every anatomy JSON except palettes, in sorted order.",
-          "lines": [
-            63,
-            66
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/map_nodes.py#L63-L66"
-        },
-        {
-          "name": "walk_nodes",
-          "does": "(system, node) for every node, files in sorted order, tree order inside a file.",
-          "lines": [
-            69,
-            77
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/map_nodes.py#L69-L77"
-        },
-        {
-          "name": "main",
-          "does": "",
-          "lines": [
-            80,
-            137
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/map_nodes.py#L80-L137"
-        }
-      ]
-    },
-    {
-      "script": "bundles/zanatomy/scripts/structures.py",
-      "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py",
-      "doc": {
-        "summary": "Structure keys (ADR 0003).\n\nTags every node in the anatomy JSONs with the anatomical structure it belongs to,\nand keeps public/data/structures.json (one row per structure) up to date.\n\n- Mesh/group JSONs are generated data: `structure` (and `side` for left/right meshes)\n  are recomputed on every run.\n- structures.json is reviewed data: new keys are appended, existing rows are never\n  rewritten or deleted. Keys that no longer match any node are reported as orphans.\n\nKey = slug of the node name without its .l / .r / .g suffix\n(\"Medulla oblongata.l\" -> \"medulla-oblongata\"). Once a key exists it never changes.\nIf Z-Anatomy renames a structure, map the new name to the old key in\nstructure_overrides.json ({\"New name\": \"old-key\"}) instead of letting a new key appear.",
-        "Usage": "npm run structures   (also runs automatically after the scan in `npm run import`)"
-      },
-      "step": {},
-      "functions": [
-        {
-          "name": "base_name",
-          "does": "Display name without Z-Anatomy's .l / .r / .g suffix.",
-          "lines": [
-            45,
-            47
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L45-L47"
-        },
-        {
-          "name": "slugify",
-          "does": "",
-          "lines": [
-            50,
-            53
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L50-L53"
-        },
-        {
-          "name": "own_side",
-          "does": "",
-          "lines": [
-            56,
-            58
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L56-L58"
-        },
-        {
-          "name": "load_json",
-          "does": "",
-          "lines": [
-            61,
-            65
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L61-L65"
-        },
-        {
-          "name": "write_json",
-          "does": "Write with indent=2, keeping the line endings of the existing file.",
-          "lines": [
-            68,
-            78
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L68-L78"
-        },
-        {
-          "name": "set_tags",
-          "does": "Put `structure`/`side` right after `name` (readable diffs); drop stale values.",
-          "lines": [
-            81,
-            94
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L81-L94"
-        },
-        {
-          "name": "tag_tree",
-          "does": "Walk one system tree; add `structure` (+ explicit `side`) to every node, in place.",
-          "lines": [
-            97,
-            118
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L97-L118"
-        },
-        {
-          "name": "infer_missing_sides",
-          "does": "A pair where one mesh lost its suffix (`Cochlear nerve.l` + `Cochlear nerve`):",
-          "lines": [
-            121,
-            133
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L121-L133"
-        },
-        {
-          "name": "is_clean",
-          "does": "One node, or exactly one .l and one .r mesh.",
-          "lines": [
-            136,
-            141
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L136-L141"
-        },
-        {
-          "name": "run_structures",
-          "does": "",
-          "lines": [
-            144,
-            224
-          ],
-          "url": "https://github.com/eegor111/3dns/blob/09ac898845b262fef4d3605c1e338a9da41bb551/bundles/zanatomy/scripts/structures.py#L144-L224"
+          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/zanatomy/scripts/compile_pns.py#L267-L705"
         }
       ]
     }
   ],
   "decisions": [],
   "numbers": {
-    "bundles/zanatomy/reports/map_nodes_report.json": {
-      "nodes": 3265,
-      "structures": 2041,
-      "by_type": {
-        "collection": 7,
-        "folder": 372,
-        "mesh": 2886
+    "bundles/zanatomy/reports/map_fipat_report.json": {
+      "dry_run": true,
+      "nodes_total": 3266,
+      "nodes_matched": 2960,
+      "nodes_unmatched": 306,
+      "meshes_total": 2887,
+      "meshes_matched": 2585,
+      "meshes_unmatched": 302,
+      "unique_structures": 2043,
+      "unique_matched": 1850,
+      "unique_unmatched": 193,
+      "unique_ambiguous": 0,
+      "unique_canonical_keys": 1844,
+      "by_match_grade": {
+        "exact": 2854,
+        "none": 306,
+        "close": 86,
+        "approximate": 20
       },
-      "sides": {
-        "none": 451,
-        "left": 1216,
-        "right": 1219
+      "by_method": {
+        "ta2:exact_en": 2438,
+        "tna:exact_en": 356,
+        "unmatched": 306,
+        "tna:fipat_parent_qualified": 58,
+        "ta2:strip_code_en": 29,
+        "tna:strip_code_en": 24,
+        "override": 20,
+        "tna:norm_en": 9,
+        "ta2:side_prefix+exact_en": 8,
+        "tna:exact_la": 5,
+        "tna:compact_en": 3,
+        "tna:paren_reorder_en": 2,
+        "ta2:norm_en": 2,
+        "ta2:suffix_en": 2,
+        "tna:paren_synonym": 2,
+        "tna:za_parent_qualified": 2
       },
-      "side_inferred": 6
+      "by_key_namespace": {
+        "TNA": 536,
+        "TA2": 2424,
+        "unmatched": 306
+      },
+      "sides_on_meshes": {
+        "none": 445,
+        "left": 1220,
+        "right": 1222
+      },
+      "side_inferred_pairs": 6
     }
   }
 }

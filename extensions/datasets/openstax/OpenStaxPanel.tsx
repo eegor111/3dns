@@ -102,7 +102,8 @@ const LinkedText: React.FC<{ text: string; path: string }> = ({ text, path }) =>
   for (const mention of mentions) {
     const key = mention.key
     const substance = mention.substance
-    const isStructureLink = Boolean(key && resolvePrimaryEntityForKey(key))
+    const hasMesh = Boolean(key && resolvePrimaryEntityForKey(key))
+    const isStructureLink = Boolean(key)
     const isSubstanceLink = !isStructureLink && Boolean(substance)
     if (!isStructureLink && !isSubstanceLink) continue
     const { start, end } = mention.position
@@ -120,7 +121,7 @@ const LinkedText: React.FC<{ text: string; path: string }> = ({ text, path }) =>
           key={`${start}-${end}`}
           role="button"
           tabIndex={0}
-          title={`${mention.term} — click to select in 3D`}
+          title={`${mention.term} — ${hasMesh ? 'click to select in 3D' : 'click to inspect in FIPAT'}`}
           onMouseEnter={() => hoverStructureByKey(key)}
           onMouseLeave={() => hoverStructureByKey(null)}
           onFocus={() => hoverStructureByKey(key)}

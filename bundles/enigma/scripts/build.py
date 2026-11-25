@@ -1,30 +1,29 @@
 """
 Builds the brain-connection graph: which of 82 brain regions are wired to which, and how strongly,
 averaged over 207 healthy adults from the Human Connectome Project (via the ENIGMA Toolbox).
-Each region is linked to the 3D meshes that show it, so the app can light them up.
+Each region carries its canonical FIPAT structure keys (TNA:/TA2:); 3D meshes are resolved at runtime.
 
 Why:
     A brain region is easier to understand through what it connects to. ENIGMA gives a single,
     published, averaged answer for 82 standard regions (68 in the cortex, 14 deeper down), measured
     from diffusion MRI (the white-matter "cables") and resting-state MRI (regions active together).
+    Anchoring ENIGMA purely to canonical FIPAT keys keeps it independent of any specific 3D model.
 
 How:
     1. Read the region names and the two 82 x 82 connection tables (structural, functional).
-    2. Link each region to meshes through inputs/regions.json, a hand-made map; each entry says how
-       well the mesh fits the region (exact, approximate, broader, none). Regions without a mesh get
-       a fallback position from CANONICAL_MNI_FALLBACK below (hand-typed, no source recorded yet).
+    2. Attach each region's canonical FIPAT keys from inputs/regions.json, with how well they match
+       (exact, approximate, broader, none) and canonical MNI fallback positions.
     3. Most regions are weakly connected to most others, so weak links are cut. Instead of one
        cutoff, it writes 100 versions (keep the strongest 100 %, 99 %, ... 1 %) and marks the
        "optimal" one: where the network is most efficient for the number of links it keeps.
-    Moved here from .zanatomy_import/connectome.py on 2026-11-17; the logic is unchanged.
 
-Requires: zanatomy (structure keys and sides on the anatomy nodes), fetch.py (the pinned sources).
+Requires: fetch.py (the pinned sources in .temp/source_cache/enigma/).
 
 Sources:
     - ENIGMA Toolbox, commit b08974b5, matrices/hcp_connectivity (cached by scripts/fetch.py).
       Toolbox: BSD 3-Clause. The matrices derive from Human Connectome Project data (HCP Open Access
       Data Use Terms apply to derived data; see DATASET.md).
-    - public/data/anatomy/*.json (structure keys and sides) and bundles/enigma/inputs/regions.json
+    - bundles/enigma/inputs/regions.json (region -> canonical FIPAT keys)
 
 Outputs: public/data/enigma/{graph.json, manifest.json, variants/graph_p*.json},
          bundles/enigma/reports/build_report.json
@@ -234,16 +233,29 @@ def count_connected_components(adj, num_nodes=82):
 
 # Directory paths
 SOURCES_DIR = CACHE_DIR
-ANATOMY_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
 OUTPUT_CONNECTOME_DIR = os.path.join(ROOT_DIR, "public", "data", "enigma")
 OUTPUT_JSON_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "graph.json")
 OUTPUT_VARIANTS_DIR = os.path.join(OUTPUT_CONNECTOME_DIR, "variants")
 OUTPUT_MANIFEST_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "manifest.json")
 REPORT_DIR = os.path.join(CURRENT_DIR, "..", "reports")
 
-# Hand-made map: ENIGMA region -> Z-Anatomy structure keys, with how well they match.
-# Replaces name matching, which put the insula on an artery and all three "pars" regions on one gyrus.
+# Hand-made map: ENIGMA region -> canonical FIPAT structure keys (TNA:/TA2:), with how well they match.
 REGIONS_PATH = os.path.join(CURRENT_DIR, "..", "inputs", "regions.json")
+
+STEP = {
+    "name": "enigma-build",
+    "requires": ["enigma-fetch"],
+    "sources": {
+        "matrices_dir": SOURCES_DIR,
+        "regions": REGIONS_PATH,
+    },
+    "outputs": {
+        "graph": OUTPUT_JSON_PATH,
+        "manifest": OUTPUT_MANIFEST_PATH,
+        "variants_dir": OUTPUT_VARIANTS_DIR,
+        "report": os.path.join(REPORT_DIR, "build_report.json"),
+    },
+}
 
 # Standard MNI152 centroids converted to 3DNS space (1 mm = 0.001 m, brain centered at Y~1.616, Z~-0.005)
 # Left hemisphere baseline: X is positive for Left (+X), negative for Right (-X) in Z-Anatomy.
@@ -328,63 +340,17 @@ def parse_label(label):
     return "unspecified", label.lower()
 
 
-def index_by_structure(node, index):
-    """structure key -> every anatomy node (mesh or folder) carrying it."""
-    key = node.get("structure")
-    if key:
-        index.setdefault(key, []).append(node)
-    for child in node.get("children", []):
-        index_by_structure(child, index)
-
-
-def meshes_on_side(node, side):
-    """Meshes under a node (itself included) on one side."""
-    found = []
-    stack = [node]
-    while stack:
-        n = stack.pop()
-        if n.get("type") == "mesh" and n.get("side") == side:
-            found.append(n)
-        stack.extend(n.get("children", []))
-    return found
-
-
-def resolve_region(token, hemi, regions, by_structure):
-    """Anatomy nodes for one region on one side, via its structure keys."""
+def resolve_region_entry(token, regions):
+    """Look up a region's canonical FIPAT structure keys and match grade from inputs/regions.json."""
     entry = regions.get(token)
     if entry is None:
         ui.print_fatal(f"Region '{token}' is missing from {os.path.basename(REGIONS_PATH)}.")
         sys.exit(1)
-    side = {"l": "left", "r": "right"}.get(hemi)
-    entities = []
-    for key in entry["structures"]:
-        nodes = by_structure.get(key)
-        if not nodes:
-            ui.print_fatal(f"Structure key '{key}' (region '{token}') has no node in the anatomy data.")
-            sys.exit(1)
-        on_side = [n for n in nodes if n.get("side") == side]
-        if not on_side:
-            # A structure without sides (a folder): its meshes on this side
-            on_side = [m for n in nodes if not n.get("side") for m in meshes_on_side(n, side)]
-        if not on_side:
-            ui.print_warning(f"Structure '{key}' has nothing on the {side} side (region '{token}').")
-        entities.extend(on_side)
-    return entry, entities
-
-
-def union_sphere(nodes):
-    """Center and radius enclosing every node's bounding sphere."""
-    nodes = [n for n in nodes if n.get("center")]
-    if not nodes:
-        return None, None
-    center = [sum(n["center"][i] for n in nodes) / len(nodes) for i in range(3)]
-    radius = max(math.dist(center, n["center"]) + n.get("radius", 0.0) for n in nodes)
-    return [round(c, 5) for c in center], round(radius, 5)
+    return entry
 
 
 def main():
-    """Read the tables, link regions to meshes, find the cutoffs, write the 100 graph versions and
-    the catalog."""
+    """Read the ENIGMA tables, attach canonical FIPAT keys, find cutoffs, and write the 100 graph versions and catalog."""
     ui.clear_screen()
     ui.print_header("3DNS Connectome Graph Compiler")
     ui.print_info("Source dataset:", SOURCES_DIR)
@@ -415,32 +381,23 @@ def main():
         ui.print_fatal(f"Matrix shape mismatch: SC {sc_shape}, FC {fc_shape}. Expected (82, 82).")
         sys.exit(1)
 
-    # 2. Index the anatomy tree by structure key, load the region map
-    by_structure = {}
-    if os.path.exists(ANATOMY_DIR):
-        for json_file in os.listdir(ANATOMY_DIR):
-            if json_file.endswith(".json") and not json_file.startswith("palette"):
-                try:
-                    with open(os.path.join(ANATOMY_DIR, json_file), "r", encoding="utf-8") as f:
-                        index_by_structure(json.load(f), by_structure)
-                except Exception as e:
-                    ui.print_warning(f"Could not index {json_file}: {e}")
+    # 2. Load the self-contained FIPAT region map (no dependency on Z-Anatomy)
     with open(REGIONS_PATH, "r", encoding="utf-8") as f:
         regions = json.load(f)["regions"]
 
-    ui.print_step(f"Indexed [info]{len(by_structure)}[/info] structure keys; [info]{len(regions)}[/info] regions in the map.")
+    ui.print_step(f"Loaded [info]{len(regions)}[/info] regions from canonical FIPAT region map.")
     ui.console.print()
 
-    # 3. Cross-walk ENIGMA regions to 3D Nodes using Cyberpunk Progress Bar
+    # 3. Build 82 ENIGMA region nodes anchored purely to canonical FIPAT keys
     nodes = []
-    matched_3d_count = 0
+    mapped_fipat_count = 0
 
     with ui.get_progress() as progress:
-        task = progress.add_task("Mapping 82 ENIGMA parcellations to 3D anatomical meshes...", total=len(all_labels))
+        task = progress.add_task("Mapping 82 ENIGMA parcellations to canonical FIPAT keys...", total=len(all_labels))
         for i, label in enumerate(all_labels):
             node_type = "subcortical" if i >= len(ctx_labels) else "cortical"
             hemi, token = parse_label(label)
-            entry, entities = resolve_region(token, hemi, regions, by_structure)
+            entry = resolve_region_entry(token, regions)
 
             node_id = f"{label.lower()}_node"
             hemi_str = "left" if hemi == "l" else ("right" if hemi == "r" else "midline")
@@ -448,21 +405,17 @@ def main():
             fallback_info = CANONICAL_MNI_FALLBACK.get(token)
             if fallback_info:
                 base_c = fallback_info["center_left"]
-                fallback_center = [base_c[0] if hemi == "l" else -base_c[0], base_c[1], base_c[2]]
-                fallback_radius = fallback_info.get("radius", 0.02)
+                center = [base_c[0] if hemi == "l" else -base_c[0], base_c[1], base_c[2]]
+                radius = fallback_info.get("radius", 0.02)
                 region_label = f"{fallback_info['label']}.{hemi}" if hemi in ["l", "r"] else fallback_info["label"]
             else:
-                fallback_center = [0.0, 1.630, 0.0]
-                fallback_radius = 0.02
+                center = [0.0, 1.630, 0.0]
+                radius = 0.02
                 region_label = label
 
-            # The node is the region; the meshes only show where it is
-            center, radius = union_sphere(entities)
-            if entities and center and center[1] > 1.4:
-                matched_3d_count += 1
-            else:
-                entities = []
-                center, radius = fallback_center, fallback_radius
+            structures = entry.get("structures") or []
+            if structures:
+                mapped_fipat_count += 1
 
             nodes.append({
                 "id": node_id,
@@ -471,18 +424,15 @@ def main():
                 "index": i,
                 "type": node_type,
                 "hemisphere": hemi_str,
-                # First mesh, for single-entity hover; entity_ids lists all of them
-                "mesh_id": entities[0]["id"] if entities else None,
-                "entity_ids": [n["id"] for n in entities],
-                "structures": entry["structures"] if entities else [],
-                "match": entry["match"] if entities else "none",
+                "structures": structures,
+                "match": entry.get("match", "none") if structures else "none",
                 "center": center,
                 "radius": radius
             })
             progress.advance(task)
 
     ui.print_divider()
-    ui.print_step(f"Spatially mapped [info]{len(nodes)}/{len(nodes)}[/info] nodes to 3D cranial space ([info]{matched_3d_count}[/info] mesh leaves, [info]{len(nodes) - matched_3d_count}[/info] canonical centroids).")
+    ui.print_step(f"Mapped [info]{mapped_fipat_count}/{len(nodes)}[/info] ENIGMA regions to canonical FIPAT keys.")
 
     # 4. Mathematical Optimization & Spectrum Solver (< 25 ms)
     non_zero_weights = []
@@ -611,7 +561,7 @@ def main():
                     "density": round(len(edges) / possible_edges, 4) if possible_edges else 0,
                     "is_connected": is_connected,
                     "is_optimal": is_optimal,
-                    "matched_3d_meshes": matched_3d_count
+                    "mapped_fipat_regions": mapped_fipat_count
                 },
                 "nodes": nodes,
                 "edges": edges
@@ -645,7 +595,7 @@ def main():
         "parcellation": "Desikan-Killiany (68 cortex) + Subcortical (14 nuclei)",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "node_count": num_nodes,
-        "matched_3d_meshes": matched_3d_count,
+        "mapped_fipat_regions": mapped_fipat_count,
         "center_percentile": center_pct,
         "optimal_percentile": optimal_peak_pct,
         "percolation_percentile": percolation_pct,
@@ -663,8 +613,8 @@ def main():
     optimal = next((v for v in manifest_variants if v["is_optimal"]), None)
     report = {
         "regions": num_nodes,
-        "regions_with_meshes": matched_3d_count,
-        "regions_without_meshes": num_nodes - matched_3d_count,
+        "regions_mapped_to_fipat": mapped_fipat_count,
+        "regions_unmapped": num_nodes - mapped_fipat_count,
         "region_matches": dict(sorted(Counter(n["match"] for n in nodes).items())),
         "cutoff_versions": len(manifest_variants),
         "optimal_percentile": optimal_peak_pct,

@@ -4,23 +4,19 @@ TA2:5365	ta2_nervous_to_tna	unmatched	gray matter	substantia grisea	central nerv
 TA2:5366	ta2_nervous_to_tna	unmatched	white matter	substantia alba	central nervous system	
 TA2:5367	ta2_nervous_to_tna	unmatched	reticular formation	formatio reticularis	central nervous system	
 TA2:5368	ta2_nervous_to_tna	unmatched	ependyma	ependyma	central nervous system	
-TA2:5385	ta2_nervous_to_tna	unmatched	leptomeninges	leptomeninges	meninges	
 TA2:5387	ta2_nervous_to_tna	unmatched	subarachnoid space	spatium subarachnoidale	arachnoid	
-TA2:5390	ta2_nervous_to_tna	unmatched	arachnoid trabeculae	trabeculae arachnoideae	arachnoid	
 TA2:5400	ta2_nervous_to_tna	unmatched	pontocerebellar cistern	cisterna pontocerebellaris	cranial subarachnoid cisterns	
 TA2:5407	ta2_nervous_to_tna	unmatched	tenia choroidea	taenia chorioidea	cranial pia	
 TA2:5408	ta2_nervous_to_tna	unmatched	tela choroidea	tela chorioidea	cranial pia	
+TA2:5409	ta2_nervous_to_tna	unmatched	choroid plexus	plexus chorioideus	cranial pia	
 TA2:5416	ta2_nervous_to_tna	ambiguous_exact_la	cerebrum	cerebrum	brain	TNA:5262,TNA:5264
 TA2:5423	ta2_nervous_to_tna	unmatched	superior margin of cerebral hemisphere	margo superior hemisphaerii cerebri	cerebral hemisphere	
 TA2:5424	ta2_nervous_to_tna	unmatched	medial surface of cerebral hemisphere	facies medialis hemisphaerii cerebri	cerebral hemisphere	
 TA2:5425	ta2_nervous_to_tna	unmatched	inferomedial margin of cerebral hemisphere	margo inferomedialis hemisphaerii cerebri	cerebral hemisphere	
 TA2:5426	ta2_nervous_to_tna	unmatched	inferior surface of cerebral hemisphere	facies inferior hemisphaerii cerebri	cerebral hemisphere	
 TA2:5427	ta2_nervous_to_tna	unmatched	inferolateral margin of cerebral hemisphere	margo inferolateralis hemisphaerii cerebri	cerebral hemisphere	
-TA2:5448	ta2_nervous_to_tna	unmatched	orbital part of inferior frontal gyrus	pars orbitalis gyri frontalis inferioris	inferior frontal gyrus	
 TA2:5449	ta2_nervous_to_tna	unmatched	anterior ramus of lateral sulcus	ramus anterior sulci lateralis	inferior frontal gyrus	
-TA2:5450	ta2_nervous_to_tna	unmatched	triangular part of inferior frontal gyrus	pars triangularis gyri frontalis inferioris	inferior frontal gyrus	
 TA2:5451	ta2_nervous_to_tna	unmatched	ascending ramus of lateral sulcus	ramus ascendens sulci lateralis	inferior frontal gyrus	
-TA2:5452	ta2_nervous_to_tna	unmatched	opercular part of inferior frontal gyrus	pars opercularis gyri frontalis inferioris	inferior frontal gyrus	
 TA2:5461	ta2_nervous_to_tna	unmatched	medial frontal gyrus	gyrus frontalis medialis	frontal lobe	
 TA2:5474	ta2_nervous_to_tna	unmatched	posterior ramus of lateral sulcus	ramus posterior sulci lateralis	inferior parietal lobule	
 TA2:5482	ta2_nervous_to_tna	unmatched	lateral occipital gyri	gyri occipitales laterales	occipital lobe	
@@ -29,18 +25,10 @@ TA2:5499	ta2_nervous_to_tna	unmatched	occipitotemporal gyri	gyri occipitotempora
 TA2:5505	ta2_nervous_to_tna	unmatched	central sulcus of insula	sulcus centralis insulae	insula	
 TA2:5512	ta2_nervous_to_tna	unmatched	fornicate gyrus	gyrus fornicatus	limbic gyrus	
 TA2:5520	ta2_nervous_to_tna	unmatched	cornu ammonis	cornu ammonis	hippocampus	
-TA2:5529	ta2_nervous_to_tna	unmatched	allocortex	allocortex	cerebral cortex	
-TA2:5530	ta2_nervous_to_tna	unmatched	archicortex	archicortex	allocortex	
-TA2:5531	ta2_nervous_to_tna	unmatched	paleocortex	paleocortex	allocortex	
-TA2:5533	ta2_nervous_to_tna	unmatched	juxtallocortex	juxtallocortex	neocortex	
-TA2:5535	ta2_nervous_to_tna	unmatched	claustrum	claustrum	pallium	
 TA2:5536	ta2_nervous_to_tna	unmatched	basal forebrain	pars basalis telencephali	telencephalon	
 TA2:5545	ta2_nervous_to_tna	unmatched	magnocellular nuclei of basal forebrain	nuclei magnocellulares telencephali basalis	basal forebrain	
 TA2:5552	ta2_nervous_to_tna	unmatched	centromedial amygdaloid nuclei	nuclei centromediales amygdalae	amygdaloid body	
 TA2:5553	ta2_nervous_to_tna	unmatched	transition areas of amygdala	areae transitionis amygdalae	amygdaloid body	
-TA2:5556	ta2_nervous_to_tna	unmatched	ventral pallidum	pallidum ventrale	basal forebrain	
-TA2:5559	ta2_nervous_to_tna	unmatched	corpus striatum	corpus striatum	telencephalon	
-TA2:5569	ta2_nervous_to_tna	unmatched	globus pallidus	globus pallidus	corpus striatum	
 TA2:5573	ta2_nervous_to_tna	unmatched	white matter of telencephalon	substantia alba telencephali	telencephalon	
 TA2:5582	ta2_nervous_to_tna	unmatched	thalamoparietal fibers	fibrae thalamoparietales	posterior limb of internal capsule	
 TA2:5593	ta2_nervous_to_tna	unmatched	association fibers of telencephalon	fibrae associationis telencephali	white matter of telencephalon	
@@ -66,55 +54,31 @@ TA2:5637	ta2_nervous_to_tna	unmatched	precommissural fibers	fibrae precommissura
 TA2:5638	ta2_nervous_to_tna	unmatched	postcommissural fibers	fibrae postcommissurales	column of fornix	
 TA2:5646	ta2_nervous_to_tna	unmatched	walls of lateral ventricle	parietes ventriculi lateralis	telencephalon	
 TA2:5649	ta2_nervous_to_tna	unmatched	laminae of septum pellucidum	laminae septi pellucidi	septum pellucidum	
+TA2:5650	ta2_nervous_to_tna	unmatched	lamina affixa	lamina affixa	walls of lateral ventricle	
 TA2:5651	ta2_nervous_to_tna	unmatched	choroid line of lateral ventricle	taenia chorioidea ventriculi lateralis	walls of lateral ventricle	
 TA2:5653	ta2_nervous_to_tna	unmatched	tenia of fornix	taenia fornicis	walls of lateral ventricle	
-TA2:5661	ta2_nervous_to_tna	unmatched	diencephalon	diencephalon	cerebrum	
-TA2:5662	ta2_nervous_to_tna	unmatched	habenula	habenula	diencephalon	
-TA2:5663	ta2_nervous_to_tna	unmatched	habenular trigone	trigonum habenulare	habenula	
-TA2:5664	ta2_nervous_to_tna	unmatched	habenular sulcus	sulcus habenularis	diencephalon	
-TA2:5665	ta2_nervous_to_tna	unmatched	pulvinar	pulvinar thalami	diencephalon	
-TA2:5666	ta2_nervous_to_tna	unmatched	lateral geniculate body	corpus geniculatum laterale	diencephalon	
-TA2:5667	ta2_nervous_to_tna	unmatched	medial geniculate body	corpus geniculatum mediale	diencephalon	
-TA2:5668	ta2_nervous_to_tna	unmatched	optic chiasm	chiasma opticum	diencephalon	
 TA2:5672	ta2_nervous_to_tna	unmatched	infundibulum of hypothalamus	infundibulum hypothalami	diencephalon	
-TA2:5673	ta2_nervous_to_tna	unmatched	tuber cinereum	tuber cinereum	infundibulum of hypothalamus	
-TA2:5674	ta2_nervous_to_tna	unmatched	mammillary body	corpus mamillare	diencephalon	
-TA2:5675	ta2_nervous_to_tna	unmatched	epithalamus	epithalamus	diencephalon	
-TA2:5678	ta2_nervous_to_tna	unmatched	thalamus	thalamus	diencephalon	
 TA2:5681	ta2_nervous_to_tna	unmatched	mediodorsal nucleus	nucleus mediodorsalis thalami	medial nuclei of thalamus	
 TA2:5682	ta2_nervous_to_tna	unmatched	thalamic medullary laminae	laminae medullares thalami	thalamus	
 TA2:5683	ta2_nervous_to_tna	unmatched	external medullary lamina of thalamus	lamina medullaris externa thalami	thalamic medullary laminae	
 TA2:5684	ta2_nervous_to_tna	unmatched	internal medullary lamina of thalamus	lamina medullaris interna thalami	thalamic medullary laminae	
 TA2:5687	ta2_nervous_to_tna	unmatched	ventral nuclei of thalamus	nuclei ventrales thalami	lateral nuclei of thalamus	
-TA2:5689	ta2_nervous_to_tna	unmatched	ventral lateral nuclei	nuclei ventrales laterales	ventral nuclei of thalamus	
-TA2:5690	ta2_nervous_to_tna	unmatched	ventral medial nuclei	nuclei ventrales mediales	ventral nuclei of thalamus	
 TA2:5694	ta2_nervous_to_tna	unmatched	ventral posterior inferior nucleus	nucleus ventralis posterior inferior	ventral posterior nuclei	
 TA2:5695	ta2_nervous_to_tna	unmatched	dorsal nuclei of thalamus	nuclei dorsales thalami	lateral nuclei of thalamus	
-TA2:5700	ta2_nervous_to_tna	unmatched	nuclei of geniculate bodies	nuclei corporum geniculatorum	thalamus	
-TA2:5703	ta2_nervous_to_tna	unmatched	prethalamus	prethalamus	diencephalon	
-TA2:5707	ta2_nervous_to_tna	unmatched	zona incerta	zona incerta	prethalamus	
 TA2:5708	ta2_nervous_to_tna	unmatched	subthalamus	subthalamus	diencephalon	
-TA2:5714	ta2_nervous_to_tna	unmatched	hypothalamus	hypothalamus	diencephalon	
 TA2:5715	ta2_nervous_to_tna	unmatched	periventricular hypothalamic zone	zona hypothalamica periventricularis	hypothalamus	
 TA2:5716	ta2_nervous_to_tna	unmatched	medial hypothalamic zone	zona hypothalamica medialis	hypothalamus	
 TA2:5719	ta2_nervous_to_tna	unmatched	anterior periventricular hypothalamic nucleus	nucleus periventricularis anterior hypothalami	anterior hypothalamic area	
 TA2:5725	ta2_nervous_to_tna	unmatched	posterior periventricular hypothalamic nucleus	nucleus periventricularis posterior hypothalami	intermediate hypothalamic area	
 TA2:5737	ta2_nervous_to_tna	unmatched	dorsal hypothalalmic area	area hypothalamica dorsalis	posterior hypothalamic area	
-TA2:5743	ta2_nervous_to_tna	unmatched	prerubral tegmentum	tegmentum prerubrale	diencephalon	
 TA2:5746	ta2_nervous_to_tna	unmatched	white matter of diencephalon	substantia alba diencephali	diencephalon	
 TA2:5756	ta2_nervous_to_tna	ambiguous_exact_la	fasciculus thalamicus	fasciculus thalamicus	white matter of diencephalon	TNA:5890,TNA:8654
 TA2:5758	ta2_nervous_to_tna	unmatched	mammillotegmental fasciculus	fasciculus mamillotegmentalis	white matter of diencephalon	
 TA2:5765	ta2_nervous_to_tna	unmatched	hypothalamohypophyseal tract	tractus hypothalamohypophysialis	white matter of diencephalon	
 TA2:5774	ta2_nervous_to_tna	unmatched	superior opening of aqueduct of midbrain	apertura superior aquaeductus mesencephali	third ventricle	
 TA2:5775	ta2_nervous_to_tna	unmatched	walls of third ventricle	parietes ventriculi tertii	diencephalon	
-TA2:5777	ta2_nervous_to_tna	unmatched	anterior thalamic tubercle	tuberculum anterius thalami	walls of third ventricle	
 TA2:5780	ta2_nervous_to_tna	unmatched	periventricular organs of third ventricle	organa periventricularia ventriculi tertii	walls of third ventricle	
-TA2:5789	ta2_nervous_to_tna	unmatched	arbor vitae	arbor vitae	cerebellum	
 TA2:5790	ta2_nervous_to_tna	unmatched	cerebellar fissures	fissurae cerebelli	cerebellum	
-TA2:5791	ta2_nervous_to_tna	unmatched	folia of cerebellum	folia cerebelli	cerebellum	
-TA2:5801	ta2_nervous_to_tna	unmatched	pontocerebellum	pontocerebellum	cerebellum	
-TA2:5802	ta2_nervous_to_tna	unmatched	spinocerebellum	spinocerebellum	cerebellum	
-TA2:5803	ta2_nervous_to_tna	unmatched	vestibulocerebellum	vestibulocerebellum	cerebellum	
 TA2:5806	ta2_nervous_to_tna	unmatched	lobule II of cerebellar hemisphere	lobulus II hemisphaerii cerebelli	wing of central lobule	
 TA2:5807	ta2_nervous_to_tna	unmatched	lobule III of cerebellar hemisphere	lobulus III hemisphaerii cerebelli	wing of central lobule	
 TA2:5809	ta2_nervous_to_tna	unmatched	lobule IV of cerebellar hemisphere	lobulus IV hemisphaerii cerebelli	anterior quadrangular lobule	
@@ -129,7 +93,7 @@ TA2:5829	ta2_nervous_to_tna	unmatched	tuber of vermis	tuber vermis	vermis of cer
 TA2:5830	ta2_nervous_to_tna	unmatched	pyramis of vermis	pyramis vermis	vermis of cerebellum	
 TA2:5831	ta2_nervous_to_tna	unmatched	uvula of vermis	uvula vermis	vermis of cerebellum	
 TA2:5832	ta2_nervous_to_tna	unmatched	nodule of vermis	nodulus vermis	vermis of cerebellum	
-TA2:5841	ta2_nervous_to_tna	unmatched	white matter of cerebellum	substantia alba cerebelli	cerebellum	
+TA2:5841	ta2_nervous_to_tna	ambiguous_exact_la	white matter of cerebellum	substantia alba cerebelli	cerebellum	TNA:5761,TNA:9191
 TA2:5842	ta2_nervous_to_tna	unmatched	medullary lamellae of cerebellum	laminae albae cerebelli	white matter of cerebellum	
 TA2:5847	ta2_nervous_to_tna	unmatched	dentatothalamic tract	tractus dentatothalamicus	superior cerebellar peduncle	
 TA2:5849	ta2_nervous_to_tna	unmatched	pontocerebellar fibers	fibrae pontocerebellares	middle cerebellar peduncle	
@@ -137,17 +101,15 @@ TA2:5857	ta2_nervous_to_tna	unmatched	nuclei of cranial nerves	nuclei nervorum c
 TA2:5858	ta2_nervous_to_tna	unmatched	nucleus of origin of cranial nerve	nucleus originis nervi cranialis	nuclei of cranial nerves	
 TA2:5859	ta2_nervous_to_tna	unmatched	terminal nucleus of cranial nerve	nucleus terminationis nervi cranialis	nuclei of cranial nerves	
 TA2:5860	ta2_nervous_to_tna	unmatched	white matter of brainstem	substantia alba trunci encephali	brainstem	
-TA2:5862	ta2_nervous_to_tna	ambiguous_exact_la	trigeminal lemniscus	lemniscus trigeminalis	white matter of brainstem	TNA:5462,TNA:8454
-TA2:5863	ta2_nervous_to_tna	ambiguous_exact_la	anterior trigeminothalamic tract	tractus trigeminothalamicus anterior	trigeminal lemniscus	TNA:5462,TNA:8454
 TA2:5870	ta2_nervous_to_tna	unmatched	rubroolivary tract	tractus rubroolivaris	central tegmental tract	
 TA2:5871	ta2_nervous_to_tna	unmatched	cerebelloolivary tract	tractus cerebelloolivaris	central tegmental tract	
 TA2:5879	ta2_nervous_to_tna	unmatched	base of peduncle	basis pedunculi	cerebral peduncle	
 TA2:5891	ta2_nervous_to_tna	unmatched	oculomotor complex	complexus oculomotorius	gray matter of tegmentum of midbrain	
+TA2:5893	ta2_nervous_to_tna	unmatched	accessory nucleus of oculomotor nucleus	nucleus accessorius nervi oculomotorii	oculomotor complex	
 TA2:5896	ta2_nervous_to_tna	unmatched	nuclei of anterior tegmental area	nuclei areae tegmentalis anterioris	gray matter of tegmentum of midbrain	
 TA2:5901	ta2_nervous_to_tna	unmatched	subcuneiform nucleus	nucleus subcuneiformis	reticular formation of midbrain	
 TA2:5904	ta2_nervous_to_tna	unmatched	decussation of superior cerebellar peduncles	decussatio pedunculorum cerebellarium superiorum	white matter of tegmentum of midbrain	
 TA2:5905	ta2_nervous_to_tna	unmatched	tegmental decussations	decussationes tegmenti	white matter of tegmentum of midbrain	
-TA2:5908	ta2_nervous_to_tna	unmatched	central mesencephalic structures	structurae centrales mesencephali	midbrain	
 TA2:5920	ta2_nervous_to_tna	unmatched	trochlear decussation	decussatio trochlearis	tectum of midbrain	
 TA2:5925	ta2_nervous_to_tna	unmatched	basilar part of pons	pars basilaris pontis	pons	
 TA2:5927	ta2_nervous_to_tna	unmatched	longitudinal pontine fibers	fibrae longitudinales pontis	basilar part of pons	
@@ -182,9 +144,10 @@ TA2:6033	ta2_nervous_to_tna	unmatched	white matter of medulla oblongata	substant
 TA2:6034	ta2_nervous_to_tna	unmatched	raphe of medulla oblongata	raphe medullae oblongatae	white matter of medulla oblongata	
 TA2:6035	ta2_nervous_to_tna	unmatched	raphe nuclei of medulla oblongata	nuclei raphes medullae oblongatae	raphe of medulla oblongata	
 TA2:6036	ta2_nervous_to_tna	unmatched	pallidus raphe nucleus	nucleus pallidus raphes	raphe nuclei of medulla oblongata	
-TA2:6046	ta2_nervous_to_tna	unmatched	medullary striae of fourth ventricle	striae medullares ventriculi quarti	white matter of medulla oblongata	
 TA2:6052	ta2_nervous_to_tna	unmatched	conus medullaris	conus medullaris	spinal cord	
-TA2:6062	ta2_nervous_to_tna	ambiguous_exact_la	coccygeal part of spinal cord	pars coccygea medullae spinalis	spinal cord	TNA:5155,TNA:8026
+TA2:6059	ta2_nervous_to_tna	ambiguous_exact_la	thoracic part of spinal cord	pars thoracica medullae spinalis	spinal cord	TNA:7995,TNA:5152
+TA2:6060	ta2_nervous_to_tna	ambiguous_exact_la	lumbar part of spinal cord	pars lumbalis medullae spinalis	spinal cord	TNA:8013,TNA:5153
+TA2:6061	ta2_nervous_to_tna	ambiguous_exact_la	sacral part of spinal cord	pars sacralis medullae spinalis	spinal cord	TNA:8020,TNA:5154
 TA2:6064	ta2_nervous_to_tna	unmatched	posterior horn of spinal cord	cornu posterius medullae spinalis	gray matter of spinal cord	
 TA2:6069	ta2_nervous_to_tna	unmatched	neck of posterior horn	cervix cornus posterioris	posterior horn of spinal cord	
 TA2:6071	ta2_nervous_to_tna	unmatched	spinal reticular process	processus reticularis spinalis	posterior horn of spinal cord	
@@ -194,6 +157,8 @@ TA2:6079	ta2_nervous_to_tna	unmatched	anterior horn of spinal cord	cornu anteriu
 TA2:6080	ta2_nervous_to_tna	unmatched	medial motor nuclei of spinal nerves	nuclei motorii mediales nervorum spinalium	anterior horn of spinal cord	
 TA2:6081	ta2_nervous_to_tna	unmatched	lateral motor nuclei of spinal nerves	nuclei motorii laterales nervorum spinalium	anterior horn of spinal cord	
 TA2:6087	ta2_nervous_to_tna	unmatched	posterior fasciculus proprius	fasciculus proprius posterior	posterior funiculus	
+TA2:6088	ta2_nervous_to_tna	ambiguous_exact_la	gracile fasciculus	fasciculus gracilis	posterior funiculus	TNA:5245,TNA:14604
+TA2:6089	ta2_nervous_to_tna	ambiguous_exact_la	cuneate fasciculus	fasciculus cuneatus	posterior funiculus	TNA:5246,TNA:14605
 TA2:6090	ta2_nervous_to_tna	unmatched	spinogracile fibers	fibrae spinograciles	posterior funiculus	
 TA2:6091	ta2_nervous_to_tna	unmatched	spinocuneate fibers	fibrae spinocuneatae	posterior funiculus	
 TA2:6092	ta2_nervous_to_tna	unmatched	posterolateral tract	fasciculus posterolateralis	white matter of spinal cord	
@@ -213,10 +178,8 @@ TA2:6115	ta2_nervous_to_tna	unmatched	reticulospinal fibers of anterior funiculu
 TA2:6116	ta2_nervous_to_tna	unmatched	anterolateral reticulospinal tract	tractus reticulospinalis anterolateralis	reticulospinal fibers of anterior funiculus	
 TA2:6117	ta2_nervous_to_tna	unmatched	anterior reticulospinal tract	tractus reticulospinalis anterior	reticulospinal fibers of anterior funiculus	
 TA2:6119	ta2_nervous_to_tna	unmatched	tectospinal tract	tractus tectospinalis	anterior funiculus	
-TA2:6120	ta2_nervous_to_tna	unmatched	central structures of spinal cord	structurae centrales medullae spinalis	spinal cord	
 TA2:6123	ta2_nervous_to_tna	unmatched	central gelatinous substance	substantia gelatinosa centralis	spinal area X	
 TA2:6127	ta2_nervous_to_tna	unmatched	central canal	canalis centralis	central structures of spinal cord	
-TA2:6130	ta2_nervous_to_tna	unmatched	nerves	nervi	peripheral nervous system	
 TA2:6131	ta2_nervous_to_tna	unmatched	motor nerve	nervus motorius	nerves	
 TA2:6132	ta2_nervous_to_tna	unmatched	sensory nerve	nervus sensorius	nerves	
 TA2:6133	ta2_nervous_to_tna	unmatched	cutaneous nerve	nervus cutaneus	sensory nerve	
@@ -228,18 +191,14 @@ TA2:6138	ta2_nervous_to_tna	unmatched	autonomic branch of nerve	ramus autonomicu
 TA2:6139	ta2_nervous_to_tna	unmatched	communicating branch of nerve	ramus communicans nervi	mixed nerve	
 TA2:6140	ta2_nervous_to_tna	unmatched	ganglionic branch of nerve	ramus ganglionicus nervi	mixed nerve	
 TA2:6141	ta2_nervous_to_tna	unmatched	autonomic nerve	nervus autonomicus	nerves	
+TA2:6142	ta2_nervous_to_tna	unmatched	cranial nerve	nervus cranialis	nerves	
+TA2:6143	ta2_nervous_to_tna	unmatched	spinal nerve	nervus spinalis	nerves	
+TA2:6145	ta2_nervous_to_tna	unmatched	anterior root of spinal nerve	radix anterior nervi spinalis	trunk of spinal nerve	
+TA2:6146	ta2_nervous_to_tna	unmatched	posterior root of spinal nerve	radix posterior nervi spinalis	trunk of spinal nerve	
 TA2:6149	ta2_nervous_to_tna	unmatched	gray communicating branch of spinal nerve	ramus communicans griseus nervi spinalis	anterior ramus of spinal nerve	
 TA2:6150	ta2_nervous_to_tna	unmatched	white communicating branch of spinal nerve	ramus communicans albus nervi spinalis	anterior ramus of spinal nerve	
 TA2:6152	ta2_nervous_to_tna	unmatched	medial branch of posterior ramus of spinal nerve	ramus posterior medialis nervi spinalis	posterior ramus of spinal nerve	
 TA2:6153	ta2_nervous_to_tna	unmatched	lateral branch of posterior ramus of spinal nerve	ramus posterior lateralis nervi spinalis	posterior ramus of spinal nerve	
-TA2:6154	ta2_nervous_to_tna	unmatched	nerve	nervus	nerves	
-TA2:6155	ta2_nervous_to_tna	unmatched	epineurium	epineurium	nerve	
-TA2:6156	ta2_nervous_to_tna	unmatched	perineurium	perineurium	nerve	
-TA2:6157	ta2_nervous_to_tna	unmatched	nerve fascicle	fasciculus nervi	nerve	
-TA2:6158	ta2_nervous_to_tna	unmatched	endoneurium	endoneurium	nerve fascicle	
-TA2:6159	ta2_nervous_to_tna	unmatched	peripheral nerve fibers	neurofibrae periphericae	nerve fascicle	
-TA2:6160	ta2_nervous_to_tna	unmatched	roots of nerves	radices nervorum	peripheral nervous system	
-TA2:6161	ta2_nervous_to_tna	unmatched	root of nerve	radix nervi	roots of nerves	
 TA2:6162	ta2_nervous_to_tna	unmatched	rootlet of nerve	radicula nervi	root of nerve	
 TA2:6164	ta2_nervous_to_tna	unmatched	ganglia	ganglia	peripheral nervous system	
 TA2:6165	ta2_nervous_to_tna	unmatched	sensory ganglia	ganglia sensoria	ganglia	
@@ -253,8 +212,8 @@ TA2:6172	ta2_nervous_to_tna	unmatched	nerve plexuses	plexus nervosi	peripheral n
 TA2:6173	ta2_nervous_to_tna	unmatched	spinal nerve plexus	plexus nervorum spinalium	nerve plexuses	
 TA2:6174	ta2_nervous_to_tna	unmatched	autonomic plexuses	plexus autonomici	nerve plexuses	
 TA2:6177	ta2_nervous_to_tna	unmatched	periarterial plexus	plexus periarterialis	perivascular plexus	
+TA2:6182	ta2_nervous_to_tna	unmatched	olfactory fiber bundle	filum olfactorium	olfactory nerve	
 TA2:6213	ta2_nervous_to_tna	unmatched	anterior meningeal branch of anterior ethmoidal nerve	ramus meningeus anterior nervi ethmoidei anterioris	anterior ethmoidal nerve	
-TA2:6218	ta2_nervous_to_tna	unmatched	branches of maxillary nerve to pterygopalatine ganglion	rami ganglionici pterygopalatini nervi maxillaris	maxillary nerve	
 TA2:6219	ta2_nervous_to_tna	unmatched	lateral superior posterior nasal branches of maxillary nerve	rami nasales posteriores superiores laterales nervi maxillaris	maxillary nerve	
 TA2:6220	ta2_nervous_to_tna	unmatched	medial superior posterior nasal branches of maxillary nerve	rami nasales posteriores superiores mediales nervi maxillaris	maxillary nerve	
 TA2:6222	ta2_nervous_to_tna	unmatched	gingival branches of nasopalatine nerve	rami gingivales nervi nasopalatini	nasopalatine nerve	
@@ -373,7 +332,6 @@ TA2:6591	ta2_nervous_to_tna	unmatched	common plantar digital branches of medial 
 TA2:6592	ta2_nervous_to_tna	unmatched	proper plantar digital branches of medial plantar nerve	rami digitales plantares proprii nervi plantaris medialis	common plantar digital branches of medial plantar nerve	
 TA2:6595	ta2_nervous_to_tna	unmatched	common plantar digital branches of lateral plantar nerve	rami digitales plantares communes nervi plantaris lateralis	superficial branch of lateral plantar nerve	
 TA2:6596	ta2_nervous_to_tna	unmatched	proper plantar digital branches of lateral plantar nerve	rami digitales plantares proprii nervi plantaris lateralis	common plantar digital branches of lateral plantar nerve	
-TA2:6603	ta2_nervous_to_tna	unmatched	interganglionic branches	rami interganglionici	sympathetic trunk	
 TA2:6617	ta2_nervous_to_tna	unmatched	sympathetic nerves	nervi sympathici	thoracolumbar part of autonomic division	
 TA2:6633	ta2_nervous_to_tna	unmatched	renal branch of lesser thoracic splanchnic nerve	ramus renalis nervi splanchnici thoracici minoris	lesser thoracic splanchnic nerve	
 TA2:6640	ta2_nervous_to_tna	unmatched	aorticorenal ganglia	ganglia aorticorenalia	prevertebral ganglia	

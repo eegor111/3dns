@@ -1,3 +1,9 @@
+"""Orchestrate the Z-Anatomy extraction, FIPAT tagging, and GLB optimization pipeline.
+
+Runs outside Blender and launches isolated headless Blender subprocesses for
+each extraction phase so Blender's memory and console noise stay contained.
+"""
+
 import os
 import sys
 
@@ -17,8 +23,8 @@ from modules.runners.menu import prompt_system_selection, prompt_chunk_selection
 from modules.runners.export_runner import run_extraction
 from modules.runners.optimize_runner import run_optimization
 from modules.runners.post_processor import run_post_processing
-from structures import run_structures
 from chunk_rules import run_chunk_rules
+from map_nodes import main as run_map_nodes
 
 # Load environment variables from bundle .env or repo root .env
 for env_candidate in (
@@ -46,6 +52,7 @@ OPTIMIZED_GLB_DIR_ABS = os.path.join(TEMP_DIR_ABS, "optimized")
 OUTPUT_GLB_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, OUTPUT_GLB_DIR)) if OUTPUT_GLB_DIR else os.path.join(TEMP_DIR_ABS, "final")
 
 def main():
+    """Run the interactive Z-Anatomy extraction, tagging, and GLB build pipeline."""
     # The Orchestrator CLI: This script manages the pipeline from standard Python,
     # keeping the messy Blender environment completely isolated.
     
@@ -79,11 +86,11 @@ def main():
         log_dir=TEMP_DIR_ABS
     )
 
-    # 3. Tag every node with its structure key, append new keys to structures.json (ADR 0003)
-    run_structures(OUTPUT_JSON_DIR_ABS, quiet=True)
-
-    # 4. Bake chunk rules (core vs detail) into anatomy JSONs (ADR 0003, ADR 0006)
+    # 3. Bake chunk rules (core vs detail) into anatomy JSONs (ADR 0003, ADR 0006)
     run_chunk_rules(OUTPUT_JSON_DIR_ABS, quiet=True)
+
+    # 4. Tag every node with its canonical FIPAT structure key (TNA:/TA2:) and side
+    run_map_nodes([])
 
     # --- PHASE 2: INTERACTIVE SELECTION ---
     # Parse the generated JSONs to present a UI menu to the user

@@ -24,8 +24,6 @@ const externalLinkStyle: React.CSSProperties = {
 /** Inspector card showing the highest-ranked OpenStax textbook excerpt for the selected structure. */
 export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const structureKey = useMemo(() => getStructureKeyForEntity(entityId), [entityId])
-  // Keys are opaque (S000620); people read the structure's name
-  const structureName = useMemo(() => findNodeAndPath(hierarchyData, entityId)?.node?.name ?? structureKey, [entityId, structureKey])
 
   const linksStatus = useOpenStaxStore(s => s.linksStatus)
   const linksError = useOpenStaxStore(s => s.linksError)
@@ -53,6 +51,11 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
 
   const matches = structureKey ? matchesByKey[structureKey] : undefined
   const topMatch = matches?.[0]
+  // Prefer 3D node name when selected via mesh, else textbook term label, else canonical key
+  const structureName = useMemo(
+    () => findNodeAndPath(hierarchyData, entityId)?.node?.name ?? topMatch?.bestMention?.term ?? structureKey,
+    [entityId, topMatch, structureKey]
+  )
 
   useEffect(() => {
     if (linksStatus !== 'ready' || !topMatch) return
