@@ -47,6 +47,7 @@ export const CameraScene: React.FC = () => {
 
   const setCameraTelemetry = useCameraStore(state => state.setCameraTelemetry)
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
+  const postActive = useRenderStore(state => state.contoursEnabled || state.aoEnabled)
   const targetBounds = useStore(state => state.targetBounds)
   const selectedNodeId = useStore(state => state.selectedNodeId)
   const previewNodeId = useStore(state => state.previewNodeId)
@@ -353,8 +354,9 @@ export const CameraScene: React.FC = () => {
       )}
 
       {/* 7. Interactive Orientation Gizmo (Corner) */}
+      {/* Priority 2 while EffectComposer (priority 1) is mounted so the gizmo HUD draws on top instead of re-rendering the scene without post/tonemapping */}
       {showGizmo && (
-        <GizmoHelper alignment="bottom-right" margin={[80, 80]}>
+        <GizmoHelper alignment="bottom-right" margin={[80, 80]} renderPriority={postActive ? 2 : 1}>
           <GizmoViewport
             axisColors={['#ff4d4d', '#4dff4d', '#4d94ff']}
             labelColor="#ffffff"
