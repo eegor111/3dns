@@ -1,7 +1,8 @@
-import { Highlighter, PenLine, Focus, Sun, Mountain, Layers2, Aperture, RotateCcw } from 'lucide-react'
+import { Highlighter, PenLine, Focus, Sun, Mountain, Layers2, RotateCcw, Sparkles } from 'lucide-react'
 import type { SettingSpec } from '@core/types'
 import { bind, read } from '@core/store'
 import { useRenderStore, type RenderState } from '../renderStore'
+import { MatcapControl } from './MatcapControl'
 
 /**
  * Look playground: every visual aid as a setting on the core render store.
@@ -16,7 +17,10 @@ type LookKey = Exclude<keyof RenderState, `set${string}`>
 
 /** Defaults the Reset button restores (mirrors renderStore's initial values) */
 const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
-  matcapId: 64,
+  matcapId: 79,
+  matcapAngle: 0,
+  lookBrightness: 1,
+  lookShadowLift: 0,
   rimStrength: 0,
   rimPower: 2.5,
   rimMode: 'ink',
@@ -27,6 +31,9 @@ const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
   depthFadeLength: 1,
   highlightFill: 'solid',
   highlightTint: 0.5,
+  hullOutlineEnabled: false,
+  hullOutlineOnHover: true,
+  hullOutlineThickness: 2.5,
   contoursEnabled: false,
   contoursOnHover: true,
   contourSilhouette: true,
@@ -35,7 +42,6 @@ const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
   contourDepthThreshold: 0.02,
   contourCreaseAngle: 40,
   contourHidden: 'xray',
-  contourColor: 'highlight',
   aoEnabled: false,
   aoRadius: 0.02,
   aoIntensity: 2,
@@ -45,6 +51,7 @@ const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
 
 export const resetLook = () => useRenderStore.setState(LOOK_DEFAULTS)
 
+const hullOn = bind(useRenderStore, 'hullOutlineEnabled')
 const contoursOn = bind(useRenderStore, 'contoursEnabled')
 const aoOn = bind(useRenderStore, 'aoEnabled')
 
@@ -66,6 +73,17 @@ export const lookSettings: SettingSpec[] = [
         showIf: read(useRenderStore, s => s.highlightFill === 'tint'),
         bind: bind(useRenderStore, 'highlightTint')
       }
+    ]
+  },
+  {
+    kind: 'group', id: 'hullOutline', title: 'Outside outline', icon: Sparkles, aside: 'Light', children: [
+      {
+        kind: 'toggle', id: 'hullOutlineEnabled', label: 'Outside outline',
+        description: 'Cartoon-style cyan (selected) and red (hovered) outline behind the mesh; no post-processing',
+        bind: hullOn
+      },
+      { kind: 'toggle', id: 'hullOutlineOnHover', label: 'On hover too', showIf: hullOn, bind: bind(useRenderStore, 'hullOutlineOnHover') },
+      { kind: 'slider', id: 'hullOutlineThickness', label: 'Thickness', min: 1, max: 6, step: 0.5, unit: 'px', showIf: hullOn, bind: bind(useRenderStore, 'hullOutlineThickness') }
     ]
   },
   {
@@ -94,15 +112,6 @@ export const lookSettings: SettingSpec[] = [
           { value: 'show', label: 'Show', title: 'Lines draw through everything' }
         ],
         showIf: contoursOn, bind: bind(useRenderStore, 'contourHidden')
-      },
-      {
-        kind: 'choice', id: 'contourColor', label: 'Line color',
-        options: [
-          { value: 'highlight', label: 'Highlight', title: 'Cyan for selected, red for hovered' },
-          { value: 'ink', label: 'Ink', title: 'Near-black, illustration style' },
-          { value: 'white', label: 'White' }
-        ],
-        showIf: contoursOn, bind: bind(useRenderStore, 'contourColor')
       }
     ]
   },
@@ -140,15 +149,25 @@ export const lookSettings: SettingSpec[] = [
         showIf: read(useRenderStore, s => s.rimStrength > 0), bind: bind(useRenderStore, 'rimMode')
       },
       {
-        kind: 'slider', id: 'matcapId', label: 'Matcap', description: 'Lighting look of every surface (0–640, downloads one image per pick)',
-        min: 0, max: 640, step: 1, format: (v) => `#${v}`, bind: bind(useRenderStore, 'matcapId')
+        kind: 'custom', id: 'matcap', component: MatcapControl
       },
       {
-        kind: 'actions', id: 'matcapStep', actions: [
-          { id: 'prev', label: '‹ Previous', run: () => useRenderStore.setState(s => ({ matcapId: Math.max(0, s.matcapId - 1) })) },
-          { id: 'default', label: 'Default', title: 'Matcap #64', run: () => useRenderStore.setState({ matcapId: 64 }) },
-          { id: 'next', label: 'Next ›', run: () => useRenderStore.setState(s => ({ matcapId: Math.min(640, s.matcapId + 1) })) }
-        ]
+        kind: 'slider', id: 'matcapAngle', label: 'Light direction',
+        description: 'Rotate the MatCap lighting around the view',
+        min: 0, max: 360, step: 5, unit: '°',
+        bind: bind(useRenderStore, 'matcapAngle')
+      },
+      {
+        kind: 'slider', id: 'lookBrightness', label: 'Brightness',
+        description: 'Overall surface brightness',
+        min: 0.5, max: 2.0, step: 0.05, format: (v) => `${Math.round(v * 100)}%`,
+        bind: bind(useRenderStore, 'lookBrightness')
+      },
+      {
+        kind: 'slider', id: 'lookShadowLift', label: 'Lift shadows',
+        description: 'Soften dark crevices toward the tissue\'s own color',
+        min: 0, max: 0.85, step: 0.05, format: pct,
+        bind: bind(useRenderStore, 'lookShadowLift')
       }
     ]
   },
@@ -182,20 +201,6 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'post', title: 'Post chain', icon: Aperture, children: [
-      {
-        kind: 'choice', id: 'postMultisampling', label: 'Anti-aliasing',
-        description: 'Used while contours or AO are on; replaces the canvas\' own anti-aliasing',
-        options: [
-          { value: 0, label: 'Off' },
-          { value: 2, label: '2×' },
-          { value: 4, label: '4×' },
-          { value: 8, label: '8×' }
-        ],
-        layout: 'segmented',
-        bind: bind(useRenderStore, 'postMultisampling')
-      },
-      { kind: 'action', id: 'reset', label: 'Reset all look settings', icon: RotateCcw, run: resetLook }
-    ]
+    kind: 'action', id: 'reset', label: 'Reset shading', icon: RotateCcw, run: resetLook
   }
 ]

@@ -9,6 +9,7 @@ export interface CameraState {
   showVaporwaveChamber: boolean
   showSelectionBounds: boolean
   showTargetReticle: boolean
+  showCutawayHelper: boolean
   allowTilt: boolean
   fov: number
   cameraPosition: [number, number, number]
@@ -30,6 +31,7 @@ export interface CameraState {
   setShowVaporwaveChamber: (show: boolean) => void
   setShowSelectionBounds: (show: boolean) => void
   setShowTargetReticle: (show: boolean) => void
+  setShowCutawayHelper: (show: boolean) => void
   setAllowTilt: (allow: boolean) => void
   setFov: (fov: number) => void
   setCameraTelemetry: (pos: [number, number, number], target: [number, number, number]) => void
@@ -50,6 +52,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   showVaporwaveChamber: true, // Vaporwave laser grid floor and ceiling
   showSelectionBounds: true,  // Bounding box, bounding sphere, and centroid
   showTargetReticle: true,    // Camera focal target indicator
+  showCutawayHelper: true,    // Active cutaway slice plane and anchor
   allowTilt: true, // Full 3D orbit on right drag (or Shift/Ctrl+Left drag)
   fov: 50,
   cameraPosition: [0, 1.0, 3],
@@ -70,6 +73,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   setShowVaporwaveChamber: (showVaporwaveChamber) => set({ showVaporwaveChamber }),
   setShowSelectionBounds: (showSelectionBounds) => set({ showSelectionBounds }),
   setShowTargetReticle: (showTargetReticle) => set({ showTargetReticle }),
+  setShowCutawayHelper: (showCutawayHelper) => set({ showCutawayHelper }),
   setAllowTilt: (allowTilt) => set({ allowTilt }),
   setFov: (fov) => set({ fov }),
   setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
@@ -98,7 +102,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   partialize: (s) => ({
     showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo, showNavCluster: s.showNavCluster,
     showVaporwaveChamber: s.showVaporwaveChamber, showSelectionBounds: s.showSelectionBounds,
-    showTargetReticle: s.showTargetReticle, allowTilt: s.allowTilt, fov: s.fov,
+    showTargetReticle: s.showTargetReticle, showCutawayHelper: s.showCutawayHelper, allowTilt: s.allowTilt, fov: s.fov,
     dollyToCursor: s.dollyToCursor, smoothTime: s.smoothTime,
     autoRotate: s.autoRotate, autoRotateSpeed: s.autoRotateSpeed
   })

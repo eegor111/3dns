@@ -1,8 +1,8 @@
 import React from 'react'
 import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, EntityNode, ExtensionTreeItem } from '@core/types'
-import { findNodeAndPath, hierarchyData, isSystemVisible, useStore } from '@core/store'
+import { findNodeAndPath, hierarchyData } from '@core/store'
 import { getChunkStatus, zanatomyGroups } from './zanatomyData'
-import { useZAnatomyStore } from './zanatomyStore'
+import { isZAnatomySystemVisible, useZAnatomyStore } from './zanatomyStore'
 import { AnatomyChunkToggle } from './AnatomyChunkToggle'
 
 let chunkCache = new WeakMap<object, 'core' | 'detail' | 'mixed'>()
@@ -22,8 +22,7 @@ function cachedChunkStatus(node: EntityNode, version: number): 'core' | 'detail'
 }
 
 export function buildZAnatomyTreeItems(): ExtensionTreeItem[] {
-  const { visibleSystems, chunkMode } = useStore.getState()
-  const { editChunkMode, hideUnavailable, chunkVersion } = useZAnatomyStore.getState()
+  const { visibleSystems, chunkMode, editChunkMode, hideUnavailable, chunkVersion } = useZAnatomyStore.getState()
   const hideDetail = !editChunkMode && chunkMode === 'core' && hideUnavailable
 
   const mapNode = (node: EntityNode, rootSystemId: string): ExtensionTreeItem | null => {
@@ -63,27 +62,27 @@ export function buildZAnatomyTreeItems(): ExtensionTreeItem[] {
   }
 
   return zanatomyGroups
-    .filter(sys => isSystemVisible(visibleSystems, sys))
+    .filter(sys => isZAnatomySystemVisible(visibleSystems, sys))
     .map(sys => mapNode(sys, sys.id))
     .filter((item): item is ExtensionTreeItem => item !== null)
 }
 
 export function gatherLoadedZAnatomyIds(): string[] {
-  const { visibleSystems } = useStore.getState()
+  const { visibleSystems } = useZAnatomyStore.getState()
   const allIds: string[] = []
   const gather = (n: EntityNode) => {
     allIds.push(n.id)
     n.children?.forEach(gather)
   }
   zanatomyGroups
-    .filter(sys => isSystemVisible(visibleSystems, sys))
+    .filter(sys => isZAnatomySystemVisible(visibleSystems, sys))
     .forEach(gather)
   return allIds
 }
 
 export function useZAnatomyTreeRevision(): string {
-  const visibleSystems = useStore(s => s.visibleSystems)
-  const chunkMode = useStore(s => s.chunkMode)
+  const visibleSystems = useZAnatomyStore(s => s.visibleSystems)
+  const chunkMode = useZAnatomyStore(s => s.chunkMode)
   const editChunkMode = useZAnatomyStore(s => s.editChunkMode)
   const hideUnavailable = useZAnatomyStore(s => s.hideUnavailable)
   const chunkVersion = useZAnatomyStore(s => s.chunkVersion)

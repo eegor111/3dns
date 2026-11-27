@@ -22,7 +22,7 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const load = useEnigmaStore(s => s.load)
   const nodes = useEnigmaStore(s => s.nodes)
   const edges = useEnigmaStore(s => s.edges)
-  const percentile = useEnigmaStore(s => s.percentile)
+  const density = useEnigmaStore(s => s.density)
   const setSelectedNodeId = useStore(s => s.setSelectedNodeId)
   const setTargetBounds = useStore(s => s.setTargetBounds)
   // "Show all" belongs to one entity; selecting another collapses it again
@@ -92,7 +92,7 @@ export const EnigmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
       )}
       <Note>
         Numbers: structural connection strength, ENIGMA Toolbox normative connectome (Human Connectome
-        Project subjects){percentile !== null ? `; strongest ${(100 - percentile).toFixed(0)}% of connections kept` : ''}.
+        Project subjects); strongest {(100 - density).toFixed(0)}% of connections kept.
         Region-to-mesh matches are hand-made and unreviewed.
       </Note>
     </div>

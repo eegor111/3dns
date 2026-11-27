@@ -28,8 +28,6 @@ const TONE_MAPPING_MODES: Partial<Record<THREE.ToneMapping, ToneMappingMode>> = 
   [THREE.NeutralToneMapping]: ToneMappingMode.NEUTRAL
 }
 
-const INK_COLOR = '#111418'
-const WHITE_COLOR = '#FFFFFF'
 const HIDDEN_ALPHA = { hide: 0, xray: 0.3, show: 1 } as const
 
 /** First opaque background color behind the canvas element (the canvas itself is transparent) */
@@ -48,6 +46,9 @@ function readBackground(el: HTMLElement | null): string | null {
 export function RenderPipeline() {
   const { gl, camera, controls } = useThree()
   const look = useRenderStore(useShallow(s => ({
+    matcapAngle: s.matcapAngle,
+    lookBrightness: s.lookBrightness,
+    lookShadowLift: s.lookShadowLift,
     rimStrength: s.rimStrength,
     rimPower: s.rimPower,
     rimMode: s.rimMode,
@@ -67,11 +68,16 @@ export function RenderPipeline() {
 
   // --- Material uniforms ---
   useEffect(() => {
+    const rad = THREE.MathUtils.degToRad(look.matcapAngle)
+    lookUniforms.uLookMatcapCos.value = Math.cos(rad)
+    lookUniforms.uLookMatcapSin.value = Math.sin(rad)
+    lookUniforms.uLookBrightness.value = look.lookBrightness
+    lookUniforms.uLookShadowLift.value = look.lookShadowLift
     lookUniforms.uLookRim.value = look.rimStrength
     lookUniforms.uLookRimPower.value = look.rimPower
     lookUniforms.uLookRimColor.value.set(look.rimMode === 'glow' ? 0xffffff : 0x000000)
     lookUniforms.uLookDepthFade.value = look.depthFade
-  }, [look.rimStrength, look.rimPower, look.rimMode, look.depthFade])
+  }, [look.matcapAngle, look.lookBrightness, look.lookShadowLift, look.rimStrength, look.rimPower, look.rimMode, look.depthFade])
 
   // Focus + context applies only while something is selected or marked
   useEffect(() => {
@@ -115,7 +121,6 @@ function PostChain({ toneMapping }: { toneMapping: ToneMappingMode | null }) {
     contourDepthThreshold: s.contourDepthThreshold,
     contourCreaseAngle: s.contourCreaseAngle,
     contourHidden: s.contourHidden,
-    contourColor: s.contourColor,
     aoEnabled: s.aoEnabled,
     aoRadius: s.aoRadius,
     aoIntensity: s.aoIntensity,
@@ -129,7 +134,6 @@ function PostChain({ toneMapping }: { toneMapping: ToneMappingMode | null }) {
   useEffect(() => () => contour.dispose(), [contour])
 
   useEffect(() => {
-    const fixed = p.contourColor === 'ink' ? INK_COLOR : p.contourColor === 'white' ? WHITE_COLOR : null
     contour.configure({
       thickness: p.contourThickness,
       depthThreshold: p.contourDepthThreshold,
@@ -137,10 +141,10 @@ function PostChain({ toneMapping }: { toneMapping: ToneMappingMode | null }) {
       silhouette: p.contourSilhouette,
       creases: p.contourCreases,
       hiddenAlpha: HIDDEN_ALPHA[p.contourHidden],
-      selectColor: fixed ?? HIGHLIGHT_SELECT_COLOR,
-      hoverColor: fixed ?? HIGHLIGHT_HOVER_COLOR
+      selectColor: HIGHLIGHT_SELECT_COLOR,
+      hoverColor: HIGHLIGHT_HOVER_COLOR
     })
-  }, [contour, p.contourThickness, p.contourDepthThreshold, p.contourCreaseAngle, p.contourSilhouette, p.contourCreases, p.contourHidden, p.contourColor])
+  }, [contour, p.contourThickness, p.contourDepthThreshold, p.contourCreaseAngle, p.contourSilhouette, p.contourCreases, p.contourHidden])
 
   // The highlight buffer is only drawn while there is something to outline
   useEffect(() => {

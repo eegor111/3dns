@@ -70,7 +70,7 @@ export const computeIsHidden = (
   node: any,
   ancestorIds: string[],
   hiddenSet: Set<string>,
-  chunkMode: string
+  includeDetail: boolean
 ): boolean => {
   if (hiddenSet.size === 0) return false
   if (hiddenSet.has(node.id) || ancestorIds.some(id => hiddenSet.has(id))) return true
@@ -80,7 +80,7 @@ export const computeIsHidden = (
   const checkAllHidden = (n: any): boolean => {
     if (hiddenSet.has(n.id)) return true
     if (n.type === 'mesh' && (!n.children || n.children.length === 0)) {
-      if (chunkMode === 'core' && isDetailNode(n)) return true
+      if (!includeDetail && isDetailNode(n)) return true
       hasActiveChild = true
       return false
     }
@@ -98,17 +98,17 @@ export const computeIsHidden = (
 export const isEntityHidden = (id: string | null | undefined): boolean => {
   const node = resolveNode(id)
   if (!node) return false
-  const { hiddenNodeIds, chunkMode } = useStore.getState()
-  return computeIsHidden(node, findAncestors(node).map(a => a.id), new Set(hiddenNodeIds), chunkMode)
+  const { hiddenNodeIds } = useStore.getState()
+  const { includeDetail } = useEntityRegistry.getState()
+  return computeIsHidden(node, findAncestors(node).map(a => a.id), new Set(hiddenNodeIds), includeDetail)
 }
 
-/** Detail-chunk nodes can't be toggled while Core mode keeps them unloaded (unless editing chunks) */
+/** Detail-chunk nodes can't be toggled while detail chunks are unloaded (unless editing chunks) */
 export const canToggleEntityVisibility = (id: string | null | undefined): boolean => {
   const node = resolveNode(id)
   if (!node) return false
-  const { chunkMode } = useStore.getState()
-  const { allowUnloadedToggle } = useEntityRegistry.getState()
-  const isUnloaded = chunkMode === 'core' && getChunkStatus(node) === 'detail'
+  const { includeDetail, allowUnloadedToggle } = useEntityRegistry.getState()
+  const isUnloaded = !includeDetail && getChunkStatus(node) === 'detail'
   return !isUnloaded || allowUnloadedToggle
 }
 
@@ -156,10 +156,11 @@ export const toggleEntityVisibility = (id: string | null | undefined) => {
   const node = resolveNode(id)
   if (!node || !canToggleEntityVisibility(node.id)) return
 
-  const { hiddenNodeIds, chunkMode } = useStore.getState()
+  const { hiddenNodeIds } = useStore.getState()
+  const { includeDetail } = useEntityRegistry.getState()
   const before = new Set(hiddenNodeIds)
   const ancestors = findAncestors(node)
-  const isHidden = computeIsHidden(node, ancestors.map(a => a.id), before, chunkMode)
+  const isHidden = computeIsHidden(node, ancestors.map(a => a.id), before, includeDetail)
   const branchIds = collectIds(node)
   const next = new Set(before)
 

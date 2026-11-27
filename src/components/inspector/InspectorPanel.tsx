@@ -1,14 +1,16 @@
 import React, { useMemo } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight, Settings } from 'lucide-react'
 import { useStore } from '../../store/useStore'
 import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
 import { useLayoutStore } from '../../store/layoutStore'
 import { resolveEntityMetadata } from '../../store/entityMeta'
 import { useExplorerStore } from '../explorer/explorerStore'
-import { Note, Telemetry } from '../../components/controls'
+import { IconButton, Note, Telemetry } from '../../components/controls'
 import type { ExtensionManifest, IconComponent } from '../../types/engine'
 
 function getDestinationLabel(targetId: string, registeredExtensions: Record<string, ExtensionManifest>): string {
+  if (targetId === 'explorer') return 'Explorer'
+  if (targetId === 'inspector') return 'Inspector'
   const extensions = Object.values(registeredExtensions)
   for (const ext of extensions) {
     const c = ext.canvases?.find(canvas => canvas.id === targetId)
@@ -164,11 +166,35 @@ export const InspectorPanel = () => {
   }, [meta])
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ padding: '6px 8px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--ui-border)' }}>
-        <h3 style={{ margin: 0, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-ui)' }}>
+      <div
+        style={{
+          padding: '4px 8px',
+          backgroundColor: 'var(--bg-header)',
+          borderBottom: '1px solid var(--ui-border)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px'
+        }}
+      >
+        <h3
+          style={{
+            margin: 0,
+            fontSize: 'var(--text-xs)',
+            fontWeight: 'var(--font-weight-medium)',
+            textTransform: 'uppercase',
+            letterSpacing: '1px',
+            color: 'var(--text-secondary)'
+          }}
+        >
           Inspector
         </h3>
+        <IconButton
+          icon={Settings}
+          label="Inspector settings"
+          onTrigger={() => useLayoutStore.getState().openSettings('core.inspector')}
+        />
       </div>
       <div style={{ padding: '12px 12px 16px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
         {!meta || !selectedNodeId ? (

@@ -3,10 +3,12 @@ import type { ExtensionSettingsSection } from '../../types/engine'
 import { bind } from '../../store/bind'
 import { useLayoutStore } from '../../store/layoutStore'
 import { useThemeStore } from '../../theme/themeStore'
+import { explorerSettings } from '../explorer/explorerSettings'
+import { inspectorSettings } from '../inspector'
 
 /**
- * Settings tabs owned by the core shell (app-wide preferences), shown above extension tabs.
- * Domain-blind: model/dataset and rendering tabs are contributed by extensions.
+ * Settings tabs owned by the core shell (app-wide workbench preferences), shown above extension tabs.
+ * Domain-blind: dataset and capability tabs are contributed by extensions.
  */
 
 const themeOptions = Object.values(useThemeStore.getState().themes).map(t => ({ value: t.id, label: t.name }))
@@ -37,8 +39,7 @@ const layout: ExtensionSettingsSection = {
         { kind: 'toggle', id: 'leftSidebar', label: 'Left sidebar', bind: bind(useLayoutStore, 'showLeftSidebar') },
         { kind: 'toggle', id: 'rightSidebar', label: 'Right sidebar', bind: bind(useLayoutStore, 'showRightSidebar') },
         { kind: 'toggle', id: 'bottomPanel', label: 'Bottom panel', bind: bind(useLayoutStore, 'showBottomPanel') },
-        { kind: 'toggle', id: 'statusBar', label: 'Status bar', bind: bind(useLayoutStore, 'showStatusBar') },
-        { kind: 'toggle', id: 'revealSelectionPanelOnSelect', label: 'Open right panel on select', description: 'Automatically reveal the pinned detail panel when selecting an item', bind: bind(useLayoutStore, 'revealSelectionPanelOnSelect') }
+        { kind: 'toggle', id: 'statusBar', label: 'Status bar', bind: bind(useLayoutStore, 'showStatusBar') }
       ]
     },
     {
@@ -50,4 +51,9 @@ const layout: ExtensionSettingsSection = {
   ]
 }
 
-export const coreSettingsSections: ExtensionSettingsSection[] = [appearance, layout]
+export const coreSettingsSections: ExtensionSettingsSection[] = [
+  appearance,
+  layout,
+  explorerSettings,
+  inspectorSettings
+]

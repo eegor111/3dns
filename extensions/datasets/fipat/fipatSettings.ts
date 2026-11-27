@@ -4,8 +4,8 @@ import { bind } from '@core/store'
 import { useFipatStore } from './fipatStore'
 
 export const fipatSettings: ExtensionSettingsSection = {
-  id: 'fipat.terminology',
-  label: 'Terminology (FIPAT)',
+  id: 'fipat',
+  label: 'FIPAT',
   icon: BookOpen,
   priority: 10,
   settings: [

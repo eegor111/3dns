@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLayoutStore } from '../store/layoutStore'
 import { useActiveExtensions } from '../store/extensionStore'
 import type { ExtensionCommand } from '../types/engine'
+import { explorerCommands } from './explorer/commands'
 
 /**
  * Core host for the 'entity-context-menu' command context.
@@ -18,8 +19,7 @@ export const EntityContextMenu = () => {
   const groups = useMemo(() => {
     if (!menu) return []
     const context = { entityId: menu.entityId }
-    const commands = activeExtensions
-      .flatMap(ext => ext.commands || [])
+    const commands = [...explorerCommands, ...activeExtensions.flatMap(ext => ext.commands || [])]
       .filter(cmd => cmd.contexts?.includes('entity-context-menu'))
       .filter(cmd => !cmd.isVisible || cmd.isVisible(context))
 

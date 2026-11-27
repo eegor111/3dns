@@ -1,24 +1,17 @@
 import { ListTree } from 'lucide-react'
-import type { ExtensionManifest } from '../../types/engine'
+import type { ExtensionSidebarPanel } from '../../types/engine'
 import { ExplorerPanel } from './ExplorerPanel'
-import { explorerCommands } from './commands'
-import { explorerSettings } from './explorerSettings'
 
-export const ExplorerExtension: ExtensionManifest = {
+export { explorerCommands } from './commands'
+export { explorerSettings } from './explorerSettings'
+
+/** Built-in Core Explorer workbench panel (left sidebar, pinned). */
+export const explorerPanel: ExtensionSidebarPanel = {
   id: 'explorer',
   icon: ListTree,
   label: 'Explorer',
-  sidebarPanels: [
-    {
-      id: 'explorer',
-      icon: ListTree,
-      label: 'Explorer',
-      component: ExplorerPanel,
-      defaultPosition: 'left',
-      pinned: true,
-      order: 0
-    }
-  ],
-  commands: explorerCommands,
-  settingsSection: explorerSettings
+  component: ExplorerPanel,
+  defaultPosition: 'left',
+  pinned: true,
+  order: 0
 }

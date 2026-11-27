@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useContext, createContext } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronDown, FileText } from 'lucide-react'
+import { ChevronDown, FileText, Settings } from 'lucide-react'
+import { IconButton } from '../controls'
 import { useStore, hoverEntity } from '../../store/useStore'
+import { useEntityRegistry } from '../../store/entityRegistry'
 import { areLinked, getEntityIdsByStructure } from '../../store/entityLinks'
 import { useLayoutStore } from '../../store/layoutStore'
 import { useActiveExtensions } from '../../store/extensionStore'
@@ -44,11 +46,28 @@ interface FlatRow {
   isOpenFolder: boolean
 }
 
-/** Resolve all entity IDs an item maps to (explicit entityIds or structure key lookup) */
+/** Resolve all entity IDs an item maps to directly (explicit entityIds or structure key lookup) */
 function resolveItemEntityIds(item: ExtensionTreeItem): string[] {
   if (item.entityIds && item.entityIds.length > 0) return item.entityIds
   if (item.key) return getEntityIdsByStructure(item.key)
   return EmptyIds
+}
+
+/** Collect all entity IDs owned by an item or any of its descendants (for folder visibility toggling) */
+function collectSubtreeEntityIds(item: ExtensionTreeItem, resolvedChildren?: ExtensionTreeItem[]): string[] {
+  const direct = resolveItemEntityIds(item)
+  if (direct.length > 0) return direct
+  const kids = resolvedChildren ?? item.children
+  if (!kids || kids.length === 0) return EmptyIds
+  const found = new Set<string>()
+  const walk = (nodes: ExtensionTreeItem[]) => {
+    for (const n of nodes) {
+      for (const id of resolveItemEntityIds(n)) found.add(id)
+      if (n.children && n.children.length > 0) walk(n.children)
+    }
+  }
+  walk(kids)
+  return found.size > 0 ? Array.from(found) : EmptyIds
 }
 
 /** Find the chain of items from root to the first item matching `targetId` (by id, key, or entityIds) */
@@ -191,8 +210,13 @@ const UnifiedTreeRow = React.memo(({
   stuck?: boolean
 }) => {
   const entityIds = useMemo(() => resolveItemEntityIds(item), [item])
+  const visibilityEntityIds = useMemo(
+    () => collectSubtreeEntityIds(item, resolvedChildren),
+    [item, resolvedChildren]
+  )
   const primaryEntityId = entityIds[0] ?? null
   const hasEntity = entityIds.length > 0
+  const hasVisibilityTargets = visibilityEntityIds.length > 0
 
   const isSelected = useStore(state =>
     primaryEntityId !== null &&
@@ -211,13 +235,13 @@ const UnifiedTreeRow = React.memo(({
   )
   const isTrailHovered = useExplorerStore(state => asSet(state.hoverTrailIds).has(item.id))
 
-  const chunkMode = useStore(state => state.chunkMode)
+  const includeDetail = useEntityRegistry(state => state.includeDetail)
   const hiddenSet = useContext(HiddenSetContext)
   const isHidden = useMemo(() => {
     void hiddenSet
-    void chunkMode
-    return hasEntity && entityIds.every(eid => isEntityHidden(eid))
-  }, [hasEntity, entityIds, hiddenSet, chunkMode])
+    void includeDetail
+    return hasVisibilityTargets && visibilityEntityIds.every(eid => isEntityHidden(eid))
+  }, [hasVisibilityTargets, visibilityEntityIds, hiddenSet, includeDetail])
 
   const openTarget = item.open
   const currentPanelRef = useLayoutStore(state => (openTarget ? state.panelRefs[openTarget.panel]?.ref : undefined))
@@ -280,9 +304,9 @@ const UnifiedTreeRow = React.memo(({
 
   const handleToggleVis = (e: React.MouseEvent) => {
     e.stopPropagation()
-    if (!hasEntity || !canToggleAnyVisibility(entityIds)) return
+    if (!hasVisibilityTargets || !canToggleAnyVisibility(visibilityEntityIds)) return
     const willHide = !isHidden && !isUnloaded
-    toggleEntitiesVisibility(entityIds)
+    toggleEntitiesVisibility(visibilityEntityIds)
     if (willHide && hasChildren && isExpanded) {
       useExplorerStore.getState().toggleTreeNodeExpansion(treeId, item.id)
     }
@@ -384,12 +408,12 @@ const UnifiedTreeRow = React.memo(({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', overflow: 'hidden', flex: 1, height: '100%' }}>
-          {hasEntity ? (
+          {hasVisibilityTargets ? (
             <div
               className="vis-toggle-btn"
               onClick={handleToggleVis}
               onDoubleClick={stopDoubleClick}
-              onContextMenu={handleSoloVis}
+              onContextMenu={primaryEntityId ? handleSoloVis : undefined}
               style={{
                 width: 22,
                 height: '100%',
@@ -1017,52 +1041,61 @@ export const ExplorerPanel = () => {
       onPointerEnter={() => setIsPointerInside(true)}
       onPointerLeave={() => setIsPointerInside(false)}
     >
-      <div style={{ padding: '6px 8px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--ui-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', cursor: activeTree ? 'pointer' : 'default', userSelect: 'none' }}
-          onClick={activeTree ? headerActions.toggleExpandAll : undefined}
-          title={headerActions.isAnyExpanded ? 'Collapse all' : 'Expand hierarchy'}
-        >
-          <RegionIcon
-            size={14}
-            isExpanded={headerActions.isAnyExpanded}
-            color={headerActions.isAnyExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'}
-          />
-          <h3 style={{ margin: 0, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-primary)' }}>
-            Explorer
-          </h3>
+      <div style={{ padding: '4px 8px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--ui-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-ui)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: 1, minWidth: 0 }}>
+          <div
+            style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, cursor: activeTree ? 'pointer' : 'default', userSelect: 'none' }}
+            onClick={activeTree ? headerActions.toggleExpandAll : undefined}
+            title={headerActions.isAnyExpanded ? 'Collapse all' : 'Expand hierarchy'}
+          >
+            <RegionIcon
+              size={14}
+              isExpanded={headerActions.isAnyExpanded}
+              color={headerActions.isAnyExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'}
+            />
+          </div>
+          {availableTrees.length > 1 && activeTree ? (
+            <div className="ctl ctl-select-wrap" style={{ flex: 1, minWidth: 0 }}>
+              <select
+                aria-label="Explorer tree"
+                className="ctl-select"
+                value={activeTree.id}
+                onChange={(e) => setActiveTreeId(e.target.value)}
+                style={{ width: '100%', minWidth: 0, height: '24px', fontSize: '12px' }}
+              >
+                {availableTrees.map(tree => (
+                  <option key={tree.id} value={tree.id}>{tree.label}</option>
+                ))}
+              </select>
+              <ChevronDown size={13} className="ctl-select-chevron" aria-hidden="true" />
+            </div>
+          ) : (
+            <h3
+              style={{ margin: 0, fontSize: 'var(--text-xs)', fontWeight: 'var(--font-weight-medium)', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-primary)', cursor: activeTree ? 'pointer' : 'default', userSelect: 'none' }}
+              onClick={activeTree ? headerActions.toggleExpandAll : undefined}
+              title={headerActions.isAnyExpanded ? 'Collapse all' : 'Expand hierarchy'}
+            >
+              Explorer
+            </h3>
+          )}
         </div>
-        {headerActions.toggleHideAll && (
-          <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
+          {headerActions.toggleHideAll && (
             <div
               onClick={headerActions.toggleHideAll}
-              style={{ cursor: 'pointer', padding: '2px', opacity: 0.8 }}
+              style={{ cursor: 'pointer', padding: '4px', opacity: 0.85, display: 'inline-flex', alignItems: 'center' }}
               title={headerActions.isAllVisible ? 'Hide All' : 'Show All'}
             >
               {headerActions.isAllVisible ? <ViewIcon size={14} color="var(--text-primary)" /> : <ViewOffIcon size={14} color="var(--text-secondary)" />}
             </div>
-          </div>
-        )}
-      </div>
-
-      {availableTrees.length > 1 && activeTree && (
-        <div style={{ padding: '4px 8px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--ui-border)' }}>
-          <div className="ctl ctl-select-wrap" style={{ width: '100%' }}>
-            <select
-              aria-label="Explorer tree"
-              className="ctl-select"
-              value={activeTree.id}
-              onChange={(e) => setActiveTreeId(e.target.value)}
-              style={{ width: '100%', height: '24px', fontSize: '12px' }}
-            >
-              {availableTrees.map(tree => (
-                <option key={tree.id} value={tree.id}>{tree.label}</option>
-              ))}
-            </select>
-            <ChevronDown size={13} className="ctl-select-chevron" aria-hidden="true" />
-          </div>
+          )}
+          <IconButton
+            icon={Settings}
+            label="Explorer settings"
+            onTrigger={() => useLayoutStore.getState().openSettings('core.explorer')}
+          />
         </div>
-      )}
+      </div>
 
       <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
         {!activeTree ? (

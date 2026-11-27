@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { EntityNode, ExtensionTreeItem } from '@core/types'
-import { findNodeAndPath, getEntityIdsByStructure, hierarchyData, useEntityRegistry } from '@core/store'
+import { findNodeAndPath, getEntityIdsByStructure, hierarchyData, useEntityRegistry, useStore } from '@core/store'
 
 /**
  * Standalone Yeo 2011 brain networks extension (bundles/yeo/).
@@ -34,8 +34,11 @@ interface YeoState {
   status: 'idle' | 'loading' | 'ready' | 'error'
   networks: YeoNetwork[]
   regions: Record<string, YeoRegion>
+  /** Network currently highlighted in 3D via markedEntityIds, or null */
+  highlightedNetworkId: string | null
   revision: number
   load: () => Promise<void>
+  toggleHighlightNetwork: (networkId: string | null) => void
 }
 
 const FIPAT_KEY_RE = /^(TNA|TA2):\d+(?:\.[lr])?$/
@@ -45,6 +48,7 @@ export const useYeoStore = create<YeoState>((set, get) => ({
   status: 'idle',
   networks: [],
   regions: {},
+  highlightedNetworkId: null,
   revision: 0,
   load: async () => {
     if (get().status !== 'idle') return
@@ -61,6 +65,19 @@ export const useYeoStore = create<YeoState>((set, get) => ({
       console.warn('Yeo network data failed to load:', e)
       set({ status: 'error' })
     }
+  },
+  toggleHighlightNetwork: (networkId) => {
+    const { highlightedNetworkId, networks, regions } = get()
+    if (!networkId || highlightedNetworkId === networkId) {
+      set({ highlightedNetworkId: null })
+      useStore.getState().setMarkedEntityIds([])
+      return
+    }
+    const net = networks.find(n => n.id === networkId)
+    if (!net) return
+    const meshIds = net.regions.flatMap(id => (regions[id] ? regionEntityIds(regions[id]) : []))
+    set({ highlightedNetworkId: networkId })
+    useStore.getState().setMarkedEntityIds(meshIds)
   }
 }))
 

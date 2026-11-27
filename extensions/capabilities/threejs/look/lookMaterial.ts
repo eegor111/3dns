@@ -26,6 +26,10 @@ export type LookRole = 'context' | 'focus'
 
 /** One object per uniform, referenced by every patched material: writing .value updates all of them */
 export const lookUniforms = {
+  uLookMatcapCos: { value: 1 },
+  uLookMatcapSin: { value: 0 },
+  uLookBrightness: { value: 1 },
+  uLookShadowLift: { value: 0 },
   uLookRim: { value: 0 },
   uLookRimPower: { value: 2.5 },
   uLookRimColor: { value: new THREE.Color(0, 0, 0) },
@@ -40,6 +44,10 @@ export const lookUniforms = {
 }
 
 const PARS = /* glsl */ `
+uniform float uLookMatcapCos;
+uniform float uLookMatcapSin;
+uniform float uLookBrightness;
+uniform float uLookShadowLift;
 uniform float uLookRim;
 uniform float uLookRimPower;
 uniform vec3 uLookRimColor;
@@ -55,6 +63,13 @@ uniform float uLookTintMix;
 #endif
 `
 
+const MATCAP_UV_ORIG = 'vec2 uv = vec2( dot( x, normal ), dot( y, normal ) ) * 0.495 + 0.5;'
+const MATCAP_UV_ROTATED = /* glsl */ `
+	vec2 lookMc = vec2( dot( x, normal ), dot( y, normal ) );
+	lookMc = vec2( lookMc.x * uLookMatcapCos - lookMc.y * uLookMatcapSin, lookMc.x * uLookMatcapSin + lookMc.y * uLookMatcapCos );
+	vec2 uv = lookMc * 0.495 + 0.5;
+`
+
 // After vertex colors: the highlight tint replaces or blends the entity's own color
 const TINT = /* glsl */ `
 #ifdef LOOK_TINT
@@ -65,6 +80,8 @@ const TINT = /* glsl */ `
 // Before output: shading terms that belong to the surface (linear light)
 const SURFACE = /* glsl */ `
 	{
+		outgoingLight = mix( outgoingLight, diffuseColor.rgb, uLookShadowLift );
+		outgoingLight *= uLookBrightness;
 		float lookFacing = clamp( dot( normal, viewDir ), 0.0, 1.0 );
 		float lookRim = uLookRim * pow( 1.0 - lookFacing, uLookRimPower );
 		outgoingLight = mix( outgoingLight, uLookRimColor, clamp( lookRim, 0.0, 1.0 ) );
@@ -122,6 +139,9 @@ export function applyLook(material: THREE.Material, role: LookRole): void {
     let fs = shader.fragmentShader
     fs = inject(fs, 'common', PARS)
     fs = inject(fs, 'color_fragment', TINT)
+    if (fs.includes(MATCAP_UV_ORIG)) {
+      fs = fs.replace(MATCAP_UV_ORIG, MATCAP_UV_ROTATED)
+    }
     fs = inject(fs, 'opaque_fragment', SURFACE, true)
     fs = inject(fs, 'tonemapping_fragment', FADE)
     shader.fragmentShader = fs

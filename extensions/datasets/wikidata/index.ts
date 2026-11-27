@@ -1,5 +1,6 @@
 import { Database } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
+import { useTopicRegistry } from '@core/store'
 import { WikidataCard } from './WikidataCard'
 import { loadWikidataTree, resolveWikidataKey, useWikidataStore } from './wikidataStore'
 
@@ -37,7 +38,10 @@ export const WikidataExtension: ExtensionManifest = {
       predicate: hasWikidataData,
       component: WikidataCard
     }
-  ]
+  ],
+  onDeactivate: () => {
+    useTopicRegistry.getState().unregisterSourcesForExtension('wikidata')
+  }
 }
 
 export default WikidataExtension

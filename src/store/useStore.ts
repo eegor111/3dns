@@ -5,8 +5,6 @@ import { findNodeAndPath } from '../utils/treeUtils'
 import { publishSimSnapshot } from './variableRegistry'
 import { stepSimulation, seekSimulation, resetSimulation } from './simulationEngine'
 
-export type ChunkMode = 'core' | 'anatomical'
-export type ColorMode = 'natural' | 'functional' | 'contrast' | 'simplified' | 'custom'
 export type TransportState = 'stopped' | 'playing' | 'paused' | 'seeking'
 export type TickCallback = (dt: number, currentTime: number) => void
 export type StepCallback = () => void
@@ -24,19 +22,13 @@ interface AppState {
   hiddenNodeIds: string[]
   /** How long the pointer rests on an item before the 3D view isolates it in x-ray (ms) */
   hoverRestMs: number
+  /** Linked entities (same group key, e.g. left + right copies) select and hover together. See entityLinks.ts */
+  linkEntities: boolean
 
   // Spatial Framing Hint (generic, viewport-agnostic)
   targetBounds: { center: [number, number, number], radius: number } | null
   /** World-space bounding boxes of loaded entity sources (keyed by source id); keeps the camera pivot inside them */
   entityBounds: Record<string, { min: [number, number, number], max: [number, number, number] }>
-
-  // Transitional Model Settings (moves to zanatomy extension in Step 4)
-  visibleSystems: Record<string, boolean>
-  colorMode: ColorMode
-  customPalette: Record<number, string>
-  chunkMode: ChunkMode
-  /** Linked entities (same group key, e.g. left + right copies) select and hover together. See entityLinks.ts */
-  linkEntities: boolean
 
   // Core Clock / Transport State
   currentTime: number
@@ -46,21 +38,16 @@ interface AppState {
   hasPlayableContent: boolean
 
   // Actions
-  setChunkMode: (mode: ChunkMode) => void
   setHoverRestMs: (ms: number) => void
   setSelectedNodeId: (id: string | null) => void
   setHoveredNodeId: (id: string | null) => void
   setPreviewNodeId: (id: string | null) => void
   hoverEntity: (id: string | null) => void
   setMarkedEntityIds: (ids: string[]) => void
-  toggleSystem: (systemId: string, forceValue?: boolean) => void
   setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
   setEntityBounds: (sourceId: string, bounds: { min: [number, number, number], max: [number, number, number] } | null) => void
   toggleNodeVisibility: (id: string) => void
   setHiddenNodeIds: (ids: string[]) => void
-  setColorMode: (mode: ColorMode) => void
-  setCustomTagColor: (tagId: number, hex: string) => void
-  resetCustomPalette: () => void
 
   // Transport Actions
   play: () => void
@@ -99,11 +86,6 @@ export const useStore = create<AppState>()(
 
       targetBounds: null,
       entityBounds: {},
-
-      visibleSystems: {}, // Undefined means default visibility from entityRegistry
-      colorMode: 'natural',
-      customPalette: {},
-      chunkMode: 'core',
       linkEntities: true,
 
       // Core Clock / Transport State
@@ -114,7 +96,6 @@ export const useStore = create<AppState>()(
       hasPlayableContent: false,
 
       // Actions
-      setChunkMode: (mode) => set({ chunkMode: mode }),
       setHoverRestMs: (ms) => set({ hoverRestMs: ms }),
       setSelectedNodeId: (id) => set(() => {
         if (!id) return { selectedNodeId: null, selectedNodePath: [] }
@@ -138,29 +119,6 @@ export const useStore = create<AppState>()(
       setPreviewNodeId: (id) => set((state) => state.previewNodeId === id ? state : { previewNodeId: id }),
       hoverEntity: (id) => hoverEntity(id),
       setMarkedEntityIds: (ids) => set({ markedEntityIds: ids }),
-      toggleSystem: (system, forceValue?: boolean) => set((state) => {
-        const nextVisible = forceValue !== undefined ? forceValue : !state.visibleSystems[system]
-        let nextHidden = state.hiddenNodeIds
-        if (nextVisible && state.hiddenNodeIds.length > 0) {
-          const sysNode = hierarchyData.children.find((s: { id: string }) => s.id === system)
-          if (sysNode) {
-            const sysIds = new Set<string>()
-            const gather = (n: { id: string; children?: { id: string; children?: unknown[] }[] }) => {
-              sysIds.add(n.id)
-              n.children?.forEach(c => gather(c as { id: string; children?: { id: string; children?: unknown[] }[] }))
-            }
-            gather(sysNode)
-            nextHidden = state.hiddenNodeIds.filter(id => !sysIds.has(id))
-          }
-        }
-        return {
-          visibleSystems: {
-            ...state.visibleSystems,
-            [system]: nextVisible
-          },
-          hiddenNodeIds: nextHidden
-        }
-      }),
       setTargetBounds: (bounds) => set({ targetBounds: bounds }),
       setEntityBounds: (sourceId, bounds) => set((state) => {
         const next = { ...state.entityBounds }
@@ -175,12 +133,6 @@ export const useStore = create<AppState>()(
         return { hiddenNodeIds: Array.from(newSet) }
       }),
       setHiddenNodeIds: (ids) => set({ hiddenNodeIds: ids }),
-      setColorMode: (mode) => set({ colorMode: mode }),
-      setCustomTagColor: (tagId, hex) => set((state) => ({
-        customPalette: { ...state.customPalette, [tagId]: hex },
-        colorMode: 'custom'
-      })),
-      resetCustomPalette: () => set({ customPalette: {}, colorMode: 'natural' }),
 
       // Transport Actions
       play: () => {
@@ -270,12 +222,9 @@ export const useStore = create<AppState>()(
     {
       name: '3dns-settings',
       partialize: (state) => ({
-        visibleSystems: state.visibleSystems,
         hiddenNodeIds: state.hiddenNodeIds,
-        chunkMode: state.chunkMode,
         hoverRestMs: state.hoverRestMs,
-        linkEntities: state.linkEntities,
-        colorMode: state.colorMode
+        linkEntities: state.linkEntities
       })
     }
   )

@@ -11,7 +11,7 @@ import { NavCluster } from './NavCluster'
 import { CameraScene } from './camera/CameraScene'
 
 /**
- * 3D WebGL viewport canvas (transitional in src/components; moves to extensions/viewer-3d in Step 3).
+ * Three.js / React Three Fiber 3D WebGL canvas.
  * Owns Three.js <Canvas>, camera controls, render pipeline, entity renderer, and 3D HUD overlays.
  */
 export function Viewport3D() {

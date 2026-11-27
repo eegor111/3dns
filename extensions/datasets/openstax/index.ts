@@ -11,14 +11,13 @@ import { hasOpenStaxContext, useOpenStaxStore } from './openstaxStore'
 /** OpenStax Anatomy and Physiology 2e extension (ADR 0012: one extension = one source) */
 export const OpenStaxExtension: ExtensionManifest = {
   id: 'openstax',
-  name: 'OpenStax Anatomy and Physiology 2e',
-  label: 'OpenStax',
+  name: 'OpenStax',
   description: 'OpenStax Anatomy and Physiology 2e textbook (CC BY-NC-SA 4.0): table of contents in Explorer, section reader, and Inspector snippets.',
   icon: BookOpen,
   explorerTrees: [
     {
       id: 'openstax-toc',
-      label: 'OpenStax A&P 2e',
+      label: 'OpenStax',
       order: 10,
       load: () => useOpenStaxStore.getState().loadTocTree()
     }
@@ -36,8 +35,9 @@ export const OpenStaxExtension: ExtensionManifest = {
   inspectorContributions: [
     {
       id: 'openstax.snippet',
-      label: 'OpenStax A&P 2e',
+      label: 'OpenStax',
       icon: BookOpen,
+      opens: 'openstax',
       priority: -5,
       predicate: hasOpenStaxContext,
       component: OpenStaxCard

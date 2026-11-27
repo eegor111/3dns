@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import type { EntityNode, ExtensionTreeItem } from '@core/types'
 import { findNodeAndPath, getEntityIdsByStructure, hierarchyData, useEntityRegistry } from '@core/store'
 
@@ -31,46 +32,144 @@ export interface EnigmaEdge {
   target: string
   structural_weight: number
   functional_weight: number
+  persistence: number
+  type?: string
 }
+
+export type StreamerDirection = 'efferent' | 'afferent' | 'bidirectional'
+export type CurveMode = 'anatomical_spline' | 'straight'
 
 interface EnigmaState {
   status: 'idle' | 'loading' | 'ready' | 'error'
   nodes: EnigmaNode[]
+  /** All loaded edges (from full p0 spectrum) */
+  allEdges: EnigmaEdge[]
+  /** Edges surviving the current density cutoff */
   edges: EnigmaEdge[]
-  /** Percentile cutoff of the loaded graph (the "optimal" version) */
-  percentile: number | null
+  /** Current percentile cutoff (0–99) */
+  density: number
+  optimalPercentile: number
+  percolationPercentile: number
   revision: number
+
+  // 3D overlay display controls (persisted)
+  showIn3D: boolean
+  showTracts: boolean
+  showNodes: boolean
+  curveMode: CurveMode
+  nodeScale: number
+  streamerDirection: StreamerDirection
+  streamerSpeed: number
+  streamerIntensity: number
+
   load: () => Promise<void>
+  setDensity: (density: number) => void
+  setShowIn3D: (show: boolean) => void
+  setShowTracts: (show: boolean) => void
+  setShowNodes: (show: boolean) => void
+  setCurveMode: (mode: CurveMode) => void
+  setNodeScale: (scale: number) => void
+  setStreamerDirection: (dir: StreamerDirection) => void
+  setStreamerSpeed: (speed: number) => void
+  setStreamerIntensity: (intensity: number) => void
 }
 
 const FIPAT_KEY_RE = /^(TNA|TA2):\d+(?:\.[lr])?$/
 const dataUrl = (path: string) => `${import.meta.env.BASE_URL}data/enigma/${path}`
 
-export const useEnigmaStore = create<EnigmaState>((set, get) => ({
-  status: 'idle',
-  nodes: [],
-  edges: [],
-  percentile: null,
-  revision: 0,
-  load: async () => {
-    if (get().status !== 'idle') return
-    set({ status: 'loading' })
-    try {
-      const manifest = await fetch(dataUrl('manifest.json')).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      const graph = await fetch(dataUrl(manifest.default_file ?? 'graph.json')).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      set(s => ({
-        status: 'ready',
-        nodes: graph.nodes ?? [],
-        edges: graph.edges ?? [],
-        percentile: graph.metadata?.percentile ?? null,
-        revision: s.revision + 1
-      }))
-    } catch (e) {
-      console.warn('ENIGMA data failed to load:', e)
-      set({ status: 'error' })
+const filterEdges = (edges: EnigmaEdge[], density: number): EnigmaEdge[] =>
+  edges.filter(e => (e.persistence ?? 100) >= density)
+
+export const useEnigmaStore = create<EnigmaState>()(
+  persist(
+    (set, get) => ({
+      status: 'idle',
+      nodes: [],
+      allEdges: [],
+      edges: [],
+      density: 68.5,
+      optimalPercentile: 68.5,
+      percolationPercentile: 75.8,
+      revision: 0,
+
+      showIn3D: false,
+      showTracts: true,
+      showNodes: true,
+      curveMode: 'anatomical_spline',
+      nodeScale: 0.35,
+      streamerDirection: 'efferent',
+      streamerSpeed: 1.0,
+      streamerIntensity: 1.0,
+
+      load: async () => {
+        if (get().status !== 'idle') return
+        set({ status: 'loading' })
+        try {
+          const manifest = await fetch(dataUrl('manifest.json')).then(r =>
+            r.ok ? r.json() : Promise.reject(r.status)
+          )
+          // Fetch the full p0 spectrum so the cutoff slider filters all 1,190 edges locally
+          const p0Res = await fetch(dataUrl('variants/graph_p0.json'))
+          const graphRes = p0Res.ok
+            ? p0Res
+            : await fetch(dataUrl(manifest.default_file ?? 'graph.json'))
+          if (!graphRes.ok) throw new Error(`HTTP ${graphRes.status}`)
+          const graph = await graphRes.json()
+
+          const optimalPercentile = Number(manifest.optimal_percentile ?? 68.5)
+          const percolationPercentile = Number(manifest.percolation_percentile ?? 75.8)
+          const allEdges: EnigmaEdge[] = graph.edges ?? []
+          const density = get().density
+          const edges = filterEdges(allEdges, density)
+
+          set(s => ({
+            status: 'ready',
+            nodes: graph.nodes ?? [],
+            allEdges,
+            edges,
+            optimalPercentile,
+            percolationPercentile,
+            revision: s.revision + 1
+          }))
+        } catch (e) {
+          console.warn('ENIGMA data failed to load:', e)
+          set({ status: 'error' })
+        }
+      },
+
+      setDensity: (density) => {
+        const clamped = Math.max(0, Math.min(99, density))
+        set(s => ({
+          density: clamped,
+          edges: filterEdges(s.allEdges, clamped)
+        }))
+      },
+
+      setShowIn3D: (showIn3D) => set({ showIn3D }),
+      setShowTracts: (showTracts) => set({ showTracts }),
+      setShowNodes: (showNodes) => set({ showNodes }),
+      setCurveMode: (curveMode) => set({ curveMode }),
+      setNodeScale: (nodeScale) => set({ nodeScale }),
+      setStreamerDirection: (streamerDirection) => set({ streamerDirection }),
+      setStreamerSpeed: (streamerSpeed) => set({ streamerSpeed }),
+      setStreamerIntensity: (streamerIntensity) => set({ streamerIntensity })
+    }),
+    {
+      name: '3dns:enigma',
+      partialize: (s) => ({
+        density: s.density,
+        showIn3D: s.showIn3D,
+        showTracts: s.showTracts,
+        showNodes: s.showNodes,
+        curveMode: s.curveMode,
+        nodeScale: s.nodeScale,
+        streamerDirection: s.streamerDirection,
+        streamerSpeed: s.streamerSpeed,
+        streamerIntensity: s.streamerIntensity
+      })
     }
-  }
-}))
+  )
+)
 
 /** Collect descendant mesh IDs on `side` under a folder entity node (e.g. Insula folder). */
 function collectMeshesOnSide(rootId: string, side: 'left' | 'right'): string[] {
@@ -135,6 +234,15 @@ export function enigmaNodeBounds(node: EnigmaNode): { center: [number, number, n
   return { center: [cx, cy, cz], radius: radius || 0.05 }
 }
 
+/** Best selection target ID for an ENIGMA region (resolved 3D mesh, else FIPAT key, else ENIGMA ID). */
+export function enigmaNodeClickTarget(node: EnigmaNode): { targetId: string; primaryMesh: string | null } {
+  const meshes = enigmaNodeEntityIds(node)
+  const primaryMesh = meshes[0] ?? null
+  const suffix = node.hemisphere === 'left' ? '.l' : node.hemisphere === 'right' ? '.r' : ''
+  const fallbackKey = node.structures.length === 1 ? `${node.structures[0]}${suffix}` : null
+  return { targetId: primaryMesh ?? fallbackKey ?? node.id, primaryMesh }
+}
+
 /** The region whose canonical FIPAT structure keys (or ID) match this selected entity, if any. */
 export function findEnigmaNode(nodes: EnigmaNode[], entityId: string | null): EnigmaNode | undefined {
   if (!entityId) return undefined
@@ -165,14 +273,20 @@ export function findEnigmaNode(nodes: EnigmaNode[], entityId: string | null): En
   return nodes.find(n => n.structures.includes(key!) && (!side || n.hemisphere === side))
 }
 
-/** Connected regions, strongest first */
+/** Connected regions, strongest structural connection first */
 export function enigmaPartners(node: EnigmaNode, nodes: EnigmaNode[], edges: EnigmaEdge[]) {
   const byId = new Map(nodes.map(n => [n.id, n]))
-  const partners: { partner: EnigmaNode; weight: number }[] = []
+  const partners: { partner: EnigmaNode; weight: number; functionalWeight: number }[] = []
   for (const e of edges) {
     const otherId = e.source === node.id ? e.target : e.target === node.id ? e.source : null
     const partner = otherId ? byId.get(otherId) : undefined
-    if (partner) partners.push({ partner, weight: e.structural_weight })
+    if (partner) {
+      partners.push({
+        partner,
+        weight: e.structural_weight,
+        functionalWeight: e.functional_weight
+      })
+    }
   }
   return partners.sort((a, b) => b.weight - a.weight)
 }

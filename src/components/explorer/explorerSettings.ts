@@ -4,7 +4,7 @@ import { bind } from '../../store/bind'
 import { useStore } from '../../store/useStore'
 
 export const explorerSettings: ExtensionSettingsSection = {
-  id: 'explorer',
+  id: 'core.explorer',
   label: 'Explorer',
   icon: ListTree,
   settings: [
@@ -18,6 +18,13 @@ export const explorerSettings: ExtensionSettingsSection = {
       step: 25,
       unit: 'ms',
       bind: bind(useStore, 'hoverRestMs', (v) => useStore.getState().setHoverRestMs(v))
+    },
+    {
+      kind: 'toggle',
+      id: 'linkEntities',
+      label: 'Select left and right together',
+      description: 'Selecting or hovering one side also highlights the other',
+      bind: bind(useStore, 'linkEntities')
     }
   ]
 }

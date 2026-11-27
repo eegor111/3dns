@@ -596,7 +596,7 @@ export const OpenStaxPanel: React.FC = () => {
   const licenceUrl = activeSection?.licenceUrl ?? toc?.licenceUrl ?? DEFAULT_LICENCE_URL
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', minWidth: 0, fontFamily: 'var(--font-ui)' }}>
       {/* Panel header */}
       <div
         style={{
@@ -612,11 +612,11 @@ export const OpenStaxPanel: React.FC = () => {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
           <BookOpen size={13} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
-          <h3 style={{ margin: 0, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)' }}>
+          <h3 style={{ margin: 0, fontSize: 'var(--text-xs)', fontWeight: 'var(--font-weight-medium)', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)' }}>
             OpenStax
           </h3>
           {activeSection && (
-            <span style={{ fontSize: '11px', color: 'var(--text-primary)', fontWeight: 500 }}>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)', fontWeight: 'var(--font-weight-medium)' }}>
               §{activeSection.number}
             </span>
           )}

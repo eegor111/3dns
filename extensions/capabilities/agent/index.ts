@@ -5,8 +5,10 @@ import { agentSettings } from './agentSettings'
 
 export const AgentExtension: ExtensionManifest = {
   id: 'agent',
+  name: 'AI Agent',
+  description: 'Interactive AI assistant panel powered by Gemini.',
   icon: Bot,
-  label: 'AI Agent',
+  category: 'tools',
   sidebarPanels: [
     {
       id: 'agent',

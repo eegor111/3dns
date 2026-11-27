@@ -1,5 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { DEFAULT_CURATED_MATCAP_IDS } from './look/matcapLibrary'
+
+export type CutawayMode = 'slice' | 'hide-front' | 'hide-sight'
 
 /**
  * How the core entity renderer draws loaded meshes.
@@ -20,12 +23,16 @@ export interface RenderState {
   // View cutaway (active while something is selected or previewed)
   /** Master switch for the cutaway */
   cutawayEnabled: boolean
+  /** How blocking meshes are cleared on selection: slice on plane, hide whole meshes in front, or hide along line of sight */
+  cutawayMode: CutawayMode
+  /** Draw translucent x-ray ghost shells for cut-away / isolated meshes; off skips all ghost draw calls */
+  cutawayGhostEnabled: boolean
   /** Opacity of the x-ray ghost (0..1) */
   cutawayGhostOpacity: number
   /** Color of the x-ray ghost (hex) */
   cutawayGhostColor: string
   /**
-   * Selection ghost fade. Zoom = camera-to-pivot distance / the distance that frames the selection.
+   * Selection ghost fade. Zoom = camera-to-selection distance / the distance that frames the selection.
    * Ghosts are fully visible at or beyond `cutawayGhostFullAt` and gone at or below `cutawayGhostGoneAt`
    * (equal values = a hard switch).
    */
@@ -35,6 +42,14 @@ export interface RenderState {
   // --- Look (see components/look). Material effects cost no extra draw calls; post effects do. ---
   /** Matcap index in the drei matcap library (lighting look of every surface) */
   matcapId: number
+  /** User-curated MatCap IDs shown in the MatCap dropdown */
+  curatedMatcapIds: number[]
+  /** MatCap lighting rotation in degrees (0..360) */
+  matcapAngle: number
+  /** Overall surface brightness multiplier (0.5..2.0) */
+  lookBrightness: number
+  /** Lift dark shadows toward unshaded tissue color (0..1) */
+  lookShadowLift: number
   /** Rim shading strength at grazing angles, 0 = off */
   rimStrength: number
   /** Rim falloff exponent: higher keeps the rim closer to the outline */
@@ -56,6 +71,13 @@ export interface RenderState {
   /** Tint strength for highlightFill 'tint' (0..1) */
   highlightTint: number
 
+  /** Inverted-hull outside outline on highlighted meshes (no post-processing) */
+  hullOutlineEnabled: boolean
+  /** Also draw outside outline on the hovered mesh */
+  hullOutlineOnHover: boolean
+  /** Outside outline thickness in CSS pixels */
+  hullOutlineThickness: number
+
   /** Post: contour lines on highlighted entities (outline + occluding contours) */
   contoursEnabled: boolean
   /** Also draw contours on the hovered entity */
@@ -72,8 +94,6 @@ export interface RenderState {
   contourCreaseAngle: number
   /** Contour lines hidden behind other geometry */
   contourHidden: 'hide' | 'xray' | 'show'
-  /** Contour line color */
-  contourColor: 'highlight' | 'ink' | 'white'
 
   /** Post: screen-space ambient occlusion (N8AO) */
   aoEnabled: boolean
@@ -103,6 +123,7 @@ export interface RenderState {
   setShowNavCluster: (show: boolean) => void
   setActiveNavAction: (action: 'orbit' | 'pan' | 'zoom' | null) => void
   triggerResetView: () => void
+  toggleCuratedMatcap: (id: number) => void
 }
 
 export const useRenderStore = create<RenderState>()(
@@ -116,12 +137,18 @@ export const useRenderStore = create<RenderState>()(
       meshSide: 'double',
 
       cutawayEnabled: true,
+      cutawayMode: 'slice',
+      cutawayGhostEnabled: true,
       cutawayGhostOpacity: 0.15,
       cutawayGhostColor: '#B8C4CC',
       cutawayGhostFullAt: 2.0,
       cutawayGhostGoneAt: 1.0,
 
-      matcapId: 64,
+      matcapId: 79,
+      curatedMatcapIds: [...DEFAULT_CURATED_MATCAP_IDS],
+      matcapAngle: 0,
+      lookBrightness: 1,
+      lookShadowLift: 0,
       rimStrength: 0,
       rimPower: 2.5,
       rimMode: 'ink',
@@ -133,6 +160,10 @@ export const useRenderStore = create<RenderState>()(
       highlightFill: 'solid',
       highlightTint: 0.5,
 
+      hullOutlineEnabled: false,
+      hullOutlineOnHover: true,
+      hullOutlineThickness: 2.5,
+
       contoursEnabled: false,
       contoursOnHover: true,
       contourSilhouette: true,
@@ -141,7 +172,6 @@ export const useRenderStore = create<RenderState>()(
       contourDepthThreshold: 0.02,
       contourCreaseAngle: 40,
       contourHidden: 'xray',
-      contourColor: 'highlight',
 
       aoEnabled: false,
       aoRadius: 0.02,
@@ -165,15 +195,21 @@ export const useRenderStore = create<RenderState>()(
       setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt }),
       setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
       setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
-      triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 }))
+      triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 })),
+      toggleCuratedMatcap: (id) => set((state) => ({
+        curatedMatcapIds: state.curatedMatcapIds.includes(id)
+          ? state.curatedMatcapIds.filter(existing => existing !== id)
+          : [...state.curatedMatcapIds, id]
+      }))
     }),
     {
       name: '3dns:render',
-      // v1: inner walls (both faces) became the default; switch saved settings over once
-      version: 1,
+      // v1: inner walls (both faces) became the default; v2: Studio Contrast (#79) replaced #64 as default matcap
+      version: 2,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<RenderState>
         if (version < 1) state.meshSide = 'double'
+        if (version < 2 && (state.matcapId === undefined || state.matcapId === 64)) state.matcapId = 79
         return state as RenderState
       },
       // Diagnostic overlays (wireframe, points, phantom highlight) reset on reload so a debug view never sticks
@@ -181,11 +217,17 @@ export const useRenderStore = create<RenderState>()(
         filterUnmapped: state.filterUnmapped,
         meshSide: state.meshSide,
         cutawayEnabled: state.cutawayEnabled,
+        cutawayMode: state.cutawayMode,
+        cutawayGhostEnabled: state.cutawayGhostEnabled,
         cutawayGhostOpacity: state.cutawayGhostOpacity,
         cutawayGhostColor: state.cutawayGhostColor,
         cutawayGhostFullAt: state.cutawayGhostFullAt,
         cutawayGhostGoneAt: state.cutawayGhostGoneAt,
         matcapId: state.matcapId,
+        curatedMatcapIds: state.curatedMatcapIds,
+        matcapAngle: state.matcapAngle,
+        lookBrightness: state.lookBrightness,
+        lookShadowLift: state.lookShadowLift,
         rimStrength: state.rimStrength,
         rimPower: state.rimPower,
         rimMode: state.rimMode,
@@ -196,6 +238,9 @@ export const useRenderStore = create<RenderState>()(
         depthFadeLength: state.depthFadeLength,
         highlightFill: state.highlightFill,
         highlightTint: state.highlightTint,
+        hullOutlineEnabled: state.hullOutlineEnabled,
+        hullOutlineOnHover: state.hullOutlineOnHover,
+        hullOutlineThickness: state.hullOutlineThickness,
         contoursEnabled: state.contoursEnabled,
         contoursOnHover: state.contoursOnHover,
         contourSilhouette: state.contourSilhouette,
@@ -204,7 +249,6 @@ export const useRenderStore = create<RenderState>()(
         contourDepthThreshold: state.contourDepthThreshold,
         contourCreaseAngle: state.contourCreaseAngle,
         contourHidden: state.contourHidden,
-        contourColor: state.contourColor,
         aoEnabled: state.aoEnabled,
         aoRadius: state.aoRadius,
         aoIntensity: state.aoIntensity,

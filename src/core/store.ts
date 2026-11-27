@@ -60,12 +60,24 @@ export {
 export {
   hierarchyData,
   systemUrls,
-  isSystemVisible,
+  isGroupVisible,
+  getTagPalette,
+  getEntitySurface,
   useEntityRegistry,
   registerEntitySource,
-  unregisterEntitySource
+  unregisterEntitySource,
+  updateEntitySourceState,
+  updateEntitySourcePalette
 } from '../store/entityRegistry'
 export { getEntityIdsByStructure, getLinkedEntityIds, areLinked } from '../store/entityLinks'
+export {
+  setEntityRotation,
+  clearEntityRotation,
+  clearEntityRotations,
+  getEntityRotations,
+  hasEntityRotations,
+  type EntityPivotRotation
+} from '../store/entityTransforms'
 export {
   findNodeAndPath,
   getDescendantMeshIds,

@@ -20,6 +20,7 @@
   "3dns": {
     "selection-cyan": "#00FFFF",
     "flame-red": "#FF3B26",
-    "cp2077-yellow": "#F3E600"
+    "accent-yellow": "#FFF000",
+    "accent-yellow-hover": "#E6D800"
   }
 }

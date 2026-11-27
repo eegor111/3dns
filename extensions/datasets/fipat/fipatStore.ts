@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import { findNodeAndPath, hierarchyData } from '@core/store'
 import type {
   AliasEntry,
@@ -232,111 +233,124 @@ interface FipatState {
   loadAll: () => Promise<void>
 }
 
-export const useFipatStore = create<FipatState>((set, get) => ({
-  aliasesStatus: 'idle',
-  tnaStatus: 'idle',
-  ta2Status: 'idle',
-  revision: 0,
-  hideCells: true,
-  hideGeneralTerms: false,
-  hideUnmatched: false,
-  dimUnmatched: false,
+export const useFipatStore = create<FipatState>()(
+  persist(
+    (set, get) => ({
+      aliasesStatus: 'idle',
+      tnaStatus: 'idle',
+      ta2Status: 'idle',
+      revision: 0,
+      hideCells: true,
+      hideGeneralTerms: false,
+      hideUnmatched: false,
+      dimUnmatched: false,
 
-  setHideCells: (v) => set((s) => ({ hideCells: v, revision: s.revision + 1 })),
-  setHideGeneralTerms: (v) => set((s) => ({ hideGeneralTerms: v, revision: s.revision + 1 })),
-  setHideUnmatched: (v) => set((s) => ({ hideUnmatched: v, revision: s.revision + 1 })),
-  setDimUnmatched: (v) => set((s) => ({ dimUnmatched: v, revision: s.revision + 1 })),
+      setHideCells: (v) => set((s) => ({ hideCells: v, revision: s.revision + 1 })),
+      setHideGeneralTerms: (v) => set((s) => ({ hideGeneralTerms: v, revision: s.revision + 1 })),
+      setHideUnmatched: (v) => set((s) => ({ hideUnmatched: v, revision: s.revision + 1 })),
+      setDimUnmatched: (v) => set((s) => ({ dimUnmatched: v, revision: s.revision + 1 })),
 
-  loadAliases: async () => {
-    if (get().aliasesStatus === 'ready') return
-    if (aliasesPromise) return aliasesPromise
-    set({ aliasesStatus: 'loading' })
-    aliasesPromise = (async () => {
-      try {
-        const res = await fetch(ALIASES_URL)
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const data: AliasesFile = await res.json()
-        const fwd = new Map<string, AliasEntry>()
-        const rev = new Map<string, { aliasId: string; match: string }[]>()
-        for (const [aliasId, entry] of Object.entries(data.aliases)) {
-          fwd.set(aliasId, entry)
-          const list = rev.get(entry.canonical)
-          if (list) list.push({ aliasId, match: entry.match })
-          else rev.set(entry.canonical, [{ aliasId, match: entry.match }])
-        }
-        aliasMap = fwd
-        reverseAliasMap = rev
-        set((s) => ({ aliasesStatus: 'ready', revision: s.revision + 1 }))
-      } catch (err) {
-        aliasesPromise = null
-        console.error('[fipat] Failed to load aliases.json:', err)
-        set({ aliasesStatus: 'error' })
+      loadAliases: async () => {
+        if (get().aliasesStatus === 'ready') return
+        if (aliasesPromise) return aliasesPromise
+        set({ aliasesStatus: 'loading' })
+        aliasesPromise = (async () => {
+          try {
+            const res = await fetch(ALIASES_URL)
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            const data: AliasesFile = await res.json()
+            const fwd = new Map<string, AliasEntry>()
+            const rev = new Map<string, { aliasId: string; match: string }[]>()
+            for (const [aliasId, entry] of Object.entries(data.aliases)) {
+              fwd.set(aliasId, entry)
+              const list = rev.get(entry.canonical)
+              if (list) list.push({ aliasId, match: entry.match })
+              else rev.set(entry.canonical, [{ aliasId, match: entry.match }])
+            }
+            aliasMap = fwd
+            reverseAliasMap = rev
+            set((s) => ({ aliasesStatus: 'ready', revision: s.revision + 1 }))
+          } catch (err) {
+            aliasesPromise = null
+            console.error('[fipat] Failed to load aliases.json:', err)
+            set({ aliasesStatus: 'error' })
+          }
+        })()
+        return aliasesPromise
+      },
+
+      loadTna: async () => {
+        if (get().tnaStatus === 'ready') return
+        if (tnaPromise) return tnaPromise
+        set({ tnaStatus: 'loading' })
+        tnaPromise = (async () => {
+          try {
+            await get().loadAliases()
+            const res = await fetch(TNA_URL)
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            const data: TnaTreeFile = await res.json()
+            tnaRootsCache = data.roots
+            tnaByUid = indexTnaTree(data.roots)
+            tnaFileMeta = {
+              source: data.source,
+              licence: data.licence,
+              licenceUrl: data.licenceUrl,
+              attribution: data.attribution,
+              version: data.version,
+              uidNote: data.uidNote
+            }
+            set((s) => ({ tnaStatus: 'ready', revision: s.revision + 1 }))
+          } catch (err) {
+            tnaPromise = null
+            console.error('[fipat] Failed to load tna_tree.json:', err)
+            set({ tnaStatus: 'error' })
+          }
+        })()
+        return tnaPromise
+      },
+
+      loadTa2: async () => {
+        if (get().ta2Status === 'ready') return
+        if (ta2Promise) return ta2Promise
+        set({ ta2Status: 'loading' })
+        ta2Promise = (async () => {
+          try {
+            await get().loadAliases()
+            const res = await fetch(TA2_URL)
+            if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            const data: Ta2TreeFile = await res.json()
+            ta2RootsCache = data.roots
+            ta2ById = indexTa2Tree(data.roots)
+            ta2NotesCache = data.notes ?? {}
+            ta2FileMeta = {
+              source: data.source,
+              licence: data.licence,
+              licenceUrl: data.licenceUrl,
+              attribution: data.attribution,
+              version: data.version
+            }
+            set((s) => ({ ta2Status: 'ready', revision: s.revision + 1 }))
+          } catch (err) {
+            ta2Promise = null
+            console.error('[fipat] Failed to load ta2_tree.json:', err)
+            set({ ta2Status: 'error' })
+          }
+        })()
+        return ta2Promise
+      },
+
+      loadAll: async () => {
+        await Promise.all([get().loadTna(), get().loadTa2()])
       }
-    })()
-    return aliasesPromise
-  },
-
-  loadTna: async () => {
-    if (get().tnaStatus === 'ready') return
-    if (tnaPromise) return tnaPromise
-    set({ tnaStatus: 'loading' })
-    tnaPromise = (async () => {
-      try {
-        await get().loadAliases()
-        const res = await fetch(TNA_URL)
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const data: TnaTreeFile = await res.json()
-        tnaRootsCache = data.roots
-        tnaByUid = indexTnaTree(data.roots)
-        tnaFileMeta = {
-          source: data.source,
-          licence: data.licence,
-          licenceUrl: data.licenceUrl,
-          attribution: data.attribution,
-          version: data.version,
-          uidNote: data.uidNote
-        }
-        set((s) => ({ tnaStatus: 'ready', revision: s.revision + 1 }))
-      } catch (err) {
-        tnaPromise = null
-        console.error('[fipat] Failed to load tna_tree.json:', err)
-        set({ tnaStatus: 'error' })
-      }
-    })()
-    return tnaPromise
-  },
-
-  loadTa2: async () => {
-    if (get().ta2Status === 'ready') return
-    if (ta2Promise) return ta2Promise
-    set({ ta2Status: 'loading' })
-    ta2Promise = (async () => {
-      try {
-        await get().loadAliases()
-        const res = await fetch(TA2_URL)
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        const data: Ta2TreeFile = await res.json()
-        ta2RootsCache = data.roots
-        ta2ById = indexTa2Tree(data.roots)
-        ta2NotesCache = data.notes ?? {}
-        ta2FileMeta = {
-          source: data.source,
-          licence: data.licence,
-          licenceUrl: data.licenceUrl,
-          attribution: data.attribution,
-          version: data.version
-        }
-        set((s) => ({ ta2Status: 'ready', revision: s.revision + 1 }))
-      } catch (err) {
-        ta2Promise = null
-        console.error('[fipat] Failed to load ta2_tree.json:', err)
-        set({ ta2Status: 'error' })
-      }
-    })()
-    return ta2Promise
-  },
-
-  loadAll: async () => {
-    await Promise.all([get().loadTna(), get().loadTa2()])
-  }
-}))
+    }),
+    {
+      name: '3dns:fipat',
+      partialize: (s) => ({
+        hideCells: s.hideCells,
+        hideGeneralTerms: s.hideGeneralTerms,
+        hideUnmatched: s.hideUnmatched,
+        dimUnmatched: s.dimUnmatched
+      })
+    }
+  )
+)

@@ -19,7 +19,7 @@ import {
  */
 export const FipatExtension: ExtensionManifest = {
   id: 'fipat',
-  name: 'FIPAT terminology (TA2 & TNA)',
+  name: 'FIPAT',
   description:
     'Official Terminologia Neuroanatomica (TNA) and Terminologia Anatomica (TA2 v2.07) hierarchies, canonical IDs, Latin names, and FIPAT notes.',
   icon: BookOpen,
@@ -27,16 +27,18 @@ export const FipatExtension: ExtensionManifest = {
   explorerTrees: [
     {
       id: 'fipat-tna',
-      label: 'Terminologia Neuroanatomica (TNA)',
+      label: 'Terminologia Neuroanatomica',
       order: 5,
+      supportsVisibilityAll: true,
       load: loadTnaExplorerTree,
       getItems: getTnaTreeItems,
       useRevision: useFipatTreeRevision
     },
     {
       id: 'fipat-ta2',
-      label: 'Terminologia Anatomica (TA2)',
+      label: 'Terminologia Anatomica 2',
       order: 6,
+      supportsVisibilityAll: true,
       load: loadTa2ExplorerTree,
       getItems: getTa2TreeItems,
       useRevision: useFipatTreeRevision
@@ -46,7 +48,7 @@ export const FipatExtension: ExtensionManifest = {
   inspectorContributions: [
     {
       id: 'fipat.terminology',
-      label: 'Terminology · FIPAT',
+      label: 'FIPAT',
       icon: BookOpen,
       priority: 10,
       predicate: (entityId) => Boolean(resolveFipatKeyForEntity(entityId)),

@@ -58,6 +58,6 @@ export type {
   NewFlagInput
 } from '../types/flag'
 
-export type { ChunkMode, ColorMode, TransportState, TickCallback, StepCallback } from '../store/useStore'
+export type { TransportState, TickCallback, StepCallback } from '../store/useStore'
 export type { LayoutState, PanelRefEntry } from '../store/layoutStore'
-export type { EntityNode, EntityAssetUrls, EntitySourceRegistration } from '../store/entityRegistry'
+export type { RgbTuple, EntitySurfaceKind, EntityNode, EntityAssetUrls, EntitySourceRegistration } from '../store/entityRegistry'

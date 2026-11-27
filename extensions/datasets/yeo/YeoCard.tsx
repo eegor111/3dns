@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { useStore, hoverEntity } from '@core/store'
 import { List, ListItem, Note } from '@core/ui'
 import { useYeoStore, regionsForEntity, regionEntityIds, type YeoRegion } from './yeoStore'
@@ -14,13 +14,11 @@ export const YeoCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const load = useYeoStore(s => s.load)
   const regions = useYeoStore(s => s.regions)
   const networks = useYeoStore(s => s.networks)
-  const setMarkedEntityIds = useStore(s => s.setMarkedEntityIds)
+  const highlightedNetworkId = useYeoStore(s => s.highlightedNetworkId)
+  const toggleHighlightNetwork = useYeoStore(s => s.toggleHighlightNetwork)
   const setSelectedNodeId = useStore(s => s.setSelectedNodeId)
-  const [litNetwork, setLitNetwork] = useState<string | null>(null)
 
   useEffect(() => { load() }, [load])
-  // Don't leave a network lit when the card goes away
-  useEffect(() => () => { if (litNetwork) setMarkedEntityIds([]) }, [litNetwork, setMarkedEntityIds])
 
   const regionIds = useMemo(() => regionsForEntity(regions, entityId), [regions, entityId])
 
@@ -32,17 +30,7 @@ export const YeoCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const network = networks.find(n => n.id === region.network)
   const nameOf = (code: string) => networks.find(n => n.id === code)?.name ?? code
   const others = (network?.regions ?? []).filter(id => id !== regionIds[0])
-
-  const toggleNetwork = () => {
-    if (!network) return
-    if (litNetwork === network.id) {
-      setMarkedEntityIds([])
-      setLitNetwork(null)
-    } else {
-      setMarkedEntityIds(network.regions.flatMap(id => regionEntityIds(regions[id])))
-      setLitNetwork(network.id)
-    }
-  }
+  const isLit = Boolean(network && highlightedNetworkId === network.id)
 
   return (
     <div>
@@ -64,10 +52,10 @@ export const YeoCard: React.FC<{ entityId: string }> = ({ entityId }) => {
       {network && (
         <button
           type="button"
-          onClick={toggleNetwork}
-          style={{ background: 'none', border: 'none', padding: '6px 0', cursor: 'pointer', color: 'var(--text-interactive)', fontSize: '12px' }}
+          onClick={() => toggleHighlightNetwork(network.id)}
+          style={{ background: 'none', border: 'none', padding: '6px 0', cursor: 'pointer', color: 'var(--text-interactive)', fontSize: 'var(--text-xs)' }}
         >
-          {litNetwork === network.id ? 'Clear highlight' : `Light up the whole ${network.name} network`}
+          {isLit ? 'Clear highlight' : `Light up the whole ${network.name} network`}
         </button>
       )}
       {others.length > 0 && (

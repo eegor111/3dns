@@ -1,5 +1,6 @@
 import { BookOpen } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
+import { useTopicRegistry } from '@core/store'
 import { WikipediaCard } from './WikipediaCard'
 import {
   findGroupArticle,
@@ -42,7 +43,10 @@ export const WikipediaExtension: ExtensionManifest = {
       predicate: hasWikipediaData,
       component: WikipediaCard
     }
-  ]
+  ],
+  onDeactivate: () => {
+    useTopicRegistry.getState().unregisterSourcesForExtension('wikipedia')
+  }
 }
 
 export default WikipediaExtension

@@ -78,10 +78,22 @@ export const useExtensionStore = create<ExtensionState>()(persist((set, get) => 
 }), {
   // Keep persisted storage key so existing users retain their enabled/disabled extension choices
   name: '3dns:modules',
-  version: 1,
-  migrate: (persisted) => {
+  version: 4,
+  migrate: (persisted, version) => {
     const legacy = persisted as { activeExtensions?: Record<string, boolean>; activeModules?: Record<string, boolean> } | undefined;
-    return { activeExtensions: legacy?.activeExtensions ?? legacy?.activeModules ?? {} };
+    const active = { ...(legacy?.activeExtensions ?? legacy?.activeModules ?? {}) };
+    if (version < 2 && 'viewer-3d' in active) {
+      if (!('threejs' in active)) active['threejs'] = active['viewer-3d'];
+      delete active['viewer-3d'];
+    }
+    if (version < 3) {
+      delete active['explorer'];
+      delete active['inspector'];
+    }
+    if (version < 4) {
+      delete active['connectome'];
+    }
+    return { activeExtensions: active };
   },
   // Only the on/off choices persist; extension objects are registered fresh on every boot
   partialize: (state) => ({ activeExtensions: state.activeExtensions })

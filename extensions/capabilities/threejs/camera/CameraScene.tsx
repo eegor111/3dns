@@ -1,10 +1,14 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useMemo } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { GizmoHelper, GizmoViewport, Grid, Line } from '@react-three/drei'
 import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
 import { useCameraStore } from './cameraStore'
-import { useStore } from '@core/store'
+import { useRenderStore } from '../renderStore'
+import { useStore, hierarchyData, findNodeAndPath } from '@core/store'
+
+const Z_AXIS = new THREE.Vector3(0, 0, 1)
+const NOOP_RAYCAST = () => {}
 
 export const CameraScene: React.FC = () => {
   const {
@@ -14,6 +18,7 @@ export const CameraScene: React.FC = () => {
     showVaporwaveChamber,
     showSelectionBounds,
     showTargetReticle,
+    showCutawayHelper,
     allowTilt,
     fov,
     dollyToCursor,
@@ -29,6 +34,7 @@ export const CameraScene: React.FC = () => {
     showVaporwaveChamber: state.showVaporwaveChamber,
     showSelectionBounds: state.showSelectionBounds,
     showTargetReticle: state.showTargetReticle,
+    showCutawayHelper: state.showCutawayHelper,
     allowTilt: state.allowTilt,
     fov: state.fov,
     dollyToCursor: state.dollyToCursor,
@@ -40,11 +46,74 @@ export const CameraScene: React.FC = () => {
   })))
 
   const setCameraTelemetry = useCameraStore(state => state.setCameraTelemetry)
+  const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
   const targetBounds = useStore(state => state.targetBounds)
+  const selectedNodeId = useStore(state => state.selectedNodeId)
+  const previewNodeId = useStore(state => state.previewNodeId)
   const { camera, controls } = useThree()
   const lastUpdateRef = useRef<number>(0)
   const reticleGroupRef = useRef<THREE.Group>(null)
+  const cutawayGroupRef = useRef<THREE.Group>(null)
+  const pivotLineRef = useRef<THREE.Line>(null)
   const tempTargetVecRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 1.0, 0))
+  const tempAnchorVecRef = useRef<THREE.Vector3>(new THREE.Vector3())
+  const tempNormalVecRef = useRef<THREE.Vector3>(new THREE.Vector3())
+
+  const selectedNodeCenter = useMemo(() => {
+    if (!selectedNodeId) return null
+    const match = findNodeAndPath(hierarchyData, selectedNodeId)
+    return (match?.node?.center as [number, number, number] | undefined) ?? null
+  }, [selectedNodeId])
+
+  // Unit square frame + 4x4 grid + short normal stub (+Z = camera/x-ray side) for the cutaway helper
+  const cutawayWireframe = useMemo(() => {
+    const pts: number[] = []
+    const half = 0.5
+    const divisions = 4
+    for (let i = 0; i <= divisions; i++) {
+      const t = -half + (i / divisions)
+      pts.push(-half, t, 0, half, t, 0)
+      pts.push(t, -half, 0, t, half, 0)
+    }
+    // Camera-side normal indicator sticking toward the camera (+Z)
+    pts.push(0, 0, 0, 0, 0, 0.3)
+
+    const geom = new THREE.BufferGeometry()
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3))
+    const mat = new THREE.LineBasicMaterial({
+      color: '#ff007f',
+      transparent: true,
+      opacity: 0.7,
+      depthWrite: false
+    })
+    const segs = new THREE.LineSegments(geom, mat)
+    segs.raycast = NOOP_RAYCAST
+    return segs
+  }, [])
+
+  // Dynamic line connecting the orbit pivot to the cutaway anchor (visible when panned apart)
+  const pivotToAnchorLine = useMemo(() => {
+    const geom = new THREE.BufferGeometry()
+    geom.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3))
+    const mat = new THREE.LineBasicMaterial({
+      color: '#ffea00',
+      transparent: true,
+      opacity: 0.75,
+      depthWrite: false
+    })
+    const line = new THREE.Line(geom, mat)
+    line.raycast = NOOP_RAYCAST
+    line.frustumCulled = false
+    line.visible = false
+    return line
+  }, [])
+
+  useEffect(() => () => {
+    cutawayWireframe.geometry.dispose()
+    ;(cutawayWireframe.material as THREE.Material).dispose()
+    pivotToAnchorLine.geometry.dispose()
+    ;(pivotToAnchorLine.material as THREE.Material).dispose()
+  }, [cutawayWireframe, pivotToAnchorLine])
 
   // Sync CameraControls dynamic properties
   useEffect(() => {
@@ -91,6 +160,48 @@ export const CameraScene: React.FC = () => {
     }
     if (reticleGroupRef.current) {
       reticleGroupRef.current.position.copy(t)
+    }
+
+    // 2b. Imperatively align the cutaway plane helper to match EntityRenderer's active cut plane
+    const planeActive = showCutawayHelper && cutawayEnabled && selectedNodeId !== null && previewNodeId === null
+    if (cutawayGroupRef.current) {
+      if (planeActive) {
+        const anchor = tempAnchorVecRef.current
+        if (targetBounds) {
+          anchor.set(targetBounds.center[0], targetBounds.center[1], targetBounds.center[2])
+        } else if (selectedNodeCenter) {
+          anchor.set(selectedNodeCenter[0], selectedNodeCenter[1], selectedNodeCenter[2])
+        } else {
+          anchor.copy(t)
+        }
+
+        // Local +Z faces the camera (the x-ray / cut-away side)
+        const toCamera = tempNormalVecRef.current.subVectors(camera.position, anchor)
+        if (toCamera.lengthSq() < 1e-12) camera.getWorldDirection(toCamera).negate()
+        toCamera.normalize()
+
+        const planeSize = THREE.MathUtils.clamp(Math.max(targetBounds?.radius ?? 0.08, 0.03) * 3.5, 0.18, 1.4)
+        cutawayGroupRef.current.position.copy(anchor)
+        cutawayGroupRef.current.quaternion.setFromUnitVectors(Z_AXIS, toCamera)
+        cutawayGroupRef.current.scale.setScalar(planeSize)
+        cutawayGroupRef.current.visible = true
+
+        // Show connector line when orbit pivot has moved away from the cutaway anchor
+        const pivotLine = pivotLineRef.current
+        if (pivotLine) {
+          const separated = anchor.distanceToSquared(t) > 1e-6
+          pivotLine.visible = separated
+          if (separated) {
+            const posAttr = pivotLine.geometry.attributes.position as THREE.BufferAttribute
+            posAttr.setXYZ(0, t.x, t.y, t.z)
+            posAttr.setXYZ(1, anchor.x, anchor.y, anchor.z)
+            posAttr.needsUpdate = true
+          }
+        }
+      } else {
+        cutawayGroupRef.current.visible = false
+        if (pivotLineRef.current) pivotLineRef.current.visible = false
+      }
     }
 
     // 3. Throttled Telemetry Store Updates (~10fps, short-circuited when idle)
@@ -206,6 +317,20 @@ export const CameraScene: React.FC = () => {
           {/* Micro 3D crosshair */}
           <axesHelper args={[0.05]} />
         </group>
+      )}
+
+      {/* 4b. Cutaway Plane Helper: Shows the active slice wall and pivot-to-anchor offset */}
+      {showCutawayHelper && (
+        <>
+          <group ref={cutawayGroupRef} visible={false}>
+            <mesh raycast={NOOP_RAYCAST}>
+              <planeGeometry args={[1, 1]} />
+              <meshBasicMaterial color="#ff007f" side={THREE.DoubleSide} transparent opacity={0.12} depthWrite={false} />
+            </mesh>
+            <primitive object={cutawayWireframe} />
+          </group>
+          <primitive object={pivotToAnchorLine} ref={pivotLineRef} />
+        </>
       )}
 
       {/* 5. Origin World Axes (XYZ) */}

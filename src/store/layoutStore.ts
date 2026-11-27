@@ -22,7 +22,9 @@ export interface LayoutState {
   /** Open the pinned right-side detail panel automatically whenever an entity is selected */
   revealSelectionPanelOnSelect: boolean
   activeCanvasId: string | null
+  /** Dormant: canvas header bar (picker + split buttons) was removed from App.tsx. Kept so split-canvas UI can be re-homed later without breaking persisted layout state. */
   secondaryCanvasId: string | null
+  /** Dormant: see secondaryCanvasId. */
   canvasSplitMode: 'single' | 'horizontal' | 'vertical'
   activeBottomTab: string | null
   /** IDs of inspector cards currently collapsed (persisted) */
@@ -129,23 +131,18 @@ export const useLayoutStore = create<LayoutState>()(
         const extensions = Object.values(useExtensionStore.getState().registeredExtensions)
         const isCanvas = extensions.some(ext => ext.canvases?.some(c => c.id === targetId))
         if (isCanvas) {
-          if (get().canvasSplitMode !== 'single') {
-            if (get().activeCanvasId === targetId) {
-              return
-            }
-            set({ secondaryCanvasId: targetId })
-          } else {
-            set({ activeCanvasId: targetId })
-          }
+          // Always target the primary canvas while split-canvas rendering is dormant in App.tsx
+          set({ activeCanvasId: targetId })
           return
         }
+        const coreSide = targetId === 'explorer' ? 'left' : targetId === 'inspector' ? 'right' : null
         const panel = extensions.flatMap(ext => ext.sidebarPanels || []).find(p => p.id === targetId)
-        const isLeft = panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId)
+        const isLeft = coreSide === 'left' || (panel ? panel.defaultPosition === 'left' : get().leftSidebarTabs.includes(targetId))
         if (isLeft) {
           set({ activeLeftTab: targetId, showLeftSidebar: true })
           return
         }
-        const isRight = panel ? panel.defaultPosition === 'right' : get().rightSidebarTabs.includes(targetId)
+        const isRight = coreSide === 'right' || (panel ? panel.defaultPosition === 'right' : get().rightSidebarTabs.includes(targetId))
         if (isRight) {
           set({ activeRightTab: targetId, showRightSidebar: true })
           return
@@ -183,7 +180,7 @@ export const useLayoutStore = create<LayoutState>()(
     }),
     {
       name: '3dns:layout',
-      version: 3,
+      version: 7,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<LayoutState>
         if (version < 1) {
@@ -201,6 +198,36 @@ export const useLayoutStore = create<LayoutState>()(
         }
         if (version < 3) {
           state.revealSelectionPanelOnSelect = state.revealSelectionPanelOnSelect ?? true
+        }
+        if (version < 4) {
+          const retired = new Set(['camera', 'look'])
+          if (state.activeLeftTab && retired.has(state.activeLeftTab)) state.activeLeftTab = null
+          if (state.activeRightTab && retired.has(state.activeRightTab)) state.activeRightTab = 'threejs'
+          state.leftSidebarTabs = state.leftSidebarTabs?.filter(id => !retired.has(id))
+          state.rightSidebarTabs = state.rightSidebarTabs?.filter(id => !retired.has(id))
+          state.hiddenTabs = state.hiddenTabs?.filter(id => !retired.has(id))
+          if (state.activeCanvasId === 'anatomy-3d') state.activeCanvasId = 'threejs'
+          if (state.secondaryCanvasId === 'anatomy-3d') state.secondaryCanvasId = 'threejs'
+          if (state.settingsTab === 'camera' || state.settingsTab === 'viewer-3d.rendering') {
+            state.settingsTab = 'threejs'
+          }
+        }
+        if (version < 5) {
+          if (state.settingsTab === 'explorer') state.settingsTab = 'core.explorer'
+          if (state.settingsTab === 'zanatomy.model') state.settingsTab = 'zanatomy'
+        }
+        if (version < 6) {
+          if (state.activeLeftTab === 'connectome') state.activeLeftTab = null
+          if (state.activeRightTab === 'connectome') state.activeRightTab = 'enigma'
+          state.leftSidebarTabs = state.leftSidebarTabs?.filter(id => id !== 'connectome')
+          state.rightSidebarTabs = state.rightSidebarTabs?.filter(id => id !== 'connectome')
+          state.hiddenTabs = state.hiddenTabs?.filter(id => id !== 'connectome')
+          if (state.activeCanvasId === 'connectome-2d') state.activeCanvasId = 'threejs'
+          if (state.secondaryCanvasId === 'connectome-2d') state.secondaryCanvasId = null
+          if (state.settingsTab === 'connectome') state.settingsTab = 'enigma'
+        }
+        if (version < 7) {
+          if (state.settingsTab === 'fipat.terminology') state.settingsTab = 'fipat'
         }
         return state as LayoutState
       },
