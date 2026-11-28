@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react'
-import { ChevronDown, ChevronRight, Settings } from 'lucide-react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useStore } from '../../store/useStore'
 import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
 import { useLayoutStore } from '../../store/layoutStore'
 import { resolveEntityMetadata } from '../../store/entityMeta'
 import { useExplorerStore } from '../explorer/explorerStore'
-import { IconButton, Note, Telemetry } from '../../components/controls'
+import { Note, Telemetry } from '../../components/controls'
+import { PanelShell } from '../panels/PanelShell'
 import type { ExtensionManifest, IconComponent } from '../../types/engine'
 
 function getDestinationLabel(targetId: string, registeredExtensions: Record<string, ExtensionManifest>): string {
@@ -166,96 +167,65 @@ export const InspectorPanel = () => {
   }, [meta])
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-ui)' }}>
-      <div
-        style={{
-          padding: '4px 8px',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: 'var(--text-xs)',
-            fontWeight: 'var(--font-weight-medium)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--text-secondary)'
-          }}
-        >
-          Inspector
-        </h3>
-        <IconButton
-          icon={Settings}
-          label="Inspector settings"
-          onTrigger={() => useLayoutStore.getState().openSettings('core.inspector')}
-        />
-      </div>
-      <div style={{ padding: '12px 12px 16px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        {!meta || !selectedNodeId ? (
-          <Note>Select an item in the Explorer or viewport to see its details.</Note>
-        ) : (
-          <>
-            {/* Optional breadcrumbs + selection heading */}
-            <div>
-              {meta.breadcrumbs && meta.breadcrumbs.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
-                  {meta.breadcrumbs.map((crumb, i) => (
-                    <React.Fragment key={`${crumb.id}-${i}`}>
-                      <span
-                        style={{ cursor: 'pointer', color: 'var(--text-interactive)' }}
-                        onClick={() => {
-                          setSelectedNodeId(crumb.id)
-                          if (crumb.bounds) setTargetBounds(crumb.bounds)
-                        }}
-                        onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
-                        onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
-                      >
-                        {crumb.label}
-                      </span>
-                      <span>/</span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              )}
-              <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--accent-selection)' }}>
-                {meta.label}
-              </h2>
-            </div>
-
-            {/* Dynamic extension inspector contributions */}
-            {matchingCards.map(contrib => (
-              <InspectorCard
-                key={contrib.id}
-                id={contrib.id}
-                title={contrib.label || contrib.id}
-                icon={contrib.icon}
-                opens={contrib.opens}
-              >
-                <contrib.component entityId={selectedNodeId} />
-              </InspectorCard>
-            ))}
-
-            {matchingCards.length === 0 && visibleDetails.length === 0 && (
-              <Note>No active extensions have details for this selection.</Note>
-            )}
-
-            {/* Provider-supplied details (e.g. dev model stats, canonical key) */}
-            {visibleDetails.length > 0 && (
-              <InspectorCard id="properties" title={import.meta.env.DEV ? 'Model details (dev)' : 'Details'}>
-                {visibleDetails.map(row => (
-                  <Telemetry key={row.label} label={row.label} value={row.value} />
+    <PanelShell title="Inspector" settingsId="core.inspector">
+      {!meta || !selectedNodeId ? (
+        <Note>Select an item in the Explorer or viewport to see its details.</Note>
+      ) : (
+        <>
+          {/* Optional breadcrumbs + selection heading */}
+          <div>
+            {meta.breadcrumbs && meta.breadcrumbs.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
+                {meta.breadcrumbs.map((crumb, i) => (
+                  <React.Fragment key={`${crumb.id}-${i}`}>
+                    <span
+                      style={{ cursor: 'pointer', color: 'var(--text-interactive)' }}
+                      onClick={() => {
+                        setSelectedNodeId(crumb.id)
+                        if (crumb.bounds) setTargetBounds(crumb.bounds)
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
+                      onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
+                    >
+                      {crumb.label}
+                    </span>
+                    <span>/</span>
+                  </React.Fragment>
                 ))}
-              </InspectorCard>
+              </div>
             )}
-          </>
-        )}
-      </div>
-    </div>
+            <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--accent-selection)' }}>
+              {meta.label}
+            </h2>
+          </div>
+
+          {/* Dynamic extension inspector contributions */}
+          {matchingCards.map(contrib => (
+            <InspectorCard
+              key={contrib.id}
+              id={contrib.id}
+              title={contrib.label || contrib.id}
+              icon={contrib.icon}
+              opens={contrib.opens}
+            >
+              <contrib.component entityId={selectedNodeId} />
+            </InspectorCard>
+          ))}
+
+          {matchingCards.length === 0 && visibleDetails.length === 0 && (
+            <Note>No active extensions have details for this selection.</Note>
+          )}
+
+          {/* Provider-supplied details (e.g. dev model stats, canonical key) */}
+          {visibleDetails.length > 0 && (
+            <InspectorCard id="properties" title={import.meta.env.DEV ? 'Model details (dev)' : 'Details'}>
+              {visibleDetails.map(row => (
+                <Telemetry key={row.label} label={row.label} value={row.value} />
+              ))}
+            </InspectorCard>
+          )}
+        </>
+      )}
+    </PanelShell>
   )
 }

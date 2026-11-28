@@ -1,8 +1,11 @@
-import { Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Bvh, CameraControls, ContactShadows } from '@react-three/drei'
-import { useStore, useActiveExtensions } from '@core/store'
+import { useShallow } from 'zustand/react/shallow'
+import * as THREE from 'three'
+import { useStore, useActiveExtensions, useThemeStore } from '@core/store'
 import { useRenderStore } from './renderStore'
+import { useCameraStore } from './camera/cameraStore'
 import { CameraController } from './CameraController'
 import { EntityRenderer } from './EntityRenderer'
 import { GlobalLoader } from './GlobalLoader'
@@ -10,22 +13,93 @@ import { RenderPipeline } from './look/RenderPipeline'
 import { NavCluster } from './NavCluster'
 import { CameraScene } from './camera/CameraScene'
 
+const ACTION_ROTATE = 1 as const
+const ACTION_TRUCK = 2 as const
+const ACTION_DOLLY = 16 as const
+const MIN_DOLLY_DISTANCE = 0.05
+const MAX_DOLLY_DISTANCE = 20
+
+/**
+ * Dolly the camera closer/farther proportionally to current distance (never touching camera.zoom / FOV),
+ * optionally shifting the pivot toward the pointer so zoom stays anchored under the cursor.
+ */
+function dollyByWheel(
+  controls: CameraControls,
+  rect: DOMRect,
+  clientX: number,
+  clientY: number,
+  deltaY: number,
+  factor: number,
+  dollyToCursor: boolean,
+  fovDeg: number
+) {
+  const clampedDelta = THREE.MathUtils.clamp(deltaY, -120, 120)
+  const currentDist = Math.max(controls.distance, MIN_DOLLY_DISTANCE)
+  const scale = Math.pow(0.95, -clampedDelta * factor)
+  const targetDist = THREE.MathUtils.clamp(currentDist * scale, MIN_DOLLY_DISTANCE, MAX_DOLLY_DISTANCE)
+  const dollyStep = currentDist - targetDist // positive = dolly in, negative = dolly out
+  if (Math.abs(dollyStep) < 1e-6) return
+
+  controls.dolly(dollyStep, true)
+
+  if (dollyToCursor && rect.width > 0 && rect.height > 0) {
+    const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1
+    const ndcY = -((clientY - rect.top) / rect.height) * 2 + 1
+    const halfH = currentDist * Math.tan(THREE.MathUtils.degToRad(fovDeg) * 0.5)
+    const halfW = halfH * (rect.width / rect.height)
+    const ratio = dollyStep / currentDist
+    controls.truck(ndcX * halfW * ratio, -ndcY * halfH * ratio, true)
+  }
+}
+
 /**
  * Three.js / React Three Fiber 3D WebGL canvas.
  * Owns Three.js <Canvas>, camera controls, render pipeline, entity renderer, and 3D HUD overlays.
  */
 export function Viewport3D() {
+  const containerRef = useRef<HTMLDivElement | null>(null)
   const controlsRef = useRef<CameraControls | null>(null)
   const isModifierPressed = useRef(false)
   const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const lastTouchpadTimeRef = useRef(0)
   const activeExtensions = useActiveExtensions()
+  // Three.js can't read CSS variables, so resolve the theme role to a real colour
+  const shadowColor = useThemeStore(s => s.activeTheme.getColor('bg-shell'))
 
+  const {
+    mouseDragPreset,
+    invertOrbit,
+    invertPan,
+    invertZoom,
+    mouseOrbitSpeed,
+    mousePanSpeed,
+    mouseZoomSpeed
+  } = useCameraStore(useShallow(s => ({
+    mouseDragPreset: s.mouseDragPreset,
+    invertOrbit: s.invertOrbit,
+    invertPan: s.invertPan,
+    invertZoom: s.invertZoom,
+    mouseOrbitSpeed: s.mouseOrbitSpeed,
+    mousePanSpeed: s.mousePanSpeed,
+    mouseZoomSpeed: s.mouseZoomSpeed
+  })))
+
+  const mouseButtons = useMemo(() => (
+    mouseDragPreset === 'pan-orbit'
+      ? { left: ACTION_TRUCK, right: ACTION_ROTATE, middle: ACTION_ROTATE, wheel: ACTION_DOLLY }
+      : { left: ACTION_ROTATE, right: ACTION_TRUCK, middle: ACTION_TRUCK, wheel: ACTION_DOLLY }
+  ), [mouseDragPreset])
+
+  // Modifier key temporarily swaps left-drag between orbit and pan
   useEffect(() => {
+    const getPrimaryLeft = () => (useCameraStore.getState().mouseDragPreset === 'pan-orbit' ? ACTION_TRUCK : ACTION_ROTATE)
+    const getAlternateLeft = () => (useCameraStore.getState().mouseDragPreset === 'pan-orbit' ? ACTION_ROTATE : ACTION_TRUCK)
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.key === 'Shift' || e.key === 'Control') && !isModifierPressed.current) {
         isModifierPressed.current = true
         if (controlsRef.current) {
-          controlsRef.current.mouseButtons.left = 2 // TRUCK (Pan) on Shift/Ctrl + Left Click
+          controlsRef.current.mouseButtons.left = getAlternateLeft()
         }
       }
     }
@@ -33,7 +107,7 @@ export function Viewport3D() {
       if ((e.key === 'Shift' || e.key === 'Control') && isModifierPressed.current) {
         isModifierPressed.current = false
         if (controlsRef.current) {
-          controlsRef.current.mouseButtons.left = 1 // Back to ROTATE
+          controlsRef.current.mouseButtons.left = getPrimaryLeft()
         }
       }
     }
@@ -52,47 +126,105 @@ export function Viewport3D() {
     }
   }, [])
 
-  return (
-    <div
-      style={{ width: '100%', height: '100%', position: 'relative' }}
-      onWheelCapture={(e) => {
-        if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
+  // Non-passive capture wheel listener: handles touchpad pinch (as dolly, never FOV zoom),
+  // two-finger scroll (pan / orbit / dolly), and prevents browser page-zoom / back-swipe.
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
 
-        if (e.ctrlKey) {
-          // Touchpad pinch-to-zoom (arrives as wheel with ctrlKey)
+    const handleWheel = (e: WheelEvent) => {
+      const controls = controlsRef.current
+      if (!controls) return
+
+      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
+      const cam = useCameraStore.getState()
+      const rect = el.getBoundingClientRect()
+
+      // 1. Touchpad pinch-to-zoom (arrives as wheel + ctrlKey): ALWAYS dolly, never FOV zoom
+      if (e.ctrlKey) {
+        e.preventDefault()
+        e.stopPropagation()
+        lastTouchpadTimeRef.current = performance.now()
+        const zoomDir = cam.invertZoom ? -1 : 1
+        dollyByWheel(
+          controls,
+          rect,
+          e.clientX,
+          e.clientY,
+          e.deltaY * zoomDir,
+          0.06 * cam.touchpadPinchSpeed,
+          cam.dollyToCursor,
+          cam.fov
+        )
+        useRenderStore.getState().setActiveNavAction('zoom')
+      } else {
+        const now = performance.now()
+        const inTouchpadGesture = now - lastTouchpadTimeRef.current < 200
+        const looksLikeMouseWheel =
+          !inTouchpadGesture &&
+          e.deltaX === 0 &&
+          (e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && (e.deltaY % 50 === 0 || e.deltaY % 120 === 0)))
+
+        if (looksLikeMouseWheel && !e.shiftKey) {
+          // Physical mouse wheel: let CameraControls handle native ACTION.DOLLY (uses mouseZoomSpeed & invertZoom)
           useRenderStore.getState().setActiveNavAction('zoom')
         } else {
-          const isLikelyMouseWheel =
-            e.deltaX === 0 &&
-            (e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && (e.deltaY % 100 === 0 || e.deltaY % 120 === 0)))
-          if (isLikelyMouseWheel && !e.shiftKey) {
-            useRenderStore.getState().setActiveNavAction('zoom')
+          // Touchpad two-finger scroll (or Shift + mouse wheel pan)
+          e.preventDefault()
+          e.stopPropagation()
+          if (!looksLikeMouseWheel) lastTouchpadTimeRef.current = now
+
+          const h = Math.max(rect.height, 1)
+
+          if (!looksLikeMouseWheel && cam.mouseDragPreset === 'pan-orbit') {
+            // Two-finger orbits when Primary drag is set to Pan
+            const orbitDir = cam.invertOrbit ? -1 : 1
+            const rotScale = (2 * Math.PI * cam.touchpadScrollSpeed) / h
+            controls.rotate(e.deltaX * orbitDir * rotScale, e.deltaY * orbitDir * rotScale, true)
+            useRenderStore.getState().setActiveNavAction('orbit')
           } else {
-            // Touchpad two-finger scroll pan (or Shift + wheel pan)
-            if (controlsRef.current && !isLikelyMouseWheel) {
-              controlsRef.current.truck(-e.deltaX * 0.003, e.deltaY * 0.003, true)
-              e.stopPropagation()
-            }
+            // Distance- and FOV-proportional pan matching camera-controls' own _truckInternal
+            const panDir = cam.invertPan ? -1 : 1
+            const targetDist = Math.max(controls.distance, MIN_DOLLY_DISTANCE) * Math.tan(THREE.MathUtils.degToRad(cam.fov) * 0.5)
+            const panScale = (2 * cam.touchpadScrollSpeed * targetDist) / h
+            controls.truck(e.deltaX * panDir * panScale, e.deltaY * panDir * panScale, true)
             useRenderStore.getState().setActiveNavAction('pan')
           }
         }
+      }
 
-        wheelTimerRef.current = setTimeout(() => {
-          useRenderStore.getState().setActiveNavAction(null)
-        }, 180)
-      }}
+      wheelTimerRef.current = setTimeout(() => {
+        useRenderStore.getState().setActiveNavAction(null)
+      }, 180)
+    }
+
+    el.addEventListener('wheel', handleWheel, { passive: false, capture: true })
+    return () => {
+      el.removeEventListener('wheel', handleWheel, { capture: true })
+    }
+  }, [])
+
+  return (
+    <div
+      ref={containerRef}
+      style={{ width: '100%', height: '100%', position: 'relative' }}
     >
       <Canvas
         onContextMenu={(e) => e.preventDefault()}
         onPointerDownCapture={(e) => {
-          if (controlsRef.current) {
-            if (e.shiftKey || e.ctrlKey || e.button === 1 || e.button === 2) {
-              controlsRef.current.mouseButtons.left = 2 // TRUCK (Pan)
-              useRenderStore.getState().setActiveNavAction('pan')
-            } else if (e.button === 0) {
-              controlsRef.current.mouseButtons.left = 1 // ROTATE
-              useRenderStore.getState().setActiveNavAction('orbit')
-            }
+          if (!controlsRef.current) return
+          const swapped = useCameraStore.getState().mouseDragPreset === 'pan-orbit'
+          const primaryAction = swapped ? ACTION_TRUCK : ACTION_ROTATE
+          const altAction = swapped ? ACTION_ROTATE : ACTION_TRUCK
+          const primaryNav = swapped ? 'pan' : 'orbit'
+          const altNav = swapped ? 'orbit' : 'pan'
+
+          if (e.button === 1 || e.button === 2) {
+            useRenderStore.getState().setActiveNavAction(altNav)
+          } else if (e.button === 0) {
+            const useAlt = e.shiftKey || e.ctrlKey
+            controlsRef.current.mouseButtons.left = useAlt ? altAction : primaryAction
+            useRenderStore.getState().setActiveNavAction(useAlt ? altNav : primaryNav)
           }
         }}
         onPointerUpCapture={() => {
@@ -113,7 +245,7 @@ export function Viewport3D() {
         <CameraController />
         {/* Look effects: material uniforms always; post chain only while a post effect is on */}
         <RenderPipeline />
-        <ContactShadows frames={1} resolution={512} scale={130} blur={2} opacity={0.5} far={10} color="var(--bg-shell, #000000)" />
+        <ContactShadows frames={1} resolution={512} scale={130} blur={2} opacity={0.5} far={10} color={shadowColor} />
 
         <Suspense fallback={null}>
           <Bvh firstHitOnly>
@@ -134,17 +266,18 @@ export function Viewport3D() {
         <CameraControls
           ref={controlsRef}
           makeDefault
+          minDistance={MIN_DOLLY_DISTANCE}
+          maxDistance={MAX_DOLLY_DISTANCE}
           minPolarAngle={0.05}
           maxPolarAngle={Math.PI - 0.05}
-          mouseButtons={{
-            left: 1, // ACTION.ROTATE: Left click drag rotates / orbits
-            right: 2, // ACTION.TRUCK: Right click drag pans
-            wheel: 16, // ACTION.DOLLY: Wheel zooms
-            middle: 2, // ACTION.TRUCK: Middle click drag pans
-          }}
+          azimuthRotateSpeed={(invertOrbit ? -1 : 1) * mouseOrbitSpeed}
+          polarRotateSpeed={(invertOrbit ? -1 : 1) * mouseOrbitSpeed}
+          truckSpeed={(invertPan ? -1 : 1) * 2 * mousePanSpeed}
+          dollySpeed={(invertZoom ? -1 : 1) * mouseZoomSpeed}
+          mouseButtons={mouseButtons}
           touches={{
             one: 64, // ACTION.TOUCH_ROTATE: 1-finger click-drag rotate
-            two: 4096, // ACTION.TOUCH_DOLLY_TRUCK: 2-finger zoom and pan
+            two: 4096, // ACTION.TOUCH_DOLLY_TRUCK: 2-finger dolly and pan (never FOV zoom)
             three: 0, // ACTION.NONE
           }}
         />

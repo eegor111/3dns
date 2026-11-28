@@ -1,11 +1,30 @@
-import type { EntityAssetUrls, EntityNode } from '@core/types'
+import type { EntityNode } from '@core/types'
 
 /**
  * Loads Z-Anatomy modular hierarchy JSONs and GLB asset URLs from `public/data/anatomy/`
  * and `public/models/anatomy/`. Owned exclusively by the `zanatomy` dataset extension.
  */
 
-const jsonModules = import.meta.glob<EntityNode>('../../../public/data/anatomy/*.json', {
+/** Z-Anatomy's own node fields on top of Core's generic EntityNode */
+export interface ZAnatomyNode extends EntityNode {
+  /** Which GLB chunk the mesh ships in */
+  chunk?: string
+  /** Hard pin to a chunk set by chunk rules ('core' whitelist / 'detail' blacklist) */
+  lock?: string
+  /** Older form of `lock`: pinned to whatever `chunk` says */
+  locked?: boolean
+  poly_count?: number
+  vert_count?: number
+  children?: ZAnatomyNode[]
+}
+
+/** GLB urls of one top-level group (body system) */
+export interface ZAnatomyGroupFiles {
+  core?: string
+  detail?: string
+}
+
+const jsonModules = import.meta.glob<ZAnatomyNode>('../../../public/data/anatomy/*.json', {
   eager: true,
   import: 'default'
 })
@@ -15,56 +34,72 @@ const glbModules = import.meta.glob<string>('../../../public/models/anatomy/*.gl
   import: 'default'
 })
 
-export const zanatomyAssetUrls: Record<string, EntityAssetUrls> = {}
+/** GLB file names use a slug of the system name (e.g. `Nervous system` -> `nervous_system_core.glb`) */
+const toFileSlug = (name: string): string =>
+  name
+    .replace(/&/g, 'and')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')
 
-const availableGlbs = new Set(
-  Object.entries(glbModules)
-    .map(([filePath, url]) => {
-      const match = filePath.match(/\/(?:Raw_|Optimized_)?([^/]+)_(core|detail)(?:@[^/]+)?\.glb$/i)
-      if (!match) return null
-      const safeName = match[1].toLowerCase()
-      const chunk = match[2].toLowerCase() as 'core' | 'detail'
-      const isStagingFile = /\/(Raw_|Optimized_)/i.test(filePath)
-      if (!zanatomyAssetUrls[safeName]) {
-        zanatomyAssetUrls[safeName] = {}
-      }
-      if (!zanatomyAssetUrls[safeName][chunk] || !isStagingFile) {
-        zanatomyAssetUrls[safeName][chunk] = url
-      }
-      return chunk === 'core' ? safeName : null
-    })
-    .filter((name): name is string => Boolean(name))
-)
+const filesBySlug: Record<string, ZAnatomyGroupFiles> = {}
+for (const [filePath, url] of Object.entries(glbModules)) {
+  const match = filePath.match(/\/(?:Raw_|Optimized_)?([^/]+)_(core|detail)(?:@[^/]+)?\.glb$/i)
+  if (!match) continue
+  const slug = match[1].toLowerCase()
+  const chunk = match[2].toLowerCase() as 'core' | 'detail'
+  const isStagingFile = /\/(Raw_|Optimized_)/i.test(filePath)
+  const entry = (filesBySlug[slug] ??= {})
+  if (!entry[chunk] || !isStagingFile) entry[chunk] = url
+}
 
-export const zanatomyGroups: EntityNode[] = Object.entries(jsonModules)
+/** GLB urls per top-level group id; the file-name rule stays inside this extension */
+export const zanatomyGroupFiles: Record<string, ZAnatomyGroupFiles> = {}
+
+export const zanatomyGroups: ZAnatomyNode[] = Object.entries(jsonModules)
   .map(([filePath, sys]) => {
     if (!sys || !sys.name || filePath.includes('palette.')) return null
-    const safeName = sys.name
-      .replace(/&/g, 'and')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_|_$/g, '')
-    if (!availableGlbs.has(safeName)) return null
+    const files = filesBySlug[toFileSlug(sys.name)]
+    if (!files?.core) return null
+    zanatomyGroupFiles[sys.id] = files
     // Clone to avoid mutating Vite's frozen module object (needed by dev chunk editor)
-    return JSON.parse(JSON.stringify(sys)) as EntityNode
+    return JSON.parse(JSON.stringify(sys)) as ZAnatomyNode
   })
-  .filter((sys): sys is EntityNode => Boolean(sys))
+  .filter((sys): sys is ZAnatomyNode => Boolean(sys))
 
 /** Until the user toggles systems explicitly, only the nervous system loads by default */
 export const isZAnatomyGroupVisibleByDefault = (group: { id: string; name: string }): boolean =>
   group.name.toLowerCase().includes('nervous')
 
-export const isDetailNode = (node: EntityNode): boolean =>
+/** The node's id and the ids of everything below it */
+export const collectIds = (node: ZAnatomyNode): string[] => {
+  const ids: string[] = []
+  const walk = (n: ZAnatomyNode) => {
+    ids.push(n.id)
+    n.children?.forEach(walk)
+  }
+  walk(node)
+  return ids
+}
+
+/** The chunk a node is pinned to by chunk rules, if any */
+export const lockOf = (node: ZAnatomyNode): 'core' | 'detail' | null => {
+  if (node.lock === 'core' || (node.locked && node.chunk === 'core')) return 'core'
+  if (node.lock === 'detail' || (node.locked && node.chunk === 'detail')) return 'detail'
+  return null
+}
+
+export const isDetailNode = (node: ZAnatomyNode): boolean =>
   node.lock === 'detail' || node.chunk === 'detail'
 
-export const getChunkStatus = (node: EntityNode): 'core' | 'detail' | 'mixed' => {
+export const getChunkStatus = (node: ZAnatomyNode): 'core' | 'detail' | 'mixed' => {
   if (node.type === 'mesh' && (!node.children || node.children.length === 0)) {
     return isDetailNode(node) ? 'detail' : 'core'
   }
 
   let coreCount = 0
   let detailCount = 0
-  const countMeshes = (item: EntityNode) => {
+  const countMeshes = (item: ZAnatomyNode) => {
     if (item.type === 'mesh') {
       if (isDetailNode(item)) detailCount++
       else coreCount++
@@ -77,4 +112,15 @@ export const getChunkStatus = (node: EntityNode): 'core' | 'detail' | 'mixed' =>
   if (coreCount > 0 && detailCount === 0) return 'core'
   if (detailCount > 0 && coreCount === 0) return 'detail'
   return 'mixed'
+}
+
+/** Ids of every detail-chunk mesh (they are inactive while the Core fidelity is chosen) */
+export const collectDetailMeshIds = (): Set<string> => {
+  const ids = new Set<string>()
+  const walk = (n: ZAnatomyNode) => {
+    if (n.type === 'mesh' && isDetailNode(n)) ids.add(n.id)
+    n.children?.forEach(walk)
+  }
+  zanatomyGroups.forEach(walk)
+  return ids
 }

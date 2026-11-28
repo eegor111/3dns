@@ -1,4 +1,4 @@
-import type { RgbTuple } from '@core/types'
+import type { EntitySurfaceKind, RgbTuple } from '@core/types'
 import paletteSourceRaw from '../../../public/data/anatomy/palette.source.json'
 import paletteOverridesRaw from '../../../public/data/anatomy/palette.overrides.json'
 
@@ -30,10 +30,24 @@ const paletteSource = paletteSourceRaw as unknown as {
   name_to_tag: Record<string, number>
 }
 
-const paletteOverrides = paletteOverridesRaw as unknown as {
-  simplified_tissues: Record<string, SimplifiedTissue>
-  material_overrides: Record<string, unknown>
+/** One hand-made correction of a source material, with the reason in `note` */
+interface MaterialOverride {
+  note: string
+  /** Replaces the material's natural colour */
+  natural_hex_override?: string | null
+  /** Replaces the material's key colour (functional / contrast palettes) */
+  key_hex_override?: string | null
+  /** Not applied yet: needs a per-system palette */
+  context_tissue_override?: Record<string, string>
 }
+
+export const paletteOverrides = paletteOverridesRaw as unknown as {
+  simplified_tissues: Record<string, SimplifiedTissue>
+  material_overrides: Record<string, MaterialOverride>
+  entity_surfaces?: { note: string; surfaces: Record<string, EntitySurfaceKind> }
+}
+
+const overrideFor = (name: string): MaterialOverride | undefined => paletteOverrides.material_overrides?.[name]
 
 const DEFAULT_RGB: RgbTuple = [0.8, 0.8, 0.8]
 
@@ -56,23 +70,19 @@ for (const entry of materialsList) {
   const id = entry.id
   if (id <= 0) continue
 
-  // Iris in Z-Anatomy's source palette is near-black (#231111); lift to light blue so it reads clearly behind the clear cornea
-  const natCol: RgbTuple = entry.name === 'Iris'
-    ? (hexToLinearRgb('#74b4dc') ?? [entry.natural[0], entry.natural[1], entry.natural[2]])
-    : [entry.natural[0], entry.natural[1], entry.natural[2]]
+  // Hand-made corrections (with reasons) live in palette.overrides.json, never in code
+  const override = overrideFor(entry.name)
+  const natCol: RgbTuple =
+    (override?.natural_hex_override && hexToLinearRgb(override.natural_hex_override)) ||
+    [entry.natural[0], entry.natural[1], entry.natural[2]]
   naturalColors[id] = natCol
 
-  if (entry.key_kind === 'category' && entry.key) {
-    functionalColors[id] = [entry.key[0], entry.key[1], entry.key[2]]
-  } else {
-    functionalColors[id] = natCol
-  }
+  const keyCol: RgbTuple | null =
+    (override?.key_hex_override && hexToLinearRgb(override.key_hex_override)) ||
+    (entry.key ? [entry.key[0], entry.key[1], entry.key[2]] : null)
 
-  if (entry.key) {
-    contrastColors[id] = [entry.key[0], entry.key[1], entry.key[2]]
-  } else {
-    contrastColors[id] = natCol
-  }
+  functionalColors[id] = entry.key_kind === 'category' && keyCol ? keyCol : natCol
+  contrastColors[id] = keyCol ?? natCol
 
   const simp = paletteOverrides.simplified_tissues?.[entry.tissue_group]
   if (simp && simp.rgb) {
@@ -137,3 +147,7 @@ export function resolveZAnatomyPalette(
   }
   return result
 }
+
+/** Per-entity surface hints (see `entity_surfaces` in palette.overrides.json) */
+export const zanatomyEntitySurfaces: Record<string, EntitySurfaceKind> =
+  paletteOverrides.entity_surfaces?.surfaces ?? {}

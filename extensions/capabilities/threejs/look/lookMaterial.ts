@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { useThemeStore } from '@core/store'
 
 /**
  * Material-level "look" effects, injected into the shared matcap materials.
@@ -17,10 +18,14 @@ import * as THREE from 'three'
 export const HIGHLIGHT_SELECT_LAYER = 11
 export const HIGHLIGHT_HOVER_LAYER = 12
 
-/** Highlight colors (content palette): shared by the fill materials and the contour lines */
-export const HIGHLIGHT_SELECT_COLOR = '#00FFFF'
-export const HIGHLIGHT_HOVER_COLOR = '#FF2A1B'
-export const HIGHLIGHT_MARKED_COLOR = '#FFD700'
+/**
+ * Highlight colors, shared by the fill materials and the contour lines. They come from theme roles
+ * (the same cyan as the selection in every panel), read once when the 3D code loads.
+ */
+const theme = useThemeStore.getState()
+export const HIGHLIGHT_SELECT_COLOR = theme.getColor('accent-selection')
+export const HIGHLIGHT_HOVER_COLOR = theme.getColor('entity-hover')
+export const HIGHLIGHT_MARKED_COLOR = theme.getColor('entity-marked')
 
 export type LookRole = 'context' | 'focus'
 

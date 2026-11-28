@@ -3,63 +3,78 @@ import { invalidateTreeIndex } from '../utils/treeUtils'
 import { rebuildEntityLinks } from './entityLinks'
 
 /**
- * Domain-blind registry for spatial entity hierarchies, 3D model asset URLs,
- * active group visibility, detail-chunk state, and optional tag color palettes.
+ * Domain-blind registry of entity sources: datasets that bring a hierarchy and, optionally,
+ * model files that draw it.
  *
- * Core ships empty: model/dataset extensions (such as `extensions/datasets/zanatomy`)
- * register their source on activate, push state/palette updates as their controls change,
- * and unregister everything on deactivate.
+ * The source decides everything about itself (which files to load right now, which entities
+ * are switched off, how vertices are coloured). Viewers only follow what is declared here,
+ * so they never need to know a source's own concepts (body systems, fidelity levels, chunks).
+ *
+ * Core ships empty: a source registers on activate, pushes updates as its controls change
+ * (`updateEntitySource`), and unregisters on deactivate.
  */
 
 export type RgbTuple = readonly [number, number, number]
 
-/** Domain-blind surface hints an entity source can declare for special materials (e.g. wet clear dome, clear fluid, dark depth) */
+/** Domain-blind surface hints a source can declare for special materials */
 export type EntitySurfaceKind = 'glass' | 'clear' | 'dark-glass'
 
+/** One node of a source's hierarchy. Sources may extend it with their own fields. */
 export interface EntityNode {
   id: string
   name: string
   type?: string
   structure?: string
   side?: 'left' | 'right'
-  chunk?: string
-  lock?: string
-  locked?: boolean
   center?: [number, number, number]
   radius?: number
-  poly_count?: number
-  vert_count?: number
   children?: EntityNode[]
 }
 
-export interface EntityAssetUrls {
-  core?: string
-  detail?: string
+/** A model file the source wants drawn right now */
+export interface EntityFile {
+  url: string
+  /** Entity this file draws as a whole (e.g. its top-level group); hiding that entity hides the file */
+  entityId?: string
+}
+
+/** Per-vertex colouring: an integer vertex attribute indexes into a colour table */
+export interface EntityVertexColors {
+  /** Attribute name as written in the model file (e.g. `_TISSUE_ID`) */
+  attribute: string
+  /** Index → linear RGB (0..1) */
+  table: ReadonlyArray<RgbTuple>
 }
 
 export interface EntitySourceRegistration {
   id: string
   /** Top-level hierarchy groups provided by this source */
   groups: EntityNode[]
-  /** Map of normalized group key -> 3D asset chunk URLs */
-  assetUrls: Record<string, EntityAssetUrls>
-  /** Default visibility rule for a group when the source does not supply `isGroupVisible` */
-  isGroupVisibleByDefault?: (group: { id: string; name: string }) => boolean
-  /** Current visibility rule for a top-level group, owned by the source extension */
-  isGroupVisible?: (group: { id: string; name: string }) => boolean
-  /** Whether optional detail chunks should be loaded/shown for this source */
-  includeDetail?: boolean
-  /** Optional tag-indexed RGB palette (values 0..1) applied to meshes carrying tag attributes */
-  tagPalette?: ReadonlyArray<RgbTuple>
-  /** Optional per-entity surface material hints (keyed by canonical entity id) */
+  /** Model files to load right now; the source decides (what is switched on, at which fidelity) */
+  files?: EntityFile[]
+  /** Entities that exist but are not available right now (not loaded): drawn hidden, greyed in lists */
+  inactiveIds?: ReadonlySet<string>
+  /** Let users toggle the visibility of inactive entities anyway (e.g. while editing the source) */
+  inactiveTogglable?: boolean
+  /** Optional per-vertex colouring for this source's meshes */
+  vertexColors?: EntityVertexColors
+  /** Optional per-entity surface material hints (keyed by entity id) */
   entitySurfaces?: Record<string, EntitySurfaceKind>
+}
+
+/** Fields a source may change after registering */
+export type EntitySourcePatch = Partial<Omit<EntitySourceRegistration, 'id'>>
+
+/** A file to draw, with the source that owns it */
+export interface ActiveEntityFile extends EntityFile {
+  sourceId: string
 }
 
 const registeredSources = new Map<string, EntitySourceRegistration>()
 const entitySurfacesMap = new Map<string, EntitySurfaceKind>()
-
-/** Shared map of normalized group key -> 3D asset URLs (rebuilt whenever sources change) */
-export const systemUrls: Record<string, EntityAssetUrls> = {}
+const entitySourceMap = new Map<string, string>()
+const EMPTY_FILES: ActiveEntityFile[] = []
+let activeFiles: ActiveEntityFile[] = EMPTY_FILES
 
 /** Shared root hierarchy tree (mutated in-place and re-indexed whenever sources change) */
 export const hierarchyData: { id: string; name: string; type: string; children: EntityNode[] } = {
@@ -70,119 +85,115 @@ export const hierarchyData: { id: string; name: string; type: string; children: 
 }
 
 interface EntityRegistryState {
-  /** Bumps whenever entity sources register, unregister, or change active groups/detail mode */
+  /** Bumps whenever sources register, unregister, or change their hierarchy or files */
   revision: number
-  /** Bumps whenever a source updates its tag color palette (lightweight; no hierarchy rebuild) */
+  /** Bumps whenever any source changes its inactive set (lightweight; no hierarchy rebuild) */
+  inactiveRevision: number
+  /** Bumps whenever any source changes its vertex colours (lightweight; no hierarchy rebuild) */
   paletteRevision: number
-  /** True when any active source has detail chunks enabled */
-  includeDetail: boolean
-  /** When true, unloaded/detail items may still have visibility toggled (e.g. dev chunk editing) */
-  allowUnloadedToggle: boolean
-  setAllowUnloadedToggle: (allow: boolean) => void
 }
 
-export const useEntityRegistry = create<EntityRegistryState>((set) => ({
+export const useEntityRegistry = create<EntityRegistryState>(() => ({
   revision: 0,
-  paletteRevision: 0,
-  includeDetail: false,
-  allowUnloadedToggle: false,
-  setAllowUnloadedToggle: (allowUnloadedToggle) => set({ allowUnloadedToggle })
+  inactiveRevision: 0,
+  paletteRevision: 0
 }))
 
-function computeIncludeDetail(): boolean {
+function rebuildFiles(): void {
+  const next: ActiveEntityFile[] = []
   for (const source of registeredSources.values()) {
-    if (source.includeDetail) return true
+    for (const file of source.files ?? []) next.push({ ...file, sourceId: source.id })
   }
-  return false
+  activeFiles = next.length ? next : EMPTY_FILES
 }
 
-function rebuildRegistry(): void {
-  for (const key of Object.keys(systemUrls)) {
-    delete systemUrls[key]
-  }
+function rebuildHierarchy(): void {
   entitySurfacesMap.clear()
+  entitySourceMap.clear()
   const allGroups: EntityNode[] = []
 
   for (const source of registeredSources.values()) {
-    for (const [k, urls] of Object.entries(source.assetUrls)) {
-      systemUrls[k] = urls
+    for (const [entityId, surface] of Object.entries(source.entitySurfaces ?? {})) {
+      entitySurfacesMap.set(entityId, surface)
     }
-    if (source.entitySurfaces) {
-      for (const [entityId, surface] of Object.entries(source.entitySurfaces)) {
-        entitySurfacesMap.set(entityId, surface)
-      }
+    const claim = (n: EntityNode) => {
+      entitySourceMap.set(n.id, source.id)
+      n.children?.forEach(claim)
     }
+    source.groups.forEach(claim)
     allGroups.push(...source.groups)
   }
 
   hierarchyData.children = allGroups
   invalidateTreeIndex(hierarchyData)
   rebuildEntityLinks(hierarchyData)
+}
+
+function bumpAll(): void {
   useEntityRegistry.setState(s => ({
     revision: s.revision + 1,
-    paletteRevision: s.paletteRevision + 1,
-    includeDetail: computeIncludeDetail()
+    inactiveRevision: s.inactiveRevision + 1,
+    paletteRevision: s.paletteRevision + 1
   }))
 }
 
-/** Register a dataset/model source's hierarchy groups, 3D asset URLs, and optional palette */
+/** Register a source's hierarchy and everything it declares about it */
 export function registerEntitySource(source: EntitySourceRegistration): void {
-  registeredSources.set(source.id, source)
-  rebuildRegistry()
+  registeredSources.set(source.id, { ...source })
+  rebuildHierarchy()
+  rebuildFiles()
+  bumpAll()
 }
 
-/** Unregister a previously registered dataset/model source */
+/** Unregister a previously registered source */
 export function unregisterEntitySource(sourceId: string): void {
-  if (registeredSources.delete(sourceId)) {
-    rebuildRegistry()
-  }
+  if (!registeredSources.delete(sourceId)) return
+  rebuildHierarchy()
+  rebuildFiles()
+  bumpAll()
 }
 
-/** Update a registered source's active group visibility or detail-chunk flag without rebuilding links */
-export function updateEntitySourceState(
-  sourceId: string,
-  patch: Pick<EntitySourceRegistration, 'isGroupVisible' | 'includeDetail'>
-): void {
+/** Change what a registered source declares; only the affected parts are rebuilt */
+export function updateEntitySource(sourceId: string, patch: EntitySourcePatch): void {
   const source = registeredSources.get(sourceId)
   if (!source) return
-  if (patch.isGroupVisible !== undefined) source.isGroupVisible = patch.isGroupVisible
-  if (patch.includeDetail !== undefined) source.includeDetail = patch.includeDetail
+  Object.assign(source, patch)
+
+  const hierarchyChanged = 'groups' in patch || 'entitySurfaces' in patch
+  if (hierarchyChanged) rebuildHierarchy()
+  if ('files' in patch) rebuildFiles()
+
   useEntityRegistry.setState(s => ({
-    revision: s.revision + 1,
-    includeDetail: computeIncludeDetail()
+    revision: hierarchyChanged || 'files' in patch ? s.revision + 1 : s.revision,
+    inactiveRevision: 'inactiveIds' in patch || 'inactiveTogglable' in patch ? s.inactiveRevision + 1 : s.inactiveRevision,
+    paletteRevision: 'vertexColors' in patch ? s.paletteRevision + 1 : s.paletteRevision
   }))
 }
 
-/** Update a registered source's tag palette without rebuilding hierarchy links */
-export function updateEntitySourcePalette(
-  sourceId: string,
-  tagPalette: ReadonlyArray<RgbTuple> | undefined
-): void {
-  const source = registeredSources.get(sourceId)
-  if (!source) return
-  source.tagPalette = tagPalette
-  useEntityRegistry.setState(s => ({ paletteRevision: s.paletteRevision + 1 }))
+/** Every model file any source wants drawn right now (stable array between changes) */
+export const getActiveEntityFiles = (): ReadonlyArray<ActiveEntityFile> => activeFiles
+
+/** Id of the source whose hierarchy contains this entity, if any */
+export const getEntitySourceId = (entityId: string): string | null =>
+  entitySourceMap.get(entityId) ?? null
+
+/** True when the entity's source says it is not available right now */
+export const isEntityInactive = (entityId: string): boolean => {
+  const sourceId = entitySourceMap.get(entityId)
+  if (!sourceId) return false
+  return registeredSources.get(sourceId)?.inactiveIds?.has(entityId) ?? false
 }
 
-/** Whether a top-level group is currently visible/loaded according to its owning source */
-export const isGroupVisible = (group: { id: string; name: string }): boolean => {
-  for (const source of registeredSources.values()) {
-    if (source.groups.some(g => g.id === group.id)) {
-      if (source.isGroupVisible) return source.isGroupVisible(group)
-      return source.isGroupVisibleByDefault ? source.isGroupVisibleByDefault(group) : true
-    }
-  }
-  return true
+/** True when the entity's source lets users toggle inactive entities anyway */
+export const isInactiveTogglable = (entityId: string): boolean => {
+  const sourceId = entitySourceMap.get(entityId)
+  return Boolean(sourceId && registeredSources.get(sourceId)?.inactiveTogglable)
 }
 
-/** Returns the active tag-indexed RGB palette from registered entity sources, if any */
-export const getTagPalette = (): ReadonlyArray<RgbTuple> | null => {
-  for (const source of registeredSources.values()) {
-    if (source.tagPalette) return source.tagPalette
-  }
-  return null
-}
+/** The vertex colouring a source declared, if any */
+export const getSourceVertexColors = (sourceId: string): EntityVertexColors | null =>
+  registeredSources.get(sourceId)?.vertexColors ?? null
 
-/** Returns an optional surface material hint declared by a source for an entity ID */
+/** Optional surface material hint declared by a source for an entity id */
 export const getEntitySurface = (entityId: string): EntitySurfaceKind | null =>
   entitySurfacesMap.get(entityId) ?? null

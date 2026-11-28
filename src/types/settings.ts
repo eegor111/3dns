@@ -28,6 +28,11 @@ interface SettingBase {
   description?: string
   /** Rendered only while this boolean is true (e.g. a speed slider under its on/off toggle) */
   showIf?: ValueSource<boolean>
+  /**
+   * Extension / capability ids this setting only works with (e.g. ['threejs'] for a 3D-only toggle).
+   * While one is off, the setting is greyed out with a note saying which; on a group, its whole content is.
+   */
+  requires?: string[]
 }
 
 export interface ToggleSetting extends SettingBase {
@@ -87,6 +92,10 @@ export interface GroupSetting extends Omit<SettingBase, 'label'> {
   title: string
   icon?: IconComponent
   aside?: React.ReactNode
+  /** Allow collapsing/expanding this section (state persists automatically) */
+  collapsible?: boolean
+  /** Start collapsed until the user expands it */
+  defaultCollapsed?: boolean
   children: SettingSpec[]
 }
 

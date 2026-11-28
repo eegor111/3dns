@@ -60,4 +60,13 @@ export type {
 
 export type { TransportState, TickCallback, StepCallback } from '../store/useStore'
 export type { LayoutState, PanelRefEntry } from '../store/layoutStore'
-export type { RgbTuple, EntitySurfaceKind, EntityNode, EntityAssetUrls, EntitySourceRegistration } from '../store/entityRegistry'
+export type {
+  RgbTuple,
+  EntitySurfaceKind,
+  EntityNode,
+  EntityFile,
+  ActiveEntityFile,
+  EntityVertexColors,
+  EntitySourceRegistration,
+  EntitySourcePatch
+} from '../store/entityRegistry'

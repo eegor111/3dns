@@ -1,11 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
+export type MouseDragPreset = 'orbit-pan' | 'pan-orbit'
+export type KeyboardLayout = 'wasd-pan' | 'wasd-orbit'
+
 export interface CameraState {
   showAxes: boolean
   showGrid: boolean
   showGizmo: boolean
-  showNavCluster: boolean
   showVaporwaveChamber: boolean
   showSelectionBounds: boolean
   showTargetReticle: boolean
@@ -21,13 +23,32 @@ export interface CameraState {
   autoRotate: boolean
   autoRotateSpeed: number
   rotateViewAction: { azimuth: number, polar: number } | null
-  activeNavAction: 'orbit' | 'pan' | 'zoom' | null
-  resetViewTrigger: number
+
+  // Global navigation controls
+  mouseDragPreset: MouseDragPreset
+  invertOrbit: boolean
+  invertPan: boolean
+  invertZoom: boolean
+
+  // Mouse sensitivities
+  mouseOrbitSpeed: number
+  mousePanSpeed: number
+  mouseZoomSpeed: number
+
+  // Touchpad sensitivities
+  touchpadScrollSpeed: number
+  touchpadPinchSpeed: number
+
+  // Keyboard controls
+  keyboardEnabled: boolean
+  keyboardLayout: KeyboardLayout
+  keyboardOrbitSpeed: number
+  keyboardPanSpeed: number
+  keyboardZoomSpeed: number
 
   setShowAxes: (show: boolean) => void
   setShowGrid: (show: boolean) => void
   setShowGizmo: (show: boolean) => void
-  setShowNavCluster: (show: boolean) => void
   setShowVaporwaveChamber: (show: boolean) => void
   setShowSelectionBounds: (show: boolean) => void
   setShowTargetReticle: (show: boolean) => void
@@ -40,15 +61,26 @@ export interface CameraState {
   setAutoRotate: (val: boolean) => void
   setAutoRotateSpeed: (val: number) => void
   setRotateViewAction: (action: { azimuth: number, polar: number } | null) => void
-  setActiveNavAction: (action: 'orbit' | 'pan' | 'zoom' | null) => void
-  triggerResetView: () => void
+  setMouseDragPreset: (preset: MouseDragPreset) => void
+  setInvertOrbit: (invert: boolean) => void
+  setInvertPan: (invert: boolean) => void
+  setInvertZoom: (invert: boolean) => void
+  setMouseOrbitSpeed: (speed: number) => void
+  setMousePanSpeed: (speed: number) => void
+  setMouseZoomSpeed: (speed: number) => void
+  setTouchpadScrollSpeed: (speed: number) => void
+  setTouchpadPinchSpeed: (speed: number) => void
+  setKeyboardEnabled: (enabled: boolean) => void
+  setKeyboardLayout: (layout: KeyboardLayout) => void
+  setKeyboardOrbitSpeed: (speed: number) => void
+  setKeyboardPanSpeed: (speed: number) => void
+  setKeyboardZoomSpeed: (speed: number) => void
 }
 
 export const useCameraStore = create<CameraState>()(persist((set) => ({
   showAxes: true,
   showGrid: false,
   showGizmo: true,
-  showNavCluster: true,
   showVaporwaveChamber: true, // Vaporwave laser grid floor and ceiling
   showSelectionBounds: true,  // Bounding box, bounding sphere, and centroid
   showTargetReticle: true,    // Camera focal target indicator
@@ -63,21 +95,34 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   autoRotate: false,
   autoRotateSpeed: 1.0,
   rotateViewAction: null,
-  activeNavAction: null,
-  resetViewTrigger: 0,
+
+  mouseDragPreset: 'orbit-pan',
+  invertOrbit: false,
+  invertPan: false,
+  invertZoom: false,
+
+  mouseOrbitSpeed: 1.0,
+  mousePanSpeed: 1.0,
+  mouseZoomSpeed: 1.0,
+
+  touchpadScrollSpeed: 1.0,
+  touchpadPinchSpeed: 1.0,
+
+  keyboardEnabled: true,
+  keyboardLayout: 'wasd-pan',
+  keyboardOrbitSpeed: 1.0,
+  keyboardPanSpeed: 1.0,
+  keyboardZoomSpeed: 1.0,
 
   setShowAxes: (showAxes) => set({ showAxes }),
   setShowGrid: (showGrid) => set({ showGrid }),
   setShowGizmo: (showGizmo) => set({ showGizmo }),
-  setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
   setShowVaporwaveChamber: (showVaporwaveChamber) => set({ showVaporwaveChamber }),
   setShowSelectionBounds: (showSelectionBounds) => set({ showSelectionBounds }),
   setShowTargetReticle: (showTargetReticle) => set({ showTargetReticle }),
   setShowCutawayHelper: (showCutawayHelper) => set({ showCutawayHelper }),
   setAllowTilt: (allowTilt) => set({ allowTilt }),
   setFov: (fov) => set({ fov }),
-  setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
-  triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 })),
   setCameraTelemetry: (cameraPosition, cameraTarget) => set((state) => {
     if (
       state.cameraPosition[0] === cameraPosition[0] &&
@@ -95,15 +140,34 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   setSmoothTime: (smoothTime) => set({ smoothTime }),
   setAutoRotate: (autoRotate) => set({ autoRotate }),
   setAutoRotateSpeed: (autoRotateSpeed) => set({ autoRotateSpeed }),
-  setRotateViewAction: (rotateViewAction) => set({ rotateViewAction })
+  setRotateViewAction: (rotateViewAction) => set({ rotateViewAction }),
+  setMouseDragPreset: (mouseDragPreset) => set({ mouseDragPreset }),
+  setInvertOrbit: (invertOrbit) => set({ invertOrbit }),
+  setInvertPan: (invertPan) => set({ invertPan }),
+  setInvertZoom: (invertZoom) => set({ invertZoom }),
+  setMouseOrbitSpeed: (mouseOrbitSpeed) => set({ mouseOrbitSpeed }),
+  setMousePanSpeed: (mousePanSpeed) => set({ mousePanSpeed }),
+  setMouseZoomSpeed: (mouseZoomSpeed) => set({ mouseZoomSpeed }),
+  setTouchpadScrollSpeed: (touchpadScrollSpeed) => set({ touchpadScrollSpeed }),
+  setTouchpadPinchSpeed: (touchpadPinchSpeed) => set({ touchpadPinchSpeed }),
+  setKeyboardEnabled: (keyboardEnabled) => set({ keyboardEnabled }),
+  setKeyboardLayout: (keyboardLayout) => set({ keyboardLayout }),
+  setKeyboardOrbitSpeed: (keyboardOrbitSpeed) => set({ keyboardOrbitSpeed }),
+  setKeyboardPanSpeed: (keyboardPanSpeed) => set({ keyboardPanSpeed }),
+  setKeyboardZoomSpeed: (keyboardZoomSpeed) => set({ keyboardZoomSpeed })
 }), {
   name: '3dns:camera',
   // Preferences persist; live telemetry and one-shot view commands do not
   partialize: (s) => ({
-    showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo, showNavCluster: s.showNavCluster,
+    showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo,
     showVaporwaveChamber: s.showVaporwaveChamber, showSelectionBounds: s.showSelectionBounds,
     showTargetReticle: s.showTargetReticle, showCutawayHelper: s.showCutawayHelper, allowTilt: s.allowTilt, fov: s.fov,
     dollyToCursor: s.dollyToCursor, smoothTime: s.smoothTime,
-    autoRotate: s.autoRotate, autoRotateSpeed: s.autoRotateSpeed
+    autoRotate: s.autoRotate, autoRotateSpeed: s.autoRotateSpeed,
+    mouseDragPreset: s.mouseDragPreset, invertOrbit: s.invertOrbit, invertPan: s.invertPan, invertZoom: s.invertZoom,
+    mouseOrbitSpeed: s.mouseOrbitSpeed, mousePanSpeed: s.mousePanSpeed, mouseZoomSpeed: s.mouseZoomSpeed,
+    touchpadScrollSpeed: s.touchpadScrollSpeed, touchpadPinchSpeed: s.touchpadPinchSpeed,
+    keyboardEnabled: s.keyboardEnabled, keyboardLayout: s.keyboardLayout,
+    keyboardOrbitSpeed: s.keyboardOrbitSpeed, keyboardPanSpeed: s.keyboardPanSpeed, keyboardZoomSpeed: s.keyboardZoomSpeed
   })
 }))

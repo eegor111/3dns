@@ -1,15 +1,15 @@
 import { Box, Move, Layers, Bug, Terminal } from 'lucide-react'
 import type { ExtensionSettingsSection } from '@core/types'
-import { bind } from '@core/store'
+import { bind, read } from '@core/store'
 import { useRenderStore } from './renderStore'
 import { useCameraStore } from './camera/cameraStore'
+import { auditMeshes } from './meshAudit'
 
-const auditMeshes = () => {
-  // Exposed by the entity renderer; prints a full table to the browser console
-  const audit = (window as unknown as { __inspectMeshes?: () => { total: number; mapped: number; unmapped: number; visibleCount: number } }).__inspectMeshes
-  if (!audit) return
-  const r = audit()
-  alert(`Mesh audit\nTotal: ${r.total}\nMapped: ${r.mapped}\nUnmapped (phantom): ${r.unmapped}\nVisible: ${r.visibleCount}\n\nFull table in the browser console (F12).`)
+const runAudit = () => {
+  const r = auditMeshes()
+  useRenderStore.getState().setLastAudit(
+    `${r.total} meshes in ${r.files} files: ${r.mapped} mapped, ${r.unmapped} phantom, ${r.visible} visible (table in console, F12)`
+  )
 }
 
 /**
@@ -63,7 +63,12 @@ export const threejsSettings: ExtensionSettingsSection = {
         { kind: 'toggle', id: 'pointsMode', label: 'Vertices', description: 'Show every vertex as a point', bind: bind(useRenderStore, 'pointsMode') },
         { kind: 'toggle', id: 'filterUnmapped', label: 'Hide phantom meshes', description: 'Meshes with no matching entity in the hierarchy', bind: bind(useRenderStore, 'filterUnmapped') },
         { kind: 'toggle', id: 'highlightUnmapped', label: 'Highlight phantom meshes', description: 'Force them visible as a neon wireframe', bind: bind(useRenderStore, 'highlightUnmapped') },
-        { kind: 'action', id: 'audit', label: 'Audit scene meshes', icon: Terminal, run: auditMeshes }
+        { kind: 'action', id: 'audit', label: 'Audit scene meshes', icon: Terminal, run: runAudit },
+        {
+          kind: 'telemetry', id: 'auditResult', label: 'Last audit',
+          source: read(useRenderStore, s => s.lastAudit),
+          showIf: read(useRenderStore, s => s.lastAudit !== null)
+        }
       ]
     }
   ]

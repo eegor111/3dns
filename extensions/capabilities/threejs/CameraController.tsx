@@ -3,6 +3,7 @@ import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useStore } from '@core/store'
 import { useRenderStore } from './renderStore'
+import { useCameraStore } from './camera/cameraStore'
 
 /** Padding applied to a target's radius when framing it (also used to predict the fly-in distance) */
 export const FRAME_PADDING = 1.5
@@ -66,6 +67,12 @@ export function CameraController() {
     let keyTimer: ReturnType<typeof setTimeout> | null = null
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      const cam = useCameraStore.getState()
+      if (!cam.keyboardEnabled) return
+
+      // Never hijack browser / app shortcuts (Ctrl/Cmd/Alt + key)
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+
       // Ignore if user is typing in an input, textarea, select or contentEditable
       const activeEl = document.activeElement
       if (
@@ -79,64 +86,75 @@ export function CameraController() {
       }
 
       const ctrl = controls as unknown as {
+        distance?: number
         truck?: (x: number, y: number, enableTransition?: boolean) => void
         rotate?: (azimuth: number, polar: number, enableTransition?: boolean) => void
         dolly?: (distance: number, enableTransition?: boolean) => void
       }
 
-      const isShift = e.shiftKey
-      const basePan = 0.08
-      const baseRot = 0.04
-      const baseZoom = 0.25
-      const speedMult = isShift ? 0.3 : 1.0 // Shift = slow
+      const dist = Math.max(ctrl.distance ?? 1.5, 0.05)
+      const speedMult = e.shiftKey ? 0.3 : 1.0 // Shift = slow precision
+      const panStep = dist * 0.05 * cam.keyboardPanSpeed * speedMult * (cam.invertPan ? -1 : 1)
+      const rotStep = 0.04 * cam.keyboardOrbitSpeed * speedMult * (cam.invertOrbit ? -1 : 1)
+      const zoomStep = dist * 0.12 * cam.keyboardZoomSpeed * speedMult * (cam.invertZoom ? -1 : 1)
 
+      const panAxis = (xDir: number, yDir: number) => {
+        if (typeof ctrl.truck === 'function') ctrl.truck(xDir * panStep, yDir * panStep, true)
+        useRenderStore.getState().setActiveNavAction('pan')
+      }
+      const orbitAxis = (azDir: number, polDir: number) => {
+        if (typeof ctrl.rotate === 'function') ctrl.rotate(azDir * rotStep, polDir * rotStep, true)
+        useRenderStore.getState().setActiveNavAction('orbit')
+      }
+
+      const wasdOrbits = cam.keyboardLayout === 'wasd-orbit'
       let handled = false
 
-      // 1. WASD Pan
+      // 1. WASD (pan by default, or orbit when swapped)
       if (e.code === 'KeyW') {
-        if (typeof ctrl.truck === 'function') ctrl.truck(0, basePan * speedMult, true)
-        useRenderStore.getState().setActiveNavAction('pan')
+        if (wasdOrbits) orbitAxis(0, -1)
+        else panAxis(0, -1) // truck(-y) moves camera up
         handled = true
       } else if (e.code === 'KeyS') {
-        if (typeof ctrl.truck === 'function') ctrl.truck(0, -basePan * speedMult, true)
-        useRenderStore.getState().setActiveNavAction('pan')
+        if (wasdOrbits) orbitAxis(0, 1)
+        else panAxis(0, 1) // truck(+y) moves camera down
         handled = true
       } else if (e.code === 'KeyA') {
-        if (typeof ctrl.truck === 'function') ctrl.truck(-basePan * speedMult, 0, true)
-        useRenderStore.getState().setActiveNavAction('pan')
+        if (wasdOrbits) orbitAxis(-1, 0)
+        else panAxis(-1, 0)
         handled = true
       } else if (e.code === 'KeyD') {
-        if (typeof ctrl.truck === 'function') ctrl.truck(basePan * speedMult, 0, true)
-        useRenderStore.getState().setActiveNavAction('pan')
+        if (wasdOrbits) orbitAxis(1, 0)
+        else panAxis(1, 0)
         handled = true
       }
 
-      // 2. Arrows Rotate
+      // 2. Arrow keys (orbit by default, or pan when swapped)
       else if (e.code === 'ArrowLeft') {
-        if (typeof ctrl.rotate === 'function') ctrl.rotate(-baseRot * speedMult, 0, true)
-        useRenderStore.getState().setActiveNavAction('orbit')
+        if (wasdOrbits) panAxis(-1, 0)
+        else orbitAxis(-1, 0)
         handled = true
       } else if (e.code === 'ArrowRight') {
-        if (typeof ctrl.rotate === 'function') ctrl.rotate(baseRot * speedMult, 0, true)
-        useRenderStore.getState().setActiveNavAction('orbit')
+        if (wasdOrbits) panAxis(1, 0)
+        else orbitAxis(1, 0)
         handled = true
       } else if (e.code === 'ArrowUp') {
-        if (typeof ctrl.rotate === 'function') ctrl.rotate(0, -baseRot * speedMult, true)
-        useRenderStore.getState().setActiveNavAction('orbit')
+        if (wasdOrbits) panAxis(0, -1)
+        else orbitAxis(0, -1)
         handled = true
       } else if (e.code === 'ArrowDown') {
-        if (typeof ctrl.rotate === 'function') ctrl.rotate(0, baseRot * speedMult, true)
-        useRenderStore.getState().setActiveNavAction('orbit')
+        if (wasdOrbits) panAxis(0, 1)
+        else orbitAxis(0, 1)
         handled = true
       }
 
-      // 3. +/- Zoom
+      // 3. +/- Dolly zoom
       else if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
-        if (typeof ctrl.dolly === 'function') ctrl.dolly(baseZoom * speedMult, true)
+        if (typeof ctrl.dolly === 'function') ctrl.dolly(zoomStep, true)
         useRenderStore.getState().setActiveNavAction('zoom')
         handled = true
       } else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') {
-        if (typeof ctrl.dolly === 'function') ctrl.dolly(-baseZoom * speedMult, true)
+        if (typeof ctrl.dolly === 'function') ctrl.dolly(-zoomStep, true)
         useRenderStore.getState().setActiveNavAction('zoom')
         handled = true
       }

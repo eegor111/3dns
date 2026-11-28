@@ -5,9 +5,9 @@ import {
   useStore,
   useEntityRegistry,
   hierarchyData,
-  systemUrls,
-  isGroupVisible,
-  getTagPalette,
+  getActiveEntityFiles,
+  getSourceVertexColors,
+  isEntityInactive,
   getEntitySurface,
   findNodeAndPath,
   getDescendantMeshIds,
@@ -20,15 +20,18 @@ import {
   getEntityRotations,
   hasEntityRotations
 } from '@core/store'
-import type { RgbTuple, SimulationBinding } from '@core/types'
+import type { EntityVertexColors, SimulationBinding } from '@core/types'
 import { useRenderStore } from './renderStore'
 import * as THREE from 'three'
 
-/** Applies a tag-indexed RGB palette (supplied by an entity source) to a mesh's vertex colors */
-function applyTagPaletteToMesh(mesh: THREE.Mesh, palette: ReadonlyArray<RgbTuple> | null): boolean {
-  if (!palette || !mesh.geometry) return false
-  const tags = (mesh.geometry.attributes._tissue_id || mesh.geometry.attributes._TISSUE_ID) as THREE.BufferAttribute
-  const colors = mesh.geometry.attributes.color as THREE.BufferAttribute
+/** Applies a source's vertex colouring (integer attribute -> colour table) to a mesh's vertex colors */
+function applyVertexColorsToMesh(mesh: THREE.Mesh, vertexColors: EntityVertexColors | null): boolean {
+  if (!vertexColors || !mesh.geometry) return false
+  const palette = vertexColors.table
+  // GLTFLoader lowercases custom attribute names, so accept both spellings
+  const attrs = mesh.geometry.attributes
+  const tags = (attrs[vertexColors.attribute] || attrs[vertexColors.attribute.toLowerCase()]) as THREE.BufferAttribute
+  const colors = attrs.color as THREE.BufferAttribute
   if (!tags || !colors) return false
 
   let modified = false
@@ -50,6 +53,7 @@ import {
   HIGHLIGHT_SELECT_LAYER, HIGHLIGHT_HOVER_LAYER, HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR, HIGHLIGHT_MARKED_COLOR
 } from './look/lookMaterial'
 import { getMatcapFullUrl, loadMatcapList } from './look/matcapLibrary'
+import { registerAuditScene } from './meshAudit'
 
 const HULL_VERT = /* glsl */ `
 #include <clipping_planes_pars_vertex>
@@ -195,7 +199,8 @@ class ModelErrorBoundary extends Component<{children: React.ReactNode}, {hasErro
   }
 }
 
-const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: string, hiddenIds: string[], includeDetail: boolean, systemId: string }) => {
+/** One model file from one source; `fileEntityId` is the entity the file draws as a whole, if declared */
+const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, sourceId: string, fileEntityId?: string, hiddenIds: string[] }) => {
   const { scene } = useGLTF(url)
   const setTargetBounds = useStore(state => state.setTargetBounds)
   const selectedNodeId = useStore(state => state.selectedNodeId)
@@ -205,11 +210,12 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
   const markedEntityIds = useStore(state => state.markedEntityIds)
   const linkEntities = useStore(state => state.linkEntities)
   const paletteRevision = useEntityRegistry(state => state.paletteRevision)
+  const inactiveRevision = useEntityRegistry(state => state.inactiveRevision)
 
   const activeColorTable = useMemo(() => {
     void paletteRevision
-    return getTagPalette()
-  }, [paletteRevision])
+    return getSourceVertexColors(sourceId)
+  }, [paletteRevision, sourceId])
 
   // Render settings (core render store)
   const wireframeMode = useRenderStore(state => state.wireframeMode)
@@ -447,38 +453,8 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
     return () => window.removeEventListener('pointerdown', handleGlobalPointerDown)
   }, [])
 
-  // Expose an interactive diagnostic audit command to the browser console: window.__inspectMeshes()
-  useEffect(() => {
-    (window as any).__inspectMeshes = () => {
-      const report: any[] = []
-      let total = 0
-      let unmapped = 0
-      let visibleCount = 0
-
-      scene.traverse((child: any) => {
-        if (child.isMesh && !child.userData.isCutGhost && !child.userData.isHullOutline) {
-          total++
-          const isUnmapped = child.userData.isUnmapped
-          if (isUnmapped) unmapped++
-          if (child.visible) visibleCount++
-
-          report.push({
-            name: child.userData.canonicalId || child.userData.name || child.name || '(unnamed)',
-            nodeId: child.userData.nodeId || '(none)',
-            status: isUnmapped ? '⚠️ UNMAPPED PHANTOM' : '✅ MAPPED',
-            visible: child.visible,
-            vertices: child.geometry?.attributes?.position?.count || 0,
-            triangles: child.geometry?.index ? child.geometry.index.count / 3 : 0
-          })
-        }
-      })
-
-      console.log(`%c=== 3DNS MESH & PHANTOM AUDIT ===`, 'color:#00ffff; font-weight:bold; font-size:14px;')
-      console.log(`Total Meshes: ${total} | Mapped: ${total - unmapped} | Unmapped (Phantom): ${unmapped} | Visible: ${visibleCount}`)
-      console.table(report)
-      return { total, mapped: total - unmapped, unmapped, visibleCount, meshes: report }
-    }
-  }, [scene])
+  // Let the mesh audit (meshAudit.ts) see this file's scene
+  useEffect(() => registerAuditScene(url, scene), [url, scene])
 
   useEffect(() => {
     const newMeshMap = new Map<string, THREE.Mesh[]>()
@@ -494,7 +470,7 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
     }
 
     const hiddenSet = new Set(hiddenIds)
-    const isSystemHidden = hiddenSet.has(systemId)
+    const isFileHidden = fileEntityId ? hiddenSet.has(fileEntityId) : false
 
     scene.traverse((child: any) => {
       // Cutaway ghosts and inverted-hull outlines are render helpers, not entities
@@ -529,9 +505,8 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
       }
 
       const canonicalId = child.userData.nodeId
-      const node = child.userData.node
       const pathNodes = child.userData.path || []
-      const isDetailMesh = node?.lock === 'detail' || node?.chunk === 'detail'
+      const isInactive = canonicalId ? isEntityInactive(canonicalId) : false
       const isUnmapped = child.userData.isUnmapped
 
       // Visibility checks (strictly per-node and ancestor-based; never cross-toggles .l and .r)
@@ -539,14 +514,14 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
       const isAncestorHidden = pathNodes.some((ancestor: any) => hiddenSet.has(ancestor.id))
 
       // Visibility resolution for actual geometry meshes:
-      if (isSystemHidden) {
+      if (isFileHidden) {
         child.visible = false
       } else if (isUnmapped && filterUnmapped && !highlightUnmapped) {
         // Automatically suppress phantom unmapped meshes so they don't remain as invisible click obstacles!
         child.visible = false
       } else if (isDirectlyHidden || isAncestorHidden) {
         child.visible = false
-      } else if (!includeDetail && isDetailMesh) {
+      } else if (isInactive) {
         child.visible = false
       } else {
         child.visible = true
@@ -614,9 +589,9 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
 
     // Apply active tag palette (if supplied by the entity source) to loaded meshes
     for (const mesh of newAllMeshes) {
-      applyTagPaletteToMesh(mesh, activeColorTable)
+      applyVertexColorsToMesh(mesh, activeColorTable)
     }
-  }, [scene, hiddenIds, includeDetail, matcap, defaultVertexColorMaterial, glassMaterial, clearMaterial, darkGlassMaterial, sharedPointsMaterial, pointsMode, filterUnmapped, highlightUnmapped, systemId, activeColorTable])
+  }, [scene, hiddenIds, inactiveRevision, matcap, defaultVertexColorMaterial, glassMaterial, clearMaterial, darkGlassMaterial, sharedPointsMaterial, pointsMode, filterUnmapped, highlightUnmapped, fileEntityId, activeColorTable])
 
   // Publish this scene's world bounds (mapped meshes only, regardless of user visibility) once per load,
   // so the camera pivot can be kept inside the loaded entities. Runs after the mapping traversal above.
@@ -642,7 +617,7 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
   // Instant O(1) runtime palette swaps across all loaded meshes without scene rebuilding
   useEffect(() => {
     for (const mesh of allMeshesRef.current) {
-      applyTagPaletteToMesh(mesh, activeColorTable)
+      applyVertexColorsToMesh(mesh, activeColorTable)
     }
   }, [activeColorTable])
 
@@ -843,7 +818,10 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
         unbindMesh(mesh)
       }
     }
-  }, [bindingRevision, scene, hiddenIds, includeDetail, selectedNodeId, hoveredNodeId, markedEntityIds, linkEntities, applyMaterialToMesh])
+    // Re-run only when bindings or the drawn mesh set change. Hover, selection and marks are applied by the
+    // highlight effect below; re-running here on every render disposed and re-cloned bound materials.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bindingRevision, scene, hiddenIds, inactiveRevision])
 
   // Targeted O(1) hover, selection & marked updates via pre-indexed mesh map (zero whole-scene traversals)
   useEffect(() => {
@@ -1460,44 +1438,21 @@ const MonolithicSystem = ({ url, hiddenIds, includeDetail, systemId }: { url: st
 }
 
 export function EntityRenderer({ visible = true }: { visible?: boolean }) {
-  // Re-render whenever model sources register, unregister, or change active groups/detail state
+  // Re-render whenever sources register, unregister, or change which files they want drawn
   useEntityRegistry(state => state.revision)
-  const includeDetail = useEntityRegistry(state => state.includeDetail)
   const hiddenNodeIds = useStore(state => state.hiddenNodeIds)
 
-  if (!visible) return null;
-
-  const activeSystems = hierarchyData.children.filter((sys: any) => isGroupVisible(sys))
+  if (!visible) return null
 
   return (
     <group>
-      {activeSystems.map((sys: any) => {
-        const safeName = sys.name.replace(/&/g, 'and').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
-        const sysUrls = systemUrls[safeName]
-        if (!sysUrls) return null;
-
-        const urlsToLoad: string[] = []
-        if (sysUrls.core) {
-          urlsToLoad.push(sysUrls.core)
-        }
-        if (includeDetail && sysUrls.detail) {
-          urlsToLoad.push(sysUrls.detail)
-        }
-
-        if (urlsToLoad.length === 0) return null;
-
-        return (
-          <React.Fragment key={sys.id}>
-            {urlsToLoad.map((url) => (
-              <ModelErrorBoundary key={url}>
-                <Suspense fallback={null}>
-                  <MonolithicSystem url={url} hiddenIds={hiddenNodeIds} includeDetail={includeDetail} systemId={sys.id} />
-                </Suspense>
-              </ModelErrorBoundary>
-            ))}
-          </React.Fragment>
-        )
-      })}
+      {getActiveEntityFiles().map(file => (
+        <ModelErrorBoundary key={file.url}>
+          <Suspense fallback={null}>
+            <ModelFile url={file.url} sourceId={file.sourceId} fileEntityId={file.entityId} hiddenIds={hiddenNodeIds} />
+          </Suspense>
+        </ModelErrorBoundary>
+      ))}
     </group>
   )
 }

@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { Settings } from 'lucide-react'
-import { useLayoutStore } from '@core/store'
-import { IconButton } from '@core/ui'
+import { PanelShell } from '@core/ui'
 import { askGemini } from './gemini'
 import { useAgentStore } from './agentStore'
 
@@ -34,37 +32,7 @@ export function AgentPanel() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: 'var(--font-ui)' }}>
-      <div
-        style={{
-          padding: '4px 8px',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: 'var(--text-xs)',
-            fontWeight: 'var(--font-weight-medium)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--text-secondary)'
-          }}
-        >
-          AI Agent
-        </h3>
-        <IconButton
-          icon={Settings}
-          label="AI Agent settings"
-          onTrigger={() => useLayoutStore.getState().openSettings('agent')}
-        />
-      </div>
-
+    <PanelShell title="AI Agent" settingsId="agent" layout="fill">
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px', padding: '12px', minHeight: 0 }}>
         <div
           style={{
@@ -142,6 +110,6 @@ export function AgentPanel() {
           </button>
         </div>
       </div>
-    </div>
+    </PanelShell>
   )
 }

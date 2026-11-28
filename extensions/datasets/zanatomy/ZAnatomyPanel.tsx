@@ -1,7 +1,7 @@
-import { Compass, Layers, Palette, RotateCcw, Settings } from 'lucide-react'
+import { Compass, Layers, Palette, RotateCcw } from 'lucide-react'
 import type { Binding, SettingSpec } from '@core/types'
-import { ActionGrid, ControlGroup, IconButton, SettingsList } from '@core/ui'
-import { bind, useLayoutStore, useStore } from '@core/store'
+import { PanelShell, SettingsList } from '@core/ui'
+import { bind, useStore } from '@core/store'
 import { zanatomyGroups } from './zanatomyData'
 import { isZAnatomySystemVisible, useZAnatomyStore, type ChunkMode, type ColorMode } from './zanatomyStore'
 
@@ -44,6 +44,7 @@ const zanatomyPanelSpecs: SettingSpec[] = [
           { value: 'contrast', label: 'Contrast', title: 'Distinct colors for adjacent structures' },
           { value: 'simplified', label: 'Simplified', title: 'High-level tissue categories' }
         ],
+        requires: ['threejs'],
         bind: bind(useZAnatomyStore, 'colorMode', (v: ColorMode) => useZAnatomyStore.getState().setColorMode(v))
       },
       {
@@ -51,75 +52,35 @@ const zanatomyPanelSpecs: SettingSpec[] = [
         id: 'eyeTracking',
         label: 'Eyes follow pointer',
         description: 'Eyeballs track the pointer with human saccades, then meet your gaze when idle',
+        requires: ['threejs'],
         bind: bind(useZAnatomyStore, 'eyeTracking', (v: boolean) => useZAnatomyStore.getState().setEyeTracking(v))
       }
     ]
   },
   {
     kind: 'group', id: 'systems', title: 'Body systems', icon: Layers, aside: 'Off saves RAM', children: systemToggles
+  },
+  {
+    kind: 'group', id: 'regions', title: 'Body regions', icon: Compass, requires: ['threejs'], children: [
+      {
+        kind: 'actions',
+        id: 'regionPresets',
+        actions: REGION_PRESETS.map(p => ({
+          id: p.id,
+          label: p.label,
+          icon: p.icon,
+          run: () => useStore.getState().setTargetBounds({ center: p.center, radius: p.radius })
+        }))
+      }
+    ]
   }
 ]
 
-/** Live Z-Anatomy controls: fidelity, tissue palette, body systems, and region framing. */
+/** Live Z-Anatomy controls: fidelity, tissue palette, body systems, and region framing (all data, see specs above). */
 export function ZAnatomyPanel() {
-  const setTargetBounds = useStore(s => s.setTargetBounds)
-
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-ui)' }}>
-      <div
-        style={{
-          padding: '4px 8px',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: 'var(--text-xs)',
-            fontWeight: 'var(--font-weight-medium)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--text-secondary)'
-          }}
-        >
-          Z-Anatomy
-        </h3>
-        <IconButton
-          icon={Settings}
-          label="Z-Anatomy settings"
-          onTrigger={() => useLayoutStore.getState().openSettings('zanatomy')}
-        />
-      </div>
-
-      <div
-        style={{
-          padding: '12px 12px 16px',
-          overflowY: 'auto',
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          gap: '20px'
-        }}
-      >
-        <SettingsList specs={zanatomyPanelSpecs} />
-
-        <ControlGroup title="Body regions" icon={Compass}>
-          <ActionGrid
-            items={REGION_PRESETS.map(p => ({
-              id: p.id,
-              label: p.label,
-              icon: p.icon,
-              onTrigger: () => setTargetBounds({ center: p.center, radius: p.radius })
-            }))}
-          />
-        </ControlGroup>
-      </div>
-    </div>
+    <PanelShell title="Z-Anatomy" settingsId="zanatomy">
+      <SettingsList specs={zanatomyPanelSpecs} scope="zanatomy.panel" />
+    </PanelShell>
   )
 }

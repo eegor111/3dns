@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { clearEntityRotations, setEntityRotation } from '@core/store'
+import { clearEntityRotations, findNodeAndPath, hierarchyData, setEntityRotation } from '@core/store'
 import type { EntityNode } from '@core/types'
-import { zanatomyGroups } from './zanatomyData'
 import { useZAnatomyStore } from './zanatomyStore'
 
 // Vertical clamp just short of the poles to avoid gimbal flip; horizontal yaw is unclamped (full 360°)
@@ -18,19 +17,8 @@ interface EyeRigData {
   rightPivot: [number, number, number]
 }
 
-function findNodeById(nodes: EntityNode[], id: string): EntityNode | null {
-  for (const node of nodes) {
-    if (node.id === id) return node
-    if (node.children) {
-      const found = findNodeById(node.children, id)
-      if (found) return found
-    }
-  }
-  return null
-}
-
 function collectEyeballRig(): EyeRigData | null {
-  const eyeballFolder = findNodeById(zanatomyGroups, 'Eyeball.g')
+  const eyeballFolder = findNodeAndPath(hierarchyData, 'Eyeball.g')?.node as EntityNode | undefined
   if (!eyeballFolder) return null
 
   const leftIds: string[] = []

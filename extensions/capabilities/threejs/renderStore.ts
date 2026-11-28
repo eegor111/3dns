@@ -105,12 +105,16 @@ export interface RenderState {
   /** MSAA samples while a post effect is active (the post chain replaces the canvas' own anti-aliasing) */
   postMultisampling: 0 | 2 | 4 | 8
 
+  /** Summary of the last mesh audit (not persisted) */
+  lastAudit: string | null
+
   // 3D Viewport Navigation UI State
   showNavCluster: boolean
   activeNavAction: 'orbit' | 'pan' | 'zoom' | null
   resetViewTrigger: number
 
   setWireframeMode: (val: boolean) => void
+  setLastAudit: (summary: string | null) => void
   setPointsMode: (val: boolean) => void
   setFilterUnmapped: (val: boolean) => void
   setHighlightUnmapped: (val: boolean) => void
@@ -179,11 +183,13 @@ export const useRenderStore = create<RenderState>()(
       aoHalfRes: true,
       postMultisampling: 4,
 
+      lastAudit: null,
       showNavCluster: true,
       activeNavAction: null,
       resetViewTrigger: 0,
 
       setWireframeMode: (wireframeMode) => set({ wireframeMode }),
+      setLastAudit: (lastAudit) => set({ lastAudit }),
       setPointsMode: (pointsMode) => set({ pointsMode }),
       setFilterUnmapped: (filterUnmapped) => set({ filterUnmapped }),
       setHighlightUnmapped: (highlightUnmapped) => set({ highlightUnmapped }),

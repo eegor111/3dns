@@ -45,7 +45,8 @@ What becomes easier, what becomes harder, what is now enforced and where.
 | [0008](0008-superimposing-through-shared-references.md) | Superimposing data goes through shared references | 2026-11-07 | 0014 (more reference kinds) |
 | [0009](0009-seed-with-best-established-items-in-absolute-units.md) | Seed each dataset with its best-established items, in absolute units | 2026-11-08 | |
 | [0010](0010-friction-hints-and-opt-in-reporting.md) | Friction hints: local by default, reported only on purpose | 2026-11-08 | |
-| [0011](0011-keys-belong-to-no-model.md) | Keys belong to no model; trees and meshes attach to them | 2026-11-11 | |
+| [0011](0011-keys-belong-to-no-model.md) | Keys belong to no model; trees and meshes attach to them | 2026-11-11 | 0015 (point 1: anchors own their keys) |
 | [0012](0012-extensions-per-source.md) | Extensions are per source, not per topic | 2026-11-11 | |
 | [0013](0013-capabilities-requires-contracts-in-core.md) | Capabilities, `requires`, and contracts in core | 2026-11-11 | |
-| [0014](0014-shared-reference-kinds.md) | Shared reference kinds: structures, substances, receptors, time, units | 2026-11-11 | |
+| [0014](0014-shared-reference-kinds.md) | Shared reference kinds: structures, substances, receptors, time, units | 2026-11-11 | 0015 (point 3: own versions of concepts get keys) |
+| [0015](0015-anchors-publish-keys-feeders-read-them.md) | Anchors publish keys; feeders read them | 2026-11-28 | |

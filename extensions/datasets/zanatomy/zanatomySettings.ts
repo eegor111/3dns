@@ -1,7 +1,24 @@
 import { PersonStanding, SlidersHorizontal, Wrench } from 'lucide-react'
-import type { ExtensionSettingsSection } from '@core/types'
+import type { ExtensionSettingsSection, SettingSpec } from '@core/types'
 import { bind } from '@core/store'
 import { useZAnatomyStore } from './zanatomyStore'
+
+/** Chunk editor: dev builds only (it saves through the Vite dev server) */
+const developerSettings: SettingSpec[] = import.meta.env.DEV
+  ? [
+      {
+        kind: 'group', id: 'developer', title: 'Developer', icon: Wrench, children: [
+          {
+            kind: 'toggle',
+            id: 'editChunkMode',
+            label: 'Edit chunk mode',
+            description: 'Reassign entities between core and detail chunks in the Explorer tree',
+            bind: bind(useZAnatomyStore, 'editChunkMode', (v) => useZAnatomyStore.getState().setEditChunkMode(v))
+          }
+        ]
+      }
+    ]
+  : []
 
 /**
  * Z-Anatomy settings shown in Settings > Z-Anatomy.
@@ -24,16 +41,6 @@ export const zanatomySettings: ExtensionSettingsSection = {
         }
       ]
     },
-    {
-      kind: 'group', id: 'developer', title: 'Developer', icon: Wrench, children: [
-        {
-          kind: 'toggle',
-          id: 'editChunkMode',
-          label: 'Edit chunk mode',
-          description: 'Reassign entities between core and detail chunks in the Explorer tree',
-          bind: bind(useZAnatomyStore, 'editChunkMode', (v) => useZAnatomyStore.getState().setEditChunkMode(v))
-        }
-      ]
-    }
+    ...developerSettings
   ]
 }

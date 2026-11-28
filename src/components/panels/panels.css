@@ -1,0 +1,63 @@
+/*
+ * Sidebar panel frame (PanelShell). Colors come only from theme roles.
+ * Header height matches one icon button plus padding, so panels line up with or without buttons.
+ */
+
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-ui);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+/* Panel titles are chrome (like VS Code view titles), not content: uppercase is intended here */
+.panel-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.panel-toolbar {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-body[data-layout="stack"] {
+  padding: 12px 12px 16px;
+  overflow-y: auto;
+  align-items: stretch;
+  gap: 20px;
+}

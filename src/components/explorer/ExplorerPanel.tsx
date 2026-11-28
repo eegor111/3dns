@@ -235,13 +235,13 @@ const UnifiedTreeRow = React.memo(({
   )
   const isTrailHovered = useExplorerStore(state => asSet(state.hoverTrailIds).has(item.id))
 
-  const includeDetail = useEntityRegistry(state => state.includeDetail)
+  const inactiveRevision = useEntityRegistry(state => state.inactiveRevision)
   const hiddenSet = useContext(HiddenSetContext)
   const isHidden = useMemo(() => {
     void hiddenSet
-    void includeDetail
+    void inactiveRevision
     return hasVisibilityTargets && visibilityEntityIds.every(eid => isEntityHidden(eid))
-  }, [hasVisibilityTargets, visibilityEntityIds, hiddenSet, includeDetail])
+  }, [hasVisibilityTargets, visibilityEntityIds, hiddenSet, inactiveRevision])
 
   const openTarget = item.open
   const currentPanelRef = useLayoutStore(state => (openTarget ? state.panelRefs[openTarget.panel]?.ref : undefined))

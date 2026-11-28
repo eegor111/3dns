@@ -1,7 +1,6 @@
 {
-  "$schema": "./palette.schema.json",
   "version": "1.0",
-  "comment": "Curated overrides and simplified tissue groups. This file is hand-maintained and will NEVER be overwritten by the automated harvester.",
+  "comment": "Hand-made display corrections for Z-Anatomy, one entry per quirk with a note (what, why, date), plus simplified tissue groups. Read by extensions/datasets/zanatomy at runtime. Never overwritten by the harvester. Supported material fields: natural_hex_override, key_hex_override (null = no change). context_tissue_override is not applied yet.",
   "material_overrides": {
     "Trapezius": {
       "note": "Z-Anatomy assigned Trapezius (muscle) material to 8 cardiovascular vessel meshes. In cardiovascular context, treats as vessel tone.",
@@ -12,6 +11,23 @@
     "Phonation": {
       "note": "Z-Anatomy key color was pure white. Override provides an active vocal cord hue if desired.",
       "key_hex_override": null
+    },
+    "Iris": {
+      "note": "Z-Anatomy's natural iris is near-black (#231111) and disappears behind the clear cornea. Lifted to light blue so it reads. Display choice, not anatomy. 2026-11-28.",
+      "natural_hex_override": "#74b4dc"
+    }
+  },
+  "entity_surfaces": {
+    "note": "Eye optics drawn see-through so the inner eye stays visible: wet clear cornea ('glass'), clear fluid chambers ('clear'), dark lens depth ('dark-glass'). Display choice, not anatomy. 2026-11-28.",
+    "surfaces": {
+      "Cornea.l": "glass",
+      "Cornea.r": "glass",
+      "Anterior chamber of eyeball.l": "clear",
+      "Anterior chamber of eyeball.r": "clear",
+      "Anterior segment of eyeball.l": "clear",
+      "Anterior segment of eyeball.r": "clear",
+      "Lens.l": "dark-glass",
+      "Lens.r": "dark-glass"
     }
   },
   "simplified_tissues": {

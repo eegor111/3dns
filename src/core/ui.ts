@@ -14,7 +14,8 @@ export {
   ListItem,
   Telemetry,
   Note,
-  ControlGroup
+  ControlGroup,
+  Tabs
 } from '../components/controls'
 
 export type {
@@ -32,9 +33,13 @@ export type {
   TelemetryProps,
   TelemetryStatus,
   NoteProps,
-  ControlGroupProps
+  ControlGroupProps,
+  TabsProps,
+  TabItem
 } from '../components/controls'
 
+export { PanelShell } from '../components/panels/PanelShell'
+export type { PanelShellProps } from '../components/panels/PanelShell'
 export { FlagButton } from '../components/FlagDialog'
 export { SettingsList } from '../components/settings/SettingsList'
 export { AssemblyIcon } from '../components/icons/AssemblyIcon'

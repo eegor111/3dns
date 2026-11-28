@@ -1,29 +1,25 @@
 import React from 'react'
-import type { EntityNode } from '@core/types'
 import { AssemblyIcon } from '@core/ui'
-import { zanatomyGroups } from './zanatomyData'
+import { lockOf, zanatomyGroups, type ZAnatomyNode } from './zanatomyData'
 import { useZAnatomyStore } from './zanatomyStore'
 
 /** Dev-only chunk editor toggle rendered in the Explorer tree row's `trailing` slot when editChunkMode is active */
 export const AnatomyChunkToggle: React.FC<{
-  node: EntityNode
+  node: ZAnatomyNode
   rootSystemId: string
   chunkStatus: 'core' | 'detail' | 'mixed'
 }> = ({ node, rootSystemId, chunkStatus }) => {
-  const isCoreLocked = node.lock === 'core' || (node.locked && node.chunk === 'core')
-  const isDetailLocked = node.lock === 'detail' || (node.locked && node.chunk === 'detail')
-  const isLocked = Boolean(isCoreLocked || isDetailLocked)
+  const lock = lockOf(node)
+  const isLocked = lock !== null
 
   const handleToggleCore = async (e: React.MouseEvent) => {
     e.stopPropagation()
     if (isLocked) return
 
     const newChunk = chunkStatus === 'core' ? 'detail' : 'core'
-    const previousChunks = new Map<EntityNode, string | undefined>()
-    const applyToAll = (n: EntityNode) => {
-      const childCoreLocked = n.lock === 'core' || (n.locked && n.chunk === 'core')
-      const childDetailLocked = n.lock === 'detail' || (n.locked && n.chunk === 'detail')
-      if (n.type === 'mesh' && !childCoreLocked && !childDetailLocked) {
+    const previousChunks = new Map<ZAnatomyNode, string | undefined>()
+    const applyToAll = (n: ZAnatomyNode) => {
+      if (n.type === 'mesh' && lockOf(n) === null) {
         previousChunks.set(n, n.chunk)
         n.chunk = newChunk
       }
@@ -105,9 +101,9 @@ export const AnatomyChunkToggle: React.FC<{
         opacity: isLocked ? 0.35 : 0.9
       }}
       title={
-        isCoreLocked
+        lock === 'core'
           ? 'Locked to CORE (Protected by Whitelist)'
-          : isDetailLocked
+          : lock === 'detail'
             ? 'Locked to DETAIL (Hard Barrier / Blacklist)'
             : `Chunk: ${chunkStatus.toUpperCase()} (Click to toggle)`
       }

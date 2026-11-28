@@ -4,13 +4,46 @@ import { bind } from '@core/store'
 import { useCameraStore, type CameraState } from './cameraStore'
 import { KeyboardHint, MouseHint, TouchpadHint } from './ControlHints'
 
-type ControlKey = 'dollyToCursor' | 'smoothTime' | 'allowTilt'
+type ControlKey =
+  | 'dollyToCursor'
+  | 'smoothTime'
+  | 'allowTilt'
+  | 'mouseDragPreset'
+  | 'invertOrbit'
+  | 'invertPan'
+  | 'invertZoom'
+  | 'mouseOrbitSpeed'
+  | 'mousePanSpeed'
+  | 'mouseZoomSpeed'
+  | 'touchpadScrollSpeed'
+  | 'touchpadPinchSpeed'
+  | 'keyboardEnabled'
+  | 'keyboardLayout'
+  | 'keyboardOrbitSpeed'
+  | 'keyboardPanSpeed'
+  | 'keyboardZoomSpeed'
 
 const CONTROL_DEFAULTS: Pick<CameraState, ControlKey> = {
   dollyToCursor: true,
   smoothTime: 0.25,
-  allowTilt: true
+  allowTilt: true,
+  mouseDragPreset: 'orbit-pan',
+  invertOrbit: false,
+  invertPan: false,
+  invertZoom: false,
+  mouseOrbitSpeed: 1.0,
+  mousePanSpeed: 1.0,
+  mouseZoomSpeed: 1.0,
+  touchpadScrollSpeed: 1.0,
+  touchpadPinchSpeed: 1.0,
+  keyboardEnabled: true,
+  keyboardLayout: 'wasd-pan',
+  keyboardOrbitSpeed: 1.0,
+  keyboardPanSpeed: 1.0,
+  keyboardZoomSpeed: 1.0
 }
+
+const keyboardOn = bind(useCameraStore, 'keyboardEnabled')
 
 export const resetControls = () => {
   useCameraStore.setState(CONTROL_DEFAULTS)
@@ -21,10 +54,19 @@ export const resetControls = () => {
  */
 export const controlsSettings: SettingSpec[] = [
   {
-    kind: 'group', id: 'general', title: 'General', icon: Move, children: [
+    kind: 'group', id: 'general', title: 'General', icon: Move, collapsible: true, children: [
+      {
+        kind: 'choice', id: 'mouseDragPreset', label: 'Primary drag',
+        description: 'Left / 1-finger drag; right / 2-finger does the other',
+        options: [
+          { value: 'orbit-pan', label: 'Orbit', title: 'Left / 1-finger drag orbits; right / middle / 2-finger pans' },
+          { value: 'pan-orbit', label: 'Pan', title: 'Left / 1-finger drag pans; right / middle / 2-finger orbits' }
+        ],
+        bind: bind(useCameraStore, 'mouseDragPreset')
+      },
       {
         kind: 'toggle', id: 'dollyToCursor', label: 'Zoom towards cursor',
-        description: 'Scroll zoom aims at the mouse pointer',
+        description: 'Scroll and pinch zoom aim at the pointer',
         bind: bind(useCameraStore, 'dollyToCursor')
       },
       {
@@ -36,22 +78,91 @@ export const controlsSettings: SettingSpec[] = [
         kind: 'toggle', id: 'allowTilt', label: 'Allow vertical tilt',
         description: 'Let the camera orbit above and below the horizon',
         bind: bind(useCameraStore, 'allowTilt')
+      },
+      {
+        kind: 'toggle', id: 'invertOrbit', label: 'Invert orbit',
+        bind: bind(useCameraStore, 'invertOrbit')
+      },
+      {
+        kind: 'toggle', id: 'invertPan', label: 'Invert pan',
+        bind: bind(useCameraStore, 'invertPan')
+      },
+      {
+        kind: 'toggle', id: 'invertZoom', label: 'Invert zoom',
+        bind: bind(useCameraStore, 'invertZoom')
       }
     ]
   },
   {
-    kind: 'group', id: 'mouse', title: 'Mouse', icon: Mouse, children: [
+    kind: 'group', id: 'mouse', title: 'Mouse', icon: Mouse, collapsible: true, children: [
+      {
+        kind: 'slider', id: 'mouseOrbitSpeed', label: 'Orbit sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        bind: bind(useCameraStore, 'mouseOrbitSpeed')
+      },
+      {
+        kind: 'slider', id: 'mousePanSpeed', label: 'Pan sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        bind: bind(useCameraStore, 'mousePanSpeed')
+      },
+      {
+        kind: 'slider', id: 'mouseZoomSpeed', label: 'Zoom sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        bind: bind(useCameraStore, 'mouseZoomSpeed')
+      },
       { kind: 'custom', id: 'mouseHint', component: MouseHint }
     ]
   },
   {
-    kind: 'group', id: 'touchpad', title: 'Touchpad', icon: Laptop, children: [
+    kind: 'group', id: 'touchpad', title: 'Touchpad', icon: Laptop, collapsible: true, children: [
+      {
+        kind: 'slider', id: 'touchpadScrollSpeed', label: 'Two-finger sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        bind: bind(useCameraStore, 'touchpadScrollSpeed')
+      },
+      {
+        kind: 'slider', id: 'touchpadPinchSpeed', label: 'Pinch zoom sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        bind: bind(useCameraStore, 'touchpadPinchSpeed')
+      },
       { kind: 'custom', id: 'touchpadHint', component: TouchpadHint }
     ]
   },
   {
-    kind: 'group', id: 'keyboard', title: 'Keyboard', icon: Keyboard, children: [
-      { kind: 'custom', id: 'keyboardHint', component: KeyboardHint }
+    kind: 'group', id: 'keyboard', title: 'Keyboard', icon: Keyboard, collapsible: true, children: [
+      {
+        kind: 'toggle', id: 'keyboardEnabled', label: 'Enable keyboard navigation',
+        description: 'Move the camera with WASD, Arrow keys, and +/-',
+        bind: keyboardOn
+      },
+      {
+        kind: 'choice', id: 'keyboardLayout', label: 'Key mapping',
+        options: [
+          { value: 'wasd-pan', label: 'WASD Pan', title: 'WASD pans, Arrow keys orbit' },
+          { value: 'wasd-orbit', label: 'WASD Orbit', title: 'WASD orbits, Arrow keys pan' }
+        ],
+        showIf: keyboardOn,
+        bind: bind(useCameraStore, 'keyboardLayout')
+      },
+      {
+        kind: 'slider', id: 'keyboardOrbitSpeed', label: 'Orbit sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        showIf: keyboardOn,
+        bind: bind(useCameraStore, 'keyboardOrbitSpeed')
+      },
+      {
+        kind: 'slider', id: 'keyboardPanSpeed', label: 'Pan sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        showIf: keyboardOn,
+        bind: bind(useCameraStore, 'keyboardPanSpeed')
+      },
+      {
+        kind: 'slider', id: 'keyboardZoomSpeed', label: 'Zoom sensitivity',
+        min: 0.2, max: 3, step: 0.1, unit: '×',
+        showIf: keyboardOn,
+        bind: bind(useCameraStore, 'keyboardZoomSpeed')
+      },
+      { kind: 'custom', id: 'keyboardHint', showIf: keyboardOn, component: KeyboardHint }
     ]
   },
   {

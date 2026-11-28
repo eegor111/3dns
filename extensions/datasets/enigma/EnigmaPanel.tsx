@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, Compass, CornerUpRight, Eye, Search, Settings, Waypoints } from 'lucide-react'
-import { hoverEntity, useLayoutStore, useStore } from '@core/store'
-import { ActionGrid, Choice, ControlGroup, IconButton, List, ListItem, Note, Slider, Telemetry, TextField, Toggle } from '@core/ui'
+import { Activity, Compass, CornerUpRight, Eye, Search, Waypoints } from 'lucide-react'
+import { hoverEntity, useStore } from '@core/store'
+import { ActionGrid, Choice, ControlGroup, List, ListItem, Note, PanelShell, Slider, Telemetry, TextField, Toggle } from '@core/ui'
 import {
   enigmaNodeBounds,
   enigmaNodeClickTarget,
@@ -88,116 +88,32 @@ export function EnigmaPanel() {
   }
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-ui)' }}>
-      <div
-        style={{
-          padding: '4px 8px',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: 'var(--text-xs)',
-            fontWeight: 'var(--font-weight-medium)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--text-secondary)'
-          }}
-        >
-          ENIGMA
-        </h3>
-        <IconButton
-          icon={Settings}
-          label="ENIGMA settings"
-          onTrigger={() => useLayoutStore.getState().openSettings('enigma')}
-        />
-      </div>
-
-      <div
-        style={{
-          padding: '12px 12px 16px',
-          overflowY: 'auto',
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          gap: '20px'
-        }}
-      >
-        {status === 'loading' || status === 'idle' ? (
-          <Note>Loading ENIGMA dataset…</Note>
-        ) : status === 'error' ? (
-          <Note>ENIGMA data could not be loaded.</Note>
-        ) : (
-          <>
-            {/* 1. Exploration: Selected region's connections */}
-            {selectedRegion && (
-              <ControlGroup title="Selected region" icon={Waypoints} tone="selection" aside={`${connectedPartners.length} links`}>
-                <Telemetry label="Region" value={enigmaRegionLabel(selectedRegion)} title={enigmaRegionLabel(selectedRegion)} />
-                <Telemetry label="Type" value={selectedRegion.type} />
-                {connectedPartners.length === 0 ? (
-                  <Note>No connections survive at the {density.toFixed(0)}% cutoff.</Note>
-                ) : (
-                  <List maxHeight={220}>
-                    {connectedPartners.map(({ partner, weight, functionalWeight }) => {
-                      const { primaryMesh } = enigmaNodeClickTarget(partner)
-                      return (
-                        <ListItem
-                          key={partner.id}
-                          title={enigmaRegionLabel(partner)}
-                          subtitle={`Structural ${weight.toFixed(1)} · Functional ${functionalWeight.toFixed(2)}`}
-                          hint={primaryMesh ? 'Select this region' : 'Not mapped to a loaded 3D mesh'}
-                          trailing={<CornerUpRight size={12} />}
-                          onClick={() => handleSelectRegion(partner)}
-                          onMouseEnter={() => hoverEntity(primaryMesh)}
-                          onMouseLeave={() => hoverEntity(null)}
-                        />
-                      )
-                    })}
-                  </List>
-                )}
-              </ControlGroup>
-            )}
-
-            {/* 2. Exploration: Browse & search all 82 regions (ranked by hub degree) */}
-            <ControlGroup title="Brain regions" icon={Compass} aside={`${rankedRegions.length} of ${nodes.length}`}>
-              <div style={{ padding: '4px 0 6px' }}>
-                <TextField
-                  label="Search ENIGMA regions"
-                  type="search"
-                  icon={Search}
-                  placeholder="Hippocampus, thalamus…"
-                  value={query}
-                  onChange={setQuery}
-                />
-              </div>
-              <Choice
-                layout="segmented"
-                options={REGION_FILTERS}
-                value={regionFilter}
-                onChange={setRegionFilter}
-              />
-              {rankedRegions.length === 0 ? (
-                <Note>No regions match this filter.</Note>
+    <PanelShell title="ENIGMA" settingsId="enigma">
+      {status === 'loading' || status === 'idle' ? (
+        <Note>Loading ENIGMA dataset…</Note>
+      ) : status === 'error' ? (
+        <Note>ENIGMA data could not be loaded.</Note>
+      ) : (
+        <>
+          {/* 1. Exploration: Selected region's connections */}
+          {selectedRegion && (
+            <ControlGroup title="Selected region" icon={Waypoints} tone="selection" aside={`${connectedPartners.length} links`}>
+              <Telemetry label="Region" value={enigmaRegionLabel(selectedRegion)} title={enigmaRegionLabel(selectedRegion)} />
+              <Telemetry label="Type" value={selectedRegion.type} />
+              {connectedPartners.length === 0 ? (
+                <Note>No connections survive at the {density.toFixed(0)}% cutoff.</Note>
               ) : (
-                <List maxHeight={260}>
-                  {rankedRegions.map(({ node, degree }) => {
-                    const { primaryMesh } = enigmaNodeClickTarget(node)
-                    const isSelected = selectedRegion?.id === node.id
+                <List maxHeight={220}>
+                  {connectedPartners.map(({ partner, weight, functionalWeight }) => {
+                    const { primaryMesh } = enigmaNodeClickTarget(partner)
                     return (
                       <ListItem
-                        key={node.id}
-                        title={enigmaRegionLabel(node)}
-                        selected={isSelected}
-                        trailing={`${degree}`}
+                        key={partner.id}
+                        title={enigmaRegionLabel(partner)}
+                        subtitle={`Structural ${weight.toFixed(1)} · Functional ${functionalWeight.toFixed(2)}`}
                         hint={primaryMesh ? 'Select this region' : 'Not mapped to a loaded 3D mesh'}
-                        onClick={() => handleSelectRegion(node)}
+                        trailing={<CornerUpRight size={12} />}
+                        onClick={() => handleSelectRegion(partner)}
                         onMouseEnter={() => hoverEntity(primaryMesh)}
                         onMouseLeave={() => hoverEntity(null)}
                       />
@@ -206,58 +122,100 @@ export function EnigmaPanel() {
                 </List>
               )}
             </ControlGroup>
+          )}
 
-            {/* 3. Live controls below: Cutoff filtering & 3D overlay */}
-            <ControlGroup title="Connection cutoff" icon={Activity}>
-              <Slider
-                label="Persistence cutoff"
-                description="Higher values keep only the strongest, most persistent connections."
-                min={0}
-                max={99}
-                step={0.5}
-                unit="%"
-                value={density}
-                onChange={setDensity}
+          {/* 2. Exploration: Browse & search all 82 regions (ranked by hub degree) */}
+          <ControlGroup title="Brain regions" icon={Compass} aside={`${rankedRegions.length} of ${nodes.length}`}>
+            <div style={{ padding: '4px 0 6px' }}>
+              <TextField
+                label="Search ENIGMA regions"
+                type="search"
+                icon={Search}
+                placeholder="Hippocampus, thalamus…"
+                value={query}
+                onChange={setQuery}
               />
-              <Telemetry label="Active connections" value={edges.length} />
-              <Telemetry label="Graph" value={isConnected ? 'Connected' : 'Fragmented'} status={isConnected ? 'ok' : 'warn'} />
-              <ActionGrid
-                label="Presets"
-                columns={2}
-                items={[
-                  { id: 'full', label: 'Full web', title: '0%', onTrigger: () => setDensity(0) },
-                  { id: 'optimal', label: 'Optimal peak', title: `${optimalPercentile.toFixed(1)}%`, onTrigger: () => setDensity(optimalPercentile) },
-                  { id: 'bottleneck', label: 'Bottleneck', title: `${percolationPercentile.toFixed(1)}%`, onTrigger: () => setDensity(percolationPercentile) },
-                  { id: 'trunk', label: 'Core trunk', title: '95%', onTrigger: () => setDensity(95) }
-                ]}
-              />
-            </ControlGroup>
+            </div>
+            <Choice
+              layout="segmented"
+              options={REGION_FILTERS}
+              value={regionFilter}
+              onChange={setRegionFilter}
+            />
+            {rankedRegions.length === 0 ? (
+              <Note>No regions match this filter.</Note>
+            ) : (
+              <List maxHeight={260}>
+                {rankedRegions.map(({ node, degree }) => {
+                  const { primaryMesh } = enigmaNodeClickTarget(node)
+                  const isSelected = selectedRegion?.id === node.id
+                  return (
+                    <ListItem
+                      key={node.id}
+                      title={enigmaRegionLabel(node)}
+                      selected={isSelected}
+                      trailing={`${degree}`}
+                      hint={primaryMesh ? 'Select this region' : 'Not mapped to a loaded 3D mesh'}
+                      onClick={() => handleSelectRegion(node)}
+                      onMouseEnter={() => hoverEntity(primaryMesh)}
+                      onMouseLeave={() => hoverEntity(null)}
+                    />
+                  )
+                })}
+              </List>
+            )}
+          </ControlGroup>
 
-            <ControlGroup title="3D overlay" icon={Eye}>
-              <Toggle
-                label="Show in 3D"
-                description="Draw ENIGMA connections and region anchors over the 3D scene"
-                value={showIn3D}
-                onChange={setShowIn3D}
-              />
-              <Toggle
-                label="Tracts"
-                description="Structural connection curves between regions"
-                value={showTracts}
-                disabled={!showIn3D}
-                onChange={setShowTracts}
-              />
-              <Toggle
-                label="Region nodes"
-                description="Anchor spheres for the 82 Desikan-Killiany regions"
-                value={showNodes}
-                disabled={!showIn3D}
-                onChange={setShowNodes}
-              />
-            </ControlGroup>
-          </>
-        )}
-      </div>
-    </div>
+          {/* 3. Live controls below: Cutoff filtering & 3D overlay */}
+          <ControlGroup title="Connection cutoff" icon={Activity}>
+            <Slider
+              label="Persistence cutoff"
+              description="Higher values keep only the strongest, most persistent connections."
+              min={0}
+              max={99}
+              step={0.5}
+              unit="%"
+              value={density}
+              onChange={setDensity}
+            />
+            <Telemetry label="Active connections" value={edges.length} />
+            <Telemetry label="Graph" value={isConnected ? 'Connected' : 'Fragmented'} status={isConnected ? 'ok' : 'warn'} />
+            <ActionGrid
+              label="Presets"
+              columns={2}
+              items={[
+                { id: 'full', label: 'Full web', title: '0%', onTrigger: () => setDensity(0) },
+                { id: 'optimal', label: 'Optimal peak', title: `${optimalPercentile.toFixed(1)}%`, onTrigger: () => setDensity(optimalPercentile) },
+                { id: 'bottleneck', label: 'Bottleneck', title: `${percolationPercentile.toFixed(1)}%`, onTrigger: () => setDensity(percolationPercentile) },
+                { id: 'trunk', label: 'Core trunk', title: '95%', onTrigger: () => setDensity(95) }
+              ]}
+            />
+          </ControlGroup>
+
+          <ControlGroup title="3D overlay" icon={Eye}>
+            <Toggle
+              label="Show in 3D"
+              description="Draw ENIGMA connections and region anchors over the 3D scene"
+              value={showIn3D}
+              onChange={setShowIn3D}
+            />
+            <Toggle
+              label="Tracts"
+              description="Structural connection curves between regions"
+              value={showTracts}
+              disabled={!showIn3D}
+              onChange={setShowTracts}
+            />
+            <Toggle
+              label="Region nodes"
+              description="Anchor spheres for the 82 Desikan-Killiany regions"
+              value={showNodes}
+              disabled={!showIn3D}
+              onChange={setShowNodes}
+            />
+          </ControlGroup>
+        </>
+      )}
+    </PanelShell>
   )
 }

@@ -1,14 +1,14 @@
 import React from 'react'
-import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, EntityNode, ExtensionTreeItem } from '@core/types'
+import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, ExtensionTreeItem } from '@core/types'
 import { findNodeAndPath, hierarchyData } from '@core/store'
-import { getChunkStatus, zanatomyGroups } from './zanatomyData'
-import { isZAnatomySystemVisible, useZAnatomyStore } from './zanatomyStore'
+import { collectIds, getChunkStatus, lockOf, zanatomyGroups, type ZAnatomyNode } from './zanatomyData'
+import { isEditingChunks, isZAnatomySystemVisible, useZAnatomyStore } from './zanatomyStore'
 import { AnatomyChunkToggle } from './AnatomyChunkToggle'
 
 let chunkCache = new WeakMap<object, 'core' | 'detail' | 'mixed'>()
 let chunkCacheVersion = -1
 
-function cachedChunkStatus(node: EntityNode, version: number): 'core' | 'detail' | 'mixed' {
+function cachedChunkStatus(node: ZAnatomyNode, version: number): 'core' | 'detail' | 'mixed' {
   if (version !== chunkCacheVersion) {
     chunkCache = new WeakMap()
     chunkCacheVersion = version
@@ -22,21 +22,22 @@ function cachedChunkStatus(node: EntityNode, version: number): 'core' | 'detail'
 }
 
 export function buildZAnatomyTreeItems(): ExtensionTreeItem[] {
-  const { visibleSystems, chunkMode, editChunkMode, hideUnavailable, chunkVersion } = useZAnatomyStore.getState()
+  const state = useZAnatomyStore.getState()
+  const { visibleSystems, chunkMode, hideUnavailable, chunkVersion } = state
+  const editChunkMode = isEditingChunks(state)
   const hideDetail = !editChunkMode && chunkMode === 'core' && hideUnavailable
 
-  const mapNode = (node: EntityNode, rootSystemId: string): ExtensionTreeItem | null => {
+  const mapNode = (node: ZAnatomyNode, rootSystemId: string): ExtensionTreeItem | null => {
     const chunkStatus = cachedChunkStatus(node, chunkVersion)
     if (hideDetail && chunkStatus === 'detail') return null
 
     const isUnloaded = chunkMode === 'core' && chunkStatus === 'detail'
-    const isCoreLocked = node.lock === 'core' || (node.locked && node.chunk === 'core')
-    const isDetailLocked = node.lock === 'detail' || (node.locked && node.chunk === 'detail')
+    const lock = lockOf(node)
 
     let color: string | undefined
     if (editChunkMode) {
-      if (isCoreLocked) color = 'var(--text-success)'
-      else if (isDetailLocked) color = 'var(--text-danger)'
+      if (lock === 'core') color = 'var(--text-success)'
+      else if (lock === 'detail') color = 'var(--text-danger)'
     }
 
     const mappedChildren: ExtensionTreeItem[] | undefined = node.children?.length
@@ -69,15 +70,9 @@ export function buildZAnatomyTreeItems(): ExtensionTreeItem[] {
 
 export function gatherLoadedZAnatomyIds(): string[] {
   const { visibleSystems } = useZAnatomyStore.getState()
-  const allIds: string[] = []
-  const gather = (n: EntityNode) => {
-    allIds.push(n.id)
-    n.children?.forEach(gather)
-  }
-  zanatomyGroups
+  return zanatomyGroups
     .filter(sys => isZAnatomySystemVisible(visibleSystems, sys))
-    .forEach(gather)
-  return allIds
+    .flatMap(collectIds)
 }
 
 export function useZAnatomyTreeRevision(): string {
@@ -92,8 +87,8 @@ export function useZAnatomyTreeRevision(): string {
 export function resolveZAnatomyEntity(entityId: string): EntityMetadata | null {
   const info = findNodeAndPath(hierarchyData, entityId)
   if (!info) return null
-  const node = info.node as EntityNode
-  const path = info.path as EntityNode[]
+  const node = info.node as ZAnatomyNode
+  const path = info.path as ZAnatomyNode[]
 
   const breadcrumbs: EntityBreadcrumb[] = path.slice(1).map(ancestor => ({
     id: ancestor.id,

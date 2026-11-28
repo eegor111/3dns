@@ -26,6 +26,8 @@
     "accent-primary": "3dns.accent-yellow",
     "accent-secondary": "3dns.flame-red",
     "accent-selection": "3dns.selection-cyan",
+    "entity-hover": "#FF2A1B",
+    "entity-marked": "#FFD700",
     "accent-warning": "3dns.accent-yellow",
     "accent-alert": "3dns.accent-yellow",
     "accent-success": "vscode.green",

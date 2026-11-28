@@ -6,9 +6,10 @@ import { MatcapControl } from './MatcapControl'
 
 /**
  * Look playground: every visual aid as a setting on the core render store.
- * Group captions say what each costs:
+ * Group captions show estimated GPU cost:
  *  - Free: shader math inside the existing draw calls, no extra passes
- *  - Post: mounts the post-processing chain (an extra full-screen pass) while on
+ *  - Low: extra draw pass on highlighted meshes only (no post-processing)
+ *  - Medium / High: mounts the full-screen post-processing chain while on
  */
 
 const pct = (v: number) => `${Math.round(v * 100)}%`
@@ -57,7 +58,7 @@ const aoOn = bind(useRenderStore, 'aoEnabled')
 
 export const lookSettings: SettingSpec[] = [
   {
-    kind: 'group', id: 'highlight', title: 'Highlight fill', icon: Highlighter, aside: 'Free', children: [
+    kind: 'group', id: 'highlight', title: 'Highlight fill', icon: Highlighter, aside: 'Free', collapsible: true, children: [
       {
         kind: 'choice', id: 'highlightFill', label: 'Fill',
         description: 'How selected and hovered structures are colored',
@@ -76,7 +77,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'hullOutline', title: 'Outside outline', icon: Sparkles, aside: 'Light', children: [
+    kind: 'group', id: 'hullOutline', title: 'Outside outline', icon: Sparkles, aside: 'Low', collapsible: true, children: [
       {
         kind: 'toggle', id: 'hullOutlineEnabled', label: 'Outside outline',
         description: 'Cartoon-style cyan (selected) and red (hovered) outline behind the mesh; no post-processing',
@@ -87,7 +88,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'contours', title: 'Contour lines', icon: PenLine, aside: 'Post', children: [
+    kind: 'group', id: 'contours', title: 'Contour lines', icon: PenLine, aside: 'Medium', collapsible: true, children: [
       { kind: 'toggle', id: 'contoursEnabled', label: 'Contour lines', description: 'Outline and inner crests of the selected structure', bind: contoursOn },
       { kind: 'toggle', id: 'contoursOnHover', label: 'On hover too', showIf: contoursOn, bind: bind(useRenderStore, 'contoursOnHover') },
       { kind: 'toggle', id: 'contourSilhouette', label: 'Outer outline', showIf: contoursOn, bind: bind(useRenderStore, 'contourSilhouette') },
@@ -116,7 +117,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'context', title: 'Focus + context', icon: Focus, aside: 'Free', children: [
+    kind: 'group', id: 'context', title: 'Focus + context', icon: Focus, aside: 'Free', collapsible: true, children: [
       {
         kind: 'slider', id: 'contextDesaturate', label: 'Desaturate the rest',
         description: 'While something is selected, everything else loses its color',
@@ -130,7 +131,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'shape', title: 'Shape shading', icon: Sun, aside: 'Free', children: [
+    kind: 'group', id: 'shape', title: 'Shape shading', icon: Sun, aside: 'Free', collapsible: true, children: [
       {
         kind: 'slider', id: 'rimStrength', label: 'Rim shading',
         description: 'Soft edge toward each outline; separates overlapping structures',
@@ -172,7 +173,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'depth', title: 'Depth cue', icon: Mountain, aside: 'Free', children: [
+    kind: 'group', id: 'depth', title: 'Depth cue', icon: Mountain, aside: 'Free', collapsible: true, children: [
       {
         kind: 'slider', id: 'depthFade', label: 'Depth fade',
         description: 'Structures behind the orbit pivot fade into the background',
@@ -190,7 +191,7 @@ export const lookSettings: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'ao', title: 'Ambient occlusion', icon: Layers2, aside: 'Post · heavier', children: [
+    kind: 'group', id: 'ao', title: 'Ambient occlusion', icon: Layers2, aside: 'High', collapsible: true, children: [
       { kind: 'toggle', id: 'aoEnabled', label: 'Ambient occlusion', description: 'Darkens crevices where structures meet', bind: aoOn },
       {
         kind: 'slider', id: 'aoRadius', label: 'Radius', min: 0.002, max: 0.1, step: 0.002, format: (v) => `${(v * 100).toFixed(1)} cm`,

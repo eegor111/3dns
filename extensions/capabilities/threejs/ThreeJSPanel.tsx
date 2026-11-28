@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import { Camera, Eye, Scissors, Settings } from 'lucide-react'
+import { Camera, Eye, Scissors } from 'lucide-react'
 import type { SettingSpec } from '@core/types'
-import { IconButton, SettingsList } from '@core/ui'
-import { bind, read, useLayoutStore } from '@core/store'
+import type { TabItem } from '@core/ui'
+import { PanelShell, SettingsList, Tabs } from '@core/ui'
+import { bind, read, usePersistedState } from '@core/store'
 import { useCameraStore } from './camera/cameraStore'
 import { controlsSettings } from './camera/controlsSettings'
 import { useRenderStore } from './renderStore'
@@ -14,7 +14,7 @@ const setFov = (fov: number) => useCameraStore.getState().setFov(fov)
 
 const viewControlSpecs: SettingSpec[] = [
   {
-    kind: 'group', id: 'camera', title: 'Camera', icon: Camera, children: [
+    kind: 'group', id: 'camera', title: 'Camera', icon: Camera, collapsible: true, children: [
       { kind: 'slider', id: 'fov', label: 'Field of view', min: 20, max: 90, step: 1, unit: '°', bind: bind(useCameraStore, 'fov') },
       {
         kind: 'actions', id: 'lensPresets', label: 'Lens presets', actions: [
@@ -26,7 +26,7 @@ const viewControlSpecs: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, children: [
+    kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, collapsible: true, children: [
       { kind: 'toggle', id: 'cutawayEnabled', label: 'Cutaway', description: 'While something is selected, clear what blocks the view of it', bind: bind(useRenderStore, 'cutawayEnabled') },
       {
         kind: 'choice', id: 'cutawayMode', label: 'Method',
@@ -51,7 +51,7 @@ const viewControlSpecs: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'overlays', title: 'Viewport overlays', icon: Eye, children: [
+    kind: 'group', id: 'overlays', title: 'Viewport overlays', icon: Eye, collapsible: true, children: [
       { kind: 'toggle', id: 'chamber', label: 'Laser chamber', description: 'Floor grid at 0 m and ceiling at 2.1 m', bind: bind(useCameraStore, 'showVaporwaveChamber') },
       { kind: 'toggle', id: 'selectionBounds', label: 'Selection bounds', description: 'Bounding box, sphere and centroid of the selection', bind: bind(useCameraStore, 'showSelectionBounds') },
       { kind: 'toggle', id: 'cutawayHelper', label: 'Cutaway plane', description: 'Show the active cut plane, its anchor and offset from the pivot', bind: bind(useCameraStore, 'showCutawayHelper') },
@@ -64,7 +64,7 @@ const viewControlSpecs: SettingSpec[] = [
   }
 ]
 
-const TABS: { id: ThreeJSTab; label: string }[] = [
+const TABS: TabItem<ThreeJSTab>[] = [
   { id: 'view', label: 'View' },
   { id: 'controls', label: 'Controls' },
   { id: 'shading', label: 'Shading' }
@@ -72,96 +72,27 @@ const TABS: { id: ThreeJSTab; label: string }[] = [
 
 /** Unified Three.js live controls panel: View, Controls (mouse/touchpad/keyboard), and Shading. */
 export function ThreeJSPanel() {
-  const [activeTab, setActiveTab] = useState<ThreeJSTab>('view')
+  const [activeTab, setActiveTab] = usePersistedState<ThreeJSTab>('threejs:panelTab', 'view')
 
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-ui)' }}>
-      {/* Header with Settings shortcut */}
-      <div
-        style={{
-          padding: '4px 8px',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '8px'
-        }}
-      >
-        <h3
-          style={{
-            margin: 0,
-            fontSize: 'var(--text-xs)',
-            fontWeight: 'var(--font-weight-medium)',
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--text-secondary)'
-          }}
-        >
-          Three.js
-        </h3>
-        <IconButton
-          icon={Settings}
-          label="Three.js settings"
-          onTrigger={() => useLayoutStore.getState().openSettings('threejs')}
+    <PanelShell
+      title="Three.js"
+      settingsId="threejs"
+      toolbar={
+        <Tabs
+          label="Three.js controls"
+          tabs={TABS}
+          value={activeTab}
+          onChange={setActiveTab}
+          aside={activeTab === 'shading'
+            ? <span title="Estimated GPU cost for each shading section (Free, Low, Medium, High)">GPU cost</span>
+            : undefined}
         />
-      </div>
-
-      {/* Sub-tabs */}
-      <div
-        role="tablist"
-        aria-label="Three.js controls"
-        style={{
-          display: 'flex',
-          backgroundColor: 'var(--bg-header)',
-          borderBottom: '1px solid var(--ui-border)',
-          padding: '0 8px',
-          gap: '12px'
-        }}
-      >
-        {TABS.map(tab => {
-          const isActive = activeTab === tab.id
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                borderBottom: isActive ? '2px solid var(--accent-active)' : '2px solid transparent',
-                padding: '6px 4px',
-                fontFamily: 'var(--font-ui)',
-                fontSize: 'var(--text-xs)',
-                fontWeight: isActive ? 'var(--font-weight-medium)' : 'var(--font-weight-regular)',
-                color: isActive ? 'var(--text-strong)' : 'var(--text-secondary)',
-                cursor: 'pointer'
-              }}
-            >
-              {tab.label}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Body */}
-      <div
-        style={{
-          padding: '12px 12px 16px',
-          overflowY: 'auto',
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          gap: '20px'
-        }}
-      >
-        {activeTab === 'view' && <SettingsList specs={viewControlSpecs} />}
-        {activeTab === 'controls' && <SettingsList specs={controlsSettings} />}
-        {activeTab === 'shading' && <SettingsList specs={lookSettings} />}
-      </div>
-    </div>
+      }
+    >
+      {activeTab === 'view' && <SettingsList specs={viewControlSpecs} scope="threejs.view" />}
+      {activeTab === 'controls' && <SettingsList specs={controlsSettings} scope="threejs.controls" />}
+      {activeTab === 'shading' && <SettingsList specs={lookSettings} scope="threejs.shading" />}
+    </PanelShell>
   )
 }

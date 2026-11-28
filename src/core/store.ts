@@ -4,7 +4,8 @@
  */
 export { useStore, hoverEntity, subscribeToTick, subscribeToStep } from '../store/useStore'
 export { useLayoutStore } from '../store/layoutStore'
-export { useExtensionStore, useActiveExtensions } from '../store/extensionStore'
+export { useUIStateStore, usePersistedState } from '../store/uiStateStore'
+export { useExtensionStore, useActiveExtensions, useMissingRequirements } from '../store/extensionStore'
 export { useThemeStore } from '../theme/themeStore'
 export { bind, read } from '../store/bind'
 
@@ -59,15 +60,16 @@ export {
 // Generic entity hierarchy, 3D model source registration, and link helpers
 export {
   hierarchyData,
-  systemUrls,
-  isGroupVisible,
-  getTagPalette,
-  getEntitySurface,
   useEntityRegistry,
   registerEntitySource,
   unregisterEntitySource,
-  updateEntitySourceState,
-  updateEntitySourcePalette
+  updateEntitySource,
+  getActiveEntityFiles,
+  getEntitySourceId,
+  isEntityInactive,
+  isInactiveTogglable,
+  getSourceVertexColors,
+  getEntitySurface
 } from '../store/entityRegistry'
 export { getEntityIdsByStructure, getLinkedEntityIds, areLinked } from '../store/entityLinks'
 export {

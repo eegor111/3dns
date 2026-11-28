@@ -6,12 +6,55 @@ import { registerVariable, unregisterVariablesForExtension } from './variableReg
 import { registerModel, unregisterModelsForExtension } from './simulationEngine'
 import { registerBinding, unregisterBindingsForExtension } from './bindingRegistry'
 
+/**
+ * An extension runs when its own switch is on AND everything in its `requires` runs (ADR 0013).
+ * Turning a capability off therefore stops what depends on it, and turning it back on restarts them;
+ * the dependents' own switches are left as the user set them.
+ */
+export function resolveRunning(
+  registered: Record<string, ExtensionManifest>,
+  active: Record<string, boolean>
+): Set<string> {
+  const running = new Set<string>()
+  const state = new Map<string, boolean>()
+  const visit = (id: string, trail: Set<string>): boolean => {
+    const known = state.get(id)
+    if (known !== undefined) return known
+    const ext = registered[id]
+    if (!ext || !active[id] || trail.has(id)) return false
+    trail.add(id)
+    const ok = (ext.requires ?? []).every(dep => visit(dep, trail))
+    trail.delete(id)
+    state.set(id, ok)
+    if (ok) running.add(id)
+    return ok
+  }
+  for (const id of Object.keys(registered)) visit(id, new Set())
+  return running
+}
+
+function startExtension(extension: ExtensionManifest) {
+  extension.variables?.forEach(v => registerVariable(v, extension.id))
+  extension.models?.forEach(m => registerModel(m, extension.id))
+  extension.bindings?.forEach(b => registerBinding(b, extension.id))
+  extension.onActivate?.()
+}
+
+function stopExtension(extension: ExtensionManifest) {
+  extension.onDeactivate?.()
+  if (extension.variables) unregisterVariablesForExtension(extension.id)
+  if (extension.models) unregisterModelsForExtension(extension.id)
+  if (extension.bindings) unregisterBindingsForExtension(extension.id)
+}
+
 interface ExtensionState {
   registeredExtensions: Record<string, ExtensionManifest>;
+  /** Each extension's own on/off switch (what the user chose) */
   activeExtensions: Record<string, boolean>;
 
   registerExtension: (extension: ExtensionManifest, defaultActive?: boolean) => void;
   toggleExtension: (id: string) => void;
+  /** Extensions that are actually running: switched on, with every requirement running */
   getActiveExtensions: () => ExtensionManifest[];
 }
 
@@ -19,61 +62,35 @@ export const useExtensionStore = create<ExtensionState>()(persist((set, get) => 
   registeredExtensions: {},
   activeExtensions: {},
 
+  // Discovery registers requirements first (core/discoverExtensions.ts), so they are already known here
   registerExtension: (extension, defaultActive = true) => {
     const isActive = get().activeExtensions[extension.id] ?? defaultActive;
-    if (isActive) {
-      if (extension.variables) {
-        extension.variables.forEach(v => registerVariable(v, extension.id));
-      }
-      if (extension.models) {
-        extension.models.forEach(m => registerModel(m, extension.id));
-      }
-      if (extension.bindings) {
-        extension.bindings.forEach(b => registerBinding(b, extension.id));
-      }
-      if (extension.onActivate) {
-        extension.onActivate();
-      }
+    const registeredExtensions = { ...get().registeredExtensions, [extension.id]: extension };
+    const activeExtensions = { ...get().activeExtensions, [extension.id]: isActive };
+    if (resolveRunning(registeredExtensions, activeExtensions).has(extension.id)) {
+      startExtension(extension);
     }
-    set((state) => ({
-      registeredExtensions: { ...state.registeredExtensions, [extension.id]: extension },
-      activeExtensions: { ...state.activeExtensions, [extension.id]: isActive }
-    }));
+    set({ registeredExtensions, activeExtensions });
   },
 
   toggleExtension: (id) => {
-    const isActive = get().activeExtensions[id];
-    const extension = get().registeredExtensions[id];
+    const { registeredExtensions, activeExtensions } = get();
+    const before = resolveRunning(registeredExtensions, activeExtensions);
+    const nextActive = { ...activeExtensions, [id]: !activeExtensions[id] };
+    const after = resolveRunning(registeredExtensions, nextActive);
 
-    if (isActive) {
-      if (extension?.onDeactivate) extension.onDeactivate();
-      if (extension?.variables) unregisterVariablesForExtension(id);
-      if (extension?.models) unregisterModelsForExtension(id);
-      if (extension?.bindings) unregisterBindingsForExtension(id);
-    } else {
-      if (extension?.variables) {
-        extension.variables.forEach(v => registerVariable(v, extension.id));
-      }
-      if (extension?.models) {
-        extension.models.forEach(m => registerModel(m, extension.id));
-      }
-      if (extension?.bindings) {
-        extension.bindings.forEach(b => registerBinding(b, extension.id));
-      }
-      if (extension?.onActivate) extension.onActivate();
-    }
+    // Registration order is dependency order: stop dependents first, start requirements first
+    const order = Object.values(registeredExtensions);
+    [...order].reverse().forEach(ext => { if (before.has(ext.id) && !after.has(ext.id)) stopExtension(ext) });
+    order.forEach(ext => { if (!before.has(ext.id) && after.has(ext.id)) startExtension(ext) });
 
-    set((state) => ({
-      activeExtensions: { ...state.activeExtensions, [id]: !isActive }
-    }));
+    set({ activeExtensions: nextActive });
   },
 
   getActiveExtensions: () => {
     const { registeredExtensions, activeExtensions } = get();
-    return Object.keys(activeExtensions)
-      .filter(id => activeExtensions[id])
-      .map(id => registeredExtensions[id])
-      .filter(Boolean);
+    const running = resolveRunning(registeredExtensions, activeExtensions);
+    return Object.values(registeredExtensions).filter(ext => running.has(ext.id));
   }
 }), {
   // Keep persisted storage key so existing users retain their enabled/disabled extension choices
@@ -99,13 +116,29 @@ export const useExtensionStore = create<ExtensionState>()(persist((set, get) => 
   partialize: (state) => ({ activeExtensions: state.activeExtensions })
 }));
 
+/** Extensions that are actually running (switched on, with every requirement running) */
 export const useActiveExtensions = () => {
   const activeExtensions = useExtensionStore(state => state.activeExtensions);
   const registeredExtensions = useExtensionStore(state => state.registeredExtensions);
   return useMemo(() => {
-    return Object.keys(activeExtensions)
-      .filter(id => activeExtensions[id])
-      .map(id => registeredExtensions[id])
-      .filter(Boolean);
+    const running = resolveRunning(registeredExtensions, activeExtensions);
+    return Object.values(registeredExtensions).filter(ext => running.has(ext.id));
   }, [activeExtensions, registeredExtensions]);
+};
+
+/**
+ * Names of the extensions in `requires` that are not running right now (empty = all there).
+ * Used to grey out single controls that only work with a capability, e.g. a 3D-only toggle.
+ */
+export const useMissingRequirements = (requires?: string[]): string[] => {
+  const activeExtensions = useExtensionStore(state => state.activeExtensions);
+  const registeredExtensions = useExtensionStore(state => state.registeredExtensions);
+  const key = requires?.join('|') ?? '';
+  return useMemo(() => {
+    if (!key) return [];
+    const running = resolveRunning(registeredExtensions, activeExtensions);
+    return key.split('|')
+      .filter(id => !running.has(id))
+      .map(id => registeredExtensions[id]?.name || registeredExtensions[id]?.label || id);
+  }, [key, activeExtensions, registeredExtensions]);
 };

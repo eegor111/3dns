@@ -1,4 +1,4 @@
-import { hierarchyData, useEntityRegistry } from '../../store/entityRegistry'
+import { hierarchyData, isEntityInactive, isInactiveTogglable, type EntityNode } from '../../store/entityRegistry'
 import { useStore } from '../../store/useStore'
 import { findNodeAndPath } from '../../utils/treeUtils'
 import { useExplorerStore } from './explorerStore'
@@ -7,27 +7,19 @@ import { useExplorerStore } from './explorerStore'
 // Tree helpers (pure)
 // ---------------------------------------------------------------------------
 
-export const isDetailNode = (n: any): boolean => n.lock === 'detail' || n.chunk === 'detail'
-
-export const getChunkStatus = (n: any): 'core' | 'detail' | 'mixed' => {
-  if (n.type === 'mesh' && (!n.children || n.children.length === 0)) {
-    return isDetailNode(n) ? 'detail' : 'core'
-  }
-
-  let coreCount = 0
-  let detailCount = 0
-  const countMeshes = (item: any) => {
+/** True when every mesh in this branch is inactive (its source says it is not available right now) */
+export const isBranchInactive = (n: EntityNode): boolean => {
+  let active = 0
+  let inactive = 0
+  const walk = (item: EntityNode) => {
     if (item.type === 'mesh') {
-      if (isDetailNode(item)) detailCount++
-      else coreCount++
+      if (isEntityInactive(item.id)) inactive++
+      else active++
     }
-    item.children?.forEach(countMeshes)
+    item.children?.forEach(walk)
   }
-  countMeshes(n)
-
-  if (coreCount > 0 && detailCount > 0) return 'mixed'
-  if (detailCount > 0 && coreCount === 0) return 'detail'
-  return 'core'
+  walk(n)
+  return inactive > 0 && active === 0
 }
 
 /** The node and all of its descendants' ids */
@@ -69,8 +61,7 @@ export const resolveNode = (id: string | null | undefined): any | null => {
 export const computeIsHidden = (
   node: any,
   ancestorIds: string[],
-  hiddenSet: Set<string>,
-  includeDetail: boolean
+  hiddenSet: Set<string>
 ): boolean => {
   if (hiddenSet.size === 0) return false
   if (hiddenSet.has(node.id) || ancestorIds.some(id => hiddenSet.has(id))) return true
@@ -80,7 +71,7 @@ export const computeIsHidden = (
   const checkAllHidden = (n: any): boolean => {
     if (hiddenSet.has(n.id)) return true
     if (n.type === 'mesh' && (!n.children || n.children.length === 0)) {
-      if (!includeDetail && isDetailNode(n)) return true
+      if (isEntityInactive(n.id)) return true
       hasActiveChild = true
       return false
     }
@@ -99,17 +90,14 @@ export const isEntityHidden = (id: string | null | undefined): boolean => {
   const node = resolveNode(id)
   if (!node) return false
   const { hiddenNodeIds } = useStore.getState()
-  const { includeDetail } = useEntityRegistry.getState()
-  return computeIsHidden(node, findAncestors(node).map(a => a.id), new Set(hiddenNodeIds), includeDetail)
+  return computeIsHidden(node, findAncestors(node).map(a => a.id), new Set(hiddenNodeIds))
 }
 
-/** Detail-chunk nodes can't be toggled while detail chunks are unloaded (unless editing chunks) */
+/** Branches whose meshes are all inactive can't be toggled, unless their source allows it */
 export const canToggleEntityVisibility = (id: string | null | undefined): boolean => {
   const node = resolveNode(id)
   if (!node) return false
-  const { includeDetail, allowUnloadedToggle } = useEntityRegistry.getState()
-  const isUnloaded = !includeDetail && getChunkStatus(node) === 'detail'
-  return !isUnloaded || allowUnloadedToggle
+  return !isBranchInactive(node) || isInactiveTogglable(node.id)
 }
 
 /** True if any entity ID in the list can currently have its visibility toggled */
@@ -157,10 +145,9 @@ export const toggleEntityVisibility = (id: string | null | undefined) => {
   if (!node || !canToggleEntityVisibility(node.id)) return
 
   const { hiddenNodeIds } = useStore.getState()
-  const { includeDetail } = useEntityRegistry.getState()
   const before = new Set(hiddenNodeIds)
   const ancestors = findAncestors(node)
-  const isHidden = computeIsHidden(node, ancestors.map(a => a.id), before, includeDetail)
+  const isHidden = computeIsHidden(node, ancestors.map(a => a.id), before)
   const branchIds = collectIds(node)
   const next = new Set(before)
 

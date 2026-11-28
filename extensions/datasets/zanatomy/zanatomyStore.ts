@@ -1,12 +1,14 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { EntityFile, EntitySourcePatch } from '@core/types'
+import { updateEntitySource, useStore } from '@core/store'
 import {
-  updateEntitySourcePalette,
-  updateEntitySourceState,
-  useEntityRegistry,
-  useStore
-} from '@core/store'
-import { isZAnatomyGroupVisibleByDefault, zanatomyGroups } from './zanatomyData'
+  collectDetailMeshIds,
+  collectIds,
+  isZAnatomyGroupVisibleByDefault,
+  zanatomyGroupFiles,
+  zanatomyGroups
+} from './zanatomyData'
 import { resolveZAnatomyPalette, type ColorMode } from './zanatomyPalette'
 
 export type ChunkMode = 'core' | 'anatomical'
@@ -54,16 +56,44 @@ interface ZAnatomyState {
   bumpChunkVersion: () => void
 }
 
-function syncSourceState(state: Pick<ZAnatomyState, 'visibleSystems' | 'chunkMode'>) {
-  updateEntitySourceState('zanatomy', {
-    isGroupVisible: (group) => isZAnatomySystemVisible(state.visibleSystems, group),
-    includeDetail: state.chunkMode === 'anatomical'
-  })
+// --- What Z-Anatomy declares to Core (viewers only follow this; see EntitySourceRegistration) ---
+
+/** GLB files to draw now: core file of every visible system, plus its detail file at Anatomical fidelity */
+function filesFor(state: Pick<ZAnatomyState, 'visibleSystems' | 'chunkMode'>): EntityFile[] {
+  const files: EntityFile[] = []
+  for (const sys of zanatomyGroups) {
+    if (!isZAnatomySystemVisible(state.visibleSystems, sys)) continue
+    const urls = zanatomyGroupFiles[sys.id]
+    if (urls?.core) files.push({ url: urls.core, entityId: sys.id })
+    if (state.chunkMode === 'anatomical' && urls?.detail) files.push({ url: urls.detail, entityId: sys.id })
+  }
+  return files
 }
 
-function syncSourcePalette(state: Pick<ZAnatomyState, 'colorMode' | 'customPalette'>) {
-  updateEntitySourcePalette('zanatomy', resolveZAnatomyPalette(state.colorMode, state.customPalette))
+/** Detail meshes are switched off at Core fidelity */
+function inactiveFor(state: Pick<ZAnatomyState, 'chunkMode'>): ReadonlySet<string> {
+  return state.chunkMode === 'core' ? collectDetailMeshIds() : new Set()
 }
+
+function vertexColorsFor(state: Pick<ZAnatomyState, 'colorMode' | 'customPalette'>): EntitySourcePatch['vertexColors'] {
+  return { attribute: '_TISSUE_ID', table: resolveZAnatomyPalette(state.colorMode, state.customPalette) }
+}
+
+/** The chunk editor writes chunk_rules.json through the dev server, so it only exists in dev builds */
+export const isEditingChunks = (state: Pick<ZAnatomyState, 'editChunkMode'>): boolean =>
+  import.meta.env.DEV && state.editChunkMode
+
+/** Everything Z-Anatomy declares, for registering on activate */
+export function zanatomySourceState(state: ZAnatomyState): EntitySourcePatch {
+  return {
+    files: filesFor(state),
+    inactiveIds: inactiveFor(state),
+    inactiveTogglable: isEditingChunks(state),
+    vertexColors: vertexColorsFor(state)
+  }
+}
+
+const declare = (patch: EntitySourcePatch) => updateEntitySource('zanatomy', patch)
 
 export const useZAnatomyStore = create<ZAnatomyState>()(
   persist(
@@ -89,12 +119,7 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
         if (nextVisible && sysGroup) {
           const coreHidden = useStore.getState().hiddenNodeIds
           if (coreHidden.length > 0) {
-            const sysIds = new Set<string>()
-            const gather = (n: { id: string; children?: { id: string; children?: unknown[] }[] }) => {
-              sysIds.add(n.id)
-              n.children?.forEach(c => gather(c as { id: string; children?: { id: string; children?: unknown[] }[] }))
-            }
-            gather(sysGroup)
+            const sysIds = new Set(collectIds(sysGroup))
             const nextHidden = coreHidden.filter(id => !sysIds.has(id))
             if (nextHidden.length !== coreHidden.length) {
               useStore.getState().setHiddenNodeIds(nextHidden)
@@ -104,40 +129,43 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
 
         const nextSystems = { ...current.visibleSystems, [systemId]: nextVisible }
         set({ visibleSystems: nextSystems })
-        syncSourceState({ visibleSystems: nextSystems, chunkMode: current.chunkMode })
+        declare({ files: filesFor({ visibleSystems: nextSystems, chunkMode: current.chunkMode }) })
       },
 
       setChunkMode: (chunkMode) => {
         set({ chunkMode })
-        syncSourceState({ visibleSystems: get().visibleSystems, chunkMode })
+        declare({ files: filesFor({ visibleSystems: get().visibleSystems, chunkMode }), inactiveIds: inactiveFor({ chunkMode }) })
       },
 
       setColorMode: (colorMode) => {
         set({ colorMode })
-        syncSourcePalette({ colorMode, customPalette: get().customPalette })
+        declare({ vertexColors: vertexColorsFor({ colorMode, customPalette: get().customPalette }) })
       },
 
       setCustomTagColor: (tagId, hex) => {
         const customPalette = { ...get().customPalette, [tagId]: hex }
         set({ customPalette, colorMode: 'custom' })
-        syncSourcePalette({ colorMode: 'custom', customPalette })
+        declare({ vertexColors: vertexColorsFor({ colorMode: 'custom', customPalette }) })
       },
 
       resetCustomPalette: () => {
         set({ customPalette: {}, colorMode: 'natural' })
-        syncSourcePalette({ colorMode: 'natural', customPalette: {} })
+        declare({ vertexColors: vertexColorsFor({ colorMode: 'natural', customPalette: {} }) })
       },
 
       setHideUnavailable: (hideUnavailable) => set({ hideUnavailable }),
 
       setEditChunkMode: (editChunkMode) => {
         set({ editChunkMode })
-        useEntityRegistry.getState().setAllowUnloadedToggle(editChunkMode)
+        declare({ inactiveTogglable: isEditingChunks({ editChunkMode }) })
       },
 
       setEyeTracking: (eyeTracking) => set({ eyeTracking }),
 
-      bumpChunkVersion: () => set((state) => ({ chunkVersion: state.chunkVersion + 1 }))
+      bumpChunkVersion: () => {
+        set((state) => ({ chunkVersion: state.chunkVersion + 1 }))
+        declare({ inactiveIds: inactiveFor(get()) })
+      }
     }),
     {
       name: '3dns:zanatomy',
@@ -148,14 +176,8 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
         hideUnavailable: state.hideUnavailable,
         editChunkMode: state.editChunkMode,
         eyeTracking: state.eyeTracking
-      }),
-      onRehydrateStorage: () => (state) => {
-        if (state) {
-          useEntityRegistry.getState().setAllowUnloadedToggle(state.editChunkMode)
-          syncSourceState(state)
-          syncSourcePalette(state)
-        }
-      }
+      })
+      // No rehydrate sync: onActivate registers from the already-hydrated state (localStorage is synchronous)
     }
   )
 )
