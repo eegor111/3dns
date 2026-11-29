@@ -27,7 +27,23 @@ const viewControlSpecs: SettingSpec[] = [
   },
   {
     kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, collapsible: true, children: [
-      { kind: 'toggle', id: 'cutawayEnabled', label: 'Cutaway', description: 'While something is selected, clear what blocks the view of it', bind: bind(useRenderStore, 'cutawayEnabled') },
+      { kind: 'toggle', id: 'cutawayEnabled', label: 'Cutaway', description: 'Clear what blocks the view of the selection (or of the orbit pivot)', bind: bind(useRenderStore, 'cutawayEnabled') },
+      {
+        kind: 'choice', id: 'cutawayAnchor', label: 'Plane through',
+        description: 'Where the cut plane sits',
+        options: [
+          { value: 'selection', label: 'Selection', title: 'Through the selected object; the orbit pivot when nothing is selected' },
+          { value: 'pivot', label: 'Orbit pivot', title: 'Through the point the camera orbits, so panning moves the cut' }
+        ],
+        showIf: bind(useRenderStore, 'cutawayEnabled'),
+        bind: bind(useRenderStore, 'cutawayAnchor')
+      },
+      {
+        kind: 'toggle', id: 'cutawayAlwaysOn', label: 'Keep on without a selection',
+        description: 'Cut even when nothing is selected; the plane then sits at the orbit pivot',
+        showIf: bind(useRenderStore, 'cutawayEnabled'),
+        bind: bind(useRenderStore, 'cutawayAlwaysOn')
+      },
       {
         kind: 'choice', id: 'cutawayMode', label: 'Method',
         description: 'Slice cuts along a plane; Front and Sight hide whole meshes without clipping',

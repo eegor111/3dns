@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { DEFAULT_CURATED_MATCAP_IDS } from './look/matcapLibrary'
+import type { CutawayAnchor } from './cutawayAnchor'
 
 export type CutawayMode = 'slice' | 'hide-front' | 'hide-sight'
 
@@ -23,6 +24,10 @@ export interface RenderState {
   // View cutaway (active while something is selected or previewed)
   /** Master switch for the cutaway */
   cutawayEnabled: boolean
+  /** Where the plane sits: through the selected object, or through the orbit pivot */
+  cutawayAnchor: CutawayAnchor
+  /** Keep the plane on with nothing selected (it then sits at the orbit pivot) */
+  cutawayAlwaysOn: boolean
   /** How blocking meshes are cleared on selection: slice on plane, hide whole meshes in front, or hide along line of sight */
   cutawayMode: CutawayMode
   /** Draw translucent x-ray ghost shells for cut-away / isolated meshes; off skips all ghost draw calls */
@@ -141,6 +146,8 @@ export const useRenderStore = create<RenderState>()(
       meshSide: 'double',
 
       cutawayEnabled: true,
+      cutawayAnchor: 'selection',
+      cutawayAlwaysOn: false,
       cutawayMode: 'slice',
       cutawayGhostEnabled: true,
       cutawayGhostOpacity: 0.15,
@@ -223,6 +230,8 @@ export const useRenderStore = create<RenderState>()(
         filterUnmapped: state.filterUnmapped,
         meshSide: state.meshSide,
         cutawayEnabled: state.cutawayEnabled,
+        cutawayAnchor: state.cutawayAnchor,
+        cutawayAlwaysOn: state.cutawayAlwaysOn,
         cutawayMode: state.cutawayMode,
         cutawayGhostEnabled: state.cutawayGhostEnabled,
         cutawayGhostOpacity: state.cutawayGhostOpacity,

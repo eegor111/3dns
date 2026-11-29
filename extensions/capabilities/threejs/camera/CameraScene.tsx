@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
 import { useCameraStore } from './cameraStore'
 import { useRenderStore } from '../renderStore'
+import { cutFrameBounds, isCutPlaneOn, resolveCutAnchor } from '../cutawayAnchor'
 import { useStore, hierarchyData, findNodeAndPath } from '@core/store'
 
 const Z_AXIS = new THREE.Vector3(0, 0, 1)
@@ -47,6 +48,8 @@ export const CameraScene: React.FC = () => {
 
   const setCameraTelemetry = useCameraStore(state => state.setCameraTelemetry)
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
+  const cutawayAnchor = useRenderStore(state => state.cutawayAnchor)
+  const cutawayAlwaysOn = useRenderStore(state => state.cutawayAlwaysOn)
   const postActive = useRenderStore(state => state.contoursEnabled || state.aoEnabled)
   const targetBounds = useStore(state => state.targetBounds)
   const selectedNodeId = useStore(state => state.selectedNodeId)
@@ -164,24 +167,17 @@ export const CameraScene: React.FC = () => {
     }
 
     // 2b. Imperatively align the cutaway plane helper to match EntityRenderer's active cut plane
-    const planeActive = showCutawayHelper && cutawayEnabled && selectedNodeId !== null && previewNodeId === null
+    const planeActive = showCutawayHelper && isCutPlaneOn(cutawayEnabled, cutawayAlwaysOn, selectedNodeId) && previewNodeId === null
     if (cutawayGroupRef.current) {
       if (planeActive) {
-        const anchor = tempAnchorVecRef.current
-        if (targetBounds) {
-          anchor.set(targetBounds.center[0], targetBounds.center[1], targetBounds.center[2])
-        } else if (selectedNodeCenter) {
-          anchor.set(selectedNodeCenter[0], selectedNodeCenter[1], selectedNodeCenter[2])
-        } else {
-          anchor.copy(t)
-        }
+        const anchor = resolveCutAnchor(tempAnchorVecRef.current, cutawayAnchor, selectedNodeId, targetBounds, selectedNodeCenter, t)
 
         // Local +Z faces the camera (the x-ray / cut-away side)
         const toCamera = tempNormalVecRef.current.subVectors(camera.position, anchor)
         if (toCamera.lengthSq() < 1e-12) camera.getWorldDirection(toCamera).negate()
         toCamera.normalize()
 
-        const planeSize = THREE.MathUtils.clamp(Math.max(targetBounds?.radius ?? 0.08, 0.03) * 3.5, 0.18, 1.4)
+        const planeSize = THREE.MathUtils.clamp(Math.max(cutFrameBounds(selectedNodeId, targetBounds)?.radius ?? 0.08, 0.03) * 3.5, 0.18, 1.4)
         cutawayGroupRef.current.position.copy(anchor)
         cutawayGroupRef.current.quaternion.setFromUnitVectors(Z_AXIS, toCamera)
         cutawayGroupRef.current.scale.setScalar(planeSize)

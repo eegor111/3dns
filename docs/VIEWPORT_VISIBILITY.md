@@ -9,7 +9,7 @@ Builds on the state ladder in the vault's Visual Encoding Spec (Hidden ← Resti
 | Mechanism | Trigger | Uses the cut plane? |
 | :--- | :--- | :--- |
 | **Hover isolate** | Hovering a row in the Explorer (`previewNodeId`), only if some of that entity is drawn (not hidden, not unloaded) | No. Whole meshes ghost |
-| **Selection cutaway** | A selection (`selectedNodeId`) | Yes. The only user of the plane |
+| **Selection cutaway** | A selection (`selectedNodeId`), or always when "Keep on without a selection" is on | Yes. The only user of the plane |
 
 Hovering in the 3D viewport only highlights (red). It never isolates or cuts.
 
@@ -42,6 +42,8 @@ Every non-selected mesh is classified against a plane facing the camera:
 
 | Setting | Values | What it does |
 | :--- | :--- | :--- |
+| Plane through | `selection` / `pivot` | Anchor of the plane: the selected object (its bounds, else its centre), or the orbit pivot, so panning moves the cut. With nothing selected it is always the pivot. Rules in `extensions/capabilities/threejs/cutawayAnchor.ts` (built 2026-11-29) |
+| Keep on without a selection | on / off | Runs the plane with nothing selected, at the orbit pivot. Ghost fade and the sight cone then have no selection size: ghosts stay fully visible (built 2026-11-29) |
 | Cut depth | slider | Where the plane sits on the selection's bounding sphere: near surface → center → far side. Anchored to the selection (`targetBounds`), not the orbit pivot |
 | Cut test | `clip` / `centroid` / `edge` | **clip**: per-pixel, the mesh is sliced (today's behavior). **centroid**: whole mesh ghosts when its center is in front. **edge**: whole mesh ghosts as soon as any part reaches the plane |
 | X-ray fully visible from / gone at | two sliders (×) | Zoom = camera distance ÷ the distance that frames the selection, so a tonsil and the whole brain behave alike. Ghost opacity ramps to 0 between the two. Equal values = a hard switch. Replaced the old "dome", which hid everything outside a radius sized to the selection |

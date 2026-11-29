@@ -54,6 +54,7 @@ import {
 } from './look/lookMaterial'
 import { getMatcapFullUrl, loadMatcapList } from './look/matcapLibrary'
 import { registerAuditScene } from './meshAudit'
+import { cutFrameBounds, isCutPlaneOn, resolveCutAnchor } from './cutawayAnchor'
 
 const HULL_VERT = /* glsl */ `
 #include <clipping_planes_pars_vertex>
@@ -225,6 +226,8 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   const meshSide = useRenderStore(state => state.meshSide)
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
   const cutawayMode = useRenderStore(state => state.cutawayMode)
+  const cutawayAnchor = useRenderStore(state => state.cutawayAnchor)
+  const cutawayAlwaysOn = useRenderStore(state => state.cutawayAlwaysOn)
   const cutawayGhostEnabled = useRenderStore(state => state.cutawayGhostEnabled)
   const cutawayGhostOpacity = useRenderStore(state => state.cutawayGhostOpacity)
   const cutawayGhostColor = useRenderStore(state => state.cutawayGhostColor)
@@ -895,6 +898,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   const cutTargetRef = useRef(new THREE.Vector3())
   const cutForwardRef = useRef(new THREE.Vector3())
   const cutOffsetRef = useRef(new THREE.Vector3())
+  const cutPivotRef = useRef(new THREE.Vector3())
   // Inputs of the last classification; when none changed, the frame skips all per-mesh work
   const cutLastRef = useRef({
     mode: null as CutMode | null,
@@ -1170,12 +1174,13 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
       }
     }
     const ctrl = controls as unknown as { getTarget?: (out: THREE.Vector3) => THREE.Vector3 } | null
-    const hasAnchor = Boolean(targetBounds || selectedNodeCenter || typeof ctrl?.getTarget === 'function')
+    const hasPivot = typeof ctrl?.getTarget === 'function'
+    const hasAnchor = Boolean(hasPivot || (selectedNodeId && (targetBounds || selectedNodeCenter)))
     const mode: CutMode | null = !cutawayEnabled
       ? null
       : previewShown
         ? 'isolate'
-        : selectedNodeId && hasAnchor
+        : isCutPlaneOn(cutawayEnabled, cutawayAlwaysOn, selectedNodeId) && hasAnchor
           ? 'plane'
           : null
     cutModeRef.current = mode
@@ -1227,15 +1232,12 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
       return
     }
 
-    // Selection cutaway. Anchor: the selected object's center (fallback to hierarchy center, then orbit pivot)
+    // Plane cutaway. Anchor: the selection or the orbit pivot (cutawayAnchor.ts)
     const target = cutTargetRef.current
-    if (targetBounds) {
-      target.set(targetBounds.center[0], targetBounds.center[1], targetBounds.center[2])
-    } else if (selectedNodeCenter) {
-      target.set(selectedNodeCenter[0], selectedNodeCenter[1], selectedNodeCenter[2])
-    } else {
-      ctrl?.getTarget?.(target)
-    }
+    const pivot = cutPivotRef.current
+    if (hasPivot) ctrl!.getTarget!(pivot)
+    resolveCutAnchor(target, cutawayAnchor, selectedNodeId, targetBounds, selectedNodeCenter, pivot)
+    const frameBounds = cutFrameBounds(selectedNodeId, targetBounds)
     const focus = prevSelectedMeshesRef.current
     cutFocusRef.current = focus
 
@@ -1270,8 +1272,8 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
     if (showGhosts) {
       ghostFade = 1
       const perspective = camera as THREE.PerspectiveCamera
-      if (targetBounds && perspective.isPerspectiveCamera) {
-        const zoom = cameraDistance / getFitDistance(perspective, targetBounds.radius * FRAME_PADDING)
+      if (frameBounds && perspective.isPerspectiveCamera) {
+        const zoom = cameraDistance / getFitDistance(perspective, frameBounds.radius * FRAME_PADDING)
         ghostFade = cutawayGhostFullAt > cutawayGhostGoneAt
           ? THREE.MathUtils.clamp((zoom - cutawayGhostGoneAt) / (cutawayGhostFullAt - cutawayGhostGoneAt), 0, 1)
           : zoom > cutawayGhostGoneAt ? 1 : 0
@@ -1325,7 +1327,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
     }
 
     // 'hide-sight': only clear meshes whose bounding sphere intersects the viewing cone to the selection
-    const selRadius = Math.max(targetBounds?.radius ?? 0.03, 0.015) * 1.15
+    const selRadius = Math.max(frameBounds?.radius ?? 0.03, 0.015) * 1.15
     const offset = cutOffsetRef.current
     for (const mesh of allMeshesRef.current) {
       if (focus.has(mesh) || !mesh.visible) {

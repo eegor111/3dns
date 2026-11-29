@@ -35,6 +35,3 @@ __pycache__/
 *.njsproj
 *.sln
 *.sw?
-
-# AI working notes (local only)
-messageboard/
