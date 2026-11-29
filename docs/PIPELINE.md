@@ -1,134 +1,73 @@
 # 3DNS Data Pipeline
 
-How app data is made. Offline. Python + headless Blender + Node.
-Code: `.zanatomy_import/`. Output: `public/`.
-Checked against code 2026-10-16.
+How offline scripts turn public sources into `public/data/` and `public/models/`.
+Per-bundle contract and status: `BUNDLES.md`. Per-dataset details: `bundles/<name>/DATASET.md`.
+Checked against code 2026-11-29.
 
 ## Setup
 
-- Python venv: `.zanatomy_import/.venv` (`requirements.txt`).
-- Node deps: `.zanatomy_import/package.json` (gltf-transform).
-- `.zanatomy_import/.env`: `BLENDER_EXECUTABLE_PATH`, `SOURCE_BLEND_FILE` (Z-Anatomy `.blend`),
-  optional `OUTPUT_JSON_DIR`, `OUTPUT_GLB_DIR`, `TEMP_DIR` (default `.temp`).
+- **One root Python venv:** `.venv/` (`pipeline/requirements.txt`: `rich`, `python-dotenv`; optional `numpy`).
+- **Z-Anatomy Blender steps only** (`bundles/zanatomy/`):
+  - `bundles/zanatomy/.env`: `BLENDER_EXECUTABLE_PATH`, `SOURCE_BLEND_FILE`.
+  - `bundles/zanatomy/scripts/package.json`: `gltf-transform` for `process_gltf.js` (`EXT_meshopt_compression` + quantization).
+- **Network cache:** fetched upstream sources and API responses cache in `.temp/source_cache/<bundle>/` (gitignored, SHA-256 / revision pinned where supported).
 
-## Commands
+## Core tooling (`pipeline/`)
 
+`pipeline/` belongs to no single dataset:
 
-| npm script              | Runs                          | Makes                                        |
-| :---------------------- | :---------------------------- | :------------------------------------------- |
-| `import` (= `zanatomy`) | `main.py`                     | anatomy JSON + GLB models                    |
-| `sync`                  | `download_connectome_data.py` | downloads ENIGMA files →`sources/enigma/`   |
-| `connectome`            | `connectome.py`               | brain region graph + density variants; regions → meshes via `connectome_regions.json` (hand-made, ADR 0003 §7) |
-| `parse-hcp`             | `parse_hcp.py`                | tract curves between connected regions, drawn by rules (reads HCP842 metadata only) |
-| `pns`                   | `compile_pns.py`              | peripheral nerve bundles (from nerve meshes) |
-| `structures`            | `structures.py`               | structure keys on anatomy nodes + `structures.json` (also runs inside `import`) |
-| `chunk-rules`           | `chunk_rules.py`              | bakes chunk rules (`chunk`, `lock`, `locked`) into anatomy JSONs (runs inside `import` and `structures`) |
-| `match`                 | `match_sources.py`            | Wikidata item, anatomy IDs, Wikipedia link per structure (network) |
-| `wikipedia`             | `fetch_wikipedia.py`          | Wikipedia lead sections → `text/wikipedia.json` (network) |
-| `substances`            | `substances.py`               | append-only substance keys (`public/data/substances.json`) from GtoPdb + OpenStax index (network) |
-| `openstax`              | `fetch_openstax.py`           | OpenStax A&P 2e TOC, index, and parsed sections → `public/data/text/openstax/` (network) |
-| `openstax:link`         | `link_openstax.py`            | Pass A links (structures, substances, topics) → `public/data/text/openstax/links.json` |
-| `openstax:ai-prep`      | `link_openstax_ai.py`         | exports Pass B packets/vocabulary/schema → `.temp/openstax_pass_b/` and compares Pass B JSON |
-| `openstax:dynamics`     | `extract_openstax_dynamics.py` | Pass A deterministic dynamics/variables report → `.temp/lesson-dynamics-backlog.md` |
+| File | Does |
+| :--- | :--- |
+| `pipeline/run.py` | Discovers `bundles/<name>/`, reads `STEP_ORDER` from `DATASET.md`, runs each script in an isolated subprocess, then refreshes `methods.json`. |
+| `pipeline/methods.py` | Self-documenting generator (ADR 0005). Parses each bundle's `DATASET.md`, script docstrings, `STEP` dicts, function line ranges (linked to the checked-out GitHub commit), `inputs/` judgment calls, and `reports/` counts into `public/data/<bundle>/methods.json` + `public/data/docs/index.json`. |
+| `pipeline/lib/wiki_client.py` | Serialized, cached MediaWiki / Wikidata SPARQL HTTP client (`User-Agent`, `maxlag`, `Retry-After`). |
+| `pipeline/ui/` | Shared terminal formatting (`rich` theme). |
 
-Order on a fresh clone: `import` → `sync` → `connectome` → `parse-hcp` → `pns`.
-Knowledge layer: `structures` → `match` → `wikipedia`; `openstax` → `substances` → `openstax:link` (`openstax:ai-prep`, `openstax:dynamics` after).
-(`parse-hcp` reads the connectome graph; `pns` reads the anatomy JSON; `substances` reads OpenStax index links when present.)
+## Commands (`package.json`)
 
-## `structures`: structure keys (ADR 0003)
+| Command | Runs | When to use |
+| :--- | :--- | :--- |
+| `npm run pipeline` | `pipeline/run.py` | Interactive bundle picker (`--list`, `--all`, or `<bundle> …` via CLI) |
+| `npm run docs:methods` | `pipeline/methods.py --all` | Regenerate all `methods.json` + `public/data/docs/index.json` (**run after committing** so GitHub line links match `HEAD`) |
+| `npm run zanatomy` | `bundles/zanatomy/scripts/main.py` | Headless Blender export + `chunk_rules.py` + `map_nodes.py` |
+| `npm run chunk-rules` | `bundles/zanatomy/scripts/chunk_rules.py` | Re-bake `bundles/zanatomy/inputs/chunk_rules.json` into `public/data/anatomy/*.json` (also triggered by Vite dev server) |
+| `npm run structures` | `bundles/zanatomy/scripts/map_nodes.py` | Re-map Z-Anatomy hierarchy nodes onto canonical FIPAT keys |
+| `npm run pns` | `bundles/zanatomy/scripts/compile_pns.py` | Experimental peripheral nerve skeletonizer (Blender) |
+| `npm run openstax` | `bundles/openstax/scripts/fetch_openstax.py` | Fetch & parse OpenStax A&P 2e TOC, index, and sections |
+| `npm run openstax:link` | `bundles/openstax/scripts/link_openstax.py` | Deterministic Pass A + frozen Pass B mention linking |
+| `npm run openstax:ai-prep` | `bundles/openstax/scripts/link_openstax_ai.py --export-packets` | Export/compare frozen AI Pass B packets |
+| `npm run openstax:dynamics` | `bundles/openstax/scripts/extract_openstax_dynamics.py` | Scan OpenStax sections for candidate physiological variables |
 
-- Every anatomy node gets `structure` (key, e.g. `medulla-oblongata`); left/right meshes also get `side`.
-  Key = slug of the name without `.l`/`.r`/`.g`. Recomputed every run (generated data).
-- `public/data/structures.json`: one row per structure. **Append only**: new keys are added,
-  existing rows are never rewritten or deleted. Keys that no longer match a node = orphans, reported.
-- `structure_overrides.json`: name → key, for typos and renames (point a new name at the old key).
-- Collisions (two names, one slug) stop the run before writing. Report: `reports/structures_report.json`.
-- Side of a mesh without a suffix is inferred only from its pair partner, never from the parent
-  (Z-Anatomy files midline structures like the basilar artery under sided parents).
+Every bundle script is also runnable directly from the repo root: `.venv\Scripts\python.exe bundles/<name>/scripts/<step>.py`.
 
-## `chunk-rules`: core vs detail (ADR 0003, ADR 0006)
+## Generated outputs (`public/`)
 
-- Rules from `.zanatomy_import/chunk_rules.json` (whitelist, blacklist, folders, system defaults)
-  are baked into `public/data/anatomy/*.json` at build time (`npm run chunk-rules`).
-- Every node carries its pre-calculated `chunk` (`core` | `detail`), `lock`, and `locked` status.
-- Live client builds consume only the contract files in `public/data/anatomy/` without runtime rules evaluation.
-- Dev-only chunk editor in ExplorerPanel modifies `chunk_rules.json` via `/api/save-chunk-rules` and
-  re-applies in memory, keeping hand-made rules separate from generated hierarchy data.
+| Path | From bundle / tool |
+| :--- | :--- |
+| `public/data/docs/index.json` | `pipeline/methods.py --all` (bundle index + structured Monument overviews) |
+| `public/data/<bundle>/methods.json` | `pipeline/methods.py` (per-bundle `DATASET.md` + step docs + decisions + report numbers) |
+| `public/data/fipat/{ta2_tree,tna_tree,aliases}.json` | `bundles/fipat/` |
+| `public/data/anatomy/*.json`, `public/models/anatomy/*.glb` | `bundles/zanatomy/` (+ `ZANATOMY_QUIRKS.md` for Blender/mesh rules) |
+| `public/data/wikidata/structures.json` | `bundles/wikidata/` |
+| `public/data/wikipedia/{links,texts}.json` | `bundles/wikipedia/` |
+| `public/data/text/openstax/**` | `bundles/openstax/` |
+| `public/data/enigma/{graph,manifest,variants/*}.json` | `bundles/enigma/` |
+| `public/data/yeo/networks.json` | `bundles/yeo/` |
+| `public/data/substances.json` | Earlier substance seed list (to become its own anchor bundle under ADR 0014/0015) |
 
-## `match` + `wikipedia`: sources (ADR 0003)
+## Planned (decided, not built yet)
 
-- `match` fills `structures.json` rows: `wikidata`, `ids` (fma, uberon, ta98, ta2), `description`
-  (Wikidata, CC0), `wikipedia` {title, kind}, `match` (method), `review: "unreviewed"`.
-  1. Wikidata label/alias = name, **and** the item has an anatomy ID (FMA/UBERON/TA98/TA2).
-     The ID filter is what stops "Olive" matching the fruit.
-  2. Else, or if the item has no article: a Wikipedia page with that exact title whose item is anatomical.
-- Wikipedia link kinds: `article` (about this structure), `redirect` (usually a synonym, sometimes
-  broader), `section` (part of a broader article; link only).
-- Never touches rows with `review` approved/rejected. Default: only new rows; `--redo`: all unreviewed rows.
-  Toss-ups (two equally good items) are kept in `alternatives` and listed in `reports/match_report.json`.
-- `wikipedia` fetches only the lead section, plain text, for `article` and `redirect` links.
-  Keyed by title, with revision ID; licence + attribution template in the file header.
-- Network etiquette (`modules/wiki_client.py`): descriptive User-Agent, requests in series,
-  `maxlag`, honours `Retry-After`. Every response cached in `.temp/source_cache`
-  (delete it to force fresh copies). First full run: ~25 SPARQL + ~100 Wikipedia API requests.
-- First run 2026-11-07: 1,490/2,041 structures on Wikidata, 1,132 with a Wikipedia link,
-  1,065 with a summary (1,006 articles).
+Update this section as each lands:
 
-## `import`: anatomy
-
-```
-Z-Anatomy .blend
-  1. palette harvest   colors → palette.source.json (validated)
-  2. scan              hierarchy → one JSON per system
-  3. menu              pick systems + chunks (core / core+detail)
-  4. extract           raw GLB per system        → .temp/raw
-  5. optimize          decimate per thresholds   → .temp/optimized
-  6. post-process      gltf-transform: quantize + EXT_meshopt_compression → models dir
-```
-
-- Steps 1, 2, 4, 5 run in headless Blender (`modules/blender/`), orchestrated from `modules/runners/`.
-- Step 6: `process_gltf.js` (Node).
-- Config: `chunk_rules.json` (core vs detail), `pipeline_config.json` (decimation thresholds),
-  `optimization_cache.json` (cache). Reports: `reports/`.
-
-## Outputs
-
-
-| Path                                                      | What                                | From                                             |
-| :-------------------------------------------------------- | :---------------------------------- | :----------------------------------------------- |
-| `public/data/anatomy/<system>.json`                       | hierarchy per body system (7 files) | `import`                                         |
-| `public/data/structures.json`                             | one row per structure (CC0)         | `structures` (append only), `match` (fills rows) |
-| `public/data/substances.json`                             | one row per substance (CC0/ODbL/CC BY-SA 4.0) | `substances` (append only, GtoPdb + OpenStax + Wikidata) |
-| `public/data/text/wikipedia.json`                         | Wikipedia lead sections (CC BY-SA 4.0) | `wikipedia`                                   |
-| `public/data/text/openstax/`                              | OpenStax A&P 2e TOC, index, sections, Pass A `links.json` (CC BY-NC-SA 4.0) | `openstax`, `openstax:link` |
-| `public/data/anatomy/palette.source.json`                 | harvested colors                    | `import`                                         |
-| `public/data/anatomy/palette.overrides.json`              | color overrides                     | hand-edited (not checked)                        |
-| `public/models/anatomy/`                                  | optimized GLBs                      | `import`                                         |
-| `public/data/connectome/connectome_graph.json`            | 82-region graph, optimal density    | `connectome`                                     |
-| `public/data/connectome/manifest.json`                    | catalog of density variants         | `connectome`                                     |
-| `public/data/connectome/variants/connectome_p0…p99.json` | graph per density percentile        | `connectome`                                     |
-| `public/data/connectome/tract_bundles.json`               | tract paths                         | `parse-hcp`                                      |
-| `public/data/connectome/body_nerve_bundles.json`          | nerve paths                         | `pns`                                            |
-| `public/data/connectome/neuromodulation_systems.json`     | neuromodulator systems              | not made by any script found; origin not checked |
-
-## Sources (in `.zanatomy_import/sources/`)
-
-
-| Source                                      | Used by         | Licence                     |
-| :------------------------------------------ | :-------------- | :-------------------------- |
-| Z-Anatomy`.blend` (path in `.env`)          | `import`, `pns` | CC BY-SA 4.0, some parts NC |
-| `enigma/` (ENIGMA Toolbox, MICA-MNI GitHub) | `connectome`    | not verified                |
-| `HCP842.1mm/` (HCP842 tractography atlas)   | `parse-hcp`     | not verified                |
-
-## Coordinates
-
-- Neuro sources: MNI152 mm. Scene: glTF meters, Y up.
-- Transform: `mni_to_3dns()` in `parse_hcp.py`. mm → m, offset to head center `[0, 1.630, -0.028]`.
-- **To verify:** it maps axes 1:1 (MNI y → scene Y). MNI y = anterior, scene Y = up.
-  Either axes are swapped by the caller, or this is a bug.
-
-## Known drift / debt
-
-- Folder still named `.zanatomy_import` (hidden dot folder; does more than Z-Anatomy now).
-- Old vault docs mention `curation_rules.json`; real file is `chunk_rules.json`.
-- `test_args.py`, `.temp_test_custom_attr.mjs` in pipeline root: purpose not checked.
+1. **Docs generator upgrade (`pipeline/methods.py`):**
+   - Auto-inspect generated output files to emit field names, row counts, and a sample row for the **Technical** tab in `DocsPage` (never hand-written).
+   - Parse `extensions/capabilities/<name>/DOCS.md` alongside `bundles/<name>/DATASET.md` so `public/data/docs/index.json` feeds both **Datasets** and **Capabilities** (`Overview · Science · Technical` reader tabs), and expose each dataset's Monument fields as a shared overview object for cards, Docs, and Settings.
+2. **Crosswalk & ontology coverage (`pipeline/`, belongs to no bundle):**
+   - One SSSOM crosswalk mapping existing external IDs (`TNA:`, `TA2:`, `FMA:`, `UBERON:`, `wikidata:`, `MeSH`, `NeuroNames`) with match grades.
+   - Coverage report measuring which ontologies reach each FIPAT key and which FIPAT tree edges are confirmed as `part of` vs `located in` vs untyped (informing the main Anatomy tree spine).
+3. **Anchor keys, feeder loop, and `Requires` build order (ADR 0015):**
+   - Anchors (`fipat`, `yeo`, future bundles) publish standard key files under their own prefix (`TNA:`, `TA2:`, `yeo7:`).
+   - Feeders (`wikipedia`, `openstax`) loop over all published key files rather than reading FIPAT trees directly.
+   - `pipeline/run.py --all` resolves topological order from each bundle's `DATASET.md` `Requires` section instead of a hardcoded priority dict.
+4. **Shared relations between keys (ADR 0016):**
+   - Bundles with relationships (`enigma`, `yeo`, `fipat`, future ontologies/atlases) publish a tabular relations/links file (`key · relation · key` + provenance + raw measurements), indexed across bundles without coupling them.

@@ -1,157 +1,141 @@
 # 3DNS Architecture
 
 The map: what is true now, and what is decided but not built. **Read this first.**
-Why: `VISION.md`. History of decisions: `adr/` (only for "why"). Data: `PIPELINE.md`.
+Why: `VISION.md`. History of decisions: `adr/` (only for "why"). Datasets & pipeline: `BUNDLES.md`, `PIPELINE.md`.
 Viewport ghosting/cutaway rules: `VIEWPORT_VISIBILITY.md`.
-Edited freely; rewritten when an ADR lands. Checked against code 2026-11-11. Code wins if this disagrees.
+Edited freely; rewritten when an ADR lands. Checked against code 2026-11-29. Code wins if this disagrees.
 
 ## Shape
 
 ```
-main.tsx           registers extensions (only file that knows the list)
-   │
-App.tsx  (core)    VS Code-style shell: activity bars, sidebars, center canvas (splittable), bottom panel
-   │                renders whatever active extensions contribute
-   ├── blackboard   shared state in core stores (selection, hover, framing, time)
-   ├── engine       clock, variables, models, bindings (core, domain-blind)
-   └── extensions   self-contained features, each with private state
+src/main.tsx            auto-discovers extensions/{capabilities,datasets}/*/index.ts
+   │                    orders by `requires`, registers manifests
+src/App.tsx  (core)     VS Code-style shell: activity bars, sidebars, splittable canvas, bottom panel
+   │                    hosts Explorer, Inspector, Settings, Docs; renders active extension slots
+   ├── @core/types      public TypeScript contracts (zero runtime / React)
+   ├── @core/store      blackboard, entity & simulation registries, persistence helpers
+   ├── @core/ui         shared controls, PanelShell, Tabs, SettingsList, FlagButton, icons
+   └── extensions/      isolated capabilities & dataset extensions (never import each other)
 ```
 
-- Architecture: **microkernel** (core + extensions). ADR 0001.
-- Extensions never import each other; they meet on the blackboard. Core never imports an extension.
-  Enforced by `npm run lint` (`eslint-rules/extension-boundaries.js`).
-- Extensions are named after their dataset: openstax extension, wiki extension, zanatomy extension, enigma extension.
+- **Microkernel** (core + extensions, ADR 0001). Core (`src/`) has zero Three.js imports and zero dataset/anatomy imports.
+- **Strict boundaries:** Core never imports `extensions/`. Extensions never import each other or private `src/` paths—only `@core/types`, `@core/store`, and `@core/ui`. Enforced by `npm run lint` (`eslint-rules/extension-boundaries.js`).
+- **Two extension folders:** `extensions/capabilities/<name>/` (viewports, tools) and `extensions/datasets/<name>/` (one per public source, ADR 0012).
+- **`requires` cascade** (ADR 0013): turning off a capability stops extensions that require it (preserving their own on/off switch) and greys out settings with `requires` (`SettingsList`).
+- **Model sources declare, viewers follow:** a 3D dataset calls `registerEntitySource` (`entityRegistry.ts`) with its hierarchy, active GLB files, inactive IDs, vertex color table, and surface hints. Viewers and Explorer know nothing of body systems, chunks, or fidelity levels.
+- **Keys today:** all 7 dataset bundles meet on canonical FIPAT structure keys (`TNA:<uid>`, `TA2:<id>`, optional `.l`/`.r` sides) and resolve 3D meshes dynamically at runtime via `getEntityIdsByStructure`.
 
 ## Target shape (decided, not built)
 
-Decided in ADRs 0011–0014. Not in code yet.
+Decided in ADRs 0014–0016 (plus remaining pieces of 0002, 0007, 0012).
 
-```
-core          contracts: keys, selection, hover, card shape, tree shape, time; dependency resolver
-capabilities  toggleable abilities others require: simulation engine, 3D canvas, graph view
-sources       one per source (book, wiki, dataset, published model): content or math
-panels        Explorer, Inspector, Reader, transport: render the core contracts; can be turned off
-```
-
-- **Keys are the spine** (0011). `structures.json` is mine; any source can add keys (nuclei, receptors).
-  Meshes attach to keys; Z-Anatomy is one mesh provider. External IDs (UBERON, FMA, TA2, Wikidata) are
-  columns, never the key. Superset key always exists; sided keys (`x.left`, `x.right`) only where sides differ.
-- **Key list ≠ tree.** The key list is flat and hidden. Trees nest keys; the Explorer shows one tree at a
-  time (full anatomy, simple, a textbook's contents, a loop). Trees choose depth.
-- **One extension = one source** (0012). It can give: Inspector card (required), Explorer tree (optional),
-  Reader panel with the full article or lesson (optional, new slot). "Knowledge", "circuits",
-  "connectome" are things sources feed, not extensions.
-- **Main canvas is for looking** (3D, graphs, traces). Reading lives in side panels.
-- **`requires`** (0013): extensions declare what they need; turning a capability off turns off what
-  depends on it. One switch turns off all dynamics on a weak laptop.
-- **Math lives in source extensions** (e.g. HumMod), never in the engine. No math → engine idle,
-  transport hidden.
-- **Lessons are two files:** static lesson, and a separate lesson → dynamics link file.
-- **Five reference kinds** (0014): structure keys (`structures.json`), substance keys (`substances.json`), receptor/gene keys
-  (later), time in seconds, SI/UCUM units. Facts combine freely through them; combined models are labelled.
-- **Lists are built by scripts; corrections are overrides with a reason** (0014, 0005). Anyone can regenerate them.
+- **Anchors publish keys; feeders read them** (0015): an anchor output publishes a key file under its own prefix (`TNA:`, `TA2:`, `yeo7:`) with label, kind, and external ID passports. Feeders (`wikipedia`, `openstax`) read all published key files instead of hardcoded FIPAT trees. `pipeline/run.py` derives build order from each bundle's `DATASET.md` `Requires`.
+- **Shared relations between keys** (0016): bundles with relationships (`enigma`, `yeo`, FIPAT trees, future ontologies/atlases) publish a tabular file (`key · relation · key` + provenance) using OBO Relation Ontology IDs in Core.
+  - Raw measurements (weights, shares, study/subject counts) stay unscaled and separate from evidence grades (`ungraded` until graded by an established framework).
+  - Ontology definitions show apart from measured findings.
+  - Untyped tree parenting is `"under (unspecified)"`; roll-ups and mesh fallback walk only `"part of"`.
+  - Control loops are cycles in directed dataset relations, never hand-built.
+- **Reference kinds** (0014): structures, substances (`substances.json`), receptors/genes (later), time in seconds, SI/UCUM units, plus relation IDs (0016).
+- **Planned Core contracts:**
+  - **In-app & self-describing Docs (`Overview · Science · Technical`):** reorganise `DocsPage` tabs by reader instead of `Dataset / Methods`; expose each dataset's structured Monument from `public/data/docs/index.json` as a reusable overview object for cards, Docs, and Settings; extend `pipeline/methods.py` to generate output schemas, counts, and sample rows; add a **Capabilities** Docs group backed by `extensions/capabilities/<name>/DOCS.md`.
+  - **Main Anatomy tree spine:** build the default Explorer anatomy tree from ontology-confirmed `part of` relations with FIPAT labels (relation shown via line style + tooltip, never colour alone), keeping TA2/TNA as official lists and Z-Anatomy's mesh tree optional/dev-only.
+  - **Visual layers / marks:** unified entity color/opacity/highlight requests (folding static highlights and simulation bindings together).
+  - **Overlays as data:** 3D points/curves/labels declared as data so dataset extensions (e.g. `enigma`, future nuclei atlases) need no Three.js code.
+  - **Named views:** camera presets declared by model sources rather than hardcoded in `threejs`.
+  - **Reader panel slot** (0012), **shared 2D graph canvas** (0007), and **properties + commands registry** (0002).
 
 ## Folders
 
 | Path | What |
 | :--- | :--- |
-| `src/main.tsx` | boot, extension registration |
-| `src/App.tsx` | shell layout, renders extension contributions |
-| `src/components/` | core UI: renderer, camera controller, context menu, transport bar, topic search, flag dialog, settings |
-| `src/components/controls/` | shared control primitives (toggle, slider, choice, nav cluster, …) |
-| `src/components/look/` | render pipeline, materials, contour effect |
-| `src/store/` | core stores and registries (below) |
-| `src/extensions/<name>/` | one extension each |
-| `src/theme/` | theme (JSON), palettes, theme store, resolver |
-| `src/types/` | contracts: `engine.ts` (extension manifest), `settings.ts`, `topic.ts`, `flag.ts` |
-| `src/services/` | `gemini.ts` (agent LLM), `paletteService.ts` |
-| `public/data/`, `public/models/` | pipeline output (see `PIPELINE.md`) |
-| `.zanatomy_import/` | data pipeline |
-| `eslint-rules/` | architecture lint rules |
+| `src/main.tsx` | boot, `import.meta.glob` extension discovery |
+| `src/App.tsx` | shell layout, hosts Core panels + active extension contributions |
+| `src/core/` | public `@core/{types,store,ui}` barrels + `discoverExtensions.ts` |
+| `src/components/` | core hosts: `explorer/`, `inspector/`, `settings/`, `docs/`, `panels/` (`PanelShell`), `controls/`, `page/`, context menu, transport, status bar, topic search, flag dialog |
+| `src/store/` | core blackboard and domain-blind registries (below) |
+| `src/theme/` | theme JSON, palettes, theme store, CSS token resolver |
+| `src/types/` | `engine.ts` (`ExtensionManifest`), `settings.ts`, `topic.ts`, `flag.ts` |
+| `extensions/capabilities/<name>/` | domain-blind capabilities (`threejs`, `agent`) |
+| `extensions/datasets/<name>/` | one app extension per source (`fipat`, `zanatomy`, `wikidata`, `wikipedia`, `openstax`, `enigma`, `yeo`) |
+| `bundles/<name>/` | offline dataset bundle: `DATASET.md`, `scripts/`, `inputs/`, `maps/`, `reports/` (see `BUNDLES.md`) |
+| `pipeline/` | agnostic bundle runner (`run.py`), self-documenting methods generator (`methods.py`), shared HTTP/UI helpers |
+| `public/data/`, `public/models/` | generated runtime data, `methods.json` per bundle, compressed GLBs |
+| `eslint-rules/` | `extension-boundaries.js` + theme raw-color lint rule |
 
 ## Core stores and registries
 
 | File | Holds |
 | :--- | :--- |
-| `useStore` | blackboard: selected / hovered / previewed entity, `targetBounds`, visibility, color mode; shared `hoverEntity()`; time (transport state, current time, speed, fixed timestep) and the clock loop |
-| `layoutStore` | shell layout: sidebars, tabs, bottom panel, canvas splits, settings modal, transient `openPanel(panelId, ref)` navigation |
-| `extensionStore` | registered + active extensions (`main.tsx` calls `registerExtension(manifest)` or `(manifest, false)` to start disabled); on activate also registers their variables, models, bindings |
-| `renderStore` | how meshes draw: wireframe, cutaway, diagnostics |
-| `entityRegistry` | loads `public/data/anatomy/*.json` + GLB urls |
-| `entityLinks` | left + right copies select/hover together when `linkEntities` is on |
-| `simulationEngine` | runs registered models in fixed order, fixed timestep; scenarios (start values + events); seek = replay from 0 |
-| `variableRegistry` | shared simulation numbers (id, unit, range, source); one writer each; values live outside React, UI gets ~10 Hz snapshots |
-| `bindingRegistry` | variable → entity → visual channel (brightness); applied per frame in `EntityRenderer` |
-| `topicRegistry` | topic IDs (`wikidata:Q…`, `mesh:D…`), normalised so sources tagged alike meet |
-| `flagRegistry` | "this looks wrong" flags on content, exportable for review |
-| `bind.ts` | connects a store field to a settings control |
-| `theme/themeStore` | active theme |
+| `useStore` | blackboard: `selectedNodeId`, `hoveredNodeId`, `previewNodeId`, `markedEntityIds`, `hiddenNodeIds`, `linkEntities`, `targetBounds`, `entityBounds`; shared `hoverEntity()`; transport clock (`currentTime`, `speed`, `fixedTimestep`) |
+| `layoutStore` | shell layout: sidebars, tabs, bottom panel, canvas splits, Settings & Docs pages, `openPanel(panelId, ref)` |
+| `uiStateStore` | auto-persisted UI preference bag (`usePersistedState` for sub-tabs, collapsed sections, filters) |
+| `extensionStore` | registered + user-toggled extensions; `resolveRunning` cascades `requires`; starts/stops variables, models, bindings |
+| `entityRegistry` | domain-blind model/hierarchy sources (`registerEntitySource`, `updateEntitySource`); active GLB files, inactive IDs, vertex color tables, surface hints |
+| `entityLinks` | maps canonical structure keys (incl. `.l`/`.r`) to entity IDs (`getEntityIdsByStructure`) and pairs bilateral meshes (`getLinkedEntityIds`) |
+| `entityMeta` | resolves display label, key, bounds, and breadcrumbs across active extensions (`resolveEntity` → `explorerTrees` → fallback) |
+| `entityTransforms` | outside-React 60 fps pivot rotations applied per frame by viewport renderers |
+| `simulationEngine` | runs registered math models in fixed order and fixed timestep; scenarios; seek = replay from 0 |
+| `variableRegistry` | shared simulation numbers (id, unit, range, source); values live outside React (~10 Hz UI snapshots) |
+| `bindingRegistry` | variable → structure/entity → visual channel |
+| `topicRegistry` | normalized topic IDs (`wikidata:Q…`, `mesh:D…`) across sources |
+| `flagRegistry` | local "this looks wrong" content flags, exportable for review (ADR 0010) |
+| `bind.ts` | connects store fields to declarative `SettingSpec` controls |
+| `components/docs/docsStore` | lazy-loads `public/data/docs/index.json` and `<bundle>/methods.json` for `DocsPage` |
+| `theme/themeStore` | active theme and token overrides |
 
 ## Extensions today (code)
 
-| Extension | Does | Fits the target as |
-| :--- | :--- | :--- |
-| `explorer` | anatomy tree, visibility, solo, right-click commands | panel |
-| `inspector` | details of selection; hosts cards | panel |
-| `camera` | views, framing, lens, overlays | capability (part of 3D) |
-| `look` | render style: materials, outlines, post effects | capability (part of 3D) |
-| `connectome` | ENIGMA brain graph, tracts, nerves, 2D graph | enigma extension (+ others, to split by dataset) |
-| `knowledge` | Wikipedia summaries + links per structure | wiki extension |
-| `openstax` | OpenStax A&P 2e TOC tree + reader panel | openstax extension |
-| `agent` | AI assistant panel (Gemini) | panel |
+Core hosts **Explorer**, **Inspector**, **Settings**, and **Docs** directly. Everything else is an extension:
 
-_No math or simulation extensions are loaded right now; the core engine stays idle and the transport hides._
+| Extension | Folder | Contributes |
+| :--- | :--- | :--- |
+| `threejs` | `capabilities/threejs` | 3D R3F `<Canvas>`, `EntityRenderer`, camera/cutaway/look controls, Three.js sidebar panel & settings |
+| `agent` | `capabilities/agent` | Gemini assistant sidebar panel & settings |
+| `fipat` | `datasets/fipat` | TNA & TA2 Explorer trees, `resolveEntity`, FIPAT terminology Inspector card, filter settings |
+| `zanatomy` | `datasets/zanatomy` | 3D anatomy entity source (GLBs + chunks + tissue palettes), Explorer tree, `resolveEntity`, eye-tracker scene, panel & settings |
+| `wikidata` | `datasets/wikidata` | alphabetical Explorer list, Wikidata descriptions & anatomy IDs Inspector card |
+| `wikipedia` | `datasets/wikipedia` | alphabetical Explorer list, Wikipedia summary Inspector card (with parent-group fallback) |
+| `openstax` | `datasets/openstax` | OpenStax A&P 2e TOC tree, chapter reader sidebar panel, Inspector snippet card |
+| `enigma` | `datasets/enigma` | 82-region Explorer list, ENIGMA panel, 3D network overlay (`EnigmaScene`), Inspector card, settings |
+| `yeo` | `datasets/yeo` | 7-network Explorer tree, Yeo panel (network highlight via `markedEntityIds`), Inspector card |
+
+_No math or simulation extensions are loaded right now; the core engine stays idle and the transport bar hides._
 
 ## Extension contract (code)
 
-Source of truth: `ExtensionManifest` in `src/types/engine.ts`. Slots:
+Source of truth: `ExtensionManifest` in `src/types/engine.ts` (`@core/types`).
 
 | Slot | Appears in |
 | :--- | :--- |
+| `requires` | dependency order + cascade stop/restart (`extensionStore`) |
 | `sidebarPanels` (`order`, `pinned`) | left / right activity bars |
-| `explorerTrees` (`order`) | Explorer panel tree picker |
-| `canvases` | center canvas dropdown (any canvas in any split) |
-| `bottomPanels` (old: `bottomPanel`) | bottom panel tabs |
+| `explorerTrees` (`order`, `load`, `getItems`, `useRevision`) | Explorer tree switcher |
+| `canvases` (`order`, `keepMounted`) | center canvas dropdown (any canvas in any split) |
+| `bottomPanels` (legacy alias: `bottomPanel`) | bottom panel tabs |
 | `floatingControls` | HUD over 3D canvas |
 | `statusBarItems` | status bar, left / right |
-| `sceneComponent` | inside the 3D `<Canvas>` |
-| `inspectorContributions` (`predicate`, `opens`) | Inspector cards |
-| `commands` | right-click menu (other contexts declared, not rendered) |
-| `settingsSection` | Settings window tab |
-| `variables`, `models`, `bindings` | simulation engine (registered on activate, removed on deactivate) |
-| `hasPlayableContent` | shows the transport bar |
+| `sceneComponent` | inside `threejs` `<Canvas>` |
+| `inspectorContributions` (`predicate`, `opens`, `priority`) | Inspector cards |
+| `resolveEntity` | Inspector header title, breadcrumbs, bounds for non-mesh keys or custom entities |
+| `commands` | right-click entity context menu (other contexts declared, not rendered yet) |
+| `settingsSection` / `settingsSections` | Settings page (`SettingSpec[]` + optional `requires`) |
+| `variables`, `models`, `bindings`, `hasPlayableContent` | simulation engine & transport bar |
 | `onActivate` / `onDeactivate` | lifecycle |
 
-Declared, not rendered: `floatingMenu`, `overlayComponent`, `init`, and `commands` with the contexts `canvas-context-menu`, `floating-toolbar`, `command-palette`, `sidebar-header`.
-Not yet in the contract (0012, 0013): reader panel slot, `requires`.
+Declared, not rendered yet: `floatingMenu`, `overlayComponent`, `init`, and `commands` contexts `canvas-context-menu`, `floating-toolbar`, `command-palette`, `sidebar-header`.
 
-### Inspector card contract
+### UI & store rules for extensions
 
-- Shows only when it has data for the selection (`predicate`).
-- Title and footer link open its home panel or canvas (`opens`).
-- 3–5 rows, then "+N more".
-- Collapsible; collapsed ids persist in `layoutStore`.
-- Row hover: shared `hoverEntity(id)` (highlight at once, x-ray after `hoverRestMs`). Row click: select.
-
-## Extension rules
-
-1. State in own store: `src/extensions/<name>/<name>Store.ts`.
-2. No imports from other extensions. Coordinate via blackboard.
-3. Core uses generic names (`entityId`, `targetBounds`), never biological ones.
-4. `sceneComponent` shares the canvas; never assumes it owns it.
-5. Free what you allocate (object URLs, sockets, intervals, GPU buffers) in `onDeactivate`.
-6. One extension = one source (0012). Every piece of content traceable to that source.
-
-## Planned (older plans, still valid)
-
-- **Manifest slots:** fold top-level slots into one `contributes` field on `ExtensionManifest`.
-- **Properties + commands + registry:** one door for UI, agent, console. ADR 0002.
-- **Highlight layer (marks):** extensions add marks; core renderer resolves them once.
-- **Shared canvases** (ADR 0007 §5): extract a reusable 2D graph canvas for connectome and future loop views.
+1. Own store in `extensions/<group>/<name>/<name>Store.ts`; lazy-load dataset JSON on activate or first tree/card use, never at boot.
+2. Wrap sidebar panels in `PanelShell` and sub-tabs in `Tabs` (`@core/ui`); Explorer and OpenStax still have custom headers.
+3. Zustand selectors must return stable references (never `.filter()` or fresh objects inside a selector; derive with `useMemo`).
+4. Inspector cards hide when empty (`predicate`), link to their panel (`opens`), use shared `hoverEntity(id)` on row hover, and select on click.
+5. Free allocations and registrations in `onDeactivate`.
 
 ## Known debt (observed)
 
-- **Core loads anatomy data** (`entityRegistry.ts`); keys are born from Z-Anatomy meshes. Blocks 0011, 0013.
-- Two bottom panel fields (`bottomPanel`, `bottomPanels`).
-- `structure_overrides.json` entries have no reason / evidence yet (0014 rule 6).
-- Blackboard (`useStore`) holds domain names (`nervous`, `ChunkMode`) and layout-looking fields.
+- `threejs` still hardcodes human-body coordinates (initial camera, double-click reset, 2.1 m room) instead of framing `entityBounds`.
+- `EntityRenderer.tsx` (~1,500 lines) mixes concerns, and Explorer hover isolate walks every mesh of every loaded GLB on enter/leave.
+- `enigma` renders 3D nodes/tubes via its own Three.js `EnigmaScene` until a data-only overlay contract exists.
+- `public/data/anatomy/palette.overrides.json` has not moved into `bundles/zanatomy/inputs/` yet, and `context_tissue_override` entries are not applied.
+- Duplicate singular/plural fields on `ExtensionManifest` (`bottomPanel` / `bottomPanels`, `settingsSection` / `settingsSections`).
