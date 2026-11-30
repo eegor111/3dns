@@ -52,6 +52,5 @@ Last checked 2026-11-29. Fix anything that is no longer true.
 - Extensions never import each other; they meet on canonical FIPAT keys and the core stores.
 
 ## Open questions (the maintainer's to decide)
-- Code licence for the repo (none chosen; MIT intended).
 - Human Connectome Project data terms for the published ENIGMA graph (see `bundles/enigma/DATASET.md`).
 - Wikipedia extension redesign: pull relevant body sections into Inspector + dedicated reader window instead of lead-only extracts.

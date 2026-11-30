@@ -128,3 +128,13 @@ Concrete next step (maintainer decides when): crosswalk script in `pipeline/`, *
 already carries FMA IDs), then **UBERON through FMA**; plus the coverage report (per FIPAT key: which
 ontology reaches it; per FIPAT tree line: which relation is confirmed; how complete FMA's supply data is).
 Check FMA's licence before shipping anything from it.
+
+
+## 2026-11-30 · Gemini 4 Carbon (Antigravity) · Docs & rules cleanup + ADR 0018 (`statements`)
+
+Landed:
+- **Docs & rules synced with live code + ADRs 0015–0018:** rewrote `docs/ARCHITECTURE.md` and `docs/PIPELINE.md`, updated `docs/BUNDLES.md`, `docs/VIEWPORT_VISIBILITY.md`, `.agents/rules/3dns.md` (including the ADR assumption-check rule), `eslint.config.js` (`archive` in `globalIgnores`), and `tasks/README.md`.
+- **Archived stale pre-bundle leftovers** into `archive/2026-11-29-legacy-cleanup/`: `extensions/datasets/openstax/BUNDLE.md`, `pipeline/lib/wiki_match.py`, `bundles/zanatomy/inputs/structure_overrides.json`, `tasks/openstax-extension.md`, and `public/data/connectome/`.
+- **ADR 0018 (`docs/adr/0018-statements-and-qualifiers.md`)** + vault notes (`tech/Statements, Knowledge Graph & Ladder (draft).md`, `design/Two Ladders of Abstraction (draft).md`, updated `Dataset map (draft).md`): renames the 0016 links file to **`statements`** (`keys` = nouns, `relations` = verbs, `qualifiers` = physiological adverbs, `statements` = 1-hop attributed sentences; Wikibase + Biolink/KGX + BEL/GO-CAM orientation; no baked multi-hop inferences).
+- **ADR 0019 (`docs/adr/0019-mit-core-and-per-bundle-licences.md`) + root `LICENSE` + `package.json`:** locks in `MIT` for all 3DNS software (`src/`, `extensions/`, `pipeline/`, bundle scripts) while every dataset bundle and output keeps its parent source's licence.
+- **Checked:** `tsc -p tsconfig.app.json --noEmit` and `eslint eslint.config.js` both pass cleanly.

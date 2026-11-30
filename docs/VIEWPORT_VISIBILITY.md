@@ -1,7 +1,7 @@
 # Viewport Visibility Rules
 
 How hover, selection, ghosting and the cutaway decide what each mesh looks like.
-Status (2026-10-22): **hover isolate split, dome replaced by ghost fade** (done). Cut depth and cut test: not yet. Code today: `src/components/EntityRenderer.tsx`.
+Status (2026-11-29): **hover isolate split, dome replaced by ghost fade, pivot/keep-on cutaway anchors** (done). Cut depth and cut test: not yet. Code today: `extensions/capabilities/threejs/EntityRenderer.tsx`.
 Builds on the state ladder in the vault's Visual Encoding Spec (Hidden ← Resting → Active → Highlighted).
 
 ## Two mechanisms, kept apart
@@ -38,7 +38,7 @@ Every non-selected mesh is classified against a plane facing the camera:
 | In front of the plane | Ghost, fading out as the camera approaches | No (picking passes through) |
 | Camera inside its bounds | Hidden | No |
 
-### Settings (all on `renderStore`, all experimental)
+### Settings (all on `extensions/capabilities/threejs/renderStore.ts`, all experimental)
 
 | Setting | Values | What it does |
 | :--- | :--- | :--- |

@@ -69,5 +69,5 @@ Update this section as each lands:
    - Anchors (`fipat`, `yeo`, future bundles) publish standard key files under their own prefix (`TNA:`, `TA2:`, `yeo7:`).
    - Feeders (`wikipedia`, `openstax`) loop over all published key files rather than reading FIPAT trees directly.
    - `pipeline/run.py --all` resolves topological order from each bundle's `DATASET.md` `Requires` section instead of a hardcoded priority dict.
-4. **Shared relations between keys (ADR 0016):**
-   - Bundles with relationships (`enigma`, `yeo`, `fipat`, future ontologies/atlases) publish a tabular relations/links file (`key · relation · key` + provenance + raw measurements), indexed across bundles without coupling them.
+4. **Shared statements between keys (ADR 0016, 0018):**
+   - Bundles with relationships (`enigma`, `yeo`, `fipat`, future ontologies/atlases) publish a tabular `statements` file (`subject · predicate · object` + qualifiers + provenance + raw measurements, 1-hop sourced claims only), indexed across bundles without coupling them.

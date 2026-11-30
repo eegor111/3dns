@@ -67,9 +67,9 @@ Sections, in this order. Keep each short. First line after the title: `STEP_ORDE
 - Every link to a key says how well it matches: `exact` / `close` / `broader` / `narrower` /
   `approximate` / `none`.
 - 3D meshes are resolved dynamically at runtime through Core's structure-key index (`getEntityIdsByStructure`), never baked into non-model dataset outputs.
-- **Planned (ADR 0015 & 0016, not built yet):**
+- **Planned (ADR 0015–0018, not built yet):**
   - **Anchors & feeders (0015):** any anchor bundle may publish a key file under its own append-only prefix (`TNA:`, `TA2:`, `yeo7:`) with label, kind, and external ID passports; feeders (`wikipedia`, `openstax`) read every published key file automatically, and `pipeline/run.py` orders builds from `DATASET.md` `Requires`.
-  - **Relations between keys (0016):** bundles with relationships (`enigma`, `yeo`, FIPAT trees, ontologies) publish an optional tabular file (`key · relation · key` + source + unscaled measurements) using OBO Relation Ontology IDs.
+  - **Statements & qualifiers (0016, 0018):** bundles with relationships (`enigma`, `yeo`, FIPAT trees, ontologies) publish an optional tabular `statements` file (`subject · predicate · object` + qualifiers + source + unscaled measurements; 1-hop claims only) using Core's shared OBO Relation Ontology IDs (`relations`).
 
 ## 6. App extension (optional)
 

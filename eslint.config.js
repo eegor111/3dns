@@ -10,7 +10,7 @@ import extensionBoundaries from './eslint-rules/extension-boundaries.js'
 const RAW_COLOR = '/^(?!.*var\\()(.*#[0-9a-fA-F]{3,8}\\b|.*rgba?\\()/'
 
 export default defineConfig([
-  globalIgnores(['dist', '.temp', '.zanatomy_import']),
+  globalIgnores(['dist', '.temp', 'archive']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

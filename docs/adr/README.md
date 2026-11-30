@@ -38,7 +38,7 @@ What becomes easier, what becomes harder, what is now enforced and where.
 | [0001](0001-microkernel-and-blackboard.md) | Microkernel modules communicating through a blackboard | 2026-10-14 | |
 | [0002](0002-properties-and-commands.md) | Modules expose properties and commands; placement is metadata | 2026-10-15 | |
 | [0003](0003-structures-as-hub.md) | Structures are the hub; data files split by who writes them | 2026-11-07 | 0011 (where keys come from) |
-| [0004](0004-licences-for-pooled-contributions.md) | Licences chosen for pooled expert contributions | 2026-11-07 | |
+| [0004](0004-licences-for-pooled-contributions.md) | Licences chosen for pooled expert contributions | 2026-11-07 | 0019 (MIT picked; per-bundle dataset licences) |
 | [0005](0005-self-documenting-pipeline-steps.md) | Pipeline steps document themselves | 2026-11-07 | |
 | [0006](0006-datasets-are-bundles.md) | Datasets are bundles; pre-production is split from the live app | 2026-11-07 | 0013 (`requires`) |
 | [0007](0007-modular-parts-core-layers-and-canvases.md) | Modular parts: core layers, extension roles, shared canvases | 2026-11-07 | 0012 (roles), 0013 (panels vs contracts), 0016 (point 7: loops come from datasets) |
@@ -50,5 +50,7 @@ What becomes easier, what becomes harder, what is now enforced and where.
 | [0013](0013-capabilities-requires-contracts-in-core.md) | Capabilities, `requires`, and contracts in core | 2026-11-11 | |
 | [0014](0014-shared-reference-kinds.md) | Shared reference kinds: structures, substances, receptors, time, units | 2026-11-11 | 0015 (point 3: own versions of concepts get keys) |
 | [0015](0015-anchors-publish-keys-feeders-read-them.md) | Anchors publish keys; feeders read them | 2026-11-28 | |
-| [0016](0016-links-between-keys.md) | Links between keys | 2026-11-29 | |
+| [0016](0016-links-between-keys.md) | Links between keys | 2026-11-29 | 0018 (named `statements`, qualifiers, 1-hop rule) |
 | [0017](0017-fipat-is-the-dictionary-ontologies-give-structure.md) | FIPAT is the dictionary; ontologies give structure | 2026-11-29 | |
+| [0018](0018-statements-and-qualifiers.md) | Statements and qualifiers | 2026-11-30 | |
+| [0019](0019-mit-core-and-per-bundle-licences.md) | MIT code and per-bundle dataset licences | 2026-11-30 | |

@@ -27,18 +27,19 @@ src/App.tsx  (core)     VS Code-style shell: activity bars, sidebars, splittable
 
 ## Target shape (decided, not built)
 
-Decided in ADRs 0014–0016 (plus remaining pieces of 0002, 0007, 0012).
+Decided in ADRs 0014–0018 (plus remaining pieces of 0002, 0007, 0012).
 
 - **Anchors publish keys; feeders read them** (0015): an anchor output publishes a key file under its own prefix (`TNA:`, `TA2:`, `yeo7:`) with label, kind, and external ID passports. Feeders (`wikipedia`, `openstax`) read all published key files instead of hardcoded FIPAT trees. `pipeline/run.py` derives build order from each bundle's `DATASET.md` `Requires`.
-- **Shared relations between keys** (0016): bundles with relationships (`enigma`, `yeo`, FIPAT trees, future ontologies/atlases) publish a tabular file (`key · relation · key` + provenance) using OBO Relation Ontology IDs in Core.
+- **Statements and qualifiers** (0016, 0018): bundles with relationships (`enigma`, `yeo`, FIPAT trees, future ontologies/atlases) publish a tabular `statements` file (`subject · predicate · object` + qualifiers + source, in Wikibase / Biolink KGX / SSSOM spirit) using shared OBO Relation Ontology verb IDs (`relations`) in Core.
+  - Optional qualifiers (`direction` `+`/`−`, `aspect`, `via`, `context`, `timescale`, `knowledge_level`) carry physiological context so wiring can grow into signed feedback loops (BEL / GO-CAM style).
   - Raw measurements (weights, shares, study/subject counts) stay unscaled and separate from evidence grades (`ungraded` until graded by an established framework).
-  - Ontology definitions show apart from measured findings.
+  - Ontology definitions, statistical associations, and causal findings stay visibly distinct; **only 1-hop sourced statements** are stored (never baked multi-hop inferences).
   - Untyped tree parenting is `"under (unspecified)"`; roll-ups and mesh fallback walk only `"part of"`.
-  - Control loops are cycles in directed dataset relations, never hand-built.
+  - Control loops are cycles in directed dataset statements, never hand-built.
 - **Reference kinds** (0014): structures, substances (`substances.json`), receptors/genes (later), time in seconds, SI/UCUM units, plus relation IDs (0016).
 - **Planned Core contracts:**
   - **In-app & self-describing Docs (`Overview · Science · Technical`):** reorganise `DocsPage` tabs by reader instead of `Dataset / Methods`; expose each dataset's structured Monument from `public/data/docs/index.json` as a reusable overview object for cards, Docs, and Settings; extend `pipeline/methods.py` to generate output schemas, counts, and sample rows; add a **Capabilities** Docs group backed by `extensions/capabilities/<name>/DOCS.md`.
-  - **Main Anatomy tree spine:** build the default Explorer anatomy tree from ontology-confirmed `part of` relations with FIPAT labels (relation shown via line style + tooltip, never colour alone), keeping TA2/TNA as official lists and Z-Anatomy's mesh tree optional/dev-only.
+  - **Dictionary vs structure (0017):** FIPAT is the dictionary (official IDs + global English/Latin switch; `kind: "term"` entries are first-class keys); ontologies (FMA first, UBERON via FMA crosswalk) give structure without merging sources—Explorer adds an "Arranged by" switch (`Parts / Branches / Tributaries`), `is a` kinds become a filter, Inspector gets per-arrangement breadcrumbs and two-way supply/web relations, and disagreements show as marks.
   - **Visual layers / marks:** unified entity color/opacity/highlight requests (folding static highlights and simulation bindings together).
   - **Overlays as data:** 3D points/curves/labels declared as data so dataset extensions (e.g. `enigma`, future nuclei atlases) need no Three.js code.
   - **Named views:** camera presets declared by model sources rather than hardcoded in `threejs`.
