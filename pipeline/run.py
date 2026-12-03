@@ -10,7 +10,8 @@ Usage:
     python pipeline/run.py --list            # Show all discovered bundles and steps
     python pipeline/run.py fipat             # Run one bundle (all its steps + methods)
     python pipeline/run.py fipat yeo         # Run several bundles in order
-    python pipeline/run.py --all             # Run every bundle that has scripts + methods --all
+    python pipeline/run.py --all             # Run every bundle that has scripts + crosswalk + methods --all
+    python pipeline/run.py --crosswalk       # Compile Core crosswalk only (pipeline/crosswalk.py)
     python pipeline/run.py --methods         # Refresh Docs/Methods pages only (methods.py --all)
     python pipeline/run.py fipat --no-methods
 """
@@ -24,6 +25,7 @@ import time
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUNDLES_DIR = os.path.join(ROOT_DIR, "bundles")
+CROSSWALK_SCRIPT = os.path.join(ROOT_DIR, "pipeline", "crosswalk.py")
 METHODS_SCRIPT = os.path.join(ROOT_DIR, "pipeline", "methods.py")
 
 if ROOT_DIR not in sys.path:
@@ -125,6 +127,13 @@ def run_bundle(bundle, refresh_methods=True):
     return True
 
 
+def run_crosswalk():
+    """Compile per-bundle passports into public/data/crosswalk/crosswalk.json."""
+    ui.console.print()
+    ui.print_header("Core Crosswalk Compiler")
+    return run_subprocess([sys.executable, CROSSWALK_SCRIPT], "pipeline/crosswalk.py")
+
+
 def run_methods_all():
     """Regenerate methods.json for all bundles and public/data/docs/index.json."""
     ui.console.print()
@@ -137,7 +146,10 @@ def interactive_menu(bundles, refresh_methods=True):
     ui.print_header("3DNS Data Pipeline Runner")
     print_bundle_table(bundles)
     ui.console.print()
-    ui.console.print("  [info]Enter bundle number(s) or name(s)[/info] (space-separated), [primary]all[/primary], [primary]methods[/primary], or [spacer]q[/spacer] to quit.")
+    ui.console.print(
+        "  [info]Enter bundle number(s) or name(s)[/info] (space-separated), "
+        "[primary]all[/primary], [primary]crosswalk[/primary], [primary]methods[/primary], or [spacer]q[/spacer] to quit."
+    )
     try:
         choice = input("  > ").strip()
     except (EOFError, KeyboardInterrupt):
@@ -146,6 +158,8 @@ def interactive_menu(bundles, refresh_methods=True):
 
     if not choice or choice.lower() in ("q", "quit", "exit"):
         return 0
+    if choice.lower() == "crosswalk":
+        return 0 if run_crosswalk() else 1
     if choice.lower() == "methods":
         return 0 if run_methods_all() else 1
     if choice.lower() == "all":
@@ -172,7 +186,7 @@ def interactive_menu(bundles, refresh_methods=True):
 
 
 def run_all_bundles(bundles, refresh_methods=True):
-    """Run every bundle with scripts (anchor bundles first), then refresh docs index."""
+    """Run every bundle with scripts (anchor bundles first), compile crosswalk, then refresh docs index."""
     # Prefer fipat first when running everything so anchor data is always fresh
     priority = {"fipat": 0, "zanatomy": 1, "enigma": 2, "yeo": 3}
     ordered = sorted(bundles, key=lambda b: (priority.get(b["name"], 50), b["name"]))
@@ -181,6 +195,8 @@ def run_all_bundles(bundles, refresh_methods=True):
             continue
         if not run_bundle(b, refresh_methods=False):
             return 1
+    if not run_crosswalk():
+        return 1
     if refresh_methods:
         if not run_methods_all():
             return 1
@@ -188,11 +204,12 @@ def run_all_bundles(bundles, refresh_methods=True):
 
 
 def main():
-    """Parse CLI arguments and dispatch to list, interactive picker, methods, or bundle runs."""
+    """Parse CLI arguments and dispatch to list, interactive picker, crosswalk, methods, or bundle runs."""
     parser = argparse.ArgumentParser(description="3DNS agnostic dataset bundle runner")
     parser.add_argument("bundles", nargs="*", help="Bundle name(s) to run (omit for interactive menu)")
     parser.add_argument("--list", action="store_true", help="List discovered bundles and exit")
     parser.add_argument("--all", action="store_true", help="Run all bundles that have scripts")
+    parser.add_argument("--crosswalk", action="store_true", help="Run pipeline/crosswalk.py only")
     parser.add_argument("--methods", action="store_true", help="Run pipeline/methods.py --all only")
     parser.add_argument("--no-methods", action="store_true", help="Skip regenerating methods.json after building")
     args = parser.parse_args()
@@ -202,6 +219,9 @@ def main():
         ui.print_header("3DNS Discovered Bundles")
         print_bundle_table(bundles)
         return 0
+
+    if args.crosswalk:
+        return 0 if run_crosswalk() else 1
 
     if args.methods:
         return 0 if run_methods_all() else 1

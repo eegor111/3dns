@@ -1,11 +1,12 @@
 import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, ExtensionTreeItem } from '@core/types'
-import { getEntityIdsByStructure, useEntityRegistry } from '@core/store'
+import { getEntityIdsByStructure, resolveEntityKey, useEntityRegistry } from '@core/store'
 import {
   formatFipatLabel,
   getTa2Roots,
   getTnaRoots,
   isFipatKey,
   lookupFipatRecord,
+  resolveFipatKeyForEntity,
   useFipatStore
 } from './fipatStore'
 import type { Ta2Node, TnaNode } from './types'
@@ -132,10 +133,13 @@ export function useFipatTreeRevision(): string {
   return `${fipatRev}|${entityRev}`
 }
 
-/** O(1) entity metadata resolver for Inspector headings & breadcrumbs on any FIPAT key. */
+/** O(1) entity metadata resolver for Inspector headings & breadcrumbs on any FIPAT or crosswalked CURIE key. */
 export function resolveFipatEntity(entityId: string): EntityMetadata | null {
-  if (!isFipatKey(entityId)) return null
-  const record = lookupFipatRecord(entityId)
+  const isDirectCurie = isFipatKey(entityId) || resolveEntityKey(entityId) === entityId
+  if (!isDirectCurie) return null
+  const fipatKey = isFipatKey(entityId) ? entityId : resolveFipatKeyForEntity(entityId)
+  if (!fipatKey) return null
+  const record = lookupFipatRecord(fipatKey)
   if (!record) return null
 
   // Prefer the canonical source's own entry for heading & breadcrumbs

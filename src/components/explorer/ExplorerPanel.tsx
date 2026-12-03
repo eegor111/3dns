@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useContext, createContext } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, useContext, createContext } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, FileText, Settings } from 'lucide-react'
 import { IconButton } from '../controls'
@@ -1005,26 +1005,102 @@ const ExplorerTreeView: React.FC<{
   )
 }
 
+interface GroupedTreeEntry {
+  tree: ExtensionTree
+  groupId: string
+  groupLabel: string
+}
+
+interface TreeSourceGroup {
+  id: string
+  label: string
+  order: number
+  trees: ExtensionTree[]
+}
+
 /**
  * Domain-agnostic Explorer host.
- * Renders every extension's `explorerTrees` through one single unified virtualized tree pipeline.
+ * Renders every extension's `explorerTrees` through one single unified virtualized tree pipeline,
+ * with a primary Source picker and an optional secondary "Arranged by" picker when a source
+ * exposes multiple arrangements (ADR 0017).
  */
 export const ExplorerPanel = () => {
   const activeExtensions = useActiveExtensions()
   const activeTreeId = useExplorerStore(state => state.activeTreeId)
   const setActiveTreeId = useExplorerStore(state => state.setActiveTreeId)
+  const lastTreeByGroupRef = useRef<Record<string, string>>({})
 
-  const availableTrees = useMemo(() => {
-    const list: ExtensionTree[] = []
+  const groupedEntries = useMemo(() => {
+    const list: GroupedTreeEntry[] = []
     for (const ext of activeExtensions) {
-      if (ext.explorerTrees) list.push(...ext.explorerTrees)
+      if (!ext.explorerTrees) continue
+      const defaultGroupLabel = ext.name ?? ext.label ?? ext.id
+      for (const tree of ext.explorerTrees) {
+        list.push({
+          tree,
+          groupId: tree.groupId ?? ext.id,
+          groupLabel: tree.groupLabel ?? defaultGroupLabel
+        })
+      }
     }
-    return list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.label.localeCompare(b.label))
+    return list.sort(
+      (a, b) =>
+        (a.tree.order ?? 999) - (b.tree.order ?? 999) ||
+        a.tree.label.localeCompare(b.tree.label)
+    )
   }, [activeExtensions])
 
-  const activeTree = useMemo(
-    () => availableTrees.find(t => t.id === activeTreeId) ?? availableTrees[0] ?? null,
-    [availableTrees, activeTreeId]
+  const sourceGroups = useMemo<TreeSourceGroup[]>(() => {
+    const map = new Map<string, TreeSourceGroup>()
+    for (const entry of groupedEntries) {
+      const existing = map.get(entry.groupId)
+      const order = entry.tree.order ?? 999
+      if (existing) {
+        existing.trees.push(entry.tree)
+        if (order < existing.order) existing.order = order
+      } else {
+        map.set(entry.groupId, {
+          id: entry.groupId,
+          label: entry.groupLabel,
+          order,
+          trees: [entry.tree]
+        })
+      }
+    }
+    return [...map.values()].sort(
+      (a, b) => a.order - b.order || a.label.localeCompare(b.label)
+    )
+  }, [groupedEntries])
+
+  const activeEntry = useMemo(
+    () => groupedEntries.find(e => e.tree.id === activeTreeId) ?? groupedEntries[0] ?? null,
+    [groupedEntries, activeTreeId]
+  )
+  const activeTree = activeEntry?.tree ?? null
+
+  const activeGroup = useMemo(
+    () =>
+      activeEntry
+        ? sourceGroups.find(g => g.id === activeEntry.groupId) ?? sourceGroups[0] ?? null
+        : sourceGroups[0] ?? null,
+    [activeEntry, sourceGroups]
+  )
+
+  useEffect(() => {
+    if (activeEntry) {
+      lastTreeByGroupRef.current[activeEntry.groupId] = activeEntry.tree.id
+    }
+  }, [activeEntry])
+
+  const handleSelectSourceGroup = useCallback(
+    (nextGroupId: string) => {
+      const group = sourceGroups.find(g => g.id === nextGroupId)
+      if (!group || group.trees.length === 0) return
+      const rememberedId = lastTreeByGroupRef.current[nextGroupId]
+      const target = group.trees.find(t => t.id === rememberedId) ?? group.trees[0]
+      setActiveTreeId(target.id)
+    },
+    [sourceGroups, setActiveTreeId]
   )
 
   const [isPointerInside, setIsPointerInside] = useState(false)
@@ -1054,17 +1130,17 @@ export const ExplorerPanel = () => {
               color={headerActions.isAnyExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'}
             />
           </div>
-          {availableTrees.length > 1 && activeTree ? (
+          {sourceGroups.length > 1 && activeGroup ? (
             <div className="ctl ctl-select-wrap" style={{ flex: 1, minWidth: 0 }}>
               <select
-                aria-label="Explorer tree"
+                aria-label="Explorer source"
                 className="ctl-select"
-                value={activeTree.id}
-                onChange={(e) => setActiveTreeId(e.target.value)}
+                value={activeGroup.id}
+                onChange={(e) => handleSelectSourceGroup(e.target.value)}
                 style={{ width: '100%', minWidth: 0, height: '24px', fontSize: '12px' }}
               >
-                {availableTrees.map(tree => (
-                  <option key={tree.id} value={tree.id}>{tree.label}</option>
+                {sourceGroups.map(group => (
+                  <option key={group.id} value={group.id}>{group.label}</option>
                 ))}
               </select>
               <ChevronDown size={13} className="ctl-select-chevron" aria-hidden="true" />
@@ -1075,7 +1151,7 @@ export const ExplorerPanel = () => {
               onClick={activeTree ? headerActions.toggleExpandAll : undefined}
               title={headerActions.isAnyExpanded ? 'Collapse all' : 'Expand hierarchy'}
             >
-              Explorer
+              {activeGroup?.label ?? 'Explorer'}
             </h3>
           )}
         </div>
@@ -1096,6 +1172,30 @@ export const ExplorerPanel = () => {
           />
         </div>
       </div>
+
+      {activeGroup && activeGroup.trees.length > 1 && activeTree && (
+        <div style={{ padding: '4px 8px', backgroundColor: 'var(--bg-header)', borderBottom: '1px solid var(--ui-border)', display: 'flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-ui)' }}>
+          <span style={{ fontSize: '11px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', flexShrink: 0 }}>
+            Arranged by
+          </span>
+          <div className="ctl ctl-select-wrap" style={{ flex: 1, minWidth: 0 }}>
+            <select
+              aria-label="Explorer arrangement"
+              className="ctl-select"
+              value={activeTree.id}
+              onChange={(e) => setActiveTreeId(e.target.value)}
+              style={{ width: '100%', minWidth: 0, height: '22px', fontSize: '11.5px' }}
+            >
+              {activeGroup.trees.map(tree => (
+                <option key={tree.id} value={tree.id}>
+                  {tree.arrangementLabel ?? tree.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={12} className="ctl-select-chevron" aria-hidden="true" />
+          </div>
+        </div>
+      )}
 
       <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }}>
         {!activeTree ? (

@@ -73,6 +73,17 @@ export {
 } from '../store/entityRegistry'
 export { getEntityIdsByStructure, getLinkedEntityIds, areLinked } from '../store/entityLinks'
 export {
+  useCrosswalkStore,
+  getEquivalentIds,
+  getIdsWithPrefix,
+  getBaseId,
+  getSideOfId,
+  getRelatedIds,
+  type CrosswalkSide,
+  type RelatedIdEntry
+} from '../store/crosswalkRegistry'
+export { resolveEntityKey } from '../store/entityMeta'
+export {
   setEntityRotation,
   clearEntityRotation,
   clearEntityRotations,

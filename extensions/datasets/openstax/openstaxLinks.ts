@@ -5,10 +5,15 @@
  * Shared helpers for structure-key resolution (via core entityLinks + hierarchyData),
  * links indexing, and Inspector snippet extraction.
  */
-import { getEntityIdsByStructure } from '@core/store'
-import { hierarchyData } from '@core/store'
-import { hoverEntity, useStore } from '@core/store'
-import { findNodeAndPath } from '@core/store'
+import {
+  findNodeAndPath,
+  getEntityIdsByStructure,
+  getIdsWithPrefix,
+  hierarchyData,
+  hoverEntity,
+  resolveEntityKey,
+  useStore
+} from '@core/store'
 import type {
   OpenStaxLinksFile,
   OpenStaxMention,
@@ -34,14 +39,26 @@ export function resolvePrimaryEntityForKey(structureKey?: string | null): string
   return ids[0] ?? null
 }
 
-/** Resolve the unsided canonical structure key for either a 3D entity ID or a direct FIPAT key. */
-export function getStructureKeyForEntity(entityId: string | null | undefined): string | undefined {
-  if (!entityId) return undefined
-  if (FIPAT_KEY_RE.test(entityId)) {
-    return stripSideSuffix(entityId)
+/** Resolve the unsided canonical structure key for a 3D entity ID, FIPAT key, or native ontology ID. */
+export function getStructureKeyForEntity(
+  entityId: string | null | undefined,
+  matchesByKey?: Record<string, unknown>
+): string | undefined {
+  const key = resolveEntityKey(entityId)
+  if (!key) return undefined
+  if (FIPAT_KEY_RE.test(key)) {
+    return stripSideSuffix(key)
   }
-  const key = findNodeAndPath(hierarchyData, entityId)?.node?.structure
-  return typeof key === 'string' && key.length > 0 ? stripSideSuffix(key) : undefined
+  const candidates = [
+    ...getIdsWithPrefix(key, 'TNA', { fallbackToBase: true }),
+    ...getIdsWithPrefix(key, 'TA2', { fallbackToBase: true })
+  ].map(stripSideSuffix)
+  if (candidates.length === 0) return undefined
+  if (matchesByKey) {
+    const hit = candidates.find(c => Object.prototype.hasOwnProperty.call(matchesByKey, c))
+    if (hit) return hit
+  }
+  return candidates[0]
 }
 
 /** Hover-highlight a structure key in 3D via shared hoverEntity (or clear when null). */

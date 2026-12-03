@@ -1,4 +1,23 @@
 import type { EntityBreadcrumb, EntityMetadata, ExtensionManifest, ExtensionTreeItem } from '../types/engine'
+import { hierarchyData } from './entityRegistry'
+import { findNodeAndPath } from '../utils/treeUtils'
+
+const CURIE_RE = /^[A-Za-z0-9_-]+:.+$/
+
+/**
+ * Resolve the canonical key for any selected entity ID or direct CURIE key,
+ * appending `.l` / `.r` when a hierarchy node declares a side.
+ */
+export function resolveEntityKey(entityId: string | null | undefined): string | null {
+  if (!entityId) return null
+  const node = findNodeAndPath(hierarchyData, entityId)?.node
+  const structKey = typeof node?.structure === 'string' ? node.structure : ''
+  if (structKey) {
+    const suffix = node?.side === 'left' ? '.l' : node?.side === 'right' ? '.r' : ''
+    return structKey + suffix
+  }
+  return CURIE_RE.test(entityId) ? entityId : null
+}
 
 /**
  * Searches a tree of `ExtensionTreeItem`s for an item matching `entityId`

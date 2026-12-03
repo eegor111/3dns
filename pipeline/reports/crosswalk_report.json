@@ -1,0 +1,91 @@
+{
+  "generated": "2026-12-02",
+  "sources_used": [
+    "bundles/fipat/maps/crosswalk.tsv",
+    "public/data/fipat/tna_tree.json",
+    "bundles/wikidata/maps/structures.sssom.tsv",
+    "bundles/fma/maps/passports.sssom.tsv",
+    "public/data/fma/keys.json",
+    "bundles/uberon/maps/passports.sssom.tsv"
+  ],
+  "clusters_total": 20027,
+  "unsided_clusters": 11660,
+  "sided_clusters": 8367,
+  "sided_stats": {
+    "candidates": 8703,
+    "clusters_added": 8367,
+    "skipped_already_clustered": 193,
+    "skipped_ambiguous": 0
+  },
+  "ids_indexed_by_namespace": {
+    "FMA": 19219,
+    "TA2": 11216,
+    "UBERON": 10832,
+    "TA98": 7244,
+    "wikidata": 6935,
+    "TNA": 6184,
+    "DHBA": 746,
+    "RADLEX": 697,
+    "HBA": 569
+  },
+  "strict_namespace_collisions": 0,
+  "related_entries_keys": 15344,
+  "related_pairs_by_grade": {
+    "narrower": 6595,
+    "ambiguous": 2595,
+    "conflict": 1224,
+    "close": 189
+  },
+  "tier_stats": {
+    "1_fipat_ta2_tna": {
+      "ambiguous": 28,
+      "merged": 1230
+    },
+    "2_fipat_tna_fma": {
+      "ambiguous": 109,
+      "merged": 2654
+    },
+    "3a_wikidata_id_matches": {
+      "already_same": 3283,
+      "ambiguous": 1957,
+      "conflict:FMA": 90,
+      "conflict:TA2": 94,
+      "conflict:TNA": 30,
+      "conflict:wikidata": 1,
+      "merged": 17680
+    },
+    "3b_wikidata_label_matches": {
+      "already_same": 37,
+      "ambiguous": 70,
+      "conflict:FMA": 6,
+      "conflict:TA2": 208,
+      "conflict:TNA": 48,
+      "conflict:wikidata": 1,
+      "merged": 921
+    },
+    "4a_fipat_tna_ta98": {},
+    "4b_fma_passports": {
+      "already_same": 3809,
+      "ambiguous": 323,
+      "conflict:FMA": 463,
+      "conflict:TA2": 91,
+      "conflict:TNA": 9,
+      "conflict:wikidata": 7,
+      "merged": 3431
+    },
+    "5_extra_bundles": {
+      "already_same": 2578,
+      "ambiguous": 108,
+      "conflict:FMA": 105,
+      "conflict:TA2": 14,
+      "conflict:TNA": 3,
+      "conflict:UBERON": 53,
+      "conflict:wikidata": 1,
+      "merged": 4601
+    }
+  },
+  "output_bytes": {
+    "crosswalk.json": 2513674,
+    "crosswalk.sssom.tsv": 5161512
+  }
+}

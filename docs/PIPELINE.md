@@ -62,12 +62,11 @@ Update this section as each lands:
 1. **Docs generator upgrade (`pipeline/methods.py`):**
    - Auto-inspect generated output files to emit field names, row counts, and a sample row for the **Technical** tab in `DocsPage` (never hand-written).
    - Parse `extensions/capabilities/<name>/DOCS.md` alongside `bundles/<name>/DATASET.md` so `public/data/docs/index.json` feeds both **Datasets** and **Capabilities** (`Overview · Science · Technical` reader tabs), and expose each dataset's Monument fields as a shared overview object for cards, Docs, and Settings.
-2. **Crosswalk & ontology coverage (`pipeline/`, belongs to no bundle):**
-   - One SSSOM crosswalk mapping existing external IDs (`TNA:`, `TA2:`, `FMA:`, `UBERON:`, `wikidata:`, `MeSH`, `NeuroNames`) with match grades.
-   - Coverage report measuring which ontologies reach each FIPAT key and which FIPAT tree edges are confirmed as `part of` vs `located in` vs untyped (informing the main Anatomy tree spine).
-3. **Anchor keys, feeder loop, and `Requires` build order (ADR 0015):**
-   - Anchors (`fipat`, `yeo`, future bundles) publish standard key files under their own prefix (`TNA:`, `TA2:`, `yeo7:`).
-   - Feeders (`wikipedia`, `openstax`) loop over all published key files rather than reading FIPAT trees directly.
-   - `pipeline/run.py --all` resolves topological order from each bundle's `DATASET.md` `Requires` section instead of a hardcoded priority dict.
+2. **Core crosswalk compiler & ontology coverage (`pipeline/`, belongs to no bundle; ADR 0020):**
+   - Compiles per-bundle passports (`TNA:`, `TA2:`, `FMA:`, `UBERON:`, `wikidata:`, `TA98`) into one Core crosswalk (`public/data/crosswalk/` + master `*.sssom.tsv`), chaining `exact` matches only (including 1-to-1 `.l`/`.r` sided keys ↔ FMA left/right IDs) and keeping `close`/`broader`/`narrower` separate.
+   - Emits a coverage report measuring which ontologies reach each FIPAT key and which FIPAT tree edges are confirmed as `part of` vs `located in` vs untyped.
+3. **Native IDs, feeder loop, and `Requires` build order (ADR 0015, 0020):**
+   - Bundles keep their source's native IDs (`FMA:`, `UBERON:`, `TA2:`, `TNA:`, `yeo7:`) in trees and `statements` without build-time translation into FIPAT keys.
+   - Feeders (`wikipedia`, `openstax`) cover published keys across bundles, and `pipeline/run.py --all` resolves topological order from each bundle's `DATASET.md` `Requires` section.
 4. **Shared statements between keys (ADR 0016, 0018):**
    - Bundles with relationships (`enigma`, `yeo`, `fipat`, future ontologies/atlases) publish a tabular `statements` file (`subject · predicate · object` + qualifiers + provenance + raw measurements, 1-hop sourced claims only), indexed across bundles without coupling them.

@@ -49,8 +49,9 @@ What becomes easier, what becomes harder, what is now enforced and where.
 | [0012](0012-extensions-per-source.md) | Extensions are per source, not per topic | 2026-11-11 | |
 | [0013](0013-capabilities-requires-contracts-in-core.md) | Capabilities, `requires`, and contracts in core | 2026-11-11 | |
 | [0014](0014-shared-reference-kinds.md) | Shared reference kinds: structures, substances, receptors, time, units | 2026-11-11 | 0015 (point 3: own versions of concepts get keys) |
-| [0015](0015-anchors-publish-keys-feeders-read-them.md) | Anchors publish keys; feeders read them | 2026-11-28 | |
+| [0015](0015-anchors-publish-keys-feeders-read-them.md) | Anchors publish keys; feeders read them | 2026-11-28 | 0020 (Core crosswalk joins native IDs) |
 | [0016](0016-links-between-keys.md) | Links between keys | 2026-11-29 | 0018 (named `statements`, qualifiers, 1-hop rule) |
-| [0017](0017-fipat-is-the-dictionary-ontologies-give-structure.md) | FIPAT is the dictionary; ontologies give structure | 2026-11-29 | |
+| [0017](0017-fipat-is-the-dictionary-ontologies-give-structure.md) | FIPAT is the dictionary; ontologies give structure | 2026-11-29 | 0020 (point 2: native IDs kept, resolved at runtime) |
 | [0018](0018-statements-and-qualifiers.md) | Statements and qualifiers | 2026-11-30 | |
 | [0019](0019-mit-core-and-per-bundle-licences.md) | MIT code and per-bundle dataset licences | 2026-11-30 | |
+| [0020](0020-core-crosswalk-and-native-ids.md) | Core crosswalk and native IDs | 2026-12-02 | |

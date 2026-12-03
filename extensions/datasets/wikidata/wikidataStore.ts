@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { ExtensionTreeItem } from '@core/types'
-import { findNodeAndPath, hierarchyData, useTopicRegistry } from '@core/store'
+import { getIdsWithPrefix, resolveEntityKey, useTopicRegistry } from '@core/store'
 
 /**
  * Standalone Wikidata dataset extension (CC0-1.0).
@@ -34,15 +34,25 @@ function formatLabel(text: string): string {
   return first >= 'a' && first <= 'z' ? first.toUpperCase() + text.slice(1) : text
 }
 
-/** Resolve an unsided canonical FIPAT key from either a direct FIPAT key or a 3D entity ID. */
-export function resolveWikidataKey(entityId: string | null | undefined): string | undefined {
-  if (!entityId) return undefined
-  if (FIPAT_KEY_RE.test(entityId)) {
-    return entityId.endsWith('.l') || entityId.endsWith('.r') ? entityId.slice(0, -2) : entityId
-  }
-  const key = findNodeAndPath(hierarchyData, entityId)?.node?.structure
-  if (typeof key !== 'string' || !key) return undefined
+/** Strip an optional `.l`/`.r` suffix from a key. */
+function stripSideSuffix(key: string): string {
   return key.endsWith('.l') || key.endsWith('.r') ? key.slice(0, -2) : key
+}
+
+/** Resolve an unsided canonical FIPAT key from a 3D entity ID, FIPAT key, or native ontology ID. */
+export function resolveWikidataKey(entityId: string | null | undefined): string | undefined {
+  const key = resolveEntityKey(entityId)
+  if (!key) return undefined
+  if (FIPAT_KEY_RE.test(key)) return stripSideSuffix(key)
+
+  const candidates = [
+    ...getIdsWithPrefix(key, 'TNA', { fallbackToBase: true }),
+    ...getIdsWithPrefix(key, 'TA2', { fallbackToBase: true })
+  ].map(stripSideSuffix)
+  if (candidates.length === 0) return undefined
+
+  const structures = useWikidataStore.getState().structures
+  return candidates.find(c => Object.prototype.hasOwnProperty.call(structures, c)) ?? candidates[0]
 }
 
 export const useWikidataStore = create<WikidataState>((set, get) => ({

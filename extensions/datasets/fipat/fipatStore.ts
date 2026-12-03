@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { findNodeAndPath, hierarchyData } from '@core/store'
+import { getBaseId, getIdsWithPrefix, getSideOfId, resolveEntityKey } from '@core/store'
 import type {
   AliasEntry,
   AliasesFile,
@@ -49,18 +49,25 @@ export function isFipatKey(id: string | null | undefined): id is string {
 }
 
 /**
- * Resolve any selected entity ID (either a direct FIPAT key like `TNA:5769`
- * or a spatial model entity ID like `Thalamus.l`) to its canonical FIPAT key,
- * appending `.l` / `.r` when the entity carries a side.
+ * Resolve any selected entity ID (direct FIPAT key, 3D model entity ID, or native key
+ * in another ontology such as `FMA:` / `UBERON:` / `wikidata:`) to its canonical FIPAT key,
+ * preserving `.l` / `.r` lateralization via Core's crosswalk.
  */
 export function resolveFipatKeyForEntity(entityId: string | null | undefined): string | null {
-  if (!entityId) return null
-  if (isFipatKey(entityId)) return entityId
-  const node = findNodeAndPath(hierarchyData, entityId)?.node
-  const structKey = typeof node?.structure === 'string' ? node.structure : null
-  if (!isFipatKey(structKey)) return null
-  const sideSuffix = node?.side === 'left' ? '.l' : node?.side === 'right' ? '.r' : ''
-  return structKey + sideSuffix
+  const key = resolveEntityKey(entityId)
+  if (!key) return null
+  if (isFipatKey(key)) return key
+
+  const exact = getIdsWithPrefix(key, 'TNA')[0] ?? getIdsWithPrefix(key, 'TA2')[0]
+  if (exact && isFipatKey(exact)) return exact
+
+  const baseId = getBaseId(key)
+  if (!baseId) return null
+  const baseMatch = getIdsWithPrefix(baseId, 'TNA')[0] ?? getIdsWithPrefix(baseId, 'TA2')[0]
+  if (!baseMatch || !isFipatKey(baseMatch)) return null
+  const side = getSideOfId(key)
+  const { baseId: unsidedFipat } = parseSidedKey(baseMatch)
+  return side === 'left' ? `${unsidedFipat}.l` : side === 'right' ? `${unsidedFipat}.r` : unsidedFipat
 }
 
 // ---------------------------------------------------------------------------

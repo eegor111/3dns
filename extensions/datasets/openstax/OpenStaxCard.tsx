@@ -23,12 +23,15 @@ const externalLinkStyle: React.CSSProperties = {
 
 /** Inspector card showing the highest-ranked OpenStax textbook excerpt for the selected structure. */
 export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
-  const structureKey = useMemo(() => getStructureKeyForEntity(entityId), [entityId])
+  const matchesByKey = useOpenStaxStore(s => s.matchesByKey)
+  const structureKey = useMemo(
+    () => getStructureKeyForEntity(entityId, matchesByKey),
+    [entityId, matchesByKey]
+  )
 
   const linksStatus = useOpenStaxStore(s => s.linksStatus)
   const linksError = useOpenStaxStore(s => s.linksError)
   const linksMeta = useOpenStaxStore(s => s.linksMeta)
-  const matchesByKey = useOpenStaxStore(s => s.matchesByKey)
   const sectionsById = useOpenStaxStore(s => s.sectionsById)
   const loadingSectionIds = useOpenStaxStore(s => s.loadingSectionIds)
   const sectionErrors = useOpenStaxStore(s => s.sectionErrors)

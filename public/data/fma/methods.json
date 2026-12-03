@@ -1,0 +1,277 @@
+{
+  "title": "Foundational Model of Anatomy (FMA)",
+  "dataset": "# Foundational Model of Anatomy (FMA)\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nAnatomists and biomedical informaticians at the University of Washington spent nearly three decades turning classical textbook anatomy into a formal, machine-readable ontology of the human body. Rather than leaving structures in an untyped list, the FMA distinguishes *kinds* (`is a`), *parts* (`regional`, `constitutional`, `systemic`), *branches* and *tributaries*, *nerve and blood supply*, *lymphatic drainage*, *muscle attachments*, and *neural pathways* across more than one hundred thousand anatomical classes.\n\n- **Built from:** The Foundational Model of Anatomy Ontology (`fma.owl` and `puns/pun_fma.owl`, v5.1.0), originally developed from *Terminologia Anatomica* (TA98), Gray's Anatomy, and peer-reviewed anatomical literature\n- **People:** Cornelius Rosse, Jose L. V. Mejino Jr., Augusto V. Agoncillo, Landon T. Detwiler, James F. Brinkley, Linda Shapiro, and the Structural Informatics Group (University of Washington)\n- **Years:** Digital Anatomist 1994; FMA v1–v5.0.0 (2003–2026); EL-coherent v5.1.0 (2026)\n- **Scale:** Over 104,000 anatomical classes (from whole organ systems down to microscopic cell components and named left/right structures) linked by typed structural, vascular, neural, and spatial relationships\n- **Links:** [UW-SIG FMA Release 5.1.0](http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/) · [UW-SIG GitHub (`uw-sig/FMA`)](https://github.com/uw-sig/FMA/releases/tag/5.1.0) · [FMA Project Page](http://si.washington.edu/info-books/project-details/foundational-model-of-anatomy/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)\n\n## What the source contains\n\n- **Class taxonomy (`owl:Class`, `rdfs:subClassOf`):** over 104,000 human anatomical entities with `FMAID`, English preferred names, synonyms, definitions, `is_a` parents, explicit `laterality` restrictions where stated, and `owl:Axiom` annotations carrying Latin equivalents (`language = Latin`) and `TA_ID` (`TA98`) cross-references.\n- **Typed anatomical relationships (`owl:Restriction` + `puns/pun_fma.owl`):** partonomies (`regional_part`, `constitutional_part`, `systemic_part`, `part`, `related_part`), vascular and neural trees (`branch`, `tributary`), innervation and supply (`nerve_supply`, `arterial_supply`, `venous_drainage`, `lymphatic_drainage`, `drains_into`, `segmental_supply`), neural/lymphatic pathways (`afferent_to`, `efferent_to`, `sends_output_to`, `receives_input_from`, `projects_to`, `projects_from`), musculoskeletal attachments (`attaches_to`, `has_origin`, `has_insertion`, `articulates_with`), spatial containment/continuity/boundaries (`contained_in`, `continuous_with`, `bounds`, `surrounded_by`, `adjacent_to`), and developmental lineages (`develops_from`, `derives_from`).\n- **Auxiliary annotations:** curation timestamps, editor names, and sparse atlas annotations (`RadLex_ID`, `Talairach`, `DK__Freesurfer_`, `AAL`, `Neurolex`, `JHU_DTI-81`).\n\n## What we took, and why\n\n- **Native `FMA:<id>` keys (ADR 0020):** kept FMA's own identifiers (`fma0323583` normalized to `FMA:323583` to match `FMAID`, FIPAT TNA, and Wikidata) along with English preferred names, Latin equivalents, synonyms, definitions, `is_a` parents, and explicit `laterality` restrictions. Never pre-translated onto FIPAT keys at build time.\n- **Canonical 1-hop `statements` (ADR 0016, 0018):** merged `<owl:Restriction>` and `puns/pun_fma.owl` object triples, dropped self-loops, folded exact inverse pairs (`regional_part` → flipped `regional_part_of`, `nerve_supply` → flipped `nerve_supply_of`, etc.) and symmetric pairs (`continuous_with`, `articulates_with`, `connected_to`) into one canonical direction, and mapped predicates to verified OBO Relation Ontology (`BFO:` / `RO:`) IDs where an exact equivalent exists (or `FMA_REL:` otherwise), preserving `source_predicate`.\n- **External ID passports:** extracted `TA98` (`fma:TA_ID`) and `RadLex_ID` links into an SSSOM table (`maps/passports.sssom.tsv`) for Core's crosswalk compiler.\n- **Left out:** OWL editorial provenance axioms (`author`, `authority`, modification dates), metaclass/partition bookkeeping (`attributed_part`, `partition`, `dimension`, `physical_state`), non-anatomical literals, and `pun_fma.owl` duplicate inverse edges.\n\n## Outputs\n\n- `public/data/fma/keys.json`: native `FMA:<id>` dictionary with English/Latin labels, synonyms, definitions, direct `isA` parents, explicit `laterality`, and `TA98` / `RadLex` / `Neurolex` IDs.\n- `public/data/fma/statements.tsv`: deduplicated 1-hop anatomical statements (`subject · predicate · object · source_predicate · knowledge_level · source`) in native `FMA:<id>` identifiers.\n- `bundles/fma/maps/passports.sssom.tsv`: SSSOM passport mapping from `FMA:<id>` to `TA98:` and `RADLEX:` IDs.\n- `bundles/fma/reports/build_report.json`: build counts, skipped properties, and a read-only coverage & supply diagnostic against FIPAT (`TA2` / `TNA`) and Wikidata.\n- Counts live in `bundles/fma/reports/build_report.json` and the generated Methods page.\n\n## Version\n\n- **FMA release:** v5.1.0 (`uw-sig/FMA` tag `5.1.0`, commit `c6f70808ba2859b88cb0b8362c34fa9017c6f96a`, synced 2026-05-22), retrieved from `http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/fma.zip` and pinned by SHA-256 in `scripts/fetch.py` under `.temp/source_cache/fma/5.1.0/`.\n\n## Licences\n\n- **Code (`scripts/`):** MIT (same as the 3DNS repository, ADR 0019).\n- **FMA v5.1.0 data (`keys.json`, `statements.tsv`):** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), University of Washington Structural Informatics Group; verbatim notice kept in `bundles/fma/sources/LICENSE-FMA`.\n- **Crosswalk passports (`maps/passports.sssom.tsv`):** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) factual ID equivalences (ADR 0019).\n\n## Requires\n\n- None. FMA publishes native `FMA:<id>` keys, statements, and passports; `build.py` optionally reads `public/data/fipat/` and `public/data/wikidata/` for its read-only coverage report when present.\n\n## Rebuild\n\n```\npython bundles/fma/scripts/fetch.py\npython bundles/fma/scripts/build.py\npython pipeline/methods.py fma\n```\n\n## Known gaps\n\n- **Laterality coverage:** explicit `fma:laterality` restrictions appear on only a small subset of FMA's bilateral classes; most left/right classes carry side in their label (`Left …` / `Right …`) rather than a formal OWL restriction, so Core's `.l`/`.r` crosswalk will need careful label/parent checks rather than relying on `laterality` alone.\n- **Supply & pathway completeness:** FMA's vascular, innervation, and CNS projection properties vary by body system (measured in `reports/build_report.json`); missing edges reflect omissions in FMA, not absence of anatomy.\n- **TNA neuroanatomical reach:** fine subcortical and brainstem sub-nuclei in IFAA's live TNA tables often lack FMA counterparts and will need UBERON/NeuroNames or later ontology additions.\n- **Unreviewed crosswalk links:** `TA_ID` and `RadLex_ID` annotations come directly from FMA v5.1.0 and carry `review: \"unreviewed\"` in `maps/passports.sssom.tsv`.\n",
+  "monument": {
+    "Story": "Anatomists and biomedical informaticians at the University of Washington spent nearly three decades turning classical textbook anatomy into a formal, machine-readable ontology of the human body. Rather than leaving structures in an untyped list, the FMA distinguishes *kinds* (`is a`), *parts* (`regional`, `constitutional`, `systemic`), *branches* and *tributaries*, *nerve and blood supply*, *lymphatic drainage*, *muscle attachments*, and *neural pathways* across more than one hundred thousand anatomical classes.",
+    "Built from": "The Foundational Model of Anatomy Ontology (`fma.owl` and `puns/pun_fma.owl`, v5.1.0), originally developed from *Terminologia Anatomica* (TA98), Gray's Anatomy, and peer-reviewed anatomical literature",
+    "People": "Cornelius Rosse, Jose L. V. Mejino Jr., Augusto V. Agoncillo, Landon T. Detwiler, James F. Brinkley, Linda Shapiro, and the Structural Informatics Group (University of Washington)",
+    "Years": "Digital Anatomist 1994; FMA v1–v5.0.0 (2003–2026); EL-coherent v5.1.0 (2026)",
+    "Scale": "Over 104,000 anatomical classes (from whole organ systems down to microscopic cell components and named left/right structures) linked by typed structural, vascular, neural, and spatial relationships",
+    "Links": "[UW-SIG FMA Release 5.1.0](http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/) · [UW-SIG GitHub (`uw-sig/FMA`)](https://github.com/uw-sig/FMA/releases/tag/5.1.0) · [FMA Project Page](http://si.washington.edu/info-books/project-details/foundational-model-of-anatomy/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "about": "How the fma data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
+  "bundle": "fma",
+  "generated": "2026-12-02",
+  "commit": "5a8a346e516a01c483181e016ea09ca5279a5ad3",
+  "repo": "https://github.com/eegor111/3dns",
+  "steps": [
+    {
+      "script": "bundles/fma/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/fetch.py",
+      "doc": {
+        "summary": "Download the Foundational Model of Anatomy (FMA v5.1.0) release archive into a local cache,\nverify its SHA-256 fingerprint, and copy its CC BY 4.0 licence notice into the bundle.",
+        "Why": "The raw FMA release archive (`fma.zip`, ~11 MB compressed / ~235 MB uncompressed OWL) is\ncached outside the repository under `.temp/source_cache/` with a pinned SHA-256 fingerprint so\nbuilds are reproducible without committing a 200 MB ontology file.",
+        "How": "- Downloads `fma.zip` from the University of Washington Structural Informatics Group release\n  directory (`release/5.1.0/fma.zip`).\n- Reuses the cached zip immediately with zero network requests when its SHA-256 matches.\n- Stops with an error on any SHA-256 mismatch rather than building from altered upstream bytes.\n- Extracts the verbatim `LICENSE` file from `fma.zip` into `bundles/fma/sources/LICENSE-FMA`.",
+        "Sources": "- http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/fma.zip\n  (mirrors UW-SIG `uw-sig/FMA` tag `5.1.0`, commit `c6f70808ba2859b88cb0b8362c34fa9017c6f96a`, CC BY 4.0)",
+        "Outputs": "- .temp/source_cache/fma/5.1.0/fma.zip\n- bundles/fma/sources/LICENSE-FMA",
+        "Usage": "python bundles/fma/scripts/fetch.py"
+      },
+      "step": {
+        "name": "fma-fetch",
+        "requires": [],
+        "sources": {
+          "fma_release": "http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/fma.zip"
+        },
+        "outputs": {
+          "fma_zip": ".temp/source_cache/fma/5.1.0/fma.zip",
+          "license": "bundles/fma/sources/LICENSE-FMA"
+        }
+      },
+      "functions": [
+        {
+          "name": "sha256_file",
+          "does": "Compute the hex SHA-256 digest of a file on disk in streaming chunks.",
+          "lines": [
+            58,
+            67
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/fetch.py#L58-L67"
+        },
+        {
+          "name": "fetch_zip",
+          "does": "Keep the cached FMA archive if its SHA-256 matches; otherwise download and verify it.",
+          "lines": [
+            70,
+            95
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/fetch.py#L70-L95"
+        },
+        {
+          "name": "extract_license",
+          "does": "Copy the verbatim LICENSE notice from the cached FMA zip into bundles/fma/sources/.",
+          "lines": [
+            98,
+            109
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/fetch.py#L98-L109"
+        },
+        {
+          "name": "main",
+          "does": "Verify (or download) the pinned FMA release zip and extract its licence notice.",
+          "lines": [
+            112,
+            118
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/fetch.py#L112-L118"
+        }
+      ]
+    },
+    {
+      "script": "bundles/fma/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py",
+      "doc": {
+        "summary": "Parse the Foundational Model of Anatomy (FMA v5.1.0) OWL release into native-ID keys, external ID\npassports, canonical 1-hop statements, and a FIPAT coverage & supply report.",
+        "Why": "FIPAT (TA2 and TNA) is an official dictionary of anatomical names, not a relational ontology:\nits trees mix parts, kinds, and landmarks under a single \"under\" relationship. FMA supplies\nexplicit mereological (`part of`), vascular/neural branching (`branch of`, `tributary of`),\ninnervation, blood supply, drainage, muscle attachment, and neural projection relationships.\nKeeping FMA's native `FMA:<id>` keys intact (ADR 0020) lets Core's crosswalk link FMA to\nFIPAT, UBERON, Wikidata, and 3D meshes at runtime without build-time ID translation.",
+        "How": "1. Stream `fma.owl` inside the cached `fma.zip` to extract all `FMA:<id>` classes (English\n   preferred name, synonyms, definition, `rdfs:subClassOf` `is_a` parents, explicit `laterality`\n   restrictions, external ID annotations, and `<owl:Restriction>` object property triples) plus\n   `<owl:Axiom>` Latin names and `TA98` (`fma:TA_ID`) cross-references.\n2. Stream `puns/pun_fma.owl` for `NamedIndividual` object property assertions and take the union\n   with `fma.owl` restrictions, dropping self-loops.\n3. Fold exact inverse property pairs (`regional_part` -> flipped `regional_part_of`,\n   `nerve_supply` -> flipped `nerve_supply_of`, etc.) and symmetric pairs (`continuous_with`,\n   `articulates_with`, `connected_to`) into deduplicated 1-hop canonical statements mapped to\n   verified OBO Relation Ontology (`BFO:` / `RO:`) predicates (or `FMA_REL:` where RO lacks an\n   exact equivalent).\n4. Run a read-only coverage & supply diagnostic against existing FIPAT and Wikidata outputs so\n   the real reach and tree confirmation rate of FMA v5.1.0 are measured in `build_report.json`.",
+        "Requires": "fetch.py (the pinned `.temp/source_cache/fma/5.1.0/fma.zip`).",
+        "Sources": "- .temp/source_cache/fma/5.1.0/fma.zip (`fma.owl` and `puns/pun_fma.owl`, UW-SIG FMA v5.1.0, CC BY 4.0)\n- Read-only coverage check against `public/data/fipat/{ta2_tree,tna_tree,aliases}.json` and\n  `public/data/wikidata/structures.json` (if present).",
+        "Outputs": "- public/data/fma/keys.json\n- public/data/fma/statements.tsv\n- bundles/fma/maps/passports.sssom.tsv\n- bundles/fma/reports/build_report.json",
+        "Usage": "python bundles/fma/scripts/build.py"
+      },
+      "step": {
+        "name": "fma-build",
+        "requires": [
+          "fma-fetch"
+        ],
+        "sources": {
+          "fma_zip": ".temp/source_cache/fma/5.1.0/fma.zip"
+        },
+        "outputs": {
+          "keys": "public/data/fma/keys.json",
+          "statements": "public/data/fma/statements.tsv",
+          "passports_sssom": "bundles/fma/maps/passports.sssom.tsv",
+          "build_report": "bundles/fma/reports/build_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "_load_local_fetch",
+          "does": "Load this bundle's fetch.py by file path to avoid cross-bundle module name collisions.",
+          "lines": [
+            59,
+            64
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L59-L64"
+        },
+        {
+          "name": "norm_text",
+          "does": "Collapse internal whitespace and strip outer spaces.",
+          "lines": [
+            262,
+            264
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L262-L264"
+        },
+        {
+          "name": "iri_to_fma_id",
+          "does": "Convert an FMA class IRI (`.../fma0323583`) into canonical numeric string `323583`.",
+          "lines": [
+            267,
+            274
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L267-L274"
+        },
+        {
+          "name": "fma_curie",
+          "does": "Format a normalized numeric FMA ID string as `FMA:<id>`.",
+          "lines": [
+            277,
+            279
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L277-L279"
+        },
+        {
+          "name": "parse_fma_owl",
+          "does": "Stream `fma.owl` from the cached zip for class records, restrictions, TA98, and Latin terms.",
+          "lines": [
+            282,
+            437
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L282-L437"
+        },
+        {
+          "name": "parse_pun_fma_owl",
+          "does": "Stream `puns/pun_fma.owl` for `NamedIndividual` object property assertions between FMA classes.",
+          "lines": [
+            440,
+            469
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L440-L469"
+        },
+        {
+          "name": "build_statements",
+          "does": "Merge owl:Restriction and pun triples into deduplicated 1-hop canonical statements.",
+          "lines": [
+            472,
+            515
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L472-L515"
+        },
+        {
+          "name": "write_outputs",
+          "does": "Write `keys.json`, `statements.tsv`, and `passports.sssom.tsv`.",
+          "lines": [
+            518,
+            591
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L518-L591"
+        },
+        {
+          "name": "compute_fipat_coverage",
+          "does": "Measure read-only FIPAT reach, supply completeness, and FIPAT tree edge confirmation.",
+          "lines": [
+            594,
+            770
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L594-L770"
+        },
+        {
+          "name": "main",
+          "does": "Build native FMA v5.1.0 keys, statements, SSSOM passports, and FIPAT coverage report.",
+          "lines": [
+            773,
+            824
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fma/scripts/build.py#L773-L824"
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "numbers": {
+    "bundles/fma/reports/build_report.json": {
+      "classes_total": 104719,
+      "classes_with_latin": 6947,
+      "classes_with_synonyms": 36740,
+      "classes_with_definition": 2140,
+      "classes_with_laterality": {
+        "right": 327,
+        "left": 326
+      },
+      "classes_with_ta98": 7048,
+      "sssom_passport_rows": 8133,
+      "external_annotations_seen": {
+        "talairach": 1090,
+        "radlex": 699,
+        "freesurfer": 386,
+        "aal": 119,
+        "neurolex": 80,
+        "jhu_dti81": 49
+      },
+      "skipped_properties_fma_owl": {
+        "attributed_part (non-fma)": 1770,
+        "has_developmental_stage": 193,
+        "developmental_stage_of": 193,
+        "orientation (non-fma)": 103,
+        "attributed_constitutional_part (non-fma)": 30,
+        "muscle_attachment (non-fma)": 23,
+        "attributed_regional_part (non-fma)": 19,
+        "attributed_development (non-fma)": 13,
+        "developmental_fusion (non-fma)": 9,
+        "inherent_3-D_shape": 4,
+        "connection_type": 4,
+        "anatomical_entity_observed": 3,
+        "has_direct_cell_shape": 2,
+        "fma0329350": 1,
+        "fma0329349": 1
+      },
+      "skipped_properties_pun_fma": {
+        "attributed_part (non-fma)": 1770,
+        "laterality (non-fma)": 653,
+        "has_dimension (non-fma)": 261,
+        "has_developmental_stage": 193,
+        "developmental_stage_of": 193,
+        "has_boundary (non-fma)": 164,
+        "dimension (non-fma)": 136,
+        "orientation (non-fma)": 103,
+        "attributed_constitutional_part (non-fma)": 30,
+        "state_of_determination (non-fma)": 28,
+        "days_post-fertilization (non-fma)": 27,
+        "muscle_attachment (non-fma)": 23,
+        "physical_state (non-fma)": 20,
+        "attributed_regional_part (non-fma)": 19,
+        "has_direct_number_of_pairs_per_nucleus (non-fma)": 16,
+        "has_direct_ploidy (non-fma)": 16,
+        "attributed_development (non-fma)": 13,
+        "polarity (non-fma)": 12,
+        "has_inherent_3-D_shape (non-fma)": 11,
+        "developmental_fusion (non-fma)": 9,
+        "cell_appendage_type (non-fma)": 6,
+        "inherent_3-D_shape": 4,
+        "has_mass (non-fma)": 4,
+        "connection_type": 4,
+        "anatomical_entity_observed": 3,
+        "has_direct_cell_shape": 2,
+        "species (non-fma)": 1,
+        "fma0329350": 1,
+        "has_direct_cell_layer (non-fma)": 1,
+        "fma0329349": 1
+      },
+      "output_bytes": {
+        "keys.json": 12188315,
+        "statements.tsv": 5591103,
+        "passports.sssom.tsv": 1003782
+      }
+    }
+  }
+}

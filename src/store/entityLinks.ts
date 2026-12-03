@@ -7,6 +7,8 @@
  * in `entityRegistry.ts`.
  */
 
+import { getBaseId, getEquivalentIds, getSideOfId } from './crosswalkRegistry'
+
 type StructureSide = 'left' | 'right'
 type AnyNode = { id: string; type?: string; structure?: string; side?: StructureSide; children?: AnyNode[] }
 
@@ -45,12 +47,7 @@ export function rebuildEntityLinks(root: AnyNode): void {
   index(root)
 }
 
-/**
- * All entity IDs carrying a structure key, optionally filtered by side.
- * Also accepts sided canonical keys ending in `.l` (left) or `.r` (right).
- */
-export const getEntityIdsByStructure = (structureKey: string, side?: StructureSide): string[] => {
-  if (!structureKey) return []
+function lookupDirectStructure(structureKey: string, side?: StructureSide): string[] {
   let lookupKey = structureKey
   let effectiveSide = side
   if (!effectiveSide && structureKey.endsWith('.l')) {
@@ -65,6 +62,34 @@ export const getEntityIdsByStructure = (structureKey: string, side?: StructureSi
   if (effectiveSide === 'left') return bucket.left
   if (effectiveSide === 'right') return bucket.right
   return bucket.all
+}
+
+/**
+ * All entity IDs carrying a structure key (or an exact crosswalk equivalent),
+ * optionally filtered by side. Accepts `.l` (left) or `.r` (right) keys as well as
+ * native keys in other ID schemes (e.g. `FMA:`, `UBERON:`, `wikidata:`).
+ */
+export const getEntityIdsByStructure = (structureKey: string, side?: StructureSide): string[] => {
+  if (!structureKey) return []
+  const direct = lookupDirectStructure(structureKey, side)
+  if (direct.length > 0) return direct
+
+  for (const eqId of getEquivalentIds(structureKey)) {
+    if (eqId === structureKey) continue
+    const hits = lookupDirectStructure(eqId, side)
+    if (hits.length > 0) return hits
+  }
+
+  const baseId = getBaseId(structureKey)
+  const inferredSide = side ?? getSideOfId(structureKey) ?? undefined
+  if (baseId && inferredSide) {
+    for (const eqId of getEquivalentIds(baseId)) {
+      const hits = lookupDirectStructure(eqId, inferredSide)
+      if (hits.length > 0) return hits
+    }
+  }
+
+  return []
 }
 
 /** The entity plus every entity linked to it (just itself when it has no partners) */

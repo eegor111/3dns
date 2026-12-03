@@ -172,6 +172,12 @@ export interface ExtensionTreeItem {
 export interface ExtensionTree {
   id: string;
   label: string;
+  /** Optional source group id (defaults to contributing extension id) for the primary Explorer picker */
+  groupId?: string;
+  /** Optional source group label (defaults to contributing extension name) for the primary Explorer picker */
+  groupLabel?: string;
+  /** Optional short label shown in the secondary "Arranged by" picker when a source provides multiple trees */
+  arrangementLabel?: string;
   /** Static items or initial top-level nodes */
   items?: ExtensionTreeItem[];
   /** Dynamic getter for reactive trees (called on render when `useRevision` updates) */

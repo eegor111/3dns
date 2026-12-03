@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "preview-app": "vite preview",
     "pipeline": ".venv\\Scripts\\python.exe pipeline\\run.py",
+    "crosswalk": ".venv\\Scripts\\python.exe pipeline\\crosswalk.py",
     "docs:methods": ".venv\\Scripts\\python.exe pipeline\\methods.py --all",
     "zanatomy": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\main.py",
     "chunk-rules": ".venv\\Scripts\\python.exe bundles\\zanatomy\\scripts\\chunk_rules.py",

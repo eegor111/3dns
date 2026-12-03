@@ -1,6 +1,6 @@
 # Notes every agent should know
 
-Last checked 2026-11-29. Fix anything that is no longer true.
+Last checked 2026-12-02. Fix anything that is no longer true.
 
 ## Working with the maintainer
 - Rules live in `.agents/rules/3dns.md`. In short: one step at a time, confirm before substantial
@@ -38,6 +38,13 @@ Last checked 2026-11-29. Fix anything that is no longer true.
 - Docs in the app come from `npm run docs:methods` (`pipeline/methods.py --all`; reads each bundle's
   scripts, `inputs/`, `reports/`, `DATASET.md`). Run it **after** a commit: GitHub line links use
   the checked-out commit.
+- **Native IDs + Core crosswalk (ADR 0020, decided 2026-12-02):** new dataset/ontology bundles (`fma`,
+  `uberon`, future sources) keep their native IDs (`FMA:`, `UBERON:`, `TA2:`, `TNA:`, `wikidata:`, or
+  own prefix like `yeo7:`) in trees and `statements`—never pre-translate statements onto FIPAT keys.
+  `.l` and `.r` are first-class sided keys across schemes (`TNA:….l` = `UBERON:….l` = dedicated left
+  `FMA:…` ID, with fallback to the unsided base key for shared general facts). Bundles only publish the
+  passports their own source knows; `pipeline/` compiles them into one Core crosswalk (`exact` matches
+  chained, `close`/`broader`/`narrower` kept separate).
 - Old data before the key switches: `archive/2026-11-17-before-keys/`, `archive/2026-11-25-legacy-keys/`.
 
 ## Code patterns that bit us

@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useStore } from '../../store/useStore'
 import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
+import { useCrosswalkStore } from '../../store/crosswalkRegistry'
 import { useLayoutStore } from '../../store/layoutStore'
 import { resolveEntityMetadata } from '../../store/entityMeta'
 import { useExplorerStore } from '../explorer/explorerStore'
@@ -144,6 +145,7 @@ export const InspectorPanel = () => {
   const setTargetBounds = useStore(state => state.setTargetBounds)
   const activeExtensions = useActiveExtensions()
   const loadedTrees = useExplorerStore(state => state.loadedTrees)
+  const crosswalkRevision = useCrosswalkStore(state => state.revision)
 
   const inspectorContributions = useMemo(() => {
     return activeExtensions
@@ -152,14 +154,14 @@ export const InspectorPanel = () => {
   }, [activeExtensions])
 
   const meta = useMemo(
-    () => resolveEntityMetadata(selectedNodeId, activeExtensions, loadedTrees),
-    [selectedNodeId, activeExtensions, loadedTrees]
+    () => (crosswalkRevision >= 0 ? resolveEntityMetadata(selectedNodeId, activeExtensions, loadedTrees) : null),
+    [selectedNodeId, activeExtensions, loadedTrees, crosswalkRevision]
   )
 
   const matchingCards = useMemo(() => {
-    if (!selectedNodeId) return []
+    if (!selectedNodeId || crosswalkRevision < 0) return []
     return inspectorContributions.filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
-  }, [inspectorContributions, selectedNodeId])
+  }, [inspectorContributions, selectedNodeId, crosswalkRevision])
 
   const visibleDetails = useMemo(() => {
     if (!meta?.details) return []
@@ -202,7 +204,7 @@ export const InspectorPanel = () => {
           {/* Dynamic extension inspector contributions */}
           {matchingCards.map(contrib => (
             <InspectorCard
-              key={contrib.id}
+              key={`${contrib.id}:${crosswalkRevision}`}
               id={contrib.id}
               title={contrib.label || contrib.id}
               icon={contrib.icon}

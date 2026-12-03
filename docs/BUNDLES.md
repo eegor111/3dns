@@ -67,9 +67,9 @@ Sections, in this order. Keep each short. First line after the title: `STEP_ORDE
 - Every link to a key says how well it matches: `exact` / `close` / `broader` / `narrower` /
   `approximate` / `none`.
 - 3D meshes are resolved dynamically at runtime through Core's structure-key index (`getEntityIdsByStructure`), never baked into non-model dataset outputs.
-- **Planned (ADR 0015–0018, not built yet):**
-  - **Anchors & feeders (0015):** any anchor bundle may publish a key file under its own append-only prefix (`TNA:`, `TA2:`, `yeo7:`) with label, kind, and external ID passports; feeders (`wikipedia`, `openstax`) read every published key file automatically, and `pipeline/run.py` orders builds from `DATASET.md` `Requires`.
-  - **Statements & qualifiers (0016, 0018):** bundles with relationships (`enigma`, `yeo`, FIPAT trees, ontologies) publish an optional tabular `statements` file (`subject · predicate · object` + qualifiers + source + unscaled measurements; 1-hop claims only) using Core's shared OBO Relation Ontology IDs (`relations`).
+- **Planned (ADR 0015–0020, not built yet):**
+  - **Native IDs & Core crosswalk (0015, 0020):** bundles keep whatever standard IDs their source uses (`TA2:`, `TNA:`, `FMA:`, `UBERON:`, `wikidata:`, or own prefix like `yeo7:`), with `.l`/`.r` as first-class sided keys (`TNA:….l` = `UBERON:….l` = left `FMA:…`). Each bundle publishes only the passports its own source knows; `pipeline/` compiles them into one Core crosswalk (`public/data/crosswalk/`, chaining `exact` matches only) so datasets meet at runtime without translating IDs. `pipeline/run.py` orders builds from `DATASET.md` `Requires`.
+  - **Statements & qualifiers (0016, 0018):** bundles with relationships (`enigma`, `yeo`, FIPAT trees, ontologies) publish an optional tabular `statements` file in their native IDs (`subject · predicate · object` + qualifiers + source + unscaled measurements; 1-hop claims only) using Core's shared OBO Relation Ontology IDs (`relations`).
 
 ## 6. App extension (optional)
 

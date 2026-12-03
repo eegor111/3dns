@@ -1,0 +1,248 @@
+{
+  "title": "Uber-anatomy ontology (UBERON)",
+  "dataset": "# Uber-anatomy ontology (UBERON)\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nComparative anatomists and bioinformaticians built UBERON so anatomical facts across humans, model organisms, cell atlases, and biomedical databases can point to the same body parts without translating species-specific names by hand. Its curated human view brings together plain-English anatomical definitions, `BFO:` / `RO:` structural relationships, and cross-references linking human terminology (FMA) to brain atlases (Allen Human Brain Atlas, NeuroNames), MeSH, and clinical vocabularies.\n\n- **Built from:** UBERON `human-view.obo` and `uberon.sssom.tsv` (`v2026-11-05`), maintained by the Monarch Initiative and the OBO Foundry community\n- **People:** Christopher J. Mungall, Melissa A. Haendel, Damien Goutte-Gattat, David Osumi-Sutherland, Nico Matentzoglu, and UBERON contributors\n- **Years:** Launched 2009 (Mungall et al. *Genome Biology* 2012); ongoing monthly OBO releases (`v2026-11-05`)\n- **Scale:** Over thirteen thousand human-relevant anatomical classes with curated textual definitions, typed mereological/developmental/supply links, and thousands of cross-ontology identifiers\n- **Links:** [UBERON (`obophenotype/uberon`)](https://github.com/obophenotype/uberon) · [Release `v2026-11-05`](https://github.com/obophenotype/uberon/releases/tag/v2026-11-05) · [Mungall et al. 2012](https://doi.org/10.1186/gb-2012-13-1-r5) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)\n\n## What the source contains\n\n- **`human-view.obo`:** OBO subset filtered to anatomical entities applicable to *Homo sapiens*, containing `UBERON:` classes (plus imported `CL:` cell types and `GO:`/`NCBITaxon:`/`COB:` terms), textual definitions, exact/related/broad/narrow synonyms, Latin names where annotated, `is_a` taxonomy, `[Typedef]`-backed `BFO:` / `RO:` / `BSPO:` relationships, and external cross-references (`FMA`, `HBA`, `DHBA`, `MeSH`, `NeuroNames`, `SCTID`, `NCIT`, `Wikipedia`).\n- **`uberon.sssom.tsv`:** official OBO/SSSOM mapping table linking UBERON classes to `FMA:`, `HBA:`, `DHBA:`, `SCTID:`, `NCIT:`, and multi-species anatomy ontologies.\n\n## What we took, and why\n\n- **Strictly `UBERON:` classes in native IDs (ADR 0012, 0020):** extracted every non-obsolete `UBERON:<id>` class into `keys.json` with English names, Latin names, `EXACT` synonyms, definitions, `isA` parents, human-atlas subset tags (`human_reference_atlas`, `added_by_HRA`, `added_for_HCA`), and external IDs (`FMA`, `MESH`, `NeuroNames`, `HBA`, `DHBA`, `Wikipedia`). Imported `CL:` cell types and `GO:` processes were left out so cell and process ontologies stay their own bundles.\n- **Canonical 1-hop `statements` (ADR 0016, 0018):** extracted `UBERON -> UBERON` relationships mapped via `[Typedef]` `BFO:` / `RO:` / `BSPO:` IDs, aligned inverse directions (`has_part` → flipped `part_of`, `innervated_by` → flipped `innervates`, `surrounds` → flipped `surrounded_by`) and symmetric pairs (`continuous_with`, `connected_to`, `adjacent_to`) with FMA's canonical verbs, and dropped `mutually_spatially_disjoint_with` / `has_no_connections_with` OWL reasoner axioms.\n- **Human-scoped SSSOM passports:** filtered `uberon.sssom.tsv` (plus `human-view.obo` extra `FMA:` xrefs) to `FMA`, `HBA`, `DHBA`, `SCTID`, and `NCIT` only, preserving `close`/`broad`/`narrow` grades without upgrading them and dropping non-human model-organism ontologies.\n- **Left out:** `CL:`, `GO:`, `NCBITaxon:`, `COB:` imported terms; non-human species xrefs (`ZFA`, `MA`, `EMAPA`, `FBbt`, `WBbt`, `XAO`, `TAO`); OWL disjointness axioms.\n\n## Outputs\n\n- `public/data/uberon/keys.json`: native `UBERON:<id>` class dictionary with definitions, synonyms, `isA` parents, subsets, and external IDs.\n- `public/data/uberon/statements.tsv`: canonical 1-hop UBERON statements (`subject · predicate · object · source_predicate · knowledge_level · source`).\n- `bundles/uberon/maps/passports.sssom.tsv`: human-scoped SSSOM passport table (`UBERON:` → `FMA:`, `HBA:`, `DHBA:`, `SCTID:`, `NCIT:`).\n- `bundles/uberon/reports/build_report.json`: class/statement/passport counts plus a read-only FIPAT reach and Wikidata-vs-FMA cross-check report.\n- Counts live in `bundles/uberon/reports/build_report.json` and the generated Methods page.\n\n## Version\n\n- **UBERON release:** `v2026-11-05` (`obophenotype/uberon` tag `v2026-11-05`), pinned by SHA-256 checksums in `scripts/fetch.py` under `.temp/source_cache/uberon/v2026-11-05/`.\n\n## Licences\n\n- **Code (`scripts/`):** MIT (same as the 3DNS repository, ADR 0019).\n- **UBERON data (`keys.json`, `statements.tsv`):** [Creative Commons Attribution 3.0 Unported (CC BY 3.0)](https://creativecommons.org/licenses/by/3.0/), Uber-anatomy ontology / OBO Foundry; verbatim notice kept in `bundles/uberon/sources/LICENSE-UBERON`.\n- **Crosswalk passports (`maps/passports.sssom.tsv`):** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) factual ID equivalences (ADR 0019).\n\n## Requires\n\n- None. UBERON publishes native `UBERON:<id>` keys, statements, and passports; `build.py` optionally reads `public/data/fipat/` and `public/data/wikidata/` for its read-only coverage and cross-check report when present.\n\n## Rebuild\n\n```\npython bundles/uberon/scripts/fetch.py\npython bundles/uberon/scripts/build.py\npython pipeline/methods.py uberon\n```\n\n## Known gaps\n\n- **TNA neuroanatomical reach:** UBERON covers less than a third of IFAA's specialist TNA neuroanatomy terms (exact counts in `reports/build_report.json`), confirming ADR 0017's expectation that fine brain nuclei need FMA, NeuroNames, or later specialist atlases.\n- **Cross-species exact mappings:** UBERON's `uberon.sssom.tsv` labels FMA/HBA/DHBA links as `semapv:crossSpeciesExactMatch`; they are treated as `skos:exactMatch` for human-scoped crosswalk clustering and marked `review: \"unreviewed\"`.\n- **Wikidata vs. UBERON-FMA disagreements:** a small set of FIPAT keys have conflicting `UBERON:` targets between Wikidata (`P1554`) and UBERON's own `FMA:` cross-references (logged in `reports/build_report.json` and guarded by Core's crosswalk conflict checks).\n- **Unsided UBERON terms:** UBERON stores general unsided terms; left/right distinctions attach at runtime via `.l`/`.r` suffixes in Core's crosswalk.\n",
+  "monument": {
+    "Story": "Comparative anatomists and bioinformaticians built UBERON so anatomical facts across humans, model organisms, cell atlases, and biomedical databases can point to the same body parts without translating species-specific names by hand. Its curated human view brings together plain-English anatomical definitions, `BFO:` / `RO:` structural relationships, and cross-references linking human terminology (FMA) to brain atlases (Allen Human Brain Atlas, NeuroNames), MeSH, and clinical vocabularies.",
+    "Built from": "UBERON `human-view.obo` and `uberon.sssom.tsv` (`v2026-11-05`), maintained by the Monarch Initiative and the OBO Foundry community",
+    "People": "Christopher J. Mungall, Melissa A. Haendel, Damien Goutte-Gattat, David Osumi-Sutherland, Nico Matentzoglu, and UBERON contributors",
+    "Years": "Launched 2009 (Mungall et al. *Genome Biology* 2012); ongoing monthly OBO releases (`v2026-11-05`)",
+    "Scale": "Over thirteen thousand human-relevant anatomical classes with curated textual definitions, typed mereological/developmental/supply links, and thousands of cross-ontology identifiers",
+    "Links": "[UBERON (`obophenotype/uberon`)](https://github.com/obophenotype/uberon) · [Release `v2026-11-05`](https://github.com/obophenotype/uberon/releases/tag/v2026-11-05) · [Mungall et al. 2012](https://doi.org/10.1186/gb-2012-13-1-r5) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)"
+  },
+  "about": "How the uberon data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
+  "bundle": "uberon",
+  "generated": "2026-12-02",
+  "commit": "5a8a346e516a01c483181e016ea09ca5279a5ad3",
+  "repo": "https://github.com/eegor111/3dns",
+  "steps": [
+    {
+      "script": "bundles/uberon/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/fetch.py",
+      "doc": {
+        "summary": "Download the UBERON v2026-11-05 human anatomical subset (`human-view.obo`), cross-reference SSSOM\nmapping table (`uberon.sssom.tsv`), and CC BY 3.0 licence notice into local storage with pinned\nSHA-256 verification.",
+        "Why": "UBERON's `human-view.obo` (~12.6 MB) and `uberon.sssom.tsv` (~3.9 MB) are cached outside the\nrepository under `.temp/source_cache/` with pinned SHA-256 digests so builds are deterministic\nand never hit GitHub on repeat runs. The verbatim CC BY 3.0 licence travels in `sources/`.",
+        "How": "- Downloads `human-view.obo` and `uberon.sssom.tsv` from the `obophenotype/uberon` `v2026-11-05`\n  release into `.temp/source_cache/uberon/v2026-11-05/`.\n- Downloads `LICENSE` from tag `v2026-11-05` into `bundles/uberon/sources/LICENSE-UBERON`.\n- Skips network requests immediately when a local file matches its expected SHA-256; aborts on\n  any checksum mismatch.",
+        "Sources": "- https://github.com/obophenotype/uberon/releases/tag/v2026-11-05 (CC BY 3.0)",
+        "Outputs": "- .temp/source_cache/uberon/v2026-11-05/human-view.obo\n- .temp/source_cache/uberon/v2026-11-05/uberon.sssom.tsv\n- bundles/uberon/sources/LICENSE-UBERON",
+        "Usage": "python bundles/uberon/scripts/fetch.py"
+      },
+      "step": {
+        "name": "uberon-fetch",
+        "requires": [],
+        "sources": {
+          "uberon_release": "https://github.com/obophenotype/uberon/releases/tag/v2026-11-05"
+        },
+        "outputs": {
+          "human-view.obo": ".temp/source_cache/uberon/v2026-11-05/human-view.obo",
+          "uberon.sssom.tsv": ".temp/source_cache/uberon/v2026-11-05/uberon.sssom.tsv",
+          "LICENSE-UBERON": "bundles/uberon/sources/LICENSE-UBERON"
+        }
+      },
+      "functions": [
+        {
+          "name": "sha256_file",
+          "does": "Compute the hex SHA-256 digest of a file on disk in streaming chunks.",
+          "lines": [
+            74,
+            83
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/fetch.py#L74-L83"
+        },
+        {
+          "name": "fetch_one",
+          "does": "Keep the local file if its SHA-256 matches; otherwise download atomically and verify it.",
+          "lines": [
+            86,
+            111
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/fetch.py#L86-L111"
+        },
+        {
+          "name": "main",
+          "does": "Verify (or download) all pinned UBERON source files.",
+          "lines": [
+            114,
+            119
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/fetch.py#L114-L119"
+        }
+      ]
+    },
+    {
+      "script": "bundles/uberon/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py",
+      "doc": {
+        "summary": "Parse UBERON (`v2026-11-05`, `human-view.obo` + `uberon.sssom.tsv`) into native `UBERON:<id>`\nkeys, human-scoped SSSOM passports, canonical 1-hop statements, and a FIPAT/FMA/Wikidata\ncoverage & machine cross-check report.",
+        "Why": "UBERON is the cross-species OBO Foundry anatomy ontology whose human-filtered view includes\ncurated definitions, `BFO:`/`RO:` partonomy and connectivity statements, and `FMA:`, `HBA:`,\n`DHBA:`, `MeSH`, and `NeuroNames` cross-references. Keeping native `UBERON:<id>` identifiers\nintact (ADR 0020) lets Core's crosswalk link UBERON to FIPAT, FMA, Wikidata, and 3D meshes\nwithout build-time translation, while enabling direct machine cross-checks against Wikidata's\n`P1554` links.",
+        "How": "1. Parse `[Typedef]` and non-obsolete `UBERON:` `[Term]` stanzas from `human-view.obo`\n   (ignoring imported `CL:`, `GO:`, `NCBITaxon:`, `COB:` terms per ADR 0012).\n2. Emit `public/data/uberon/keys.json` with English names, Latin/EXACT synonyms, definitions,\n   direct `isA` parents, human-atlas subsets, and external IDs (`FMA`, `HBA`, `DHBA`, `MESH`,\n   `NeuroNames`, `Wikipedia`).\n3. Emit canonical 1-hop `public/data/uberon/statements.tsv` between non-obsolete `UBERON:` terms,\n   aligning inverse pairs (`has_part` -> flipped `part_of`, `innervated_by` -> flipped\n   `innervates`, `surrounds` -> flipped `surrounded_by`) and symmetric pairs (`continuous_with`,\n   `connected_to`, `adjacent_to`) with FMA's canonical verb directions.\n4. Filter `uberon.sssom.tsv` (plus `human-view.obo` extra `FMA:` xrefs) to non-obsolete human\n   `UBERON:` terms and human-relevant vocabularies (`FMA`, `HBA`, `DHBA`, `SCTID`, `NCIT`) into\n   `bundles/uberon/maps/passports.sssom.tsv`.\n5. Run a read-only coverage & cross-check diagnostic against `public/data/fipat/`, `fma/`, and\n   `wikidata/` in `bundles/uberon/reports/build_report.json`.",
+        "Requires": "fetch.py (pinned `human-view.obo` and `uberon.sssom.tsv` in `.temp/source_cache/uberon/`).",
+        "Sources": "- .temp/source_cache/uberon/v2026-11-05/human-view.obo (CC BY 3.0)\n- .temp/source_cache/uberon/v2026-11-05/uberon.sssom.tsv (CC BY 3.0)\n- Read-only cross-check against `public/data/{fipat,fma,wikidata}/` (if present).",
+        "Outputs": "- public/data/uberon/keys.json\n- public/data/uberon/statements.tsv\n- bundles/uberon/maps/passports.sssom.tsv\n- bundles/uberon/reports/build_report.json",
+        "Usage": "python bundles/uberon/scripts/build.py"
+      },
+      "step": {
+        "name": "uberon-build",
+        "requires": [
+          "uberon-fetch"
+        ],
+        "sources": {
+          "human_view_obo": ".temp/source_cache/uberon/v2026-11-05/human-view.obo",
+          "uberon_sssom": ".temp/source_cache/uberon/v2026-11-05/uberon.sssom.tsv"
+        },
+        "outputs": {
+          "keys": "public/data/uberon/keys.json",
+          "statements": "public/data/uberon/statements.tsv",
+          "passports_sssom": "bundles/uberon/maps/passports.sssom.tsv",
+          "build_report": "bundles/uberon/reports/build_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "_load_local_fetch",
+          "does": "Load this bundle's fetch.py by file path to avoid cross-bundle module collisions.",
+          "lines": [
+            59,
+            64
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L59-L64"
+        },
+        {
+          "name": "norm_space",
+          "does": "Collapse internal whitespace and strip outer whitespace.",
+          "lines": [
+            142,
+            144
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L142-L144"
+        },
+        {
+          "name": "unescape_obo",
+          "does": "Unescape standard OBO quoted string escapes (`\\\"`, `\\\\`, `\\n`).",
+          "lines": [
+            147,
+            154
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L147-L154"
+        },
+        {
+          "name": "norm_fma",
+          "does": "Normalize `FMA:0323583` -> `FMA:323583`.",
+          "lines": [
+            157,
+            163
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L157-L163"
+        },
+        {
+          "name": "uberon_sort_key",
+          "does": "Numeric sort key for `UBERON:0000955`.",
+          "lines": [
+            166,
+            169
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L166-L169"
+        },
+        {
+          "name": "iter_obo_stanzas",
+          "does": "Yield `(stanza_type, lines)` blocks from an OBO text file.",
+          "lines": [
+            172,
+            187
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L172-L187"
+        },
+        {
+          "name": "parse_human_view_obo",
+          "does": "Parse `[Typedef]` mappings and non-obsolete `UBERON:` `[Term]` entries from `human-view.obo`.",
+          "lines": [
+            190,
+            338
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L190-L338"
+        },
+        {
+          "name": "build_statements",
+          "does": "Filter UBERON->UBERON relationships and align inverse/symmetric predicates into 1-hop statements.",
+          "lines": [
+            341,
+            388
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L341-L388"
+        },
+        {
+          "name": "build_passports",
+          "does": "Build human-scoped SSSOM passports from `uberon.sssom.tsv` and extra OBO `FMA:` xrefs.",
+          "lines": [
+            391,
+            465
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L391-L465"
+        },
+        {
+          "name": "write_outputs",
+          "does": "Write `keys.json`, `statements.tsv`, and `passports.sssom.tsv`.",
+          "lines": [
+            468,
+            524
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L468-L524"
+        },
+        {
+          "name": "compute_fipat_coverage",
+          "does": "Measure read-only FIPAT reach, Wikidata cross-check agreement, and tree edge confirmation.",
+          "lines": [
+            527,
+            670
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L527-L670"
+        },
+        {
+          "name": "main",
+          "does": "Build native UBERON keys, statements, SSSOM passports, and coverage report.",
+          "lines": [
+            673,
+            727
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/uberon/scripts/build.py#L673-L727"
+        }
+      ]
+    }
+  ],
+  "decisions": [],
+  "numbers": {
+    "bundles/uberon/reports/build_report.json": {
+      "classes_total": 11535,
+      "classes_with_latin": 0,
+      "classes_with_synonyms": 7305,
+      "classes_with_definition": 9685,
+      "classes_with_fma_xref": 6071,
+      "classes_with_mesh": 1187,
+      "classes_with_neuronames": 1179,
+      "classes_with_hba": 565,
+      "classes_with_dhba": 744,
+      "classes_with_wikipedia": 3327,
+      "skipped_obo_terms": {
+        "non_human_provenance": 1661,
+        "non_uberon:CL": 1450,
+        "non_uberon:GO": 247,
+        "non_uberon:NCBITaxon": 32,
+        "non_uberon:COB": 2,
+        "obsolete:UBERON": 1
+      },
+      "sssom_passport_rows": 14058,
+      "extra_obo_fma_xrefs_added": 98,
+      "passports_by_target": {
+        "FMA:skos:exactMatch": 6148,
+        "SCTID:skos:narrowMatch": 4049,
+        "NCIT:skos:narrowMatch": 2546,
+        "DHBA:skos:exactMatch": 746,
+        "HBA:skos:exactMatch": 569
+      },
+      "output_bytes": {
+        "keys.json": 3720387,
+        "statements.tsv": 1278660,
+        "passports.sssom.tsv": 1820009
+      }
+    }
+  }
+}

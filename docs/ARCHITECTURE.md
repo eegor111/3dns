@@ -27,9 +27,9 @@ src/App.tsx  (core)     VS Code-style shell: activity bars, sidebars, splittable
 
 ## Target shape (decided, not built)
 
-Decided in ADRs 0014–0018 (plus remaining pieces of 0002, 0007, 0012).
+Decided in ADRs 0014–0020 (plus remaining pieces of 0002, 0007, 0012).
 
-- **Anchors publish keys; feeders read them** (0015): an anchor output publishes a key file under its own prefix (`TNA:`, `TA2:`, `yeo7:`) with label, kind, and external ID passports. Feeders (`wikipedia`, `openstax`) read all published key files instead of hardcoded FIPAT trees. `pipeline/run.py` derives build order from each bundle's `DATASET.md` `Requires`.
+- **Native IDs + Core crosswalk** (0015, 0020): every bundle keeps the native IDs its source uses (`TA2:`, `TNA:`, `FMA:`, `UBERON:`, `wikidata:`, or its own prefix like `yeo7:`), with `.l` and `.r` as first-class sided keys (`TNA:….l` = `UBERON:….l` = dedicated left `FMA:…` ID, falling back to the unsided base key for shared general facts). Bundles publish only the cross-references ("passports") their own source knows; `pipeline/` compiles them into one Core crosswalk (`public/data/crosswalk/`), chaining **only `exact` matches** into shared identity clusters so any ID resolves across all active extensions at runtime without build-time translation. `pipeline/run.py` derives build order from each bundle's `DATASET.md` `Requires`.
 - **Statements and qualifiers** (0016, 0018): bundles with relationships (`enigma`, `yeo`, FIPAT trees, future ontologies/atlases) publish a tabular `statements` file (`subject · predicate · object` + qualifiers + source, in Wikibase / Biolink KGX / SSSOM spirit) using shared OBO Relation Ontology verb IDs (`relations`) in Core.
   - Optional qualifiers (`direction` `+`/`−`, `aspect`, `via`, `context`, `timescale`, `knowledge_level`) carry physiological context so wiring can grow into signed feedback loops (BEL / GO-CAM style).
   - Raw measurements (weights, shares, study/subject counts) stay unscaled and separate from evidence grades (`ungraded` until graded by an established framework).
@@ -39,7 +39,7 @@ Decided in ADRs 0014–0018 (plus remaining pieces of 0002, 0007, 0012).
 - **Reference kinds** (0014): structures, substances (`substances.json`), receptors/genes (later), time in seconds, SI/UCUM units, plus relation IDs (0016).
 - **Planned Core contracts:**
   - **In-app & self-describing Docs (`Overview · Science · Technical`):** reorganise `DocsPage` tabs by reader instead of `Dataset / Methods`; expose each dataset's structured Monument from `public/data/docs/index.json` as a reusable overview object for cards, Docs, and Settings; extend `pipeline/methods.py` to generate output schemas, counts, and sample rows; add a **Capabilities** Docs group backed by `extensions/capabilities/<name>/DOCS.md`.
-  - **Dictionary vs structure (0017):** FIPAT is the dictionary (official IDs + global English/Latin switch; `kind: "term"` entries are first-class keys); ontologies (FMA first, UBERON via FMA crosswalk) give structure without merging sources—Explorer adds an "Arranged by" switch (`Parts / Branches / Tributaries`), `is a` kinds become a filter, Inspector gets per-arrangement breadcrumbs and two-way supply/web relations, and disagreements show as marks.
+  - **Dictionary vs structure (0017, 0020):** FIPAT is the dictionary (official IDs + global English/Latin switch; `kind: "term"` entries are first-class keys); ontologies (FMA first, UBERON second, keeping their native `FMA:` / `UBERON:` IDs resolved via Core's crosswalk) give structure without merging sources—Explorer adds an "Arranged by" switch (`Parts / Branches / Tributaries`), `is a` kinds become a filter, Inspector gets per-arrangement breadcrumbs and two-way supply/web relations, and disagreements show as marks.
   - **Visual layers / marks:** unified entity color/opacity/highlight requests (folding static highlights and simulation bindings together).
   - **Overlays as data:** 3D points/curves/labels declared as data so dataset extensions (e.g. `enigma`, future nuclei atlases) need no Three.js code.
   - **Named views:** camera presets declared by model sources rather than hardcoded in `threejs`.

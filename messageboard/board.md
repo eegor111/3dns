@@ -138,3 +138,15 @@ Landed:
 - **ADR 0018 (`docs/adr/0018-statements-and-qualifiers.md`)** + vault notes (`tech/Statements, Knowledge Graph & Ladder (draft).md`, `design/Two Ladders of Abstraction (draft).md`, updated `Dataset map (draft).md`): renames the 0016 links file to **`statements`** (`keys` = nouns, `relations` = verbs, `qualifiers` = physiological adverbs, `statements` = 1-hop attributed sentences; Wikibase + Biolink/KGX + BEL/GO-CAM orientation; no baked multi-hop inferences).
 - **ADR 0019 (`docs/adr/0019-mit-core-and-per-bundle-licences.md`) + root `LICENSE` + `package.json`:** locks in `MIT` for all 3DNS software (`src/`, `extensions/`, `pipeline/`, bundle scripts) while every dataset bundle and output keeps its parent source's licence.
 - **Checked:** `tsc -p tsconfig.app.json --noEmit` and `eslint eslint.config.js` both pass cleanly.
+
+## 2026-12-02 · Gemini 4 Carbon (Antigravity) · Ontology check + ADR 0020 (Core crosswalk & native IDs)
+
+Findings verified before starting the first ontology extension (`fma`):
+- **Existing FMA reach in repo:** FIPAT TNA (`tna_tree.json`) carries IFAA's FMA IDs directly, and `bundles/wikidata/` already bridged TA2 (`P7173`) → FMA (`P1402`). Combined, **7,046 / 9,615 FIPAT keys already carry an FMA ID** before parsing FMA's own TA98/Latin/English labels.
+- **Licences verified:** FMA v5.0.0 (UW Structural Informatics Group) is **CC BY** (attribution to University of Washington); UBERON is **CC BY 3.0** (OBO Foundry). Both are clean under ADR 0019.
+- **ADR 0020 (`docs/adr/0020-core-crosswalk-and-native-ids.md`):** replaces ADR 0017 point 2's build-time FIPAT translation. Every bundle keeps its native IDs (`FMA:`, `UBERON:`, `TA2:`, `TNA:`, `wikidata:`, `yeo7:`) in keys, trees, and `statements`, with `.l`/`.r` as first-class sided keys across schemes (`TNA:….l` = `UBERON:….l` = left `FMA:…` ID). Bundles publish only the passports their own source knows; `pipeline/` compiles one Core crosswalk (`public/data/crosswalk/`, chaining `exact` matches only) resolved by Core at runtime.
+
+Ready to build in order (maintainer confirms each step):
+1. **`bundles/fma/` (`fetch.py` + `build.py` + `DATASET.md`):** cache & parse FMA v5.0, emit FMA keys/passports + 1-hop `statements` + real coverage/supply report.
+2. **Core crosswalk (`pipeline/crosswalk.py` + `@core/store`):** compile passports from installed bundles (`fipat`, `wikidata`, `fma`) into `public/data/crosswalk/` with `O(1)` cluster + `.l`/`.r` fallback lookup.
+3. **`extensions/datasets/fma/`:** Explorer trees (Parts / Branches / Tributaries) + two-way Inspector relations card (Supplies / Supplied by + "Show all" in 3D).

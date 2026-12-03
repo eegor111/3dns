@@ -4,7 +4,11 @@ import './index.css'
 import App from './App.tsx'
 import { ThemeProvider } from './theme/ThemeProvider.tsx'
 import { useExtensionStore } from './store/extensionStore.ts'
+import { useCrosswalkStore } from './store/crosswalkRegistry.ts'
 import { resolveDiscoveredExtensions, type ExtensionModule } from './core/discoverExtensions.ts'
+
+// Kick off non-blocking load of the Core identity crosswalk (ADR 0020)
+void useCrosswalkStore.getState().load()
 
 // Auto-discover all extensions from `extensions/<name>/index.ts` and `extensions/<group>/<name>/index.ts`
 // (e.g. `extensions/capabilities/<name>/index.ts` and `extensions/datasets/<name>/index.ts`)

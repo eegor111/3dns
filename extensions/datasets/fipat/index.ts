@@ -28,6 +28,7 @@ export const FipatExtension: ExtensionManifest = {
     {
       id: 'fipat-tna',
       label: 'Terminologia Neuroanatomica',
+      arrangementLabel: 'Neuroanatomy (TNA)',
       order: 5,
       supportsVisibilityAll: true,
       load: loadTnaExplorerTree,
@@ -37,6 +38,7 @@ export const FipatExtension: ExtensionManifest = {
     {
       id: 'fipat-ta2',
       label: 'Terminologia Anatomica 2',
+      arrangementLabel: 'Whole Body (TA2)',
       order: 6,
       supportsVisibilityAll: true,
       load: loadTa2ExplorerTree,
