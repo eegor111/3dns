@@ -1,14 +1,16 @@
 import React, { useMemo } from 'react'
-import { ChevronDown, ChevronRight } from 'lucide-react'
-import { useStore } from '../../store/useStore'
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { hoverEntity, useStore } from '../../store/useStore'
 import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
 import { useCrosswalkStore } from '../../store/crosswalkRegistry'
 import { useLayoutStore } from '../../store/layoutStore'
-import { resolveEntityMetadata } from '../../store/entityMeta'
+import { resolveEntityMetadata, useEntityMetaStore } from '../../store/entityMeta'
 import { useExplorerStore } from '../explorer/explorerStore'
+import { selectEntity } from '../explorer/explorerActions'
+import { getEntityIdsByStructure } from '../../store/entityLinks'
 import { Note, Telemetry } from '../../components/controls'
 import { PanelShell } from '../panels/PanelShell'
-import type { ExtensionManifest, IconComponent } from '../../types/engine'
+import type { EntityBreadcrumb, ExtensionManifest, IconComponent } from '../../types/engine'
 
 function getDestinationLabel(targetId: string, registeredExtensions: Record<string, ExtensionManifest>): string {
   if (targetId === 'explorer') return 'Explorer'
@@ -146,6 +148,8 @@ export const InspectorPanel = () => {
   const activeExtensions = useActiveExtensions()
   const loadedTrees = useExplorerStore(state => state.loadedTrees)
   const crosswalkRevision = useCrosswalkStore(state => state.revision)
+  const metaRevision = useEntityMetaStore(state => state.revision)
+  const activeTreeId = useExplorerStore(state => state.activeTreeId)
 
   const inspectorContributions = useMemo(() => {
     return activeExtensions
@@ -154,14 +158,57 @@ export const InspectorPanel = () => {
   }, [activeExtensions])
 
   const meta = useMemo(
-    () => (crosswalkRevision >= 0 ? resolveEntityMetadata(selectedNodeId, activeExtensions, loadedTrees) : null),
-    [selectedNodeId, activeExtensions, loadedTrees, crosswalkRevision]
+    () => (crosswalkRevision >= 0 && metaRevision >= 0
+      ? resolveEntityMetadata(selectedNodeId, activeExtensions, loadedTrees, { activeTreeId })
+      : null),
+    [selectedNodeId, activeExtensions, loadedTrees, crosswalkRevision, metaRevision, activeTreeId]
   )
 
   const matchingCards = useMemo(() => {
     if (!selectedNodeId || crosswalkRevision < 0) return []
     return inspectorContributions.filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
   }, [inspectorContributions, selectedNodeId, crosswalkRevision])
+
+  // Same as clicking the item in the Explorer: a key with meshes selects and frames its first mesh
+  const goTo = (crumb: EntityBreadcrumb) => {
+    if (crumb.bounds) {
+      setSelectedNodeId(crumb.id)
+      setTargetBounds(crumb.bounds)
+      return
+    }
+    const firstEntityId = getEntityIdsByStructure(crumb.id)[0]
+    selectEntity(firstEntityId ?? crumb.id)
+  }
+
+  const crumbLink = (crumb: EntityBreadcrumb, content: React.ReactNode, title?: string) => (
+    <span
+      role="link"
+      tabIndex={0}
+      title={title}
+      style={{ cursor: 'pointer', color: 'var(--text-interactive)', display: 'inline-flex', alignItems: 'center', gap: '2px', minWidth: 0 }}
+      onClick={() => goTo(crumb)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          goTo(crumb)
+        }
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.textDecoration = 'underline'
+        // Same as hovering the Explorer row: highlight the key's meshes (and its tree row)
+        if (!crumb.bounds) {
+          const ids = getEntityIdsByStructure(crumb.id)
+          if (ids.length > 0) hoverEntity(ids[0], ids)
+        }
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.textDecoration = 'none'
+        hoverEntity(null)
+      }}
+    >
+      {content}
+    </span>
+  )
 
   const visibleDetails = useMemo(() => {
     if (!meta?.details) return []
@@ -170,6 +217,7 @@ export const InspectorPanel = () => {
 
   return (
     <PanelShell title="Inspector" settingsId="core.inspector">
+      <div className="inspector-accent">
       {!meta || !selectedNodeId ? (
         <Note>Select an item in the Explorer or viewport to see its details.</Note>
       ) : (
@@ -180,25 +228,30 @@ export const InspectorPanel = () => {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
                 {meta.breadcrumbs.map((crumb, i) => (
                   <React.Fragment key={`${crumb.id}-${i}`}>
-                    <span
-                      style={{ cursor: 'pointer', color: 'var(--text-interactive)' }}
-                      onClick={() => {
-                        setSelectedNodeId(crumb.id)
-                        if (crumb.bounds) setTargetBounds(crumb.bounds)
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.textDecoration = 'underline')}
-                      onMouseLeave={(e) => (e.currentTarget.style.textDecoration = 'none')}
-                    >
-                      {crumb.label}
-                    </span>
+                    {crumbLink(crumb, crumb.label)}
                     <span>/</span>
                   </React.Fragment>
                 ))}
               </div>
             )}
-            <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: 'var(--accent-selection)' }}>
+            <h2 style={{ margin: 0, fontSize: '19px', fontWeight: 600, lineHeight: 1.25, color: 'var(--accent-selection)' }}>
               {meta.label}
             </h2>
+            {meta.subtitle && (
+              <div style={{ marginTop: '2px', fontSize: '12.5px', fontStyle: 'italic', color: 'var(--text-secondary)' }}>
+                {meta.subtitle}
+              </div>
+            )}
+            {(meta.previous || meta.next) && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '8px', fontSize: '12px' }}>
+                <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {meta.previous && crumbLink(meta.previous, <><ChevronLeft size={13} />{meta.previous.label}</>, `Previous: ${meta.previous.label}`)}
+                </span>
+                <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'right' }}>
+                  {meta.next && crumbLink(meta.next, <>{meta.next.label}<ChevronRight size={13} /></>, `Next: ${meta.next.label}`)}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Dynamic extension inspector contributions */}
@@ -228,6 +281,7 @@ export const InspectorPanel = () => {
           )}
         </>
       )}
+      </div>
     </PanelShell>
   )
 }

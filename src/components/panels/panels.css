@@ -61,3 +61,10 @@
   align-items: stretch;
   gap: 20px;
 }
+
+/* Inspector: links and interactive text use the brand accent (yellow) instead of the link blue.
+   Scoped re-map of the theme token, so extension cards inside follow without code changes. */
+.inspector-accent {
+  display: contents;
+  --text-interactive: var(--accent-primary);
+}

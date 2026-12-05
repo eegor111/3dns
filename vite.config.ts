@@ -41,6 +41,24 @@ const engineDataPlugin = () => ({
         return
       }
 
+      // Dev perf probe: overwrite .temp/perf.log with the latest page's report (src/utils/perfLog.ts)
+      if (req.url === '/api/perf-log' && req.method === 'POST') {
+        let body = ''
+        req.on('data', (chunk: Buffer) => { body += chunk })
+        req.on('end', () => {
+          try {
+            const dir = path.join(import.meta.dirname, '.temp')
+            fs.mkdirSync(dir, { recursive: true })
+            fs.writeFileSync(path.join(dir, 'perf.log'), body, 'utf-8')
+            res.end('ok')
+          } catch (e) {
+            res.statusCode = 500
+            res.end(String(e))
+          }
+        })
+        return
+      }
+
       // Handle getting chunk rules
       if (req.url === '/api/chunk-rules' && req.method === 'GET') {
         try {
@@ -107,6 +125,8 @@ const engineDataPlugin = () => ({
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), engineDataPlugin()],
+  // Module workers (e.g. the BVH builder) so worker code can import packages like three
+  worker: { format: 'es' },
   resolve: {
     alias: {
       '@core': path.resolve(import.meta.dirname, 'src/core')

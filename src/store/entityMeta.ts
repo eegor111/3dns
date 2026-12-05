@@ -1,8 +1,17 @@
-import type { EntityBreadcrumb, EntityMetadata, ExtensionManifest, ExtensionTreeItem } from '../types/engine'
+import { create } from 'zustand'
+import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, EntityResolveContext, ExtensionManifest, ExtensionTreeItem } from '../types/engine'
 import { hierarchyData } from './entityRegistry'
 import { findNodeAndPath } from '../utils/treeUtils'
 
 const CURIE_RE = /^[A-Za-z0-9_-]+:.+$/
+
+/** Bumped when any extension's `resolveEntity` data changes (e.g. finished loading). */
+export const useEntityMetaStore = create<{ revision: number }>(() => ({ revision: 0 }))
+
+/** Tell Core that resolved entity metadata may have changed, so hosts re-resolve. */
+export function invalidateEntityMetadata(): void {
+  useEntityMetaStore.setState(s => ({ revision: s.revision + 1 }))
+}
 
 /**
  * Resolve the canonical key for any selected entity ID or direct CURIE key,
@@ -55,22 +64,42 @@ function findInTreeItems(
  * selected ID/key across all active extensions — never tied to a single dataset.
  *
  * Resolution order:
- * 1. Active extensions that implement `resolveEntity(entityId)`.
+ * 1. Active extensions that implement `resolveEntity(entityId)`, sorted by
+ *    `resolveEntityPriority`. The first result names the entity (label, subtitle,
+ *    breadcrumbs); `bounds` come from the first result that has them; dev
+ *    `details` are combined.
  * 2. Loaded or static `explorerTrees` items matching `id`, `key`, or `entityIds`.
  * 3. Graceful fallback `{ id: entityId, label: entityId }` so Inspector never goes blank.
  */
 export function resolveEntityMetadata(
   entityId: string | null,
   activeExtensions: ExtensionManifest[],
-  loadedTrees?: Record<string, ExtensionTreeItem[]>
+  loadedTrees?: Record<string, ExtensionTreeItem[]>,
+  context?: EntityResolveContext
 ): EntityMetadata | null {
   if (!entityId) return null
 
   // 1. Dedicated metadata resolvers contributed by active extensions
-  for (const ext of activeExtensions) {
-    if (!ext.resolveEntity) continue
-    const meta = ext.resolveEntity(entityId)
-    if (meta) return meta
+  const results = activeExtensions
+    .filter(ext => ext.resolveEntity)
+    .sort((a, b) => (a.resolveEntityPriority ?? 0) - (b.resolveEntityPriority ?? 0))
+    .map(ext => ext.resolveEntity!(entityId, context))
+    .filter((meta): meta is EntityMetadata => Boolean(meta))
+  if (results.length > 0) {
+    const [primary] = results
+    const details: EntityDetailRow[] = []
+    const seenLabels = new Set<string>()
+    for (const row of results.flatMap(r => r.details ?? [])) {
+      if (seenLabels.has(row.label)) continue
+      seenLabels.add(row.label)
+      details.push(row)
+    }
+    return {
+      ...primary,
+      key: primary.key ?? results.find(r => r.key)?.key,
+      bounds: primary.bounds ?? results.find(r => r.bounds)?.bounds,
+      details: details.length > 0 ? details : undefined
+    }
   }
 
   // 2. Fall back to any loaded/static Explorer tree item matching this ID or key

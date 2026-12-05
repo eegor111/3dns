@@ -64,6 +64,41 @@ function hasMatchedInSubtree(
   return found
 }
 
+/** Every entity linked to this UBERON id or anything below it in one arrangement (cached per data revision) */
+const subtreeIdsCache: Record<UberonArrangementId, Map<string, string[]>> = {
+  parts: new Map(),
+  development: new Map(),
+}
+let subtreeIdsCacheKey = ''
+
+function collectSubtreeEntityIds(arrangementId: UberonArrangementId, rootId: string): string[] {
+  const key = `${useUberonStore.getState().revision}|${useCrosswalkStore.getState().revision}|${useEntityRegistry.getState().revision}`
+  if (key !== subtreeIdsCacheKey) {
+    subtreeIdsCacheKey = key
+    subtreeIdsCache.parts.clear()
+    subtreeIdsCache.development.clear()
+  }
+  const cached = subtreeIdsCache[arrangementId].get(rootId)
+  if (cached) return cached
+
+  const found = new Set<string>()
+  const seen = new Set<string>([rootId])
+  const stack = [rootId]
+  while (stack.length > 0) {
+    const id = stack.pop() as string
+    for (const entityId of findUberonEntityIds(id)) found.add(entityId)
+    for (const childId of getUberonArrangementChildren(arrangementId, id)) {
+      if (!seen.has(childId)) {
+        seen.add(childId)
+        stack.push(childId)
+      }
+    }
+  }
+  const ids = Array.from(found)
+  subtreeIdsCache[arrangementId].set(rootId, ids)
+  return ids
+}
+
 /** Subscribe Explorer trees to UBERON, crosswalk, and 3D entity source readiness. */
 export function useUberonTreeRevision(): number {
   const status = useUberonStore(s => s.status)
@@ -108,6 +143,7 @@ function toTreeItem(
     hasChildren,
     unloaded: dimUnmatched && !hasAnyMesh,
     hint: inherited ? `${uberonId} · via is_a` : uberonId,
+    subtreeEntityIds: hasChildren ? () => collectSubtreeEntityIds(arrangementId, uberonId) : undefined,
     loadChildren: hasChildren
       ? async () => {
           const nextAncestors = new Set(ancestors)

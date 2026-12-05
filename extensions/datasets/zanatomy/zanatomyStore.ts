@@ -70,9 +70,10 @@ function filesFor(state: Pick<ZAnatomyState, 'visibleSystems' | 'chunkMode'>): E
   return files
 }
 
-/** Detail meshes are switched off at Core fidelity */
+/** Detail meshes are switched off at Core fidelity, and at any fidelity when their system ships no detail file */
 function inactiveFor(state: Pick<ZAnatomyState, 'chunkMode'>): ReadonlySet<string> {
-  return state.chunkMode === 'core' ? collectDetailMeshIds() : new Set()
+  if (state.chunkMode === 'core') return collectDetailMeshIds()
+  return collectDetailMeshIds(zanatomyGroups.filter(sys => !zanatomyGroupFiles[sys.id]?.detail))
 }
 
 function vertexColorsFor(state: Pick<ZAnatomyState, 'colorMode' | 'customPalette'>): EntitySourcePatch['vertexColors'] {

@@ -117,7 +117,7 @@ Source of truth: `ExtensionManifest` in `src/types/engine.ts` (`@core/types`).
 | `statusBarItems` | status bar, left / right |
 | `sceneComponent` | inside `threejs` `<Canvas>` |
 | `inspectorContributions` (`predicate`, `opens`, `priority`) | Inspector cards |
-| `resolveEntity` | Inspector header title, breadcrumbs, bounds for non-mesh keys or custom entities |
+| `resolveEntity` (+ `resolveEntityPriority`) | Inspector header title, subtitle, breadcrumbs, bounds. All resolvers run; the lowest priority names the entity, bounds come from the first that has them. FIPAT (-10) names; Z-Anatomy supplies mesh bounds. Call `invalidateEntityMetadata()` after async loads |
 | `commands` | right-click entity context menu (other contexts declared, not rendered yet) |
 | `settingsSection` / `settingsSections` | Settings page (`SettingSpec[]` + optional `requires`) |
 | `variables`, `models`, `bindings`, `hasPlayableContent` | simulation engine & transport bar |

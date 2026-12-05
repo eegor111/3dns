@@ -13,7 +13,6 @@ import { List, ListItem, Note } from '@core/ui'
 import {
   getFmaIncoming,
   getFmaLabel,
-  getFmaMeta,
   getFmaOutgoing,
   getFmaRecord,
   resolveFmaKeyForEntity,
@@ -287,7 +286,6 @@ export const FmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
     setSelectedNodeId(targetId)
   }
 
-  const meta = getFmaMeta()
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -387,11 +385,6 @@ export const FmaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
       {sections.length === 0 && (
         <Note>No structural or supply relations recorded on {fmaId}.</Note>
       )}
-
-      <Note>
-        Source: {meta.source} (v{meta.version}, {meta.licence}). Relationships shown are anatomical
-        definitions (1-hop, unmerged).
-      </Note>
     </div>
   )
 }

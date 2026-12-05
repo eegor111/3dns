@@ -1,9 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { DEFAULT_CURATED_MATCAP_IDS } from './look/matcapLibrary'
+import { BUILTIN_MATCAP_ID, isKnownMatcap } from './look/matcapLibrary'
 import type { CutawayAnchor } from './cutawayAnchor'
 
 export type CutawayMode = 'slice' | 'hide-front' | 'hide-sight'
+
+/** 'pivot' = moving the orbit pivot with the pivot gizmo */
+export type NavAction = 'orbit' | 'pan' | 'zoom' | 'pivot'
 
 /**
  * How the core entity renderer draws loaded meshes.
@@ -45,10 +48,8 @@ export interface RenderState {
   cutawayGhostGoneAt: number
 
   // --- Look (see components/look). Material effects cost no extra draw calls; post effects do. ---
-  /** Matcap index in the drei matcap library (lighting look of every surface) */
+  /** Id of a local matcap in look/matcapLibrary.ts (lighting look of every surface) */
   matcapId: number
-  /** User-curated MatCap IDs shown in the MatCap dropdown */
-  curatedMatcapIds: number[]
   /** MatCap lighting rotation in degrees (0..360) */
   matcapAngle: number
   /** Overall surface brightness multiplier (0.5..2.0) */
@@ -115,7 +116,8 @@ export interface RenderState {
 
   // 3D Viewport Navigation UI State
   showNavCluster: boolean
-  activeNavAction: 'orbit' | 'pan' | 'zoom' | null
+  /** Navigation happening right now (canvas, keyboard or nav controls); lights up the matching nav button */
+  activeNavAction: NavAction | null
   resetViewTrigger: number
 
   setWireframeMode: (val: boolean) => void
@@ -130,9 +132,8 @@ export interface RenderState {
   setCutawayGhostFullAt: (val: number) => void
   setCutawayGhostGoneAt: (val: number) => void
   setShowNavCluster: (show: boolean) => void
-  setActiveNavAction: (action: 'orbit' | 'pan' | 'zoom' | null) => void
+  setActiveNavAction: (action: NavAction | null) => void
   triggerResetView: () => void
-  toggleCuratedMatcap: (id: number) => void
 }
 
 export const useRenderStore = create<RenderState>()(
@@ -155,8 +156,7 @@ export const useRenderStore = create<RenderState>()(
       cutawayGhostFullAt: 2.0,
       cutawayGhostGoneAt: 1.0,
 
-      matcapId: 79,
-      curatedMatcapIds: [...DEFAULT_CURATED_MATCAP_IDS],
+      matcapId: BUILTIN_MATCAP_ID,
       matcapAngle: 0,
       lookBrightness: 1,
       lookShadowLift: 0,
@@ -208,21 +208,21 @@ export const useRenderStore = create<RenderState>()(
       setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt }),
       setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
       setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
-      triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 })),
-      toggleCuratedMatcap: (id) => set((state) => ({
-        curatedMatcapIds: state.curatedMatcapIds.includes(id)
-          ? state.curatedMatcapIds.filter(existing => existing !== id)
-          : [...state.curatedMatcapIds, id]
-      }))
+      triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 }))
     }),
     {
       name: '3dns:render',
-      // v1: inner walls (both faces) became the default; v2: Studio Contrast (#79) replaced #64 as default matcap
-      version: 2,
+      // v1: inner walls (both faces) became the default; v2: Studio Contrast (#79) replaced #64 as default matcap;
+      // v4: matcaps are local only (3DNS Studio + Blender greys); online library ids reset to the built-in one
+      version: 4,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<RenderState>
         if (version < 1) state.meshSide = 'double'
         if (version < 2 && (state.matcapId === undefined || state.matcapId === 64)) state.matcapId = 79
+        if (version < 4) {
+          if (state.matcapId === undefined || !isKnownMatcap(state.matcapId)) state.matcapId = BUILTIN_MATCAP_ID
+          delete (state as Record<string, unknown>).curatedMatcapIds
+        }
         return state as RenderState
       },
       // Diagnostic overlays (wireframe, points, phantom highlight) reset on reload so a debug view never sticks
@@ -239,7 +239,6 @@ export const useRenderStore = create<RenderState>()(
         cutawayGhostFullAt: state.cutawayGhostFullAt,
         cutawayGhostGoneAt: state.cutawayGhostGoneAt,
         matcapId: state.matcapId,
-        curatedMatcapIds: state.curatedMatcapIds,
         matcapAngle: state.matcapAngle,
         lookBrightness: state.lookBrightness,
         lookShadowLift: state.lookShadowLift,

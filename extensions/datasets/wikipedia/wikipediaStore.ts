@@ -1,10 +1,11 @@
 import { create } from 'zustand'
 import type { ExtensionTreeItem } from '@core/types'
-import { findNodeAndPath, getIdsWithPrefix, hierarchyData, resolveEntityKey, useTopicRegistry } from '@core/store'
+import { findNodeAndPath, getIdsWithPrefix, hierarchyData, resolveEntityKey, trackTask, useTopicRegistry } from '@core/store'
 
 /**
  * Standalone Wikipedia dataset extension (CC BY-SA 4.0 texts, CC0-1.0 title links).
- * Reads only `public/data/wikipedia/{links.json, texts.json}`, lazy-loaded on first use.
+ * Reads only `public/data/wikipedia/{links.json, texts.json, sections.json}`, lazy-loaded on first use.
+ * `links.json` is keyed by canonical FIPAT key or `wikidata:<QID>`.
  */
 
 export interface WikipediaLink {
@@ -20,10 +21,27 @@ export interface WikipediaText {
   retrieved: string
 }
 
+/** One priority section (function / wiring / innervation) of an article; sub-headings are `=== X ===` lines. */
+export interface WikipediaSection {
+  heading: string
+  group: 'function' | 'wiring' | 'innervation'
+  text: string
+}
+
+/** Priority sections of one article, already ordered for its group (neuro: function first; body: innervation first). */
+export interface WikipediaArticleSections {
+  group: 'neuro' | 'body'
+  pageid: number
+  revid: number | null
+  retrieved: string
+  sections: WikipediaSection[]
+}
+
 interface WikipediaState {
   status: 'idle' | 'loading' | 'ready' | 'error'
   links: Record<string, WikipediaLink>
   texts: Record<string, WikipediaText>
+  sections: Record<string, WikipediaArticleSections>
   licence: { licence: string; url: string } | null
   load: () => Promise<void>
 }
@@ -38,15 +56,20 @@ function stripSideSuffix(key: string): string {
   return key.endsWith('.l') || key.endsWith('.r') ? key.slice(0, -2) : key
 }
 
-/** Resolve an unsided canonical FIPAT key from a 3D entity ID, FIPAT key, or native ontology ID. */
+/**
+ * Resolve the `links.json` key for a 3D entity ID, FIPAT key, or native ontology ID.
+ * Prefers the key itself, then TNA/TA2 keys in its crosswalk cluster, then its Wikidata item
+ * (`wikidata:<QID>`, for structures FIPAT does not list), taking the first that has a link.
+ */
 export function resolveWikipediaKey(entityId: string | null | undefined): string | undefined {
   const key = resolveEntityKey(entityId)
   if (!key) return undefined
-  if (FIPAT_KEY_RE.test(key)) return stripSideSuffix(key)
 
   const candidates = [
+    ...(FIPAT_KEY_RE.test(key) ? [key] : []),
     ...getIdsWithPrefix(key, 'TNA', { fallbackToBase: true }),
-    ...getIdsWithPrefix(key, 'TA2', { fallbackToBase: true })
+    ...getIdsWithPrefix(key, 'TA2', { fallbackToBase: true }),
+    ...getIdsWithPrefix(key, 'wikidata', { fallbackToBase: true })
   ].map(stripSideSuffix)
   if (candidates.length === 0) return undefined
 
@@ -58,23 +81,30 @@ export const useWikipediaStore = create<WikipediaState>((set, get) => ({
   status: 'idle',
   links: {},
   texts: {},
+  sections: {},
   licence: null,
   load: async () => {
     if (get().status === 'ready') return
     if (loadPromise) return loadPromise
     set({ status: 'loading' })
-    loadPromise = (async () => {
+    loadPromise = trackTask('wikipedia:load', 'Loading Wikipedia', (async () => {
       try {
         const json = (path: string) =>
           fetch(dataUrl(path)).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        const [linksDoc, textsDoc] = await Promise.all([json('links.json'), json('texts.json')])
+        const [linksDoc, textsDoc, sectionsDoc] = await Promise.all([
+          json('links.json'),
+          json('texts.json'),
+          json('sections.json').catch(() => null)
+        ])
         const links: Record<string, WikipediaLink> = linksDoc?.links ?? {}
         const texts: Record<string, WikipediaText> = textsDoc?.texts ?? {}
+        const sections: Record<string, WikipediaArticleSections> = sectionsDoc?.sections ?? {}
 
         set({
           status: 'ready',
           links,
           texts,
+          sections,
           licence: textsDoc?.licence_url
             ? { licence: 'CC BY-SA 4.0', url: textsDoc.licence_url }
             : { licence: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
@@ -94,7 +124,7 @@ export const useWikipediaStore = create<WikipediaState>((set, get) => ({
         console.warn('[wikipedia] Failed to load data:', e)
         set({ status: 'error' })
       }
-    })()
+    })())
     return loadPromise
   }
 }))

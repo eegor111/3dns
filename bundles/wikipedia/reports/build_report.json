@@ -2,6 +2,7 @@
   "keys": 9615,
   "linked": 4287,
   "no_link_count": 5328,
+  "wikidata_links": 1132,
   "by_namespace": {
     "TNA": {
       "total": 3880,
@@ -13,18 +14,33 @@
     }
   },
   "kinds": {
-    "article": 3248,
-    "redirect": 662,
-    "section": 377
+    "article": 4044,
+    "section": 568,
+    "redirect": 807
   },
-  "texts": 3065,
-  "structures_with_text": 3908,
+  "texts": 3834,
+  "structures_with_text": 4847,
+  "sections": {
+    "articles": 1119,
+    "by_group": {
+      "body": 788,
+      "neuro": 331
+    },
+    "top_group": {
+      "function": 954,
+      "innervation": 143,
+      "wiring": 22
+    }
+  },
   "missing_text": [
-    "Cranial cavity"
+    "Brodmann area 18",
+    "Cranial cavity",
+    "Promonocyte"
   ],
   "output_bytes": {
-    "links.json": 267513,
-    "texts.json": 1978776,
-    "structures_links.tsv": 258176
+    "links.json": 345874,
+    "texts.json": 2793344,
+    "structures_links.tsv": 310279,
+    "sections.json": 2359913
   }
 }

@@ -2,7 +2,6 @@ import React, { useEffect, useMemo } from 'react'
 import { useEntityRegistry } from '@core/store'
 import { Note } from '@core/ui'
 import {
-  formatFipatLabel,
   lookupFipatRecord,
   resolveFipatKeyForEntity,
   useFipatStore
@@ -51,8 +50,8 @@ const valueCellStyle: React.CSSProperties = {
 
 /**
  * Inspector card for FIPAT anatomical terminology (TA2 & TNA).
- * Shows Latin name, English synonyms, official UIDs (plus FMA/TA98 where present),
- * TA2 explanatory notes, and CC BY-ND 4.0 credit.
+ * Shows tags, English/Latin synonyms, official UIDs (plus FMA/TA98 where present),
+ * TA2 explanatory notes. Licence credit lives in the dataset docs (DATASET.md).
  */
 export const FipatCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const revision = useFipatStore(s => s.revision)
@@ -96,7 +95,6 @@ export const FipatCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const tnaNode = record.tna?.node
   const ta2Node = record.ta2?.node
 
-  const primaryEn = formatFipatLabel(primary.en)
   const primaryLa = primary.la
 
   const enSynonyms = uniqueStrings([
@@ -124,24 +122,14 @@ export const FipatCard: React.FC<{ entityId: string }> = ({ entityId }) => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-      {/* Official Latin + English */}
-      <div>
-        {primaryLa && (
-          <div style={{ fontSize: '13px', fontStyle: 'italic', color: 'var(--text-primary)', fontWeight: 500 }}>
-            {primaryLa}
-          </div>
-        )}
-        <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>
-          {primaryEn}
+      {/* Name + Latin are the Inspector title (resolveFipatEntity); only the tags stay here */}
+      {tags.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+          {tags.map(tag => (
+            <span key={tag} style={tagStyle}>{tag}</span>
+          ))}
         </div>
-        {tags.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
-            {tags.map(tag => (
-              <span key={tag} style={tagStyle}>{tag}</span>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {/* Synonyms & Official IDs */}
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -220,20 +208,6 @@ export const FipatCard: React.FC<{ entityId: string }> = ({ entityId }) => {
           ))}
         </div>
       )}
-
-      {/* CC BY-ND 4.0 attribution */}
-      <Note>
-        Terminology by FIPAT / IFAA (TA2 v2.07 &amp; TNA, format-converted without modification),{' '}
-        <a
-          href="https://creativecommons.org/licenses/by-nd/4.0/"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: 'var(--text-interactive)' }}
-        >
-          CC BY-ND 4.0
-        </a>
-        . TNA numeric IDs are IFAA persistent TAH UIDs.
-      </Note>
     </div>
   )
 }

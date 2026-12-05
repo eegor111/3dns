@@ -6,18 +6,31 @@ import { PageCard, PageShell, type PageNav } from '../page/PageShell'
 import { useDocsStore, type DocsBundle, type MethodsPage, type Monument } from './docsStore'
 
 /**
- * Docs as a full-window page: Credits (every dataset's monument), then one entry per data bundle
- * with its own pages (Overview, Dataset, Methods). Opening a bundle slides the navigation over to
- * that bundle's pages, with its name as the heading and a back arrow.
+ * Docs as a full-window page: Credits (every dataset's monument), then one entry per data bundle.
+ * Opening a bundle slides the navigation over to that bundle's pages, with its name as the heading
+ * and a back arrow.
  *
- * Paths (layoutStore.docsPath): 'credits' | 'bundle/<name>/<page>' with page overview|dataset|methods.
+ * Every bundle has the same pages: Overview, then a 2 × 3 grid.
+ * - Rows: **Dataset** (what the source is: DATASET.md) and **Methods** (what we did with it:
+ *   METHODS.md plus what pipeline/methods.py generates from the scripts).
+ * - Lenses: **Technical**, **Scientific**, **UI/UX**. Each is a `## ` section of the row's file.
+ *
+ * Paths (layoutStore.docsPath): 'credits' | 'bundle/<name>/overview' | 'bundle/<name>/<row>/<lens>'.
+ * Any other bundle path (e.g. an old saved one) falls back to Overview.
  */
 
-const BUNDLE_PAGES = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'dataset', label: 'Dataset' },
-  { id: 'methods', label: 'Methods' }
-] as const
+type Row = 'dataset' | 'methods'
+type Lens = 'technical' | 'scientific' | 'ux'
+
+const ROWS: { id: Row; label: string; file: string }[] = [
+  { id: 'dataset', label: 'Dataset', file: 'DATASET.md' },
+  { id: 'methods', label: 'Methods', file: 'METHODS.md' }
+]
+const LENSES: { id: Lens; label: string }[] = [
+  { id: 'technical', label: 'Technical' },
+  { id: 'scientific', label: 'Scientific' },
+  { id: 'ux', label: 'UI/UX' }
+]
 
 export function DocsPage() {
   const open = useLayoutStore(s => s.docsOpen)
@@ -30,9 +43,11 @@ export function DocsPage() {
   const methods = useDocsStore(s => s.methods)
   const loadMethods = useDocsStore(s => s.loadMethods)
 
-  const match = /^bundle\/([^/]+)\/(\w+)$/.exec(path)
+  const match = /^bundle\/([^/]+)\/(.+)$/.exec(path)
   const bundleName = match?.[1]
-  const page = match?.[2]
+  const cell = /^(dataset|methods)\/(technical|scientific|ux)$/.exec(match?.[2] ?? '')
+  const row = ROWS.find(r => r.id === cell?.[1])
+  const lens = LENSES.find(l => l.id === cell?.[2])
   const bundle = bundles.find(b => b.bundle === bundleName)
   const levelKey = bundleName ? `bundle:${bundleName}` : 'root'
   // A bundle's pages slide in from the right (deeper); the top level from the left (back)
@@ -55,10 +70,19 @@ export function DocsPage() {
         title: bundle?.title ?? bundleName,
         backLabel: 'All docs',
         onBack: () => openDocs('credits'),
-        groups: [{ items: BUNDLE_PAGES.map(p => ({
-          id: p.id, label: p.label, active: p.id === page,
-          onClick: () => openDocs(`bundle/${bundleName}/${p.id}`)
-        })) }]
+        groups: [
+          { items: [{
+            id: 'overview', label: 'Overview', active: !row || !lens,
+            onClick: () => openDocs(`bundle/${bundleName}/overview`)
+          }] },
+          ...ROWS.map(r => ({
+            heading: r.label,
+            items: LENSES.map(l => ({
+              id: `${r.id}/${l.id}`, label: l.label, active: row?.id === r.id && lens?.id === l.id,
+              onClick: () => openDocs(`bundle/${bundleName}/${r.id}/${l.id}`)
+            }))
+          }))
+        ]
       }
     : {
         levelKey, direction,
@@ -84,13 +108,13 @@ export function DocsPage() {
   else if (!bundleName) body = <Credits bundles={bundles} />
   else if (!bundle) body = <PageCard><p>No bundle called “{bundleName}”.</p></PageCard>
   else {
-    heading = `${bundle.title} · ${BUNDLE_PAGES.find(p => p.id === page)?.label ?? ''}`
+    heading = row && lens ? `${bundle.title} · ${row.label} · ${lens.label}` : `${bundle.title} · Overview`
     intro = undefined
-    if (page === 'overview') body = <Overview bundle={bundle} />
-    else if (loaded === 'error') body = <PageCard><p>Methods for this bundle could not be loaded.</p></PageCard>
+    if (!row || !lens) body = <Overview bundle={bundle} />
+    else if (loaded === 'error') body = <PageCard><p>The docs for this bundle could not be loaded.</p></PageCard>
     else if (!loaded || loaded === 'loading') body = <p className="page-muted">Loading…</p>
-    else if (page === 'dataset') body = <Dataset page={loaded} />
-    else body = <Methods page={loaded} />
+    else if (row.id === 'dataset') body = <DatasetLens page={loaded} lens={lens.id} />
+    else body = <MethodsLens page={loaded} lens={lens.id} />
   }
 
   return <PageShell ariaLabel="Docs" heading={heading} intro={intro} nav={nav}>{body}</PageShell>
@@ -143,6 +167,7 @@ function Credits({ bundles }: { bundles: DocsBundle[] }) {
 function Overview({ bundle }: { bundle: DocsBundle }) {
   const checks: [string, boolean | number][] = [
     ['DATASET.md (passport, monument, licences)', bundle.has.dataset],
+    ['METHODS.md (what we did, and why)', bundle.has.methods_doc ?? false],
     ['Sources fetched at a pinned version', bundle.has.fetch_script],
     ['Scripts that rebuild the data', bundle.has.scripts],
     ['Reports with counts', bundle.has.reports],
@@ -182,25 +207,78 @@ function Markdown({ text }: { text: string }) {
   )
 }
 
-/** DATASET.md without the parts shown elsewhere: the monument (Overview) and the STEP_ORDER line (for scripts). */
-function datasetForReading(text: string): string {
-  return text
-    .replace(/^STEP_ORDER:.*\n?/m, '')
-    .replace(/^## Monument\s*\n[\s\S]*?(?=^## )/m, '')
+/** `## ` headings that name a lens directly (the current format of DATASET.md and METHODS.md) */
+const LENS_BY_HEADING: Record<string, Lens> = { technical: 'technical', scientific: 'scientific', 'ui/ux': 'ux' }
+
+/** Headings of DATASET.md files written before the lens split, and the lens each belongs to */
+const LEGACY_LENS: Record<string, Lens> = {
+  'what the source contains': 'technical',
+  outputs: 'technical',
+  version: 'technical',
+  licences: 'technical',
+  requires: 'technical',
+  rebuild: 'technical',
+  'what we took, and why': 'scientific',
+  'known gaps': 'scientific'
 }
 
-function Dataset({ page }: { page: MethodsPage }) {
-  return page.dataset
-    ? <PageCard><Markdown text={datasetForReading(page.dataset)} /></PageCard>
-    : <PageCard><p className="page-muted">This bundle has no DATASET.md yet.</p></PageCard>
+/**
+ * Split a bundle doc into its three lenses by `## ` headings. A `## Technical` / `## Scientific` /
+ * `## UI/UX` section goes to that lens as is; any other heading (older files) goes where
+ * LEGACY_LENS says (Technical if unknown), kept as a `### ` subheading. The Monument is skipped
+ * (Overview shows it), and so is everything before the first `## ` (title, STEP_ORDER).
+ */
+function splitByLens(text: string | null | undefined): Record<Lens, string> {
+  const parts: Record<Lens, string[]> = { technical: [], scientific: [], ux: [] }
+  for (const section of (text ?? '').split(/^## /m).slice(1)) {
+    const end = section.indexOf('\n')
+    const title = (end === -1 ? section : section.slice(0, end)).trim()
+    const content = end === -1 ? '' : section.slice(end + 1).trim()
+    const key = title.toLowerCase()
+    if (key === 'monument') continue
+    const lens = LENS_BY_HEADING[key]
+    if (lens) parts[lens].push(content)
+    else parts[LEGACY_LENS[key] ?? 'technical'].push(`### ${title}\n\n${content}`)
+  }
+  return {
+    technical: parts.technical.join('\n\n').trim(),
+    scientific: parts.scientific.join('\n\n').trim(),
+    ux: parts.ux.join('\n\n').trim()
+  }
 }
 
-function Methods({ page }: { page: MethodsPage }) {
+/** Placeholder for an empty cell; doubles as a to-do: says which file and section to write. */
+function NotWritten({ bundle, row, lens }: { bundle: string; row: Row; lens: Lens }) {
+  const file = ROWS.find(r => r.id === row)!.file
+  const section = LENSES.find(l => l.id === lens)!.label
+  return (
+    <PageCard>
+      <p className="page-muted">Not written yet: add a <code>## {section}</code> section to <code>bundles/{bundle}/{file}</code>.</p>
+    </PageCard>
+  )
+}
+
+function DatasetLens({ page, lens }: { page: MethodsPage; lens: Lens }) {
+  const text = splitByLens(page.dataset)[lens]
+  return text ? <PageCard><Markdown text={text} /></PageCard> : <NotWritten bundle={page.bundle} row="dataset" lens={lens} />
+}
+
+/** Methods: the hand-written lens from METHODS.md, then what the code generates for that lens. */
+function MethodsLens({ page, lens }: { page: MethodsPage; lens: Lens }) {
+  const text = splitByLens(page.methods_doc)[lens]
+  const written = text ? <PageCard><Markdown text={text} /></PageCard> : <NotWritten bundle={page.bundle} row="methods" lens={lens} />
+  if (lens === 'technical') return <>{written}<Steps page={page} /><Numbers page={page} /></>
+  if (lens === 'scientific') return <>{written}<JudgmentCalls page={page} /></>
+  return written
+}
+
+/** One card per script, generated from its docstrings, with links to the exact lines on GitHub. */
+function Steps({ page }: { page: MethodsPage }) {
   const commitUrl = page.commit ? `${page.repo}/commit/${page.commit}` : null
   return (
     <>
-      <p className="page-muted" style={{ marginBottom: 24 }}>
-        Generated {page.generated} from the bundle's own code{commitUrl && <> at commit <a href={commitUrl} target="_blank" rel="noopener noreferrer">{page.commit!.slice(0, 8)}</a></>}.
+      <p className="page-muted" style={{ margin: '24px 0' }}>
+        Scripts below: generated {page.generated} from the bundle's own code{commitUrl && <> at commit <a href={commitUrl} target="_blank" rel="noopener noreferrer">{page.commit!.slice(0, 8)}</a></>}.
         Links open the exact lines on GitHub.
       </p>
       {page.steps.length === 0 && <PageCard><p className="page-muted">No scripts in this bundle yet.</p></PageCard>}
@@ -232,37 +310,47 @@ function Methods({ page }: { page: MethodsPage }) {
           </dl>
         </PageCard>
       ))}
-      <PageCard title="Judgment calls">
-        <p className="page-muted">Choices the code can't make by itself (hand-made maps and notes, frozen reviews), each with its reason.</p>
-        {page.decisions.length === 0
-          ? <p className="page-muted">None in this bundle (it may use another bundle's, see Requires).</p>
-          : <ul style={{ margin: 0, paddingLeft: 18 }}>
-              {page.decisions.map((d, i) => (
-                <li key={i} style={{ marginBottom: 6 }}>
-                  <span className="page-muted">{d.kind} · {d.file}{d.what ? ` · ${d.what}` : ''}:</span> {d.note}
-                </li>
-              ))}
-            </ul>}
-      </PageCard>
-      <PageCard title="Numbers">
-        {Object.keys(page.numbers).length === 0
-          ? <p className="page-muted">No reports yet.</p>
-          : Object.entries(page.numbers).map(([file, values]) => (
-              <div key={file} style={{ marginBottom: 12 }}>
-                <div className="page-muted" style={{ marginBottom: 6 }}>{file}</div>
-                <dl className="page-fields">
-                  {Object.entries(values).map(([k, v]) => (
-                    <div key={k} style={{ display: 'contents' }}>
-                      <dt>{k.replace(/_/g, ' ')}</dt>
-                      <dd>{typeof v === 'object' && v !== null
-                        ? Object.entries(v as Record<string, unknown>).map(([a, b]) => `${a}: ${b}`).join(' · ')
-                        : String(v)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-      </PageCard>
     </>
+  )
+}
+
+function JudgmentCalls({ page }: { page: MethodsPage }) {
+  return (
+    <PageCard title="Judgment calls (generated)">
+      <p className="page-muted">Choices the code can't make by itself (hand-made maps and notes, frozen reviews), each with its reason, read from the bundle's inputs.</p>
+      {page.decisions.length === 0
+        ? <p className="page-muted">None in this bundle (it may use another bundle's, see Requires).</p>
+        : <ul style={{ margin: 0, paddingLeft: 18 }}>
+            {page.decisions.map((d, i) => (
+              <li key={i} style={{ marginBottom: 6 }}>
+                <span className="page-muted">{d.kind} · {d.file}{d.what ? ` · ${d.what}` : ''}:</span> {d.note}
+              </li>
+            ))}
+          </ul>}
+    </PageCard>
+  )
+}
+
+function Numbers({ page }: { page: MethodsPage }) {
+  return (
+    <PageCard title="Numbers">
+      {Object.keys(page.numbers).length === 0
+        ? <p className="page-muted">No reports yet.</p>
+        : Object.entries(page.numbers).map(([file, values]) => (
+            <div key={file} style={{ marginBottom: 12 }}>
+              <div className="page-muted" style={{ marginBottom: 6 }}>{file}</div>
+              <dl className="page-fields">
+                {Object.entries(values).map(([k, v]) => (
+                  <div key={k} style={{ display: 'contents' }}>
+                    <dt>{k.replace(/_/g, ' ')}</dt>
+                    <dd>{typeof v === 'object' && v !== null
+                      ? Object.entries(v as Record<string, unknown>).map(([a, b]) => `${a}: ${b}`).join(' · ')
+                      : String(v)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+    </PageCard>
   )
 }

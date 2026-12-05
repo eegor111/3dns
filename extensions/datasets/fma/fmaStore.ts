@@ -4,8 +4,11 @@ import {
   getBaseId,
   getEntityIdsByStructure,
   getIdsWithPrefix,
+  perfSync,
   resolveEntityKey,
-  useStore
+  trackTask,
+  useStore,
+  yieldToMain
 } from '@core/store'
 import type {
   FmaArrangement,
@@ -19,7 +22,11 @@ type LoadStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 const FMA_KEY_RE = /^FMA:\d+$/
 const ADULT_HUMAN_BODY_ID = 'FMA:20394'
+const ORGAN_SYSTEM_ID = 'FMA:7149'
+const ORGAN_SYSTEM_CLUSTER_ID = 'FMA:280613'
 const SMALL_ROOT_MIN_SIZE = 5
+/** FMA names sided classes "Left X" / "Right X", each `is_a` the unsided "X". */
+const SIDE_PREFIX_RE = /^(left|right) /i
 
 const dataUrl = (path: string) => `${import.meta.env.BASE_URL}data/fma/${path}`
 
@@ -188,26 +195,91 @@ function stitchIsABridges(
   }
 }
 
-function buildIndexes(keysPayload: FmaKeysFile, statements: FmaStatement[]): void {
-  keysMap.clear()
-  outgoingMap.clear()
-  incomingMap.clear()
-  arrangementChildren.parts.clear()
-  arrangementChildren.branches.clear()
-  arrangementChildren.tributaries.clear()
-  partsParentsMap.clear()
+/** True when an FMA class is the left or right version of something (laterality or "Left/Right " name). */
+function isSidedClass(rec: FmaKeyRecord | undefined): boolean {
+  return Boolean(rec && (rec.lat || SIDE_PREFIX_RE.test(rec.en)))
+}
 
-  if (keysPayload.source || keysPayload.licence || keysPayload.version) {
-    fmaMeta = {
-      source: keysPayload.source || fmaMeta.source,
-      licence: keysPayload.licence || fmaMeta.licence,
-      version: keysPayload.version || fmaMeta.version
+/** The unsided class a sided one belongs to ("Left upper limb" -> "Upper limb"); otherwise itself. */
+function unsidedOf(fmaId: string): string {
+  const rec = keysMap.get(fmaId)
+  return isSidedClass(rec) && rec?.isA?.length ? rec.isA[0] : fmaId
+}
+
+/**
+ * FMA places "Left upper limb" and "Right upper limb" in the body, but not the unsided "Upper limb",
+ * which is the class most meshes link to. Put each unplaced unsided class under the (unsided)
+ * parents of its left/right versions. Uses only FMA's own laterality and naming: no hand choices.
+ * Repeats a few times, since lifting one level can unlock the next.
+ */
+function liftUnsidedClasses(
+  directParents: Map<string, { parentId: string; sourcePredicate: string }[]>,
+  childrenMap: Map<string, FmaTreeEdge[]>,
+  hasParent: Set<string>,
+  parentsOut: Map<string, { parentId: string; sourcePredicate: string }[]>
+): void {
+  const sidedVersions = new Map<string, string[]>()
+  for (const [id, rec] of keysMap) {
+    if (!isSidedClass(rec)) continue
+    const unsidedName = rec.en.replace(SIDE_PREFIX_RE, '').toLowerCase()
+    for (const sup of rec.isA ?? []) {
+      if (rec.lat || keysMap.get(sup)?.en.toLowerCase() === unsidedName) {
+        addToBucket(sidedVersions, sup, id)
+      }
     }
   }
 
-  for (const [id, rec] of Object.entries(keysPayload.keys ?? {})) {
-    keysMap.set(id, rec)
+  for (let pass = 0; pass < 3; pass++) {
+    for (const [unsided, versions] of sidedVersions) {
+      if (hasParent.has(unsided)) continue
+      const targets = new Map<string, string>()
+      for (const v of versions) {
+        for (const { parentId, sourcePredicate } of directParents.get(v) ?? []) {
+          const p = unsidedOf(parentId)
+          if (p !== unsided && !targets.has(p)) targets.set(p, `${sourcePredicate}|sides`)
+        }
+      }
+      for (const [parentId, sourcePredicate] of targets) {
+        addToBucket(childrenMap, parentId, { childId: unsided, sourcePredicate })
+        addToBucket(parentsOut, unsided, { parentId, sourcePredicate })
+        addToBucket(directParents, unsided, { parentId, sourcePredicate })
+      }
+      if (targets.size > 0) hasParent.add(unsided)
+    }
   }
+}
+
+/**
+ * Builds all FMA indexes in timed steps, yielding to the browser between them so the app never
+ * freezes for the whole build (was ~0.6 s in one block). Steps are labelled in the dev perf log.
+ */
+async function buildIndexes(keysPayload: FmaKeysFile, statements: FmaStatement[]): Promise<void> {
+  const step = async (label: string, fn: () => void) => {
+    await yieldToMain()
+    perfSync(`FMA index: ${label}`, fn)
+  }
+
+  await step('keys', () => {
+    keysMap.clear()
+    outgoingMap.clear()
+    incomingMap.clear()
+    arrangementChildren.parts.clear()
+    arrangementChildren.branches.clear()
+    arrangementChildren.tributaries.clear()
+    partsParentsMap.clear()
+
+    if (keysPayload.source || keysPayload.licence || keysPayload.version) {
+      fmaMeta = {
+        source: keysPayload.source || fmaMeta.source,
+        licence: keysPayload.licence || fmaMeta.licence,
+        version: keysPayload.version || fmaMeta.version
+      }
+    }
+
+    for (const [id, rec] of Object.entries(keysPayload.keys ?? {})) {
+      keysMap.set(id, rec)
+    }
+  })
 
   const partsHasParent = new Set<string>()
   const branchesHasParent = new Set<string>()
@@ -216,70 +288,78 @@ function buildIndexes(keysPayload: FmaKeysFile, statements: FmaStatement[]): voi
   const directBranchesParents = new Map<string, { parentId: string; sourcePredicate: string }[]>()
   const directTributariesParents = new Map<string, { parentId: string; sourcePredicate: string }[]>()
 
-  for (const stmt of statements) {
-    addToBucket(outgoingMap, stmt.subject, stmt)
-    addToBucket(incomingMap, stmt.object, stmt)
+  await step('statements', () => {
+    for (const stmt of statements) {
+      addToBucket(outgoingMap, stmt.subject, stmt)
+      addToBucket(incomingMap, stmt.object, stmt)
 
-    if (stmt.predicate === 'BFO:0000050' || stmt.predicate === 'RO:0002350') {
-      addToBucket(arrangementChildren.parts, stmt.object, {
-        childId: stmt.subject,
-        sourcePredicate: stmt.sourcePredicate
-      })
-      const pEntry = { parentId: stmt.object, sourcePredicate: stmt.sourcePredicate }
-      addToBucket(partsParentsMap, stmt.subject, pEntry)
-      addToBucket(directPartsParents, stmt.subject, pEntry)
-      partsHasParent.add(stmt.subject)
-    } else if (stmt.predicate === 'RO:0002380') {
-      addToBucket(arrangementChildren.branches, stmt.object, {
-        childId: stmt.subject,
-        sourcePredicate: stmt.sourcePredicate
-      })
-      addToBucket(directBranchesParents, stmt.subject, {
-        parentId: stmt.object,
-        sourcePredicate: stmt.sourcePredicate
-      })
-      branchesHasParent.add(stmt.subject)
-    } else if (stmt.predicate === 'RO:0002376') {
-      addToBucket(arrangementChildren.tributaries, stmt.object, {
-        childId: stmt.subject,
-        sourcePredicate: stmt.sourcePredicate
-      })
-      addToBucket(directTributariesParents, stmt.subject, {
-        parentId: stmt.object,
-        sourcePredicate: stmt.sourcePredicate
-      })
-      tributariesHasParent.add(stmt.subject)
-    }
-  }
-
-  stitchIsABridges(directPartsParents, arrangementChildren.parts, partsHasParent, partsParentsMap)
-  stitchIsABridges(directBranchesParents, arrangementChildren.branches, branchesHasParent)
-  stitchIsABridges(directTributariesParents, arrangementChildren.tributaries, tributariesHasParent)
-
-  // FMA omits direct `part_of Adult human body` on several top-level `Organ system` (`FMA:7149`)
-  // classes (Cardiovascular, Alimentary, Respiratory, Genitourinary); attach unparented organ
-  // systems under `Adult human body` (`FMA:20394`) so all organ systems browse together.
-  if (keysMap.has(ADULT_HUMAN_BODY_ID)) {
-    for (const [node, rec] of keysMap) {
-      if (partsHasParent.has(node) || node === ADULT_HUMAN_BODY_ID) continue
-      if (rec.isA?.includes('FMA:7149')) {
-        const edgePred = 'systemic_part_of|is_a'
-        addToBucket(arrangementChildren.parts, ADULT_HUMAN_BODY_ID, {
-          childId: node,
-          sourcePredicate: edgePred
+      if (stmt.predicate === 'BFO:0000050' || stmt.predicate === 'RO:0002350') {
+        addToBucket(arrangementChildren.parts, stmt.object, {
+          childId: stmt.subject,
+          sourcePredicate: stmt.sourcePredicate
         })
-        addToBucket(partsParentsMap, node, {
-          parentId: ADULT_HUMAN_BODY_ID,
-          sourcePredicate: edgePred
+        const pEntry = { parentId: stmt.object, sourcePredicate: stmt.sourcePredicate }
+        addToBucket(partsParentsMap, stmt.subject, pEntry)
+        addToBucket(directPartsParents, stmt.subject, pEntry)
+        partsHasParent.add(stmt.subject)
+      } else if (stmt.predicate === 'RO:0002380') {
+        addToBucket(arrangementChildren.branches, stmt.object, {
+          childId: stmt.subject,
+          sourcePredicate: stmt.sourcePredicate
         })
-        partsHasParent.add(node)
+        addToBucket(directBranchesParents, stmt.subject, {
+          parentId: stmt.object,
+          sourcePredicate: stmt.sourcePredicate
+        })
+        branchesHasParent.add(stmt.subject)
+      } else if (stmt.predicate === 'RO:0002376') {
+        addToBucket(arrangementChildren.tributaries, stmt.object, {
+          childId: stmt.subject,
+          sourcePredicate: stmt.sourcePredicate
+        })
+        addToBucket(directTributariesParents, stmt.subject, {
+          parentId: stmt.object,
+          sourcePredicate: stmt.sourcePredicate
+        })
+        tributariesHasParent.add(stmt.subject)
       }
     }
-  }
 
-  indexArrangement('parts', arrangementChildren.parts, partsHasParent)
-  indexArrangement('branches', arrangementChildren.branches, branchesHasParent)
-  indexArrangement('tributaries', arrangementChildren.tributaries, tributariesHasParent)
+  })
+
+  await step('stitch parts', () => stitchIsABridges(directPartsParents, arrangementChildren.parts, partsHasParent, partsParentsMap))
+  await step('stitch branches', () => stitchIsABridges(directBranchesParents, arrangementChildren.branches, branchesHasParent))
+  await step('stitch tributaries', () => stitchIsABridges(directTributariesParents, arrangementChildren.tributaries, tributariesHasParent))
+
+  // FMA omits direct `part_of Adult human body` on several top-level `Organ system` (`FMA:7149`)
+  // and `Organ system cluster` (`FMA:280613`, e.g. Genitourinary system) classes; attach unparented
+  // ones under `Adult human body` (`FMA:20394`) so all organ systems browse together.
+  await step('attach organ systems', () => {
+    if (keysMap.has(ADULT_HUMAN_BODY_ID)) {
+      for (const [node, rec] of keysMap) {
+        if (partsHasParent.has(node) || node === ADULT_HUMAN_BODY_ID) continue
+        if (rec.isA?.includes(ORGAN_SYSTEM_ID) || rec.isA?.includes(ORGAN_SYSTEM_CLUSTER_ID)) {
+          const edgePred = 'systemic_part_of|is_a'
+          addToBucket(arrangementChildren.parts, ADULT_HUMAN_BODY_ID, {
+            childId: node,
+            sourcePredicate: edgePred
+          })
+          addToBucket(partsParentsMap, node, {
+            parentId: ADULT_HUMAN_BODY_ID,
+            sourcePredicate: edgePred
+          })
+          partsHasParent.add(node)
+        }
+      }
+    }
+
+  })
+
+  await step('lift unsided', () => liftUnsidedClasses(directPartsParents, arrangementChildren.parts, partsHasParent, partsParentsMap))
+
+  await step('roots parts', () => indexArrangement('parts', arrangementChildren.parts, partsHasParent))
+  await step('roots branches', () => indexArrangement('branches', arrangementChildren.branches, branchesHasParent))
+  await step('roots tributaries', () => indexArrangement('tributaries', arrangementChildren.tributaries, tributariesHasParent))
 }
 
 // ---------------------------------------------------------------------------
@@ -313,7 +393,7 @@ export const useFmaStore = create<FmaState>()(
         if (get().status === 'ready') return
         if (loadPromise) return loadPromise
         set({ status: 'loading' })
-        loadPromise = (async () => {
+        loadPromise = trackTask('fma:load', 'Loading FMA ontology', (async () => {
           try {
             const [keysRes, stmtRes] = await Promise.all([
               fetch(dataUrl('keys.json')),
@@ -326,8 +406,8 @@ export const useFmaStore = create<FmaState>()(
               keysRes.json() as Promise<FmaKeysFile>,
               stmtRes.text()
             ])
-            const statements = parseStatementsTsv(stmtText)
-            buildIndexes(keysPayload, statements)
+            const statements = perfSync('FMA parse statements.tsv', () => parseStatementsTsv(stmtText))
+            await buildIndexes(keysPayload, statements)
 
             set(s => ({ status: 'ready', revision: s.revision + 1 }))
           } catch (err) {
@@ -335,7 +415,7 @@ export const useFmaStore = create<FmaState>()(
             console.warn('[fma] Failed to load FMA ontology data:', err)
             set({ status: 'error' })
           }
-        })()
+        })())
         return loadPromise
       },
 

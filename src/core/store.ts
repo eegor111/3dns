@@ -67,6 +67,7 @@ export {
   getActiveEntityFiles,
   getEntitySourceId,
   isEntityInactive,
+  getEntityAvailability,
   isInactiveTogglable,
   getSourceVertexColors,
   getEntitySurface
@@ -82,7 +83,7 @@ export {
   type CrosswalkSide,
   type RelatedIdEntry
 } from '../store/crosswalkRegistry'
-export { resolveEntityKey } from '../store/entityMeta'
+export { resolveEntityKey, invalidateEntityMetadata } from '../store/entityMeta'
 export {
   setEntityRotation,
   clearEntityRotation,
@@ -100,3 +101,11 @@ export {
   normalizeNodeId,
   matchesNode
 } from '../utils/treeUtils'
+
+// Dev-only timing probe (temporary diagnostics; no-ops in production)
+export { perfRecord, perfSync, perfMark } from '../utils/perfLog'
+
+// Background loading tasks (shown in Core's LoadingTasks card) and main-thread yielding
+export { useTaskRegistry, startTask, updateTask, endTask, trackTask } from '../store/taskRegistry'
+export type { LoadingTask } from '../store/taskRegistry'
+export { yieldToMain, createYielder } from '../utils/yieldToMain'

@@ -380,13 +380,25 @@ def build_sided_clusters(clusters, fma_keys):
     """
     Build first-class `.l`/`.r` exact clusters for FMA left/right subclasses whose `isA` parent
     belongs to an unsided exact cluster and whose stripped label matches that parent's label.
+
+    A sided FMA child whose own cluster holds only Wikidata items besides itself (e.g. from
+    Wikidata's FMA ID property) is still eligible: those items move into the sided cluster, and the
+    child's old cluster root is returned in `absorbed_roots` so the caller drops it.
     """
     if not fma_keys:
-        return [], {}, {"candidates": 0, "clusters_added": 0, "skipped_already_clustered": 0, "skipped_ambiguous": 0}
+        return [], {}, set(), {"candidates": 0, "clusters_added": 0, "skipped_already_clustered": 0, "skipped_ambiguous": 0}
 
-    # Precompute which FMA IDs already belong to a multi-member exact cluster
+    def only_wikidata_besides_one_fma(mems):
+        fmas = [m for m in mems if m.startswith("FMA:")]
+        return len(fmas) == 1 and all(curie_ns(m) == "wikidata" for m in mems if m not in fmas)
+
+    # FMA IDs already in a multi-member exact cluster with something other than Wikidata items
     clustered_fids = {
-        m for root, mems in clusters.members.items() if len(mems) > 1 for m in mems if m.startswith("FMA:")
+        m
+        for mems in clusters.members.values()
+        if len(mems) > 1 and not only_wikidata_besides_one_fma(mems)
+        for m in mems
+        if m.startswith("FMA:")
     }
 
     candidates = defaultdict(list)  # (parent_fma_id, "l"|"r") -> [(child_fma_id, child_en)]
@@ -416,6 +428,7 @@ def build_sided_clusters(clusters, fma_keys):
 
     sided_clusters = []
     sided_base = {}
+    absorbed_roots = set()
     skipped_ambiguous = 0
     for (pid, side_code), items in sorted(candidates.items()):
         if len(items) != 1:
@@ -423,7 +436,10 @@ def build_sided_clusters(clusters, fma_keys):
             continue
         child_fid, _ = items[0]
         p_root = clusters.find(pid)
-        cluster_ids = [child_fid]
+        c_root = clusters.find(child_fid)
+        cluster_ids = [child_fid] + [m for m in clusters.members[c_root] if m != child_fid]
+        if len(clusters.members[c_root]) > 1:
+            absorbed_roots.add(c_root)
         for member in clusters.members[p_root]:
             if curie_ns(member) in SIDED_SUFFIX_NS:
                 cluster_ids.append(f"{member}.{side_code}")
@@ -436,8 +452,9 @@ def build_sided_clusters(clusters, fma_keys):
         "clusters_added": len(sided_clusters),
         "skipped_already_clustered": skipped_already,
         "skipped_ambiguous": skipped_ambiguous,
+        "absorbed_wikidata_clusters": len(absorbed_roots),
     }
-    return sided_clusters, sided_base, stats
+    return sided_clusters, sided_base, absorbed_roots, stats
 
 
 def sort_cluster(ids):
@@ -488,14 +505,13 @@ def main():
     if extra_exact:
         apply_tier(clusters, extra_exact, "5_extra_bundles", related_list, tier_stats, sssom_edges)
 
+    sided_clusters, sided_base, absorbed_roots, sided_stats = build_sided_clusters(clusters, fma_keys)
     unsided_clusters = [
         sort_cluster(mems)
-        for mems in clusters.members.values()
-        if len(mems) >= 2
+        for root, mems in clusters.members.items()
+        if len(mems) >= 2 and root not in absorbed_roots
     ]
     unsided_clusters.sort(key=lambda c: c[0])
-
-    sided_clusters, sided_base, sided_stats = build_sided_clusters(clusters, fma_keys)
     all_clusters = unsided_clusters + sided_clusters
     related_index = build_related_index(related_list)
 

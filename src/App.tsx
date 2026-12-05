@@ -11,6 +11,7 @@ import { SettingsPage } from './components/settings/SettingsPage'
 import { DocsPage } from './components/docs/DocsPage'
 import { PanelErrorBoundary } from './components/PanelErrorBoundary'
 import { StatusBar } from './components/StatusBar'
+import { LoadingTasks } from './components/LoadingTasks'
 import { TransportBar } from './components/TransportBar'
 import { TopicSearch, TopicCanvasBadge } from './components/TopicSearch'
 import { explorerPanel } from './components/explorer'
@@ -590,6 +591,7 @@ export default function App() {
       </div>
 
       <StatusBar />
+      <LoadingTasks />
     </div>
   )
 }

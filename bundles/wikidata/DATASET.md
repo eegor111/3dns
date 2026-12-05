@@ -1,6 +1,6 @@
 # Wikidata anatomical identifiers
 
-STEP_ORDER: map_structures
+STEP_ORDER: map_structures, map_fma
 
 ## Monument
 
@@ -27,6 +27,9 @@ and external biomedical ontologies like UBERON, FMA, and TA98.
   description, and cross-referenced FMA/UBERON/TA2/TA98 IDs.
 - Matched safest-first: direct `P7173` (TA2) → direct `P1402` (FMA) → exact anatomical-filtered English
   label/alias → exact non-redirect English Wikipedia title.
+- Every FMA ID we ship (`public/data/fma/keys.json`) → the Wikidata item(s) carrying it as FMA ID
+  (`P1402`), read straight from Wikidata. Reaches FMA structures FIPAT does not list; the crosswalk
+  refuses ambiguous or conflicting rows on its own.
 - **Left out:** non-anatomical Wikidata items, statements beyond external IDs and short descriptions,
   and unverified fuzzy guesses.
 
@@ -36,6 +39,9 @@ and external biomedical ontologies like UBERON, FMA, and TA98.
   and chained FMA/UBERON/TA98/TA2 IDs.
 - `public/data/wikidata/structures.json`: compact app lookup keyed by canonical FIPAT ID.
 - `bundles/wikidata/reports/map_structures_report.json`: match counts by namespace, method, and ID type.
+- `bundles/wikidata/maps/fma.sssom.tsv`: SSSOM table `FMA:` → `wikidata:Q…` (Wikidata `P1402`);
+  `object_label` is the English Wikipedia title when the item has one (empty otherwise).
+- `bundles/wikidata/reports/map_fma_report.json`: row counts, items with an English article, many-to-one cases.
 
 ## Version
 
@@ -55,6 +61,7 @@ Live Wikidata SPARQL queries cached locally under `.temp/source_cache/` by `pipe
 
 ```
 python bundles/wikidata/scripts/map_structures.py
+python bundles/wikidata/scripts/map_fma.py
 python pipeline/methods.py wikidata
 ```
 

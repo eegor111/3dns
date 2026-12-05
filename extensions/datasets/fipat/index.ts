@@ -9,6 +9,8 @@ import {
   loadTa2ExplorerTree,
   loadTnaExplorerTree,
   resolveFipatEntity,
+  TA2_TREE_ID,
+  TNA_TREE_ID,
   useFipatTreeRevision
 } from './fipatTrees'
 
@@ -26,20 +28,22 @@ export const FipatExtension: ExtensionManifest = {
   defaultActive: true,
   explorerTrees: [
     {
-      id: 'fipat-tna',
+      id: TNA_TREE_ID,
       label: 'Terminologia Neuroanatomica',
-      arrangementLabel: 'Neuroanatomy (TNA)',
-      order: 5,
+      groupId: TNA_TREE_ID,
+      groupLabel: 'Terminologia Neuroanatomica',
+      order: 6,
       supportsVisibilityAll: true,
       load: loadTnaExplorerTree,
       getItems: getTnaTreeItems,
       useRevision: useFipatTreeRevision
     },
     {
-      id: 'fipat-ta2',
+      id: TA2_TREE_ID,
       label: 'Terminologia Anatomica 2',
-      arrangementLabel: 'Whole Body (TA2)',
-      order: 6,
+      groupId: TA2_TREE_ID,
+      groupLabel: 'Terminologia Anatomica 2',
+      order: 5,
       supportsVisibilityAll: true,
       load: loadTa2ExplorerTree,
       getItems: getTa2TreeItems,
@@ -47,6 +51,8 @@ export const FipatExtension: ExtensionManifest = {
     }
   ],
   resolveEntity: resolveFipatEntity,
+  /** FIPAT names the selection (title, Latin, anatomical breadcrumbs); mesh sources still supply bounds */
+  resolveEntityPriority: -10,
   inspectorContributions: [
     {
       id: 'fipat.terminology',

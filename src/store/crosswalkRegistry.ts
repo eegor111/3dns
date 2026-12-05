@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { perfRecord } from '../utils/perfLog'
+import { trackTask } from './taskRegistry'
 
 /**
  * Domain-blind runtime identity crosswalk registry (ADR 0020).
@@ -47,11 +49,12 @@ export const useCrosswalkStore = create<CrosswalkState>((set, get) => ({
     if (get().status === 'ready') return
     if (loadPromise) return loadPromise
     set({ status: 'loading' })
-    loadPromise = (async () => {
+    loadPromise = trackTask('core:crosswalk', 'Loading identity crosswalk', (async () => {
       try {
         const res = await fetch(DATA_URL)
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const data = (await res.json()) as CrosswalkFilePayload
+        const buildStart = performance.now()
 
         idToCluster.clear()
         for (const cluster of data.clusters ?? []) {
@@ -89,13 +92,14 @@ export const useCrosswalkStore = create<CrosswalkState>((set, get) => ({
           )
         }
 
+        perfRecord('crosswalk build maps', buildStart)
         set(s => ({ status: 'ready', revision: s.revision + 1 }))
       } catch (err) {
         loadPromise = null
         console.warn('[crosswalk] Crosswalk unavailable, using direct key lookups:', err)
         set({ status: 'error' })
       }
-    })()
+    })())
     return loadPromise
   }
 }))

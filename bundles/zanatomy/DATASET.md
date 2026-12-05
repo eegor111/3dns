@@ -2,6 +2,12 @@
 
 STEP_ORDER: main, chunk_rules, map_nodes
 
+<!--
+This file describes the source as it is. What we did with it lives in METHODS.md.
+The Docs page shows each `## ` section below as one tab: Technical, Scientific, UI/UX.
+Counts that a script can produce belong in reports/, not here.
+-->
+
 ## Monument
 
 An open-source 3D atlas of the entire human body built in Blender by volunteers and anatomists on top
@@ -9,68 +15,112 @@ of the BodyParts3D project, freely shared so anyone can study and build on real 
 anatomy without paywalls. Its meshes give 3DNS a physical body that every terminology, textbook, and
 brain-network dataset can light up.
 
-- **Built from:** Z-Anatomy Blender scene (`Z-Anatomy.blend`), derived from BodyParts3D (DBCLS, Japan) and extended by the Z-Anatomy community
+- **Built from:** Z-Anatomy Blender scene (`Startup.blend`), derived from BodyParts3D (DBCLS, Japan) and extended by the Z-Anatomy community
 - **People:** Gauthier Kervyn and the Z-Anatomy open-source contributors; BodyParts3D team at the Database Center for Life Science (DBCLS)
 - **Years:** BodyParts3D since 2009; Z-Anatomy since 2021
 - **Scale:** Seven whole-body anatomical systems spanning thousands of sculpted 3D meshes, folders, and tissue materials
 - **Links:** [Z-Anatomy](https://www.z-anatomy.com) · [Z-Anatomy on GitHub](https://github.com/LluisV/Z-Anatomy) · [BodyParts3D](https://lifesciencedb.jp/bp3d/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
-## What the source contains
+## Technical
 
-- A full Blender hierarchy of seven human body systems: nervous system & sense organs, cardiovascular,
-  muscular, skeletal, joints, lymphoid organs, and visceral systems.
-- Hidden `.g` / `.j` meshes acting as structural folders, left/right `.l`/`.r` mesh pairs, and 188
-  tissue materials.
+### Format
 
-## What we took, and why
+- **One Blender scene:** `Startup.blend`, part of a Blender application template (the scene plus
+  Z-Anatomy's own add-ons and UI).
+- **Hierarchy by parenting, not collections.** Each system has one root object (e.g.
+  `Skeletal system.g`); everything else is parented below it.
+- **Folders are meshes.** Hidden meshes ending in `.g` (group) or `.j` (joint) act as folders. Some
+  folder-like objects are meshes with vertices but no faces.
+- **Sides:** bilateral meshes end in `.l` / `.r`. Some parents and unsplit meshes have no suffix.
+- **Geometry:** meshes and curve objects (some nerves and ligaments), many built with modifiers
+  (mirror, boolean, solidify, curve). Several objects can share one mesh data-block. Many surfaces
+  are open by design (sheets, tubes). Some mirrored objects have negative scale.
+- **Colour:** no vertex colours and no textures. All colour lives in 188 materials. Each material
+  holds a *natural* colour and a *key* (teaching) colour, switched per object by a `key_color`
+  property. Materials are built in at least six different ways.
+- **Coordinates:** Z up, Y forward (Blender convention).
 
-- All seven systems exported as modular `core` and `detail` meshopt-compressed GLB chunks (`public/models/anatomy/`)
-  plus per-system hierarchy JSONs (`public/data/anatomy/*.json`) with pre-calculated bounding spheres,
-  harvested tissue palettes (`palette.source.json`), and baked `_tissue_id` vertex attributes.
-- Every node mapped deterministically onto canonical FIPAT keys (`TNA:<uid>` / `TA2:<id>` + `side`) via
-  `scripts/map_nodes.py` and documented overrides in `inputs/fipat_overrides.tsv`.
-- **Left out:** Collection `2: Muscular insertions` and unmodeled micro-structures.
+### Coverage
 
-## Outputs
+Nine numbered collections:
 
-- `public/data/anatomy/*.json`: per-system hierarchies with canonical FIPAT `structure` keys, sides,
-  chunks, and bounding spheres, plus `palette.source.json` and `palette.overrides.json`.
-- `public/models/anatomy/*.glb`: meshopt-compressed `core` and `detail` 3D chunks.
-- `bundles/zanatomy/maps/nodes_to_fipat.tsv`: full node → canonical FIPAT key map.
-- `bundles/zanatomy/reports/map_fipat_report.json` and `unmatched_fipat.tsv`: counts and unmatched list.
+| # | Collection | Kind |
+| :--- | :--- | :--- |
+| 1 | Skeletal system | body system |
+| 2 | Muscular insertions | attachment patches on bones |
+| 3 | Joints | body system |
+| 4 | Muscular system | body system |
+| 5 | Cardiovascular system | body system |
+| 6 | Lymphoid organs | body system |
+| 7 | Nervous system & Sense organs | body system |
+| 8 | Visceral systems | body system |
+| 9 | Regions of human body | grouping, not anatomy |
 
-## Version
+The file also holds an alternate collection with other groupings (planes, reference lines).
 
-Local `Z-Anatomy.blend` configured via `bundles/zanatomy/.env` (`SOURCE_BLEND_FILE`, not committed).
+### Version
 
-## Licences
+Local copy of `Startup.blend`, path set in `bundles/zanatomy/.env` (`SOURCE_BLEND_FILE`, not
+committed). **Not pinned:** no commit, release or retrieval date is recorded yet.
 
-- **Code (scripts):** same as the 3DNS repository (MIT intended).
+### Licences
+
+- **Code (scripts):** same as the 3DNS repository (MIT).
 - **3D model & hierarchy data:** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
   (derived from Z-Anatomy / BodyParts3D).
 
-## Requires
+### Requires
 
 - `fipat`: canonical FIPAT trees and crosswalk (`public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}`)
   for `scripts/map_nodes.py`.
 
-## Rebuild
+## Scientific
 
-```
-npm run zanatomy
-python bundles/zanatomy/scripts/map_nodes.py
-python pipeline/methods.py zanatomy
-```
+### What it covers
 
-## Known gaps
+- **Gross anatomy of the whole adult body**, as static 3D shapes: bones, joints, muscles, vessels,
+  lymphoid organs, viscera, and the nervous system with the sense organs.
+- **Names** are mostly English Terminologia Anatomica terms. Most match FIPAT entries exactly (see
+  Methods · Technical, Numbers).
+- **Cerebral cortex** is split into gyrus/sulcus parcels that follow a FreeSurfer-style (Destrieux)
+  parcellation, not the TA list of gyri.
+- **Not covered:** function, connectivity, physiology, variation between people. The model is one
+  body shape.
 
-- Some Z-Anatomy meshes (individual finger/toe phalanges, per-rib costal cartilages, per-joint capsules,
-  and a small set of FreeSurfer cortical labels) remain unmatched in `reports/unmatched_fipat.tsv`
-  because TA2/TNA only list generic parent concepts or use different subdivisions.
-- Two raw source mesh names (`????????`, `?x`) have corrupted labels in the upstream `.blend`.
-- The 10 cortical overrides in `inputs/fipat_overrides.tsv` are hand-made (`approximate`) and unreviewed.
-- **Eyeball mesh defects in upstream `Startup.blend` (fix in export pipeline on next re-export, not at runtime):**
-  - **`Zonular fibres.l` vs `.r`:** `Zonular fibres.r` arrays a 2-poly fibre along `Zonular fibers-curve.r` into a 34,144-poly ring (`25,418` tris in GLB, radius `5.47–7.49 mm`, `Z = 71.5–74.1 mm`) with red muscle material `Orbicularis/Constrictor`. `Zonular fibres.l` has no `Zonular fibers-curve.l` (`Array.curve = None`, `Curve.object = None`), collapsing to a `0.17 mm` speck (`20` tris) behind the pupil. Anatomically, zonular fibres are translucent collagen fibres positioned behind the iris from the ciliary ring to the lens equator (`r ≤ 5.3 mm`) — rebuild symmetrically on both sides, place behind the iris, assign a ligament/translucent tissue tag, and decimate/simplify the ~25k-tri ring.
-  - **Iris–sclera limbus gap:** `Iris.l/.r` outer radius (`6.46 mm`) leaves a `~0.47 mm` gap inside `Sclera.l/.r`'s corneal opening (`6.93 mm`), exposing interior eye meshes around the iris rim (making `Zonular fibres.r` visible as a red comb from the front). Expand the iris root to meet the corneoscleral limbus cleanly.
-  - **`Retina.l` vs `.r`:** Mismatched size in `Startup.blend` (`21.6 mm` vs `23.8 mm`) and both share the `Iris` material tag (`#52`), so recoloring the iris also recolors both retinas. Match `.l`/`.r` scale and give `Retina` its own tissue tag.
-  - **`Anterior segment of eyeball.l/.r`:** Modeled as an opaque gray outer collar (`r = 6.88–11.45 mm`), not clear fluid; keep only `Anterior chamber of eyeball` and `Vitreous body` transparent, and `Cornea` glassy.
+### Quirks and errors found
+
+Each item has a card with the same name in Methods · Scientific (what we did about it, and why).
+
+- **Folders are meshes:** `.g` / `.j` objects and faceless "stub" meshes hold the tree together.
+- **Parents cross sides:** some right-side meshes are the parents of left-side ones (e.g.
+  `Medulla oblongata.r` holds the left nucleus ambiguus).
+- **Name noise:** Blender duplicate suffixes (`.001`), trailing dots instead of `.g`, and two
+  corrupted names (`????????`, `?x`).
+- **Wrong or shared materials:** the trapezius muscle material sits on several vessel meshes; both
+  retinas share the iris material.
+- **Eye mesh defects:** left and right zonular fibres differ (one is a red ring, the other a speck);
+  a gap between iris and sclera exposes the inner eye; the two retinas differ in size; the anterior
+  segment is an opaque collar.
+- **Duplicate geometry:** "Muscular insertions" repeats patches of bone surface.
+- **No matching official term:** some fine meshes (single phalanges, single costal cartilages,
+  single joint capsules, some cortical parcels) have no entry of their own in TA2 / TNA.
+
+### Open questions
+
+- The 10 hand-made cortical matches (`inputs/fipat_overrides.tsv`) are graded `approximate` and are
+  not reviewed by an anatomist.
+- The meshes with no matching term are listed in `reports/unmatched_fipat.tsv`; none are reviewed.
+
+## UI/UX
+
+### What the source offers its users
+
+Z-Anatomy is used inside Blender, as a desktop atlas:
+
+- the full tree of structures, with show, hide and isolate;
+- natural colours, or key colours that group structures by function or region (`Shift+Alt+Z`);
+- a comic / toon shading variant;
+- cross-section clipping per object;
+- Blender's own camera and selection tools.
+
+It needs a Blender install and a large file. It does not run in a browser.

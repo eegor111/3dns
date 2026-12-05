@@ -17,6 +17,7 @@ type ControlKey =
   | 'mouseZoomSpeed'
   | 'touchpadScrollSpeed'
   | 'touchpadPinchSpeed'
+  | 'scrollInput'
   | 'keyboardEnabled'
   | 'keyboardLayout'
   | 'keyboardOrbitSpeed'
@@ -36,6 +37,7 @@ const CONTROL_DEFAULTS: Pick<CameraState, ControlKey> = {
   mouseZoomSpeed: 1.0,
   touchpadScrollSpeed: 1.0,
   touchpadPinchSpeed: 1.0,
+  scrollInput: 'auto',
   keyboardEnabled: true,
   keyboardLayout: 'wasd-pan',
   keyboardOrbitSpeed: 1.0,
@@ -63,6 +65,16 @@ export const controlsSettings: SettingSpec[] = [
           { value: 'pan-orbit', label: 'Pan', title: 'Left / 1-finger drag pans; right / middle / 2-finger orbits' }
         ],
         bind: bind(useCameraStore, 'mouseDragPreset')
+      },
+      {
+        kind: 'choice', id: 'scrollInput', label: 'Scroll input',
+        description: 'Browsers don\'t say which device scrolled; Auto guesses, or pin it',
+        options: [
+          { value: 'auto', label: 'Auto', title: 'Guess mouse wheel vs touchpad from each scroll' },
+          { value: 'mouse', label: 'Mouse', title: 'Scroll always zooms' },
+          { value: 'touchpad', label: 'Touchpad', title: 'Two-finger scroll pans or orbits; pinch zooms' }
+        ],
+        bind: bind(useCameraStore, 'scrollInput')
       },
       {
         kind: 'toggle', id: 'dollyToCursor', label: 'Zoom towards cursor',

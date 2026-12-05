@@ -80,11 +80,15 @@ export interface FipatBreadcrumbItem {
 export interface IndexedTa2Node {
   node: Ta2Node
   breadcrumbs: FipatBreadcrumbItem[]
+  /** The children list this node sits in (for previous / next) */
+  siblings: Ta2Node[]
 }
 
 export interface IndexedTnaNode {
   node: TnaNode
   breadcrumbs: FipatBreadcrumbItem[]
+  /** The children list this node sits in (for previous / next) */
+  siblings: TnaNode[]
 }
 
 export interface FipatResolvedRecord {

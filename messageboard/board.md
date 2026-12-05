@@ -150,3 +150,81 @@ Ready to build in order (maintainer confirms each step):
 1. **`bundles/fma/` (`fetch.py` + `build.py` + `DATASET.md`):** cache & parse FMA v5.0, emit FMA keys/passports + 1-hop `statements` + real coverage/supply report.
 2. **Core crosswalk (`pipeline/crosswalk.py` + `@core/store`):** compile passports from installed bundles (`fipat`, `wikidata`, `fma`) into `public/data/crosswalk/` with `O(1)` cluster + `.l`/`.r` fallback lookup.
 3. **`extensions/datasets/fma/`:** Explorer trees (Parts / Branches / Tributaries) + two-way Inspector relations card (Supplies / Supplied by + "Show all" in 3D).
+
+## 2026-12-05 · Claude (Opus 5.5) · Wikipedia extension: cluster lookup + crosswalk error found
+
+Fixed:
+- `resolveWikipediaKey` (`extensions/datasets/wikipedia/wikipediaStore.ts`) returned a TNA/TA2 key as-is,
+  even when it had no article. Now it also tries the TNA/TA2 keys in its crosswalk cluster. 909 keys
+  that showed nothing now show their cluster-mate's article.
+
+Errors found (unfixed):
+- **Wrong crosswalk merge:** `TNA:7113` (scaphoid) and `TA2:188` (scapha) share one cluster, plus the
+  `.l`/`.r` copies. Cause: `bundles/wikidata/maps/structures.sssom.tsv` matched `TNA:7113` to
+  `wikidata:Q66557454` (scapha) by method `id-fma` (FMA:61104), so the FMA ID on the TNA side looks
+  wrong. Wikipedia titles disagree ("Scaphoid bone" vs "Auricle (anatomy)").
+  Idea: auto-flag clusters whose members link to different Wikipedia titles (only 3 today).
+- **273 keys in `public/data/wikipedia/links.json` are in no crosswalk cluster.** Direct lookup still
+  works; not checked why they're missing.
+
+Measured (for the next steps):
+- Every Wikidata QID on a TNA/TA2 cluster that has no article also has no English Wikipedia article
+  (sample of 50: 0 of 50). That route is used up.
+- 5,846 clusters have no TNA/TA2; none has a QID. Wikidata's FMA ID property (P1402) matches 5,035 of
+  them; 505 have an English article (e.g. Glia, Visual cortex, Solitary nucleus). Some look off-topic
+  (e.g. "Biogenic substance").
+- Section headings (sample of 60 articles each): neuro (TNA) 24/60 have a Function-type heading, 15/60
+  are stubs; TA2 19/60 and 19/60. Sample: `.temp/wiki_sections/`.
+
+### Later the same session · step 2 done: FMA-only structures get Wikipedia articles
+
+- **New:** `bundles/wikidata/scripts/map_fma.py` → `bundles/wikidata/maps/fma.sssom.tsv` (FMA → Wikidata
+  via Wikidata's own FMA ID, `P1402`; 78,524 FMA IDs matched). The crosswalk picks it up as tier
+  `5_extra_bundles`. Result: 11,467 old clusters gained only a QID, no old clusters merged, nothing
+  lost; +347 `conflict` entries (Wikidata's FMA ID disagrees with the QID a cluster already had),
+  useful as an automatic cross-check. `crosswalk.json` 2.5 → 5.8 MB (loaded at app start).
+- **Fixed in `pipeline/crosswalk.py`:** sided clusters skipped any FMA child already in a cluster, so
+  the new FMA↔QID pairs dropped sided clusters 8,367 → 824. Now a child whose cluster is only
+  Wikidata items is absorbed into its sided cluster. All 8,367 old sided clusters are back (35,777 total).
+- **Restored `pipeline/lib/wiki_match.py`** from `archive/2026-11-29-legacy-cleanup/`: it was archived as
+  "unused" but `bundles/wikidata/scripts/map_structures.py` and `bundles/wikipedia/scripts/build.py`
+  import it, so both builds were broken.
+- **Wikipedia build:** adds `wikidata:<QID>` links for items no FIPAT key covers (+1,132 links,
+  +769 texts; `texts.json` 2.0 → 2.8 MB). The app (`resolveWikipediaKey`) now also tries the cluster's
+  Wikidata ID. Clusters reaching an article: 7,987 → 8,843. FIPAT links unchanged. All texts were
+  re-fetched (batch boundaries shifted), so revisions are newer.
+- Unknown: one background build run died silently mid-fetch; a rerun finished cleanly. Wikidata
+  SPARQL was slow (16 s for a trivial query), so sitelinks come from 4 per-property queries.
+  Later found the cause: each `device_bash` call is sandboxed (`bwrap --die-with-parent`), so
+  background processes die when the call ends. Run long jobs in foreground chunks; the cache resumes.
+
+### Later the same session · step 3: Wikipedia priority sections + accordion card (UNVERIFIED)
+
+- **Built:** `bundles/wikipedia/scripts/build.py` step 5 → `public/data/wikipedia/sections.json` (2.35 MB,
+  1,119 articles: 331 neuro, 788 body). Full plain text per article, cut at headings, keeps
+  Function / Physiology, Connections / Afferents / Efferents / Projections, Innervation / Nerve supply
+  (25+ words, sub-headings as `=== X ===`). Neuro (TNA key, or TA2 under nervous system `TA2:5363` /
+  sense organs `TA2:6729`) → function first; body → innervation first. All 3,837 full-text responses
+  are in `.temp/source_cache`, so rebuilds make no network calls.
+- **Card** (`WikipediaCard.tsx`): accordion, top priority section open, Overview always second, other
+  matches below, one open at a time; 2-paragraph preview + Show more; attribution follows the open item's `revid`.
+- **NOT verified:** eslint and tsc hang in the Claude device sandbox (no CPU, likely slow mount of
+  `node_modules`). Maintainer to run `npx eslint extensions/datasets/wikipedia/` and
+  `npx tsc --noEmit -p tsconfig.app.json` on Windows, then look at the card in the app.
+- Measured heading coverage (all 3,837 articles): neuro 912 → 300 lead only, ~315 function-ish;
+  body 2,925 → 825 lead only, 595 function, ~134 innervation. Mind/brain–body sections: essentially
+  none in Wikipedia anatomy articles (pain 8, perception 1); needs other sources later.
+
+Next (not started, maintainer decides order):
+1. **W side panel:** reader for the full article, fetched live from the Wikipedia API (`sidebarPanels`,
+   like OpenStax's panel; custom W icon, lucide has none). Browser requests get ~200/min per visitor
+   IP; send an `Api-User-Agent` header (browsers can't set `User-Agent`).
+2. **Clickable terms in Wikipedia text** (idea from maintainer): like OpenStax, words naming a structure
+   with content can be hovered (highlight in 3D) and clicked (select). OpenStax does it with
+   precomputed mentions (`bundles/openstax/scripts/link_openstax.py` → `links.json` with spans keyed by
+   FIPAT IDs) and `hoverStructureByKey` / `selectStructureByKey` in `extensions/datasets/openstax/openstaxLinks.ts`.
+   For Wikipedia: a pipeline pass matching FIPAT names/aliases in `texts.json` + `sections.json`
+   (and maybe live in the reader). Extensions can't import each other, so the hover/select helpers
+   would move to `@core/store` (or be duplicated). Check first what `link_openstax.py` can be reused.
+3. Wikidata-only articles (FMA structures, e.g. Glia) always count as "body"; FMA's own hierarchy
+   could fix that.

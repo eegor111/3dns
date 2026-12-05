@@ -1,6 +1,7 @@
 {
   "title": "Wikidata anatomical identifiers",
-  "dataset": "# Wikidata anatomical identifiers\n\nSTEP_ORDER: map_structures\n\n## Monument\n\nWikidata is the open, public-domain knowledge graph maintained by thousands of volunteer editors and\nbiomedical curators worldwide. It serves as 3DNS's neutral bridge between official FIPAT terminology\nand external biomedical ontologies like UBERON, FMA, and TA98.\n\n- **Built from:** Wikidata SPARQL Query Service (`query.wikidata.org`) and English Wikipedia pageprops API\n- **People:** Wikimedia Foundation, Wikidata editors, and Gene Wiki / anatomy ontology contributors\n- **Years:** Launched 2012; continuously updated\n- **Scale:** Thousands of anatomical items cross-linked across TA2 (`P7173`), FMA (`P1402`), UBERON (`P1554`), TA98 (`P1323`), and Wikipedia sitelinks\n- **Links:** [Wikidata](https://www.wikidata.org) · [Wikidata Query Service](https://query.wikidata.org) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n\n## What the source contains\n\n- Structured public-domain entities (`Q…`) carrying multilingual labels, aliases, short English\n  descriptions, English Wikipedia sitelinks, and external anatomy identifiers (`P7173` TA2, `P1402` FMA,\n  `P1554` UBERON, `P1323` TA98).\n\n## What we took, and why\n\n- Deterministic mappings from all canonical FIPAT structures (`TNA:<uid>` and `TA2:<id>`, excluding TA2\n  general vocabulary terms and TNA cytology rows) to their matching Wikidata item, short CC0 English\n  description, and cross-referenced FMA/UBERON/TA2/TA98 IDs.\n- Matched safest-first: direct `P7173` (TA2) → direct `P1402` (FMA) → exact anatomical-filtered English\n  label/alias → exact non-redirect English Wikipedia title.\n- **Left out:** non-anatomical Wikidata items, statements beyond external IDs and short descriptions,\n  and unverified fuzzy guesses.\n\n## Outputs\n\n- `bundles/wikidata/maps/structures.sssom.tsv`: SSSOM mapping table from `TNA:` / `TA2:` to `wikidata:Q…`\n  and chained FMA/UBERON/TA98/TA2 IDs.\n- `public/data/wikidata/structures.json`: compact app lookup keyed by canonical FIPAT ID.\n- `bundles/wikidata/reports/map_structures_report.json`: match counts by namespace, method, and ID type.\n\n## Version\n\nLive Wikidata SPARQL queries cached locally under `.temp/source_cache/` by `pipeline/lib/wiki_client.py`\n(mapping date recorded in `maps/structures.sssom.tsv`).\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **Data:** [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (Wikidata).\n\n## Requires\n\n- `fipat`: canonical FIPAT trees and crosswalk (`public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}`).\n\n## Rebuild\n\n```\npython bundles/wikidata/scripts/map_structures.py\npython pipeline/methods.py wikidata\n```\n\n## Known gaps\n\n- All automated matches carry `review: \"unreviewed\"` until checked by contributors.\n- Toss-up ties (multiple Wikidata items sharing an ID or label) are recorded in the `comment` column\n  of `maps/structures.sssom.tsv`.\n- Fine histological TNA sub-terms and TA2 section headings often have no Wikidata item and remain unmatched.\n",
+  "dataset": "# Wikidata anatomical identifiers\n\nSTEP_ORDER: map_structures, map_fma\n\n## Monument\n\nWikidata is the open, public-domain knowledge graph maintained by thousands of volunteer editors and\nbiomedical curators worldwide. It serves as 3DNS's neutral bridge between official FIPAT terminology\nand external biomedical ontologies like UBERON, FMA, and TA98.\n\n- **Built from:** Wikidata SPARQL Query Service (`query.wikidata.org`) and English Wikipedia pageprops API\n- **People:** Wikimedia Foundation, Wikidata editors, and Gene Wiki / anatomy ontology contributors\n- **Years:** Launched 2012; continuously updated\n- **Scale:** Thousands of anatomical items cross-linked across TA2 (`P7173`), FMA (`P1402`), UBERON (`P1554`), TA98 (`P1323`), and Wikipedia sitelinks\n- **Links:** [Wikidata](https://www.wikidata.org) · [Wikidata Query Service](https://query.wikidata.org) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)\n\n## What the source contains\n\n- Structured public-domain entities (`Q…`) carrying multilingual labels, aliases, short English\n  descriptions, English Wikipedia sitelinks, and external anatomy identifiers (`P7173` TA2, `P1402` FMA,\n  `P1554` UBERON, `P1323` TA98).\n\n## What we took, and why\n\n- Deterministic mappings from all canonical FIPAT structures (`TNA:<uid>` and `TA2:<id>`, excluding TA2\n  general vocabulary terms and TNA cytology rows) to their matching Wikidata item, short CC0 English\n  description, and cross-referenced FMA/UBERON/TA2/TA98 IDs.\n- Matched safest-first: direct `P7173` (TA2) → direct `P1402` (FMA) → exact anatomical-filtered English\n  label/alias → exact non-redirect English Wikipedia title.\n- Every FMA ID we ship (`public/data/fma/keys.json`) → the Wikidata item(s) carrying it as FMA ID\n  (`P1402`), read straight from Wikidata. Reaches FMA structures FIPAT does not list; the crosswalk\n  refuses ambiguous or conflicting rows on its own.\n- **Left out:** non-anatomical Wikidata items, statements beyond external IDs and short descriptions,\n  and unverified fuzzy guesses.\n\n## Outputs\n\n- `bundles/wikidata/maps/structures.sssom.tsv`: SSSOM mapping table from `TNA:` / `TA2:` to `wikidata:Q…`\n  and chained FMA/UBERON/TA98/TA2 IDs.\n- `public/data/wikidata/structures.json`: compact app lookup keyed by canonical FIPAT ID.\n- `bundles/wikidata/reports/map_structures_report.json`: match counts by namespace, method, and ID type.\n- `bundles/wikidata/maps/fma.sssom.tsv`: SSSOM table `FMA:` → `wikidata:Q…` (Wikidata `P1402`);\n  `object_label` is the English Wikipedia title when the item has one (empty otherwise).\n- `bundles/wikidata/reports/map_fma_report.json`: row counts, items with an English article, many-to-one cases.\n\n## Version\n\nLive Wikidata SPARQL queries cached locally under `.temp/source_cache/` by `pipeline/lib/wiki_client.py`\n(mapping date recorded in `maps/structures.sssom.tsv`).\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **Data:** [CC0 1.0 Universal (Public Domain Dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (Wikidata).\n\n## Requires\n\n- `fipat`: canonical FIPAT trees and crosswalk (`public/data/fipat/{tna_tree.json, ta2_tree.json, aliases.json}`).\n\n## Rebuild\n\n```\npython bundles/wikidata/scripts/map_structures.py\npython bundles/wikidata/scripts/map_fma.py\npython pipeline/methods.py wikidata\n```\n\n## Known gaps\n\n- All automated matches carry `review: \"unreviewed\"` until checked by contributors.\n- Toss-up ties (multiple Wikidata items sharing an ID or label) are recorded in the `comment` column\n  of `maps/structures.sssom.tsv`.\n- Fine histological TNA sub-terms and TA2 section headings often have no Wikidata item and remain unmatched.\n",
+  "methods_doc": null,
   "monument": {
     "Story": "Wikidata is the open, public-domain knowledge graph maintained by thousands of volunteer editors and biomedical curators worldwide. It serves as 3DNS's neutral bridge between official FIPAT terminology and external biomedical ontologies like UBERON, FMA, and TA98.",
     "Built from": "Wikidata SPARQL Query Service (`query.wikidata.org`) and English Wikipedia pageprops API",
@@ -11,13 +12,13 @@
   },
   "about": "How the wikidata data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "wikidata",
-  "generated": "2026-11-25",
-  "commit": "d0ef3bbc63cfaa70537e7e6c8907b700e76aac20",
+  "generated": "2026-12-05",
+  "commit": "a61dbf15f52834d21c77dcc75d1fdd30ae024a5c",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
       "script": "bundles/wikidata/scripts/map_structures.py",
-      "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py",
       "doc": {
         "summary": "Canonical FIPAT structure keys (TNA:<uid> / TA2:<id>) -> Wikidata items and cross-referenced\nanatomy IDs (FMA, UBERON, TA98, TA2). Writes an SSSOM mapping table and app JSON.",
         "Why": "Wikidata is the open identity bridge connecting FIPAT's canonical structures to FMA, UBERON,\nTA98, English Wikipedia articles, and short CC0 descriptions. Keeping this bundle anchored\ndirectly to FIPAT (and never Z-Anatomy) means every structure in the TNA and TA2 trees can\ncarry Wikidata links whether or not a 3D mesh exists yet.",
@@ -52,7 +53,7 @@
             107,
             115
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L107-L115"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L107-L115"
         },
         {
           "name": "load_fipat_structures",
@@ -61,7 +62,7 @@
             118,
             183
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L118-L183"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L118-L183"
         },
         {
           "name": "wikidata_by_property",
@@ -70,7 +71,7 @@
             186,
             212
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L186-L212"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L186-L212"
         },
         {
           "name": "pick_best_qid",
@@ -79,7 +80,7 @@
             215,
             226
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L215-L226"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L215-L226"
         },
         {
           "name": "match_by_ids",
@@ -88,7 +89,7 @@
             229,
             261
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L229-L261"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L229-L261"
         },
         {
           "name": "match_by_labels_and_titles",
@@ -97,7 +98,7 @@
             264,
             320
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L264-L320"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L264-L320"
         },
         {
           "name": "write_outputs",
@@ -106,7 +107,7 @@
             323,
             427
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L323-L427"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L323-L427"
         },
         {
           "name": "main",
@@ -115,13 +116,72 @@
             430,
             449
           ],
-          "url": "https://github.com/eegor111/3dns/blob/d0ef3bbc63cfaa70537e7e6c8907b700e76aac20/bundles/wikidata/scripts/map_structures.py#L430-L449"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_structures.py#L430-L449"
+        }
+      ]
+    },
+    {
+      "script": "bundles/wikidata/scripts/map_fma.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_fma.py",
+      "doc": {
+        "summary": "FMA IDs -> Wikidata items, read from Wikidata's own FMA ID property (P1402). Writes an SSSOM table\nthe Core crosswalk picks up on its own (any `bundles/*/maps/*.sssom.tsv`).",
+        "Why": "map_structures.py only starts from FIPAT keys (TNA / TA2), so FMA structures that FIPAT does not\nlist never got a Wikidata item, and through it no Wikipedia article. Wikidata itself records which\nFMA ID each item stands for, so this is a plain lookup, not a guess.",
+        "How": "1. Load all FMA IDs we ship (public/data/fma/keys.json).\n2. SPARQL (10 queries, split by last digit of the FMA ID): every Wikidata item with an FMA ID (P1402), plus its English Wikipedia title\n   (used as the label; a label lookup over ~79k items times out) (cached in .temp/source_cache).\n3. Keep rows whose FMA ID is ours; write one exactMatch row per (FMA ID, item) pair. An FMA ID\n   with several items (or an item with several FMA IDs) is written as-is: the crosswalk's\n   guardrails refuse ambiguous merges and record them under `related`.",
+        "Requires": "fma-build (public/data/fma/keys.json).",
+        "Sources": "- public/data/fma/keys.json (FMA v5.1.0)\n- Wikidata SPARQL (CC0) via pipeline/lib/wiki_client.py",
+        "Outputs": "- bundles/wikidata/maps/fma.sssom.tsv\n- bundles/wikidata/reports/map_fma_report.json",
+        "Usage": "python bundles/wikidata/scripts/map_fma.py"
+      },
+      "step": {
+        "name": "wikidata-map-fma",
+        "requires": [
+          "fma-build"
+        ],
+        "sources": {
+          "fma_keys": "public/data/fma/keys.json",
+          "wikidata": "https://query.wikidata.org/sparql"
+        },
+        "outputs": {
+          "map": "bundles/wikidata/maps/fma.sssom.tsv",
+          "report": "bundles/wikidata/reports/map_fma_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "load_fma_names",
+          "does": "Return {FMA:<id>: english name} for every FMA ID we ship.",
+          "lines": [
+            85,
+            89
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_fma.py#L85-L89"
+        },
+        {
+          "name": "main",
+          "does": "Write FMA -> Wikidata exactMatch rows from Wikidata's P1402 statements.",
+          "lines": [
+            92,
+            162
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikidata/scripts/map_fma.py#L92-L162"
         }
       ]
     }
   ],
   "decisions": [],
   "numbers": {
+    "bundles/wikidata/reports/map_fma_report.json": {
+      "fma_ids": 104719,
+      "rows": 78588,
+      "fma_matched": 78524,
+      "items": 78501,
+      "items_with_enwiki": 4013,
+      "fma_on_several_items": 64,
+      "items_with_several_fma": 87,
+      "output_bytes": {
+        "fma.sssom.tsv": 10862420
+      }
+    },
     "bundles/wikidata/reports/map_structures_report.json": {
       "keys": 9615,
       "matched": 7674,

@@ -23,7 +23,7 @@ export const WikipediaExtension: ExtensionManifest = {
   id: 'wikipedia',
   name: 'Wikipedia',
   label: 'Wikipedia',
-  description: 'English Wikipedia article links and plain-text summaries matched to canonical FIPAT keys (CC BY-SA 4.0).',
+  description: 'English Wikipedia article links and plain-text summaries matched to canonical FIPAT keys and Wikidata items (CC BY-SA 4.0).',
   icon: BookOpen,
   defaultActive: true,
   explorerTrees: [

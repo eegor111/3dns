@@ -77,11 +77,14 @@ function buildHint(fmaId: string, edgeLabels: string[], rootCount?: number): str
 }
 
 function formatEdgePredicate(sourcePredicate: string): string {
-  const isInherited = sourcePredicate.endsWith('|is_a')
-  const base = isInherited ? sourcePredicate.slice(0, -5) : sourcePredicate
+  const [base, via] = sourcePredicate.split('|')
   const label = PREDICATE_LABELS[base] ?? base.replace(/_/g, ' ')
-  return isInherited ? `${label} (via is_a)` : label
+  if (via === 'is_a') return `${label} (via is_a)`
+  if (via === 'sides') return `${label} (via left/right)`
+  return label
 }
+
+const ADULT_HUMAN_BODY_ID = 'FMA:20394'
 
 let subtreeMatchCacheKey = ''
 const subtreeMatchCache: Record<FmaArrangement, Map<string, boolean>> = {
@@ -129,6 +132,43 @@ function hasLinkedMeshInSubtree(
   return found
 }
 
+/** Every entity linked to this FMA id or anything below it in one arrangement (cached per data revision) */
+const subtreeIdsCache: Record<FmaArrangement, Map<string, string[]>> = {
+  parts: new Map(),
+  branches: new Map(),
+  tributaries: new Map()
+}
+let subtreeIdsCacheKey = ''
+
+function collectSubtreeEntityIds(kind: FmaArrangement, rootId: string): string[] {
+  const key = `${useFmaStore.getState().revision}|${useCrosswalkStore.getState().revision}|${useEntityRegistry.getState().revision}`
+  if (key !== subtreeIdsCacheKey) {
+    subtreeIdsCacheKey = key
+    subtreeIdsCache.parts.clear()
+    subtreeIdsCache.branches.clear()
+    subtreeIdsCache.tributaries.clear()
+  }
+  const cached = subtreeIdsCache[kind].get(rootId)
+  if (cached) return cached
+
+  const found = new Set<string>()
+  const seen = new Set<string>([rootId])
+  const stack = [rootId]
+  while (stack.length > 0) {
+    const id = stack.pop() as string
+    for (const entityId of getEntityIdsByStructure(id)) found.add(entityId)
+    for (const edge of getArrangementChildren(kind, id)) {
+      if (!seen.has(edge.childId)) {
+        seen.add(edge.childId)
+        stack.push(edge.childId)
+      }
+    }
+  }
+  const ids = Array.from(found)
+  subtreeIdsCache[kind].set(rootId, ids)
+  return ids
+}
+
 function buildLazyItem(
   kind: FmaArrangement,
   fmaId: string,
@@ -164,7 +204,8 @@ function buildLazyItem(
     kind: hasChildren ? 'group' : 'leaf',
     hasChildren,
     unloaded: dimUnmatched && !matched ? true : undefined,
-    hint: buildHint(fmaId, edgeLabels, rootSize)
+    hint: buildHint(fmaId, edgeLabels, rootSize),
+    subtreeEntityIds: hasChildren ? () => collectSubtreeEntityIds(kind, fmaId) : undefined
   }
 
   if (hasChildren) {
@@ -199,11 +240,31 @@ function getArrangementItems(kind: FmaArrangement): ExtensionTreeItem[] {
   if (cacheKey === cachedRev[kind]) return cachedItems[kind]
 
   const roots = getArrangementRoots(kind, hideSmallRoots)
-  const items = roots.map(rootId => {
+  const toItem = (rootId: string) => {
     const ancestors = new Set<string>([rootId])
     const size = getArrangementRootSize(kind, rootId)
     return buildLazyItem(kind, rootId, [rootId], ancestors, [], size)
-  })
+  }
+
+  let items: ExtensionTreeItem[]
+  if (kind === 'parts' && roots.includes(ADULT_HUMAN_BODY_ID)) {
+    // One real root (the body). Everything FMA never connects to the body goes into one group
+    // at the bottom, so its gaps are visible instead of crowding the top level.
+    const unplaced = roots.filter(id => id !== ADULT_HUMAN_BODY_ID)
+    items = [toItem(ADULT_HUMAN_BODY_ID)]
+    if (unplaced.length > 0) {
+      items.push({
+        id: `${TREE_ID.parts}:unplaced`,
+        label: 'Not placed in the body by FMA',
+        kind: 'group',
+        hasChildren: true,
+        hint: `${unplaced.length} groups FMA does not connect to Adult human body`,
+        loadChildren: async () => unplaced.map(toItem)
+      })
+    }
+  } else {
+    items = roots.map(toItem)
+  }
 
   cachedItems[kind] = items
   cachedRev[kind] = cacheKey

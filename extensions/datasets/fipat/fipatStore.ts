@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { getBaseId, getIdsWithPrefix, getSideOfId, resolveEntityKey } from '@core/store'
+import { getBaseId, getIdsWithPrefix, getSideOfId, invalidateEntityMetadata, resolveEntityKey } from '@core/store'
 import type {
   AliasEntry,
   AliasesFile,
@@ -101,7 +101,7 @@ function indexTnaTree(roots: TnaNode[]): Map<string, IndexedTnaNode> {
         (existing.node.crossRef && !node.crossRef) ||
         (existing.node.exemplar && !node.exemplar)
       if (betterPlacement) {
-        map.set(node.uid, { node, breadcrumbs: trail })
+        map.set(node.uid, { node, breadcrumbs: trail, siblings: nodes })
       }
       if (node.children && node.children.length > 0) {
         walk(node.children, [...trail, { id: node.id, key: node.key, label: formatFipatLabel(node.en) }])
@@ -117,7 +117,7 @@ function indexTa2Tree(roots: Ta2Node[]): Map<string, IndexedTa2Node> {
   const walk = (nodes: Ta2Node[], trail: FipatBreadcrumbItem[]) => {
     for (const node of nodes) {
       if (!map.has(node.id)) {
-        map.set(node.id, { node, breadcrumbs: trail })
+        map.set(node.id, { node, breadcrumbs: trail, siblings: nodes })
       }
       if (node.children && node.children.length > 0) {
         walk(node.children, [...trail, { id: node.id, key: node.key, label: formatFipatLabel(node.en) }])
@@ -277,6 +277,7 @@ export const useFipatStore = create<FipatState>()(
             aliasMap = fwd
             reverseAliasMap = rev
             set((s) => ({ aliasesStatus: 'ready', revision: s.revision + 1 }))
+            invalidateEntityMetadata()
           } catch (err) {
             aliasesPromise = null
             console.error('[fipat] Failed to load aliases.json:', err)
@@ -307,6 +308,7 @@ export const useFipatStore = create<FipatState>()(
               uidNote: data.uidNote
             }
             set((s) => ({ tnaStatus: 'ready', revision: s.revision + 1 }))
+            invalidateEntityMetadata()
           } catch (err) {
             tnaPromise = null
             console.error('[fipat] Failed to load tna_tree.json:', err)
@@ -337,6 +339,7 @@ export const useFipatStore = create<FipatState>()(
               version: data.version
             }
             set((s) => ({ ta2Status: 'ready', revision: s.revision + 1 }))
+            invalidateEntityMetadata()
           } catch (err) {
             ta2Promise = null
             console.error('[fipat] Failed to load ta2_tree.json:', err)

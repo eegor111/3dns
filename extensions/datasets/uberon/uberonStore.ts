@@ -4,7 +4,10 @@ import {
   getEntityIdsByStructure,
   getIdsWithPrefix,
   getSideOfId,
+  perfSync,
   resolveEntityKey,
+  trackTask,
+  yieldToMain,
   useCrosswalkStore,
   useStore,
 } from '@core/store'
@@ -94,7 +97,7 @@ export const useUberonStore = create<UberonState>((set, get) => ({
     if (loadPromise) return loadPromise
 
     set({ status: 'loading', error: null })
-    loadPromise = (async () => {
+    loadPromise = trackTask('uberon:load', 'Loading UBERON ontology', (async () => {
       try {
         void useCrosswalkStore.getState().load()
         const [keysRes, stmtRes] = await Promise.all([
@@ -109,7 +112,7 @@ export const useUberonStore = create<UberonState>((set, get) => ({
           stmtRes.text(),
         ])
 
-        buildIndexes(keysPayload, stmtText)
+        await buildIndexes(keysPayload, stmtText)
         set(s => ({
           status: 'ready',
           error: null,
@@ -122,7 +125,7 @@ export const useUberonStore = create<UberonState>((set, get) => ({
           error: err instanceof Error ? err.message : 'Failed to load UBERON dataset',
         })
       }
-    })()
+    })())
     return loadPromise
   },
   setDimUnmatched: (dimUnmatched) => set(s => ({ dimUnmatched, revision: s.revision + 1 })),
@@ -285,7 +288,13 @@ function buildArrangement(
   return { childrenMap, parentsMap, inheritedEdges, roots: Object.freeze(roots) }
 }
 
-function buildIndexes(payload: UberonKeysPayload, stmtText: string): void {
+/** Builds UBERON indexes in timed steps, yielding to the browser between them (labelled in the dev perf log) */
+async function buildIndexes(payload: UberonKeysPayload, stmtText: string): Promise<void> {
+  const step = async (label: string, fn: () => void) => {
+    await yieldToMain()
+    perfSync(`UBERON index: ${label}`, fn)
+  }
+
   keysMap.clear()
   outgoingBySubject.clear()
   incomingByObject.clear()
@@ -296,12 +305,15 @@ function buildIndexes(payload: UberonKeysPayload, stmtText: string): void {
     version: payload.version || '',
   }
 
-  for (const [id, entry] of Object.entries(payload.keys ?? {})) {
-    keysMap.set(id, entry)
-  }
+  await step('keys', () => {
+    for (const [id, entry] of Object.entries(payload.keys ?? {})) {
+      keysMap.set(id, entry)
+    }
+  })
 
-  const lines = stmtText.split(/\r?\n/)
   const statements: UberonStatement[] = []
+  await step('statements', () => {
+  const lines = stmtText.split(/\r?\n/)
   for (let i = 1; i < lines.length; i++) {
     const line = lines[i]
     if (!line) continue
@@ -331,13 +343,14 @@ function buildIndexes(payload: UberonKeysPayload, stmtText: string): void {
     }
     inList.push(st)
   }
+  })
 
-  arrangements.parts = buildArrangement('parts', ARRANGEMENT_PREDICATES.parts, statements)
-  arrangements.development = buildArrangement(
-    'development',
-    ARRANGEMENT_PREDICATES.development,
-    statements
-  )
+  await step('parts', () => {
+    arrangements.parts = buildArrangement('parts', ARRANGEMENT_PREDICATES.parts, statements)
+  })
+  await step('development', () => {
+    arrangements.development = buildArrangement('development', ARRANGEMENT_PREDICATES.development, statements)
+  })
 }
 
 export function isUberonInheritedEdge(

@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, Component, useRef, useMemo, useState } from 'react'
-import { Bvh, useGLTF, useMatcapTexture } from '@react-three/drei'
+import { useGLTF, useTexture } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   useStore,
@@ -18,7 +18,9 @@ import {
   getSimValue,
   getVariable,
   getEntityRotations,
-  hasEntityRotations
+  hasEntityRotations,
+  perfRecord,
+  perfSync
 } from '@core/store'
 import type { EntityVertexColors, SimulationBinding } from '@core/types'
 import { useRenderStore } from './renderStore'
@@ -52,8 +54,10 @@ import {
   applyLook, setLookTint,
   HIGHLIGHT_SELECT_LAYER, HIGHLIGHT_HOVER_LAYER, HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR, HIGHLIGHT_MARKED_COLOR
 } from './look/lookMaterial'
-import { getMatcapFullUrl, loadMatcapList } from './look/matcapLibrary'
+import { BUILTIN_MATCAP_ID, BUILTIN_MATCAP_URL, getMatcap } from './look/matcapLibrary'
 import { registerAuditScene } from './meshAudit'
+import { buildBvhInBackground } from './bvh/buildBvh'
+import { timeGltfParse } from './perfHelpers'
 import { cutFrameBounds, isCutPlaneOn, resolveCutAnchor } from './cutawayAnchor'
 
 const HULL_VERT = /* glsl */ `
@@ -202,11 +206,12 @@ class ModelErrorBoundary extends Component<{children: React.ReactNode}, {hasErro
 
 /** One model file from one source; `fileEntityId` is the entity the file draws as a whole, if declared */
 const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, sourceId: string, fileEntityId?: string, hiddenIds: string[] }) => {
-  const { scene } = useGLTF(url)
+  const { scene } = useGLTF(url, true, true, timeGltfParse)
   const setTargetBounds = useStore(state => state.setTargetBounds)
   const selectedNodeId = useStore(state => state.selectedNodeId)
   const setSelectedNodeId = useStore(state => state.setSelectedNodeId)
   const hoveredNodeId = useStore(state => state.hoveredNodeId)
+  const hoveredGroupIds = useStore(state => state.hoveredGroupIds)
   const setHoveredNodeId = useStore(state => state.setHoveredNodeId)
   const markedEntityIds = useStore(state => state.markedEntityIds)
   const linkEntities = useStore(state => state.linkEntities)
@@ -241,10 +246,9 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   const hullOutlineThickness = useRenderStore(state => state.hullOutlineThickness)
   const matcapId = useRenderStore(state => state.matcapId)
 
-  // Boot matcap (suspends once on load); later changes are swapped in place, see below.
-  // 79 is the default: neutral Studio Contrast MatCap.
-  const [bootMatcapId] = useState(() => useRenderStore.getState().matcapId)
-  const [matcap] = useMatcapTexture(bootMatcapId, 1024)
+  // Built-in matcap ships with the app (all matcaps are local), so models render offline.
+  // Other picks are swapped in place once loaded, see below.
+  const matcap = useTexture(BUILTIN_MATCAP_URL)
   // The matcap currently on the materials (boot texture until a swap lands)
   const currentMatcapRef = useRef<THREE.Texture | null>(null)
 
@@ -460,6 +464,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   useEffect(() => registerAuditScene(url, scene), [url, scene])
 
   useEffect(() => {
+    const perfStart = performance.now()
     const newMeshMap = new Map<string, THREE.Mesh[]>()
     const newAllMeshes: THREE.Mesh[] = []
 
@@ -589,17 +594,20 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
 
     meshMapRef.current = newMeshMap
     allMeshesRef.current = newAllMeshes
+    perfRecord(`map meshes ${url.split('/').pop()}`, perfStart)
+    // Vertex colours are applied by the palette effect below, only on load or palette change
+  }, [scene, hiddenIds, inactiveRevision, matcap, defaultVertexColorMaterial, glassMaterial, clearMaterial, darkGlassMaterial, sharedPointsMaterial, pointsMode, filterUnmapped, highlightUnmapped, fileEntityId])
 
-    // Apply active tag palette (if supplied by the entity source) to loaded meshes
-    for (const mesh of newAllMeshes) {
-      applyVertexColorsToMesh(mesh, activeColorTable)
-    }
-  }, [scene, hiddenIds, inactiveRevision, matcap, defaultVertexColorMaterial, glassMaterial, clearMaterial, darkGlassMaterial, sharedPointsMaterial, pointsMode, filterUnmapped, highlightUnmapped, fileEntityId, activeColorTable])
+  // Click index (BVH): built in background workers, progress in the loading card. Once per loaded scene.
+  useEffect(() => {
+    void buildBvhInBackground(scene, url.split('/').pop() ?? url)
+  }, [scene, url])
 
   // Publish this scene's world bounds (mapped meshes only, regardless of user visibility) once per load,
   // so the camera pivot can be kept inside the loaded entities. Runs after the mapping traversal above.
   const setEntityBounds = useStore(state => state.setEntityBounds)
   useEffect(() => {
+    const perfStart = performance.now()
     scene.updateMatrixWorld(true)
     const box = new THREE.Box3()
     const meshBox = new THREE.Box3()
@@ -609,6 +617,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
       meshBox.copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrixWorld)
       box.union(meshBox)
     }
+    perfRecord(`scene bounds ${url.split('/').pop()}`, perfStart)
     if (box.isEmpty()) return
     setEntityBounds(url, {
       min: [box.min.x, box.min.y, box.min.z],
@@ -617,15 +626,18 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
     return () => setEntityBounds(url, null)
   }, [scene, url, setEntityBounds])
 
-  // Instant O(1) runtime palette swaps across all loaded meshes without scene rebuilding
+  // Palette: walks every vertex, so run only on load or palette change (never on hide/show).
+  // Declared after the mapping effect so allMeshesRef is filled when it runs.
   useEffect(() => {
-    for (const mesh of allMeshesRef.current) {
-      applyVertexColorsToMesh(mesh, activeColorTable)
-    }
-  }, [activeColorTable])
+    perfSync(`vertex palette ${url.split('/').pop()}`, () => {
+      for (const mesh of allMeshesRef.current) {
+        applyVertexColorsToMesh(mesh, activeColorTable)
+      }
+    })
+  }, [scene, activeColorTable, url])
 
   // Runtime matcap swap: load the new texture, then point every matcap material at it.
-  // Debounced so scrubbing the matcap slider doesn't download every image on the way.
+  // Debounced so stepping through the dropdown doesn't load every image on the way.
   useEffect(() => {
     const assign = (tex: THREE.Texture) => {
       const previous = currentMatcapRef.current
@@ -638,17 +650,14 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
       if (previous && previous !== tex) previous.dispose() // Never the boot texture: drei caches it
     }
 
-    if (matcapId === bootMatcapId) {
+    if (matcapId === BUILTIN_MATCAP_ID) {
       if (currentMatcapRef.current) assign(matcap)
       return
     }
 
     let cancelled = false
-    const timer = setTimeout(async () => {
-      const list = await loadMatcapList()
-      const hash = list[String(matcapId)] ?? list['0']
-      if (cancelled || !hash) return
-      new THREE.TextureLoader().load(getMatcapFullUrl(hash), (tex) => {
+    const timer = setTimeout(() => {
+      new THREE.TextureLoader().load(getMatcap(matcapId).url, (tex) => {
         if (cancelled) { tex.dispose(); return }
         tex.colorSpace = matcap.colorSpace
         assign(tex)
@@ -658,7 +667,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
       cancelled = true
       clearTimeout(timer)
     }
-  }, [matcapId, bootMatcapId, matcap, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial])
+  }, [matcapId, matcap, defaultVertexColorMaterial, hoverMaterial, selectMaterial, markedMaterial])
 
   // Helper to determine and assign the material for a mesh based on state priority
   const applyMaterialToMesh = (mesh: THREE.Mesh, isSelected: boolean, isHovered: boolean, isMarked = false) => {
@@ -833,6 +842,9 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
 
     // 2. Resolve current hovered meshes
     const currentHoveredMeshes = resolveEntityMeshes(hoveredNodeId, true)
+    for (const entityId of hoveredGroupIds) {
+      for (const m of resolveEntityMeshes(entityId, true)) currentHoveredMeshes.add(m)
+    }
 
     // 3. Resolve current marked meshes (multi-highlight)
     const currentMarkedMeshes = new Set<THREE.Mesh>()
@@ -862,7 +874,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
     prevHoveredMeshesRef.current = currentHoveredMeshes
     prevSelectedMeshesRef.current = currentSelectedMeshes
     prevMarkedMeshesRef.current = currentMarkedMeshes
-  }, [selectedNodeId, hoveredNodeId, markedEntityIds, linkEntities, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial, highlightUnmapped, highlightFill, glassMaterial, glassHoverMaterial, glassSelectMaterial, hullOutlineEnabled, hullOutlineOnHover, selectHullMaterial, hoverHullMaterial])
+  }, [selectedNodeId, hoveredNodeId, hoveredGroupIds, markedEntityIds, linkEntities, selectMaterial, hoverMaterial, markedMaterial, unmappedMaterial, highlightUnmapped, highlightFill, glassMaterial, glassHoverMaterial, glassSelectMaterial, hullOutlineEnabled, hullOutlineOnHover, selectHullMaterial, hoverHullMaterial])
 
   // Global viewport display toggles: update wireframe on shared materials in O(1) & apply unmapped highlight swaps
   useEffect(() => {
@@ -971,10 +983,15 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
 
   // Hover isolate trigger: an Explorer row hover (previewNodeId). This scene's share of the hovered entity
   const previewNodeId = useStore(state => state.previewNodeId)
+  const previewGroupIds = useStore(state => state.previewGroupIds)
   const previewMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
   useEffect(() => {
-    previewMeshesRef.current = resolveEntityMeshes(previewNodeId, true)
-  }, [previewNodeId, linkEntities])
+    const meshes = resolveEntityMeshes(previewNodeId, true)
+    for (const entityId of previewGroupIds) {
+      for (const m of resolveEntityMeshes(entityId, true)) meshes.add(m)
+    }
+    previewMeshesRef.current = meshes
+  }, [previewNodeId, previewGroupIds, linkEntities])
   useEffect(() => () => { previewVisibleBySource.delete(url) }, [url])
 
   // Isolate focus = hovered + selected; rebuilt only when either set changes, so the frame skip keeps working
@@ -1425,8 +1442,10 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
     setSelectedNodeId(null)
   }
 
+  // Plain group, not drei's <Bvh>: the click index is built in background workers (bvh/buildBvh.ts).
+  // raycaster.firstHitOnly is still set by the <Bvh> around the other scenes in Viewport3D.
   return (
-    <Bvh firstHitOnly>
+    <group>
       <primitive 
         object={scene} 
         onClick={handleClick} 
@@ -1435,7 +1454,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
         onPointerOut={handlePointerOut}
         onPointerMissed={handlePointerMissed} 
       />
-    </Bvh>
+    </group>
   )
 }
 

@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Profiler, Suspense, useEffect, useMemo, useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Bvh, CameraControls, ContactShadows } from '@react-three/drei'
 import { useShallow } from 'zustand/react/shallow'
@@ -6,18 +6,50 @@ import * as THREE from 'three'
 import { useStore, useActiveExtensions, useThemeStore } from '@core/store'
 import { useRenderStore } from './renderStore'
 import { useCameraStore } from './camera/cameraStore'
+import type { ScrollInput } from './camera/cameraStore'
 import { CameraController } from './CameraController'
 import { EntityRenderer } from './EntityRenderer'
 import { GlobalLoader } from './GlobalLoader'
 import { RenderPipeline } from './look/RenderPipeline'
-import { NavCluster } from './NavCluster'
 import { CameraScene } from './camera/CameraScene'
+import { NavControls } from './camera/NavControls'
+import { PerfProbe } from './perfProbe'
+import { profileRender } from './perfHelpers'
 
 const ACTION_ROTATE = 1 as const
 const ACTION_TRUCK = 2 as const
 const ACTION_DOLLY = 16 as const
 const MIN_DOLLY_DISTANCE = 0.05
 const MAX_DOLLY_DISTANCE = 20
+
+/** Within half a pixel of a multiple of `step` */
+const nearMultiple = (value: number, step: number) => {
+  const r = value % step
+  return r < 0.5 || step - r < 0.5
+}
+
+/**
+ * Browsers don't say which device sent a wheel event, so in 'auto' this is a best guess:
+ * - any sideways motion, or being mid touchpad gesture → touchpad
+ * - line-based deltas (Firefox mouse wheel) → mouse
+ * - Chrome / Edge legacy `wheelDeltaY` in whole notches of 120 → mouse
+ * - otherwise the step, undone for screen / browser zoom, in whole steps of 50 or 120 → mouse
+ * Some Windows touchpad drivers fake wheel notches; the 'Scroll input' setting pins the answer for those.
+ */
+function isMouseWheel(e: WheelEvent, inTouchpadGesture: boolean, mode: ScrollInput): boolean {
+  if (mode !== 'auto') return mode === 'mouse'
+  if (inTouchpadGesture || e.deltaX !== 0) return false
+  if (e.deltaMode === 1) return true
+
+  const legacy = (e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY
+  if (typeof legacy === 'number' && legacy !== 0 && nearMultiple(Math.abs(legacy), 120)) return true
+
+  // Zoom can scale the step either way depending on browser, so try both
+  const dpr = window.devicePixelRatio || 1
+  return [Math.abs(e.deltaY), Math.abs(e.deltaY) / dpr, Math.abs(e.deltaY) * dpr].some(
+    dy => dy >= 50 && (nearMultiple(dy, 50) || nearMultiple(dy, 120))
+  )
+}
 
 /**
  * Dolly the camera closer/farther proportionally to current distance (never touching camera.zoom / FOV),
@@ -135,6 +167,11 @@ export function Viewport3D() {
     const handleWheel = (e: WheelEvent) => {
       const controls = controlsRef.current
       if (!controls) return
+      // Scroll over the navigation tiles belongs to the tiles (pinch still zooms); never scroll the page
+      if (!e.ctrlKey && (e.target as Element | null)?.closest?.('[data-nav-gizmo]')) {
+        e.preventDefault()
+        return
+      }
 
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
       const cam = useCameraStore.getState()
@@ -160,10 +197,7 @@ export function Viewport3D() {
       } else {
         const now = performance.now()
         const inTouchpadGesture = now - lastTouchpadTimeRef.current < 200
-        const looksLikeMouseWheel =
-          !inTouchpadGesture &&
-          e.deltaX === 0 &&
-          (e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && (e.deltaY % 50 === 0 || e.deltaY % 120 === 0)))
+        const looksLikeMouseWheel = isMouseWheel(e, inTouchpadGesture, cam.scrollInput)
 
         if (looksLikeMouseWheel && !e.shiftKey) {
           // Physical mouse wheel: let CameraControls handle native ACTION.DOLLY (uses mouseZoomSpeed & invertZoom)
@@ -242,16 +276,21 @@ export function Viewport3D() {
         <directionalLight position={[10, 10, 10]} intensity={1.2} />
         <directionalLight position={[-10, 5, -10]} intensity={0.5} />
 
+        {/* Dev-only timing probe (temporary diagnostics) */}
+        <PerfProbe />
         <CameraController />
         {/* Look effects: material uniforms always; post chain only while a post effect is on */}
         <RenderPipeline />
         <ContactShadows frames={1} resolution={512} scale={130} blur={2} opacity={0.5} far={10} color={shadowColor} />
 
         <Suspense fallback={null}>
-          <Bvh firstHitOnly>
-            {/* Main Entity Base - Visibility toggled via Settings panel */}
+          {/* Main Entity Base - Visibility toggled via Settings panel.
+              Outside <Bvh>: its click index is built in background workers (bvh/buildBvh.ts), not on mount. */}
+          <Profiler id="EntityRenderer" onRender={profileRender}>
             <EntityRenderer />
+          </Profiler>
 
+          <Bvh firstHitOnly>
             {/* Built-in 3D Camera overlays (gizmo, grid, axes, reticle, bounds) */}
             <CameraScene />
 
@@ -286,8 +325,8 @@ export function Viewport3D() {
       {/* 3D GLTF asset loading progress indicator */}
       <GlobalLoader />
 
-      {/* Blender-style on-canvas 3D navigation cluster */}
-      <NavCluster controlsRef={controlsRef} />
+      {/* Bryce-style navigation tiles: orbit, move, zoom, pivot (2D overlay, outside the 3D scene) */}
+      <NavControls controlsRef={controlsRef} containerRef={containerRef} />
 
       {/* Floating controls on top of 3D canvas */}
       {activeExtensions.some(ext => ext.floatingControls) && (

@@ -114,13 +114,13 @@ export const getChunkStatus = (node: ZAnatomyNode): 'core' | 'detail' | 'mixed' 
   return 'mixed'
 }
 
-/** Ids of every detail-chunk mesh (they are inactive while the Core fidelity is chosen) */
-export const collectDetailMeshIds = (): Set<string> => {
+/** Ids of every detail-chunk mesh in the given systems (default: all) */
+export const collectDetailMeshIds = (groups: ZAnatomyNode[] = zanatomyGroups): Set<string> => {
   const ids = new Set<string>()
   const walk = (n: ZAnatomyNode) => {
     if (n.type === 'mesh' && isDetailNode(n)) ids.add(n.id)
     n.children?.forEach(walk)
   }
-  zanatomyGroups.forEach(walk)
+  groups.forEach(walk)
   return ids
 }

@@ -60,8 +60,6 @@ export const WikidataCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   if (status === 'error') return <Note>Wikidata could not be loaded.</Note>
   if (!entry) return null
 
-  const unreviewed = entry.review !== 'approved'
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       {topicHighlight && (
@@ -156,13 +154,6 @@ export const WikidataCard: React.FC<{ entityId: string }> = ({ entityId }) => {
           ))}
         </ControlGroup>
       )}
-
-      <Note>
-        From{' '}
-        <ExternalLink href={`https://www.wikidata.org/wiki/${entry.wikidata}`}>Wikidata</ExternalLink> (
-        <ExternalLink href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</ExternalLink>).
-        {unreviewed ? ' Matched automatically; unreviewed.' : ''}
-      </Note>
     </div>
   )
 }

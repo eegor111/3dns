@@ -13,13 +13,6 @@ import { hierarchyData } from '@core/store'
 import { findNodeAndPath } from '@core/store'
 
 const DEFAULT_BOOK_URL = 'https://openstax.org/details/books/anatomy-and-physiology-2e'
-const DEFAULT_LICENCE = 'CC BY-NC-SA 4.0'
-const DEFAULT_LICENCE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
-
-const externalLinkStyle: React.CSSProperties = {
-  color: 'var(--text-interactive)',
-  textDecoration: 'none'
-}
 
 /** Inspector card showing the highest-ranked OpenStax textbook excerpt for the selected structure. */
 export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
@@ -97,8 +90,6 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
     : `§${section.number} ${section.title}`
   const targetRef = snippet?.ref ?? topMatch.sectionId
   const bookUrl = section.source.bookUrl || linksMeta?.bookUrl || DEFAULT_BOOK_URL
-  const licenceLabel = section.licence?.replace(/-/g, ' ') || linksMeta?.licence?.replace(/-/g, ' ') || DEFAULT_LICENCE
-  const licenceUrl = section.licenceUrl || linksMeta?.licenceUrl || DEFAULT_LICENCE_URL
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -201,31 +192,6 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
           )}
         </div>
       )}
-      <Note>
-        Source:{' '}
-        <a
-          href={bookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={externalLinkStyle}
-          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
-          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none' }}
-        >
-          OpenStax A&amp;P 2e
-        </a>
-        {' · '}
-        <a
-          href={licenceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={externalLinkStyle}
-          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
-          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none' }}
-        >
-          {licenceLabel}
-        </a>
-        . {linksMeta?.passB ? `Matched: Pass A + ${linksMeta.passB.model} (${linksMeta.passB.runDate}).` : 'Matched automatically.'}
-      </Note>
     </div>
   )
 }

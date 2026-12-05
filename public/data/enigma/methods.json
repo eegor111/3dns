@@ -1,6 +1,7 @@
 {
   "title": "ENIGMA brain connections",
   "dataset": "# ENIGMA brain connections\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nAbout two hundred people lay in scanners for hours so the white-matter cables of their brains could be traced\nand its quiet background activity recorded. Thousands of scientists in ENIGMA then made such maps\ncomparable worldwide, and packaged an averaged one anyone can use.\n\n- **Built from:** Diffusion and resting-state MRI of 207 unrelated healthy adults from the Human Connectome Project, averaged into one map of the brain's wiring\n- **People:** The Human Connectome Project (WU-Minn consortium); the ENIGMA consortium, over 2,000 scientists in 45 countries; the ENIGMA Toolbox team (Larivière and colleagues)\n- **Years:** ENIGMA since 2009; Toolbox 2021\n- **Scale:** About 4 hours of brain scans per person, turned into one 82 × 82 table of who is wired to whom\n- **Links:** [ENIGMA Toolbox](https://doi.org/10.1038/s41592-021-01186-4) · [ENIGMA, a decade](https://doi.org/10.1002/hbm.25672) · [Human Connectome Project](https://www.humanconnectome.org)\n\n## What the source contains\n\n- **The ENIGMA Toolbox:** open code and data from the ENIGMA consortium. Among other things:\n  - **Connection maps** of the healthy adult brain, averaged over 207 people from the Human Connectome\n    Project: *structural* (how many white-matter fibres join two regions, traced in diffusion MRI) and\n    *functional* (how strongly two regions rise and fall together at rest).\n  - The same maps for several brain atlases (Desikan-Killiany with 68 cortical regions, Schaefer,\n    Glasser), with or without 14 deep (subcortical) regions.\n  - Over 100 maps of brain differences in disorders, from ENIGMA's working groups.\n\n## What we took, and why\n\n- The **Desikan-Killiany + subcortical** version: 82 regions (68 cortex, 14 deep), because these\n  regions roughly match the parts of our 3D model, and the Yeo bundle uses the same atlas.\n- **Structural** strength decides which connections are kept; **functional** strength is stored\n  next to each connection.\n- Each region is linked to the meshes that show it (a hand-made map, `inputs/regions.json`), with\n  how well they fit: exact, approximate, broader, or none.\n- Weak connections are cut. Rather than choosing one cutoff, the app gets 100 versions (strongest\n  100 % down to 1 %) and starts at the most efficient one.\n- **Left out:** the other atlases, the disorder maps, and anything per person (only the average is\n  published).\n\n## Outputs\n\n- `public/data/enigma/graph.json`: the default graph (regions with canonical FIPAT keys `TNA:` / `TA2:` and connections). 3D meshes are resolved at runtime through Core's structure-key index.\n- `public/data/enigma/variants/graph_p*.json`: the 100 cutoff versions; `manifest.json` lists them.\n- Counts and every hand-made decision: the generated Methods page.\n\n## Version\n\nENIGMA Toolbox repository, commit `b08974b55243060cbc1fad12c87048037446e8f7` (2026-01-15), files\npinned with SHA-256 fingerprints in `scripts/fetch.py`.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (licence not chosen yet).\n- **ENIGMA Toolbox:** BSD 3-Clause (notice fetched with the sources).\n- **Human Connectome Project data:** the matrices are derived from HCP data. The\n  [WU-Minn HCP Open Access Data Use Terms](https://www.humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms)\n  allow passing on derived data only under the same terms, and ask for this acknowledgment:\n\n  > Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal\n  > Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes\n  > and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center\n  > for Systems Neuroscience at Washington University.\n\n  The raw files are therefore cached locally (`.temp/`), not committed.\n\n## Requires\n\n- None (self-contained; maps regions to canonical FIPAT keys `TNA:` / `TA2:` in `inputs/regions.json` and resolves 3D meshes dynamically at runtime).\n\n## Rebuild\n\n```\npython bundles/enigma/scripts/fetch.py\npython bundles/enigma/scripts/build.py\npython pipeline/methods.py enigma\n```\n\n## Known gaps\n\n- **HCP terms and the published graph:** `graph.json` is derived data and ships with the app. What\n  \"under the same terms\" means for a public app is unchecked; ask someone who knows data licences.\n  The acknowledgment wording above should be checked against the HCP site and shown in the app.\n- **Hand-typed fallback positions:** regions with no mesh get a centre from `CANONICAL_MNI_FALLBACK`\n  in `build.py`, typed by hand with no source. Replace with atlas coordinates (tasks: nuclei item).\n- **Region → mesh map is unreviewed**, made by reading region names, not by comparing surfaces.\n  Our 3D model divides the cortex differently, so many matches are approximate.\n- **No mesh** for the nucleus accumbens (shown on caudate and putamen, \"broader\") and the rostral\n  anterior cingulate (no mesh).\n",
+  "methods_doc": null,
   "monument": {
     "Story": "About two hundred people lay in scanners for hours so the white-matter cables of their brains could be traced and its quiet background activity recorded. Thousands of scientists in ENIGMA then made such maps comparable worldwide, and packaged an averaged one anyone can use.",
     "Built from": "Diffusion and resting-state MRI of 207 unrelated healthy adults from the Human Connectome Project, averaged into one map of the brain's wiring",
@@ -11,13 +12,13 @@
   },
   "about": "How the enigma data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "enigma",
-  "generated": "2026-12-02",
-  "commit": "5a8a346e516a01c483181e016ea09ca5279a5ad3",
+  "generated": "2026-12-05",
+  "commit": "a61dbf15f52834d21c77dcc75d1fdd30ae024a5c",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
       "script": "bundles/enigma/scripts/fetch.py",
-      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/fetch.py",
       "doc": {
         "summary": "Download the ENIGMA bundle's source files (brain region names and the averaged connection matrices)\nfrom the ENIGMA Toolbox repository, at a pinned version, and check each one's fingerprint.",
         "Why": "The same version always gives the same bytes, and the SHA-256 fingerprints prove it, so anyone\ncan rebuild the brain graph exactly. The files go to a local cache, not into the repository:\nthe matrices are derived from Human Connectome Project data, whose terms say derived data may\nonly be passed on under the same terms. Keeping them out of the repo avoids redistributing them.",
@@ -48,7 +49,7 @@
             59,
             61
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/fetch.py#L59-L61"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/fetch.py#L59-L61"
         },
         {
           "name": "fetch",
@@ -57,7 +58,7 @@
             64,
             79
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/fetch.py#L64-L79"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/fetch.py#L64-L79"
         },
         {
           "name": "main",
@@ -66,13 +67,13 @@
             82,
             85
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/fetch.py#L82-L85"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/fetch.py#L82-L85"
         }
       ]
     },
     {
       "script": "bundles/enigma/scripts/build.py",
-      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py",
       "doc": {
         "summary": "Builds the brain-connection graph: which of 82 brain regions are wired to which, and how strongly,\naveraged over 207 healthy adults from the Human Connectome Project (via the ENIGMA Toolbox).\nEach region carries its canonical FIPAT structure keys (TNA:/TA2:); 3D meshes are resolved at runtime.",
         "Why": "A brain region is easier to understand through what it connects to. ENIGMA gives a single,\npublished, averaged answer for 82 standard regions (68 in the cortex, 14 deeper down), measured\nfrom diffusion MRI (the white-matter \"cables\") and resting-state MRI (regions active together).\nAnchoring ENIGMA purely to canonical FIPAT keys keeps it independent of any specific 3D model.",
@@ -106,7 +107,7 @@
             59,
             71
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L59-L71"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L59-L71"
         },
         {
           "name": "find_percolation_threshold",
@@ -115,7 +116,7 @@
             73,
             128
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L73-L128"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L73-L128"
         },
         {
           "name": "find_optimal_cost_efficiency",
@@ -124,7 +125,7 @@
             130,
             213
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L130-L213"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L130-L213"
         },
         {
           "name": "count_connected_components",
@@ -133,7 +134,7 @@
             215,
             232
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L215-L232"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L215-L232"
         },
         {
           "name": "load_matrix",
@@ -142,7 +143,7 @@
             308,
             322
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L308-L322"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L308-L322"
         },
         {
           "name": "load_labels",
@@ -151,7 +152,7 @@
             324,
             332
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L324-L332"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L324-L332"
         },
         {
           "name": "parse_label",
@@ -160,7 +161,7 @@
             334,
             340
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L334-L340"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L334-L340"
         },
         {
           "name": "resolve_region_entry",
@@ -169,7 +170,7 @@
             343,
             349
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L343-L349"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L343-L349"
         },
         {
           "name": "main",
@@ -178,7 +179,7 @@
             352,
             686
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/enigma/scripts/build.py#L352-L686"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/enigma/scripts/build.py#L352-L686"
         }
       ]
     }

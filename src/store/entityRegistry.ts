@@ -75,6 +75,8 @@ const entitySurfacesMap = new Map<string, EntitySurfaceKind>()
 const entitySourceMap = new Map<string, string>()
 const EMPTY_FILES: ActiveEntityFile[] = []
 let activeFiles: ActiveEntityFile[] = EMPTY_FILES
+/** Entities inside a file that is being drawn right now */
+let drawnIds = new Set<string>()
 
 /** Shared root hierarchy tree (mutated in-place and re-indexed whenever sources change) */
 export const hierarchyData: { id: string; name: string; type: string; children: EntityNode[] } = {
@@ -129,6 +131,23 @@ function rebuildHierarchy(): void {
   rebuildEntityLinks(hierarchyData)
 }
 
+/** Which entities sit inside a file being drawn: everything under a file's `entityId`, or the whole source for files without one */
+function rebuildDrawn(): void {
+  const next = new Set<string>()
+  for (const source of registeredSources.values()) {
+    const files = source.files ?? []
+    const wholeSource = files.some(f => !f.entityId)
+    const roots = new Set(files.map(f => f.entityId))
+    const walk = (n: EntityNode, inside: boolean) => {
+      const drawn = inside || wholeSource || roots.has(n.id)
+      if (drawn) next.add(n.id)
+      n.children?.forEach(c => walk(c, drawn))
+    }
+    source.groups.forEach(g => walk(g, false))
+  }
+  drawnIds = next
+}
+
 function bumpAll(): void {
   useEntityRegistry.setState(s => ({
     revision: s.revision + 1,
@@ -142,6 +161,7 @@ export function registerEntitySource(source: EntitySourceRegistration): void {
   registeredSources.set(source.id, { ...source })
   rebuildHierarchy()
   rebuildFiles()
+  rebuildDrawn()
   bumpAll()
 }
 
@@ -150,6 +170,7 @@ export function unregisterEntitySource(sourceId: string): void {
   if (!registeredSources.delete(sourceId)) return
   rebuildHierarchy()
   rebuildFiles()
+  rebuildDrawn()
   bumpAll()
 }
 
@@ -162,6 +183,7 @@ export function updateEntitySource(sourceId: string, patch: EntitySourcePatch): 
   const hierarchyChanged = 'groups' in patch || 'entitySurfaces' in patch
   if (hierarchyChanged) rebuildHierarchy()
   if ('files' in patch) rebuildFiles()
+  if (hierarchyChanged || 'files' in patch) rebuildDrawn()
 
   useEntityRegistry.setState(s => ({
     revision: hierarchyChanged || 'files' in patch ? s.revision + 1 : s.revision,
@@ -182,6 +204,20 @@ export const isEntityInactive = (entityId: string): boolean => {
   const sourceId = entitySourceMap.get(entityId)
   if (!sourceId) return false
   return registeredSources.get(sourceId)?.inactiveIds?.has(entityId) ?? false
+}
+
+/**
+ * Whether an entity can be seen right now:
+ * - `drawn`: its file is loaded
+ * - `off`: it exists, but its file isn't loaded (e.g. its group was switched off); the user can turn it on
+ * - `unavailable`: its source says it can't be drawn now (e.g. its file isn't shipped)
+ * `null` for ids no source knows.
+ */
+export type EntityAvailability = 'drawn' | 'off' | 'unavailable'
+export const getEntityAvailability = (entityId: string): EntityAvailability | null => {
+  if (!entitySourceMap.has(entityId)) return null
+  if (isEntityInactive(entityId) && !isInactiveTogglable(entityId)) return 'unavailable'
+  return drawnIds.has(entityId) ? 'drawn' : 'off'
 }
 
 /** True when the entity's source lets users toggle inactive entities anyway */

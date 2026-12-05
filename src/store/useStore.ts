@@ -5,6 +5,9 @@ import { findNodeAndPath } from '../utils/treeUtils'
 import { publishSimSnapshot } from './variableRegistry'
 import { stepSimulation, seekSimulation, resetSimulation } from './simulationEngine'
 
+/** Shared empty list, so "no group" compares equal without re-renders */
+const NO_IDS: string[] = []
+
 export type TransportState = 'stopped' | 'playing' | 'paused' | 'seeking'
 export type TickCallback = (dt: number, currentTime: number) => void
 export type StepCallback = () => void
@@ -14,8 +17,12 @@ interface AppState {
   selectedNodeId: string | null
   selectedNodePath: string[]
   hoveredNodeId: string | null
+  /** Extra entities lit together with `hoveredNodeId`, e.g. everything under a hovered Explorer folder */
+  hoveredGroupIds: string[]
   /** Entity the user is previewing from a list (not the 3D viewport); drives the view cutaway while nothing is selected */
   previewNodeId: string | null
+  /** Extra entities isolated together with `previewNodeId` (same meaning as `hoveredGroupIds`) */
+  previewGroupIds: string[]
   /** Multiple entities marked/highlighted simultaneously by an active extension (e.g. a network or topic) */
   markedEntityIds: string[]
   /** Entity IDs explicitly hidden by the user (shared between Explorer and viewports) */
@@ -40,9 +47,9 @@ interface AppState {
   // Actions
   setHoverRestMs: (ms: number) => void
   setSelectedNodeId: (id: string | null) => void
-  setHoveredNodeId: (id: string | null) => void
-  setPreviewNodeId: (id: string | null) => void
-  hoverEntity: (id: string | null) => void
+  setHoveredNodeId: (id: string | null, groupIds?: string[]) => void
+  setPreviewNodeId: (id: string | null, groupIds?: string[]) => void
+  hoverEntity: (id: string | null, groupIds?: string[]) => void
   setMarkedEntityIds: (ids: string[]) => void
   setTargetBounds: (bounds: { center: [number, number, number], radius: number } | null) => void
   setEntityBounds: (sourceId: string, bounds: { min: [number, number, number], max: [number, number, number] } | null) => void
@@ -68,7 +75,9 @@ export const useStore = create<AppState>()(
       selectedNodeId: null,
       selectedNodePath: [],
       hoveredNodeId: null,
+      hoveredGroupIds: NO_IDS,
       previewNodeId: null,
+      previewGroupIds: NO_IDS,
       markedEntityIds: [],
       hiddenNodeIds: [],
       hoverRestMs: (() => {
@@ -107,17 +116,23 @@ export const useStore = create<AppState>()(
           selectedNodePath: pathIds
         }
       }),
-      setHoveredNodeId: (id) => set((state) => {
+      setHoveredNodeId: (id, groupIds = NO_IDS) => set((state) => {
+        const groups = id ? groupIds : NO_IDS
         if (!id) {
-          return state.hoveredNodeId === null ? state : { hoveredNodeId: null }
+          return state.hoveredNodeId === null && state.hoveredGroupIds === groups ? state : { hoveredNodeId: null, hoveredGroupIds: groups }
         }
-        if (state.hoveredNodeId === id) return state
+        if (state.hoveredNodeId === id && state.hoveredGroupIds === groups) return state
         const result = findNodeAndPath(hierarchyData, id)
         const resolvedId = result ? result.node.id : id
-        return state.hoveredNodeId === resolvedId ? state : { hoveredNodeId: resolvedId }
+        return state.hoveredNodeId === resolvedId && state.hoveredGroupIds === groups
+          ? state
+          : { hoveredNodeId: resolvedId, hoveredGroupIds: groups }
       }),
-      setPreviewNodeId: (id) => set((state) => state.previewNodeId === id ? state : { previewNodeId: id }),
-      hoverEntity: (id) => hoverEntity(id),
+      setPreviewNodeId: (id, groupIds = NO_IDS) => set((state) => {
+        const groups = id ? groupIds : NO_IDS
+        return state.previewNodeId === id && state.previewGroupIds === groups ? state : { previewNodeId: id, previewGroupIds: groups }
+      }),
+      hoverEntity: (id, groupIds) => hoverEntity(id, groupIds),
       setMarkedEntityIds: (ids) => set({ markedEntityIds: ids }),
       setTargetBounds: (bounds) => set({ targetBounds: bounds }),
       setEntityBounds: (sourceId, bounds) => set((state) => {
@@ -234,18 +249,18 @@ let previewTimer: ReturnType<typeof setTimeout> | undefined
 
 /**
  * Shared hover action across the application.
- * Highlights the entity in 3D immediately, and triggers x-ray isolation preview
+ * Highlights the entity (plus optional `groupIds`, e.g. a folder's contents) in 3D immediately, and triggers x-ray isolation preview
  * after `hoverRestMs` pointer rest. Once x-ray is already on, retargets smoothly.
  */
-export function hoverEntity(id: string | null) {
+export function hoverEntity(id: string | null, groupIds: string[] = NO_IDS) {
   const state = useStore.getState()
-  state.setHoveredNodeId(id)
+  state.setHoveredNodeId(id, groupIds)
   clearTimeout(previewTimer)
   if (id && state.previewNodeId !== null) {
-    state.setPreviewNodeId(id) // X-ray already on: retarget, no off/on
+    state.setPreviewNodeId(id, groupIds) // X-ray already on: retarget, no off/on
   } else {
     previewTimer = setTimeout(() => {
-      useStore.getState().setPreviewNodeId(id)
+      useStore.getState().setPreviewNodeId(id, groupIds)
     }, state.hoverRestMs)
   }
 }

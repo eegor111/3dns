@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware'
 
 export type MouseDragPreset = 'orbit-pan' | 'pan-orbit'
 export type KeyboardLayout = 'wasd-pan' | 'wasd-orbit'
+/** How wheel events are read: guessed per event, or pinned to one device */
+export type ScrollInput = 'auto' | 'mouse' | 'touchpad'
 
 export interface CameraState {
   showAxes: boolean
@@ -38,6 +40,7 @@ export interface CameraState {
   // Touchpad sensitivities
   touchpadScrollSpeed: number
   touchpadPinchSpeed: number
+  scrollInput: ScrollInput
 
   // Keyboard controls
   keyboardEnabled: boolean
@@ -70,6 +73,7 @@ export interface CameraState {
   setMouseZoomSpeed: (speed: number) => void
   setTouchpadScrollSpeed: (speed: number) => void
   setTouchpadPinchSpeed: (speed: number) => void
+  setScrollInput: (input: ScrollInput) => void
   setKeyboardEnabled: (enabled: boolean) => void
   setKeyboardLayout: (layout: KeyboardLayout) => void
   setKeyboardOrbitSpeed: (speed: number) => void
@@ -107,6 +111,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
 
   touchpadScrollSpeed: 1.0,
   touchpadPinchSpeed: 1.0,
+  scrollInput: 'auto',
 
   keyboardEnabled: true,
   keyboardLayout: 'wasd-pan',
@@ -150,6 +155,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   setMouseZoomSpeed: (mouseZoomSpeed) => set({ mouseZoomSpeed }),
   setTouchpadScrollSpeed: (touchpadScrollSpeed) => set({ touchpadScrollSpeed }),
   setTouchpadPinchSpeed: (touchpadPinchSpeed) => set({ touchpadPinchSpeed }),
+  setScrollInput: (scrollInput) => set({ scrollInput }),
   setKeyboardEnabled: (keyboardEnabled) => set({ keyboardEnabled }),
   setKeyboardLayout: (keyboardLayout) => set({ keyboardLayout }),
   setKeyboardOrbitSpeed: (keyboardOrbitSpeed) => set({ keyboardOrbitSpeed }),
@@ -166,7 +172,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
     autoRotate: s.autoRotate, autoRotateSpeed: s.autoRotateSpeed,
     mouseDragPreset: s.mouseDragPreset, invertOrbit: s.invertOrbit, invertPan: s.invertPan, invertZoom: s.invertZoom,
     mouseOrbitSpeed: s.mouseOrbitSpeed, mousePanSpeed: s.mousePanSpeed, mouseZoomSpeed: s.mouseZoomSpeed,
-    touchpadScrollSpeed: s.touchpadScrollSpeed, touchpadPinchSpeed: s.touchpadPinchSpeed,
+    touchpadScrollSpeed: s.touchpadScrollSpeed, touchpadPinchSpeed: s.touchpadPinchSpeed, scrollInput: s.scrollInput,
     keyboardEnabled: s.keyboardEnabled, keyboardLayout: s.keyboardLayout,
     keyboardOrbitSpeed: s.keyboardOrbitSpeed, keyboardPanSpeed: s.keyboardPanSpeed, keyboardZoomSpeed: s.keyboardZoomSpeed
   })

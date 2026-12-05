@@ -8,7 +8,7 @@ An open-source, browser-based 3D explorer for the human nervous system and body 
 
 Reading about individual brain regions, nerves, hormones, or reflexes in isolation rarely adds up to a single mental model. 3DNS puts them on **one shared stage** where you can zoom deep into one part without losing sight of the whole:
 
-* **Brain & Body as One System:** Explore canonical reference human anatomy (`EXT_meshopt_compression` + progressive `Core` / `Detail` chunks, engineered to hold 20–60 FPS even on older budget laptops).
+* **Brain & Body as One System:** Explore canonical reference human anatomy (`EXT_meshopt_compression` + progressive `Core` / `Detail` chunks, aiming for 15–20 FPS on older budget laptops).
 * **Independent, Replaceable Dataset Bundles:** Every public source lives in its own isolated bundle (`bundles/<name>/`) and app extension (`extensions/datasets/<name>/`), meeting at display time through canonical anatomical keys (`TNA:<uid>`, `TA2:<id>`):
   * **FIPAT (`TA2` + `TNA`):** Official anatomical and neuroanatomical terminology, Latin/English names, synonyms, and deterministic crosswalk.
   * **Z-Anatomy:** Sculpted 3D human body meshes across seven systems, tissue palettes, and spatial bounds.

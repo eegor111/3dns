@@ -1,5 +1,5 @@
-import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, ExtensionTreeItem } from '@core/types'
-import { getEntityIdsByStructure, resolveEntityKey, useEntityRegistry } from '@core/store'
+import type { EntityBreadcrumb, EntityDetailRow, EntityMetadata, EntityResolveContext, ExtensionTreeItem } from '@core/types'
+import { getEntityIdsByStructure, useEntityRegistry } from '@core/store'
 import {
   formatFipatLabel,
   getTa2Roots,
@@ -10,6 +10,10 @@ import {
   useFipatStore
 } from './fipatStore'
 import type { Ta2Node, TnaNode } from './types'
+
+/** Explorer tree ids (declared in index.ts) */
+export const TNA_TREE_ID = 'fipat-tna'
+export const TA2_TREE_ID = 'fipat-ta2'
 
 let cachedTnaRev = ''
 let cachedTnaItems: ExtensionTreeItem[] = []
@@ -54,12 +58,13 @@ export function getTnaTreeItems(): ExtensionTreeItem[] {
     if (node.paired) tags.push('pair')
     if (node.key !== node.uid) tags.push(`→ ${node.key}`)
 
-    const isMuted = node.kind === 'cell' || (dimUnmatched && !matched && !hasKeptChildren)
+    const isMuted = node.kind !== 'cell' && dimUnmatched && !matched && !hasKeptChildren
 
     return {
       id: node.id,
       label: formatFipatLabel(node.en),
       key: node.key,
+      textOnly: node.kind === 'cell' || undefined,
       kind: hasKeptChildren ? 'group' : 'leaf',
       unloaded: isMuted || undefined,
       hint: buildHint(node.la, node.uid, tags),
@@ -96,12 +101,13 @@ export function getTa2TreeItems(): ExtensionTreeItem[] {
     if (node.inconstant) tags.push('inconstant')
     if (node.key !== node.id) tags.push(`→ ${node.key}`)
 
-    const isMuted = node.kind === 'term' || (dimUnmatched && !matched && !hasKeptChildren)
+    const isMuted = node.kind !== 'term' && dimUnmatched && !matched && !hasKeptChildren
 
     return {
       id: node.id,
       label: formatFipatLabel(node.en),
       key: node.key,
+      textOnly: node.kind === 'term' || undefined,
       kind: hasKeptChildren ? 'group' : 'leaf',
       unloaded: isMuted || undefined,
       hint: buildHint(node.la, node.id, tags),
@@ -134,16 +140,21 @@ export function useFipatTreeRevision(): string {
 }
 
 /** O(1) entity metadata resolver for Inspector headings & breadcrumbs on any FIPAT or crosswalked CURIE key. */
-export function resolveFipatEntity(entityId: string): EntityMetadata | null {
-  const isDirectCurie = isFipatKey(entityId) || resolveEntityKey(entityId) === entityId
-  if (!isDirectCurie) return null
+export function resolveFipatEntity(entityId: string, context?: EntityResolveContext): EntityMetadata | null {
+  // Any selection that maps to a FIPAT key (direct key, 3D mesh, other ontology key) gets
+  // its title, Latin subtitle, and breadcrumbs from FIPAT (resolveEntityPriority in index.ts).
   const fipatKey = isFipatKey(entityId) ? entityId : resolveFipatKeyForEntity(entityId)
   if (!fipatKey) return null
+  const { tnaStatus, ta2Status, loadAll } = useFipatStore.getState()
+  if (tnaStatus === 'idle' || ta2Status === 'idle') {
+    // Deferred: resolvers run during render; Core re-resolves via invalidateEntityMetadata()
+    queueMicrotask(() => void loadAll())
+  }
   const record = lookupFipatRecord(fipatKey)
   if (!record) return null
 
-  // Prefer the canonical source's own entry for heading & breadcrumbs
-  const primary = record.baseKey.startsWith('TNA:')
+  // TA2 names the entity by default; TNA when the user is browsing the TNA tree
+  const primary = context?.activeTreeId === TNA_TREE_ID
     ? (record.tna ?? record.ta2)
     : (record.ta2 ?? record.tna)
   if (!primary) return null
@@ -156,6 +167,14 @@ export function resolveFipatEntity(entityId: string): EntityMetadata | null {
     label: b.label
   }))
 
+  // Neighbours in the same FIPAT list; unsided, so midline structures never get a side
+  const siblings: (Ta2Node | TnaNode)[] = primary.siblings
+  const index = siblings.indexOf(primary.node)
+  const toCrumb = (n: Ta2Node | TnaNode | undefined): EntityBreadcrumb | undefined =>
+    n ? { id: n.key, label: formatFipatLabel(n.en) } : undefined
+  const previous = index > 0 ? toCrumb(siblings[index - 1]) : undefined
+  const next = index >= 0 ? toCrumb(siblings[index + 1]) : undefined
+
   const details: EntityDetailRow[] = [
     { label: 'Canonical key', value: record.canonicalKey, devOnly: true }
   ]
@@ -166,8 +185,11 @@ export function resolveFipatEntity(entityId: string): EntityMetadata | null {
   return {
     id: record.canonicalKey,
     label,
+    subtitle: primary.node.la || undefined,
     key: record.canonicalKey,
     breadcrumbs,
+    previous,
+    next,
     details
   }
 }

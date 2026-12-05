@@ -133,14 +133,25 @@ export interface EntityDetailRow {
 export interface EntityMetadata {
   id: string;
   label: string;
+  /** Optional secondary name shown under the label (e.g. an official Latin term) */
+  subtitle?: string;
   /** Optional canonical FIPAT key (e.g. TA2:3932, TNA:5068) */
   key?: string;
   bounds?: { center: [number, number, number]; radius: number };
   breadcrumbs?: EntityBreadcrumb[];
+  /** Optional neighbours in the naming source's list, shown as previous / next */
+  previous?: EntityBreadcrumb;
+  next?: EntityBreadcrumb;
   details?: EntityDetailRow[];
 }
 
-export type EntityMetadataResolver = (entityId: string) => EntityMetadata | null;
+/** What the user is looking at when an entity is resolved (lets a source pick the matching view) */
+export interface EntityResolveContext {
+  /** The Explorer tree currently shown, if any */
+  activeTreeId?: string | null;
+}
+
+export type EntityMetadataResolver = (entityId: string, context?: EntityResolveContext) => EntityMetadata | null;
 
 /** Node inside a hierarchy tree contributed to the Explorer */
 export interface ExtensionTreeItem {
@@ -154,8 +165,15 @@ export interface ExtensionTreeItem {
   key?: string;
   /** Optional exact entity/mesh ids for this item; used instead of `key` when given. */
   entityIds?: string[];
+  /**
+   * Optional: every entity id at or below this item, for trees whose children load lazily
+   * (the Explorer can't walk children it hasn't loaded). Used for folder hover.
+   */
+  subtreeEntityIds?: () => string[];
   /** Optional panel destination opened when this item is activated */
   open?: { panel: string; ref: string };
+  /** True for entries that are only something to read and never have a mesh (a term, a cell type) */
+  textOnly?: boolean;
   /** Visual hint: 'leaf' renders italic + leaf icon, 'group' renders folder icon */
   kind?: 'group' | 'leaf';
   /** True when the item's backing data/chunk is not currently loaded */
@@ -252,6 +270,13 @@ export interface ExtensionManifest {
 
   /** Optional resolver returning display label, breadcrumbs, bounds, and details for an entity/key */
   resolveEntity?: EntityMetadataResolver;
+
+  /**
+   * Order among `resolveEntity` resolvers (lower first, default 0). The first non-null result
+   * supplies the name, subtitle, and breadcrumbs; `bounds` come from the first result that has them.
+   * Call `invalidateEntityMetadata()` when data the resolver depends on finishes loading.
+   */
+  resolveEntityPriority?: number;
 
   /** Preferences sub-panel(s) contributed to the unified Settings page */
   settingsSection?: ExtensionSettingsSection;

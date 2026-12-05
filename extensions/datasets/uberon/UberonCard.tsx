@@ -10,7 +10,6 @@ import type { UberonStatement } from './types'
 import {
   findUberonEntityIds,
   formatUberonLabel,
-  getUberonDatasetMeta,
   getUberonEntry,
   getUberonStatementsFor,
   resolveUberonKeyForEntity,
@@ -240,7 +239,6 @@ export const UberonCard: React.FC<{ entityId: string }> = ({ entityId }) => {
 
   if (!resolved || !entry) return null
 
-  const meta = getUberonDatasetMeta()
   const isHra = entry.subsets?.includes('human_reference_atlas') ?? false
   const sideLabel =
     resolved.side === 'left' ? 'Left' : resolved.side === 'right' ? 'Right' : null
@@ -368,10 +366,6 @@ export const UberonCard: React.FC<{ entityId: string }> = ({ entityId }) => {
           </div>
         )
       })}
-
-      <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-        {meta.source} · {meta.licence}
-      </div>
     </div>
   )
 }

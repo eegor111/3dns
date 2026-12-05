@@ -1,0 +1,12 @@
+{
+  "fma_ids": 104719,
+  "rows": 78588,
+  "fma_matched": 78524,
+  "items": 78501,
+  "items_with_enwiki": 4013,
+  "fma_on_several_items": 64,
+  "items_with_several_fma": 87,
+  "output_bytes": {
+    "fma.sssom.tsv": 10862420
+  }
+}

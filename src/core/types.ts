@@ -18,6 +18,7 @@ export type {
   EntityDetailRow,
   EntityMetadata,
   EntityMetadataResolver,
+  EntityResolveContext,
   ExtensionManifest,
   VariableDescriptor,
   VariableSource,

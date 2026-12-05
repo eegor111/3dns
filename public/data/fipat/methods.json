@@ -1,6 +1,7 @@
 {
   "title": "FIPAT anatomical terminology (TA2 & TNA)",
   "dataset": "# FIPAT anatomical terminology (TA2 & TNA)\n\nSTEP_ORDER: fetch, build\n\n## Monument\n\nAnatomists from more than sixty countries have spent over a century agreeing on a single shared\nvocabulary for every named part of the human body, from major organs down to sub-millimetre brain\nnuclei. Through the Federative International Programme for Anatomical Terminology (FIPAT), those\nofficial Latin and English hierarchies are published openly so medicine, teaching, and research can\npoint to the same structure by one unambiguous name and identifier.\n\n- **Built from:** *Terminologia Anatomica*, 2nd edition (TA2 v2.07, whole human body) and *Terminologia Neuroanatomica* (TNA, IFAA partonomy tables for CNS, PNS, sensory organs, and cerebrospinal vessels)\n- **People:** The International Federation of Associations of Anatomists (IFAA) and its Federative International Programme for Anatomical Terminology (FIPAT); TA2Viewer built with the Open Anatomy Project (Brigham and Women's Hospital)\n- **Years:** Basle Nomina Anatomica 1895; TA98 1998; TNA 2017 (live IFAA tables ongoing); TA2 2019 (v2.07)\n- **Scale:** Over seven thousand official whole-body terms in TA2 and over four thousand unique neuroanatomical entities in TNA, linked to Latin, English, synonyms, FMA, TA98, and scholarly footnotes\n- **Links:** [IFAA / FIPAT](https://ifaa.net) · [TA2Viewer (Open Anatomy)](https://ta2viewer.openanatomy.org) · [IFAA TNA Tables (Fribourg)](https://ifaa.unifr.ch/Public/TNAEntryPage/auto/part/LAEN/) · [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)\n\n## What the source contains\n\n- **Terminologia Anatomica (TA2, v2.07):** the official whole-body hierarchy in Latin and English\n  (including US and UK spellings where they differ), with synonyms, related terms, sex/inconstant\n  markers, and scholarly explanatory notes. Includes five top-level vocabulary groups (general terms,\n  reference planes, reference lines, body positions, movements) plus the full human body tree.\n- **Terminologia Neuroanatomica (TNA, IFAA partonomy tables):** the deeper specialist nervous-system\n  hierarchy across five chapters — central nervous system (`TAH5068`), peripheral nervous system\n  (`TAH6322`), sensory organs (`TAH31761`), cerebrospinal arteries (`TAH10381`), and cerebrospinal\n  veins (`TAH10382`) — carrying persistent IFAA **TAH** (*Terminologia Anatomica Humana*) entity\n  UIDs, FMA IDs, TA98 codes, and primary (`F`) vs cross-reference (`T`) placements.\n\n## What we took, and why\n\n- **Both trees unaltered (format-converted only):** TA2 v2.07 and all five TNA chapters are converted\n  to JSON with their full hierarchies and wording intact, respecting CC BY-ND 4.0 (Section 2(a)(4)\n  permits format conversion and sharing whole sections without creating Adapted Material).\n- **Canonical key split:**\n  - `TNA:<uid>` (where `<uid>` is IFAA's persistent TAH entity UID) is canonical for the nervous\n    system and sense organs.\n  - `TA2:<id>` is canonical for the rest of the body, including cerebrospinal vessels.\n  - Lateralized structures support `.l` and `.r` suffixes on canonical keys.\n- **Deterministic crosswalk (`maps/crosswalk.tsv` → `aliases.json`):** links overlapping IDs between\n  TA2's nervous/sensory chapters and TNA's CNS/PNS/sensory chapters, and between TNA's cerebrospinal\n  vessels and TA2's cardiovascular chapter. Every tree node carries its pre-resolved canonical `key`\n  for `O(1)` lookup in the app.\n- **Tagging without deleting:**\n  - TA2's general vocabulary roots (directions, planes, lines, positions, movements) stay in\n    `ta2_tree.json` tagged `kind: \"term\"` so structure datasets skip them.\n  - TNA's cytology and cell-type entries stay in `tna_tree.json` tagged `kind: \"cell\"` so gross\n    structure maps skip them for now while keeping them ready for future cell-type keys.\n- **Left out:** no entries are removed from TA2 v2.07 or the five TNA chapters. Stray non-TNA tables\n  on IFAA's server (such as `TAH5062` and `TAH9611`) are not fetched.\n\n## Outputs\n\n- `public/data/fipat/ta2_tree.json`: unaltered TA2 v2.07 hierarchy and notes map, with canonical `key`\n  and `kind` tags.\n- `public/data/fipat/tna_tree.json`: unaltered five-chapter TNA hierarchy with FMA/TA98 references,\n  canonical `key`, and `kind` tags.\n- `public/data/fipat/aliases.json`: compact `alias_id → { canonical, match }` map generated from\n  `bundles/fipat/maps/crosswalk.tsv`.\n- `bundles/fipat/maps/crosswalk.tsv`: human-inspectable deterministic crosswalk table.\n- `bundles/fipat/reports/build_report.json` and `bundles/fipat/reports/unmatched_crosswalk.tsv`:\n  build counts and every unmatched or ambiguous entry for review.\n- Counts live in `reports/build_report.json` and the generated Methods page.\n\n## Version\n\n- **TA2:** v2.07 from `ta2viewer.openanatomy.org/static/js/main.0f36751c.chunk.js` (retrieved 2026-11-18).\n- **TNA:** IFAA live `P1F`/`P2F` LAEN partonomy tables (`TAH5068`, `TAH6322`, `TAH31761`, `TAH10381`,\n  `TAH10382`), retrieved 2026-11-18.\n- All 9 source files are pinned by SHA-256 checksums in `scripts/fetch.py` and cached locally under\n  `.temp/source_cache/fipat/2026-11-18/` (not committed).\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **FIPAT TA2 & TNA data:** [Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)](https://creativecommons.org/licenses/by-nd/4.0/).\n  Credit: Federative International Programme for Anatomical Terminology (FIPAT), IFAA. Format\n  converted to JSON without modification to content or hierarchy; no endorsement by FIPAT or IFAA is\n  implied.\n- **Crosswalk (`maps/crosswalk.tsv`, `aliases.json`):** factual ID-to-ID equivalence table generated\n  by 3DNS scripts, kept separate from the FIPAT tree files.\n\n## Requires\n\n- None. FIPAT is the anchor bundle that other dataset bundles map onto.\n\n## Rebuild\n\n```\npython bundles/fipat/scripts/fetch.py\npython bundles/fipat/scripts/build.py\npython pipeline/methods.py fipat\n```\n\n## Known gaps\n\n- **Live TNA table licence notice:** the 2017 frozen TNA PDF publication is CC BY-ND 4.0; the live\n  `ifaa.unifr.ch` work-in-progress `P1F`/`P2F` tables do not print the licence text on each page and\n  should be confirmed directly with FIPAT.\n- **Unmatched & ambiguous crosswalk tail:** deterministic matching skips ambiguous ties rather than\n  guessing. Entries logged in `reports/unmatched_crosswalk.tsv` include genuinely TA2-only umbrella\n  terms (e.g. *white matter*, *gray matter*), genuinely TNA-only arterial segments, and a small set\n  of synonym/phrasing gaps awaiting review or `inputs/crosswalk_overrides.tsv` entries.\n- **Cell-type heuristic:** `kind: \"cell\"` in TNA is assigned by deterministic term/subtree rules and\n  has not yet been reviewed by a neuroanatomist.\n- **UID naming:** `TNA:<uid>` uses IFAA's persistent TAH entity UIDs rather than sequential line\n  numbers from the 2017 TNA PDF.\n",
+  "methods_doc": null,
   "monument": {
     "Story": "Anatomists from more than sixty countries have spent over a century agreeing on a single shared vocabulary for every named part of the human body, from major organs down to sub-millimetre brain nuclei. Through the Federative International Programme for Anatomical Terminology (FIPAT), those official Latin and English hierarchies are published openly so medicine, teaching, and research can point to the same structure by one unambiguous name and identifier.",
     "Built from": "*Terminologia Anatomica*, 2nd edition (TA2 v2.07, whole human body) and *Terminologia Neuroanatomica* (TNA, IFAA partonomy tables for CNS, PNS, sensory organs, and cerebrospinal vessels)",
@@ -11,13 +12,13 @@
   },
   "about": "How the fipat data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "fipat",
-  "generated": "2026-12-02",
-  "commit": "5a8a346e516a01c483181e016ea09ca5279a5ad3",
+  "generated": "2026-12-05",
+  "commit": "a61dbf15f52834d21c77dcc75d1fdd30ae024a5c",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
       "script": "bundles/fipat/scripts/fetch.py",
-      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/fetch.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/fetch.py",
       "doc": {
         "summary": "Download the FIPAT terminology sources (TA2 v2.07 and TNA five chapters) into a local cache\nand verify each file against its recorded SHA-256 fingerprint.",
         "Why": "The FIPAT publications (Terminologia Anatomica 2nd ed. and Terminologia Neuroanatomica) are\npublished under CC BY-ND 4.0. Caching the exact raw files outside the repository with pinned\nSHA-256 fingerprints makes every build reproducible without redistributing raw upstream bundles\nor hitting FIPAT/IFAA servers on repeat runs.",
@@ -53,7 +54,7 @@
             94,
             96
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/fetch.py#L94-L96"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/fetch.py#L94-L96"
         },
         {
           "name": "fetch_one",
@@ -62,7 +63,7 @@
             99,
             118
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/fetch.py#L99-L118"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/fetch.py#L99-L118"
         },
         {
           "name": "main",
@@ -71,13 +72,13 @@
             121,
             126
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/fetch.py#L121-L126"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/fetch.py#L121-L126"
         }
       ]
     },
     {
       "script": "bundles/fipat/scripts/build.py",
-      "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py",
       "doc": {
         "summary": "Build the FIPAT anatomical terminology trees (TA2 v2.07 and TNA five chapters) and a deterministic\ncrosswalk linking overlapping TA2 and TNA identifiers to one canonical key.",
         "Why": "3DNS anchors every dataset onto official FIPAT identifiers instead of inventing custom IDs:\nTNA:<uid> (IFAA's persistent TAH UID) for the nervous system and sense organs, and TA2:<id>\nfor the rest of the body (including brain vessels). Keeping TA2 and TNA in separate unaltered\ntree files respects their CC BY-ND 4.0 licence (format conversion only), while aliases.json\nmaps overlapping IDs between the two lists at O(1) lookup cost.",
@@ -113,7 +114,7 @@
             60,
             65
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L60-L65"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L60-L65"
         },
         {
           "name": "decode_js_single_quoted",
@@ -122,7 +123,7 @@
             241,
             276
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L241-L276"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L241-L276"
         },
         {
           "name": "load_ta2_raw",
@@ -131,7 +132,7 @@
             279,
             292
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L279-L292"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L279-L292"
         },
         {
           "name": "split_semicolon_terms",
@@ -140,7 +141,7 @@
             295,
             328
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L295-L328"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L295-L328"
         },
         {
           "name": "clean_htm_cell_text",
@@ -149,7 +150,7 @@
             331,
             341
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L331-L341"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L331-L341"
         },
         {
           "name": "parse_tna_htm_rows",
@@ -158,7 +159,7 @@
             344,
             392
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L344-L392"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L344-L392"
         },
         {
           "name": "is_cell_row",
@@ -167,7 +168,7 @@
             395,
             429
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L395-L429"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L395-L429"
         },
         {
           "name": "build_tna_chapter_tree",
@@ -176,7 +177,7 @@
             432,
             486
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L432-L486"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L432-L486"
         },
         {
           "name": "build_ta2_tree",
@@ -185,7 +186,7 @@
             489,
             557
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L489-L557"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L489-L557"
         },
         {
           "name": "normalize_name",
@@ -194,7 +195,7 @@
             561,
             583
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L561-L583"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L561-L583"
         },
         {
           "name": "ancestor_tokens",
@@ -203,7 +204,7 @@
             586,
             595
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L586-L595"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L586-L595"
         },
         {
           "name": "walk_tree_with_ancestors",
@@ -212,7 +213,7 @@
             598,
             605
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L598-L605"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L598-L605"
         },
         {
           "name": "node_names",
@@ -221,7 +222,7 @@
             608,
             622
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L608-L622"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L608-L622"
         },
         {
           "name": "build_target_index",
@@ -230,7 +231,7 @@
             625,
             658
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L625-L658"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L625-L658"
         },
         {
           "name": "pick_best_candidate",
@@ -239,7 +240,7 @@
             661,
             685
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L661-L685"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L661-L685"
         },
         {
           "name": "match_one_entry",
@@ -248,7 +249,7 @@
             688,
             735
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L688-L735"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L688-L735"
         },
         {
           "name": "load_overrides",
@@ -257,7 +258,7 @@
             738,
             754
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L738-L754"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L738-L754"
         },
         {
           "name": "collect_ta2_subtree",
@@ -266,7 +267,7 @@
             757,
             777
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L757-L777"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L757-L777"
         },
         {
           "name": "collect_tna_entries",
@@ -275,7 +276,7 @@
             780,
             795
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L780-L795"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L780-L795"
         },
         {
           "name": "build_crosswalk",
@@ -284,7 +285,7 @@
             798,
             913
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L798-L913"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L798-L913"
         },
         {
           "name": "bake_canonical_keys",
@@ -293,7 +294,7 @@
             916,
             921
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L916-L921"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L916-L921"
         },
         {
           "name": "count_tree_nodes",
@@ -302,7 +303,7 @@
             924,
             941
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L924-L941"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L924-L941"
         },
         {
           "name": "write_tsv",
@@ -311,7 +312,7 @@
             944,
             950
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L944-L950"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L944-L950"
         },
         {
           "name": "main",
@@ -320,7 +321,7 @@
             953,
             1083
           ],
-          "url": "https://github.com/eegor111/3dns/blob/5a8a346e516a01c483181e016ea09ca5279a5ad3/bundles/fipat/scripts/build.py#L953-L1083"
+          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/fipat/scripts/build.py#L953-L1083"
         }
       ]
     }

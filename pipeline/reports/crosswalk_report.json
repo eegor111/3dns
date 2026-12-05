@@ -1,39 +1,41 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-05",
   "sources_used": [
     "bundles/fipat/maps/crosswalk.tsv",
     "public/data/fipat/tna_tree.json",
     "bundles/wikidata/maps/structures.sssom.tsv",
     "bundles/fma/maps/passports.sssom.tsv",
     "public/data/fma/keys.json",
-    "bundles/uberon/maps/passports.sssom.tsv"
+    "bundles/uberon/maps/passports.sssom.tsv",
+    "bundles/wikidata/maps/fma.sssom.tsv"
   ],
-  "clusters_total": 20027,
-  "unsided_clusters": 11660,
-  "sided_clusters": 8367,
+  "clusters_total": 80479,
+  "unsided_clusters": 44702,
+  "sided_clusters": 35777,
   "sided_stats": {
-    "candidates": 8703,
-    "clusters_added": 8367,
-    "skipped_already_clustered": 193,
-    "skipped_ambiguous": 0
+    "candidates": 36014,
+    "clusters_added": 35777,
+    "skipped_already_clustered": 257,
+    "skipped_ambiguous": 4,
+    "absorbed_wikidata_clusters": 34953
   },
   "ids_indexed_by_namespace": {
-    "FMA": 19219,
+    "FMA": 79671,
+    "wikidata": 78854,
     "TA2": 11216,
     "UBERON": 10832,
     "TA98": 7244,
-    "wikidata": 6935,
     "TNA": 6184,
     "DHBA": 746,
     "RADLEX": 697,
     "HBA": 569
   },
   "strict_namespace_collisions": 0,
-  "related_entries_keys": 15344,
+  "related_entries_keys": 15999,
   "related_pairs_by_grade": {
     "narrower": 6595,
-    "ambiguous": 2595,
-    "conflict": 1224,
+    "ambiguous": 2705,
+    "conflict": 1571,
     "close": 189
   },
   "tier_stats": {
@@ -74,18 +76,18 @@
       "merged": 3431
     },
     "5_extra_bundles": {
-      "already_same": 2578,
-      "ambiguous": 108,
-      "conflict:FMA": 105,
-      "conflict:TA2": 14,
-      "conflict:TNA": 3,
+      "already_same": 8790,
+      "ambiguous": 218,
+      "conflict:FMA": 242,
+      "conflict:TA2": 26,
+      "conflict:TNA": 7,
       "conflict:UBERON": 53,
-      "conflict:wikidata": 1,
-      "merged": 4601
+      "conflict:wikidata": 195,
+      "merged": 76520
     }
   },
   "output_bytes": {
-    "crosswalk.json": 2513674,
-    "crosswalk.sssom.tsv": 5161512
+    "crosswalk.json": 5755181,
+    "crosswalk.sssom.tsv": 13756656
   }
 }

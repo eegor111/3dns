@@ -155,6 +155,11 @@ interface TopicState {
     entities: TopicHighlightedEntity[],
     ownerExtensionId?: string
   ) => void
+  /** Many topics in one state update (use for bulk loads; one-by-one calls copy the table each time) */
+  registerEntityAssociationsBatch: (
+    groups: { topic: TopicTag | string; entities: TopicHighlightedEntity[] }[],
+    ownerExtensionId?: string
+  ) => void
   unregisterSource: (sourceId: string) => void
   unregisterSourcesForExtension: (ownerExtensionId: string) => void
   searchTopics: (query: string) => TopicSearchResult[]
@@ -242,36 +247,42 @@ export const useTopicRegistry = create<TopicState>((set, get) => ({
   },
 
   registerEntityAssociations: (topic, entities, ownerExtensionId) => {
-    if (!topic || !entities || entities.length === 0) return
-    const norm = normalizeTopicId(topic)
+    get().registerEntityAssociationsBatch([{ topic, entities }], ownerExtensionId)
+  },
+
+  registerEntityAssociationsBatch: (groups, ownerExtensionId) => {
     const { topicToEntities, sources } = get()
-    const existing = topicToEntities[norm] ? [...topicToEntities[norm]] : []
+    const next = { ...topicToEntities }
+    let changed = false
 
-    for (const ent of entities) {
-      const sourceTitles =
-        ent.sourceTitles && ent.sourceTitles.length > 0
-          ? ent.sourceTitles
-          : (ent.sources || []).map(sId => sources[sId]?.title).filter(Boolean) as string[]
+    for (const { topic, entities } of groups) {
+      if (!topic || !entities || entities.length === 0) continue
+      const norm = normalizeTopicId(topic)
+      const existing = next[norm] ? [...next[norm]] : []
 
-      const fullEnt: TopicHighlightedEntity = {
-        ...ent,
-        ownerExtensionId: ownerExtensionId ?? ent.ownerExtensionId,
-        sourceTitles
+      for (const ent of entities) {
+        const sourceTitles =
+          ent.sourceTitles && ent.sourceTitles.length > 0
+            ? ent.sourceTitles
+            : (ent.sources || []).map(sId => sources[sId]?.title).filter(Boolean) as string[]
+
+        const fullEnt: TopicHighlightedEntity = {
+          ...ent,
+          ownerExtensionId: ownerExtensionId ?? ent.ownerExtensionId,
+          sourceTitles
+        }
+        const existingIdx = existing.findIndex(e => e.entityId === fullEnt.entityId)
+        if (existingIdx !== -1) {
+          existing[existingIdx] = fullEnt
+        } else {
+          existing.push(fullEnt)
+        }
       }
-      const existingIdx = existing.findIndex(e => e.entityId === fullEnt.entityId)
-      if (existingIdx !== -1) {
-        existing[existingIdx] = fullEnt
-      } else {
-        existing.push(fullEnt)
-      }
+      next[norm] = existing
+      changed = true
     }
 
-    set({
-      topicToEntities: {
-        ...topicToEntities,
-        [norm]: existing
-      }
-    })
+    if (changed) set({ topicToEntities: next })
   },
 
   unregisterSource: (sourceId) => {

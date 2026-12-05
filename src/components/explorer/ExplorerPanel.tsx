@@ -3,12 +3,13 @@ import { createPortal } from 'react-dom'
 import { ChevronDown, FileText, Settings } from 'lucide-react'
 import { IconButton } from '../controls'
 import { useStore, hoverEntity } from '../../store/useStore'
-import { useEntityRegistry } from '../../store/entityRegistry'
+import { useEntityRegistry, getEntityAvailability } from '../../store/entityRegistry'
 import { areLinked, getEntityIdsByStructure } from '../../store/entityLinks'
 import { useLayoutStore } from '../../store/layoutStore'
 import { useActiveExtensions } from '../../store/extensionStore'
 import type { ExtensionTree, ExtensionTreeItem } from '../../types/engine'
 import { AssemblyIcon } from '../icons/AssemblyIcon'
+import { CornersIcon, DotIcon, LinesIcon } from '../icons/EntryStateIcons'
 import { RegionIcon } from '../icons/RegionIcon'
 import { ViewIcon, ViewOffIcon } from '../icons/ViewIcon'
 import {
@@ -68,6 +69,83 @@ function collectSubtreeEntityIds(item: ExtensionTreeItem, resolvedChildren?: Ext
   }
   walk(kids)
   return found.size > 0 ? Array.from(found) : EmptyIds
+}
+
+/**
+ * What backs a row: a mesh that is drawn, switched off, or unavailable (can't be turned on now),
+ * nothing (a real structure without a model), or text by nature (a term, a cell type).
+ */
+type EntryState = 'drawn' | 'off' | 'unavailable' | 'none' | 'text'
+
+function getEntryState(item: ExtensionTreeItem, entityIds: string[]): EntryState {
+  if (item.textOnly) return 'text'
+  if (entityIds.length === 0) return 'none'
+  let off = false
+  let known = false
+  for (const id of entityIds) {
+    const availability = getEntityAvailability(id)
+    if (availability === 'drawn') return 'drawn'
+    if (availability === 'off') off = true
+    if (availability) known = true
+  }
+  // Ids no source knows (e.g. another viewer's) keep the plain mesh look
+  if (!known) return 'drawn'
+  return off ? 'off' : 'unavailable'
+}
+
+/**
+ * Icon for a row without children. `accent` wins (selected); otherwise the state picks shape and colour.
+ * Returns null when the row has nothing to show (not an anatomy entry).
+ */
+function entryIcon(item: ExtensionTreeItem, state: EntryState, accent: string | null, isHidden: boolean): React.ReactNode {
+  const gray = 'var(--text-secondary)'
+  if (state === 'text') return <LinesIcon size={14} color={accent ?? gray} />
+  if (state === 'unavailable') return <CornersIcon size={14} color={accent ?? gray} />
+  if (state === 'drawn') return <AssemblyIcon size={14} color={accent ?? (isHidden ? gray : 'var(--tree-icon-leaf)')} />
+  if (state === 'off') return <AssemblyIcon size={14} color={accent ?? gray} />
+  if (item.open) return null
+  if (item.kind === 'leaf') return <DotIcon size={14} color={accent ?? gray} />
+  return null
+}
+
+interface HoverTarget {
+  /** Id the hover is announced under: the row's own entity, else its key, else its row id */
+  anchor: string
+  /** Every entity the row stands for: its own plus everything below it */
+  ids: string[]
+}
+
+/** Cached per item object; trees rebuild their items when the data behind them changes */
+const hoverTargetCache = new WeakMap<ExtensionTreeItem, HoverTarget | null>()
+
+/**
+ * What hovering a row should light up. A folder lights everything under it, even when it has
+ * no mesh of its own or its own mesh sits elsewhere in the 3D hierarchy than its tree children.
+ */
+function getHoverTarget(item: ExtensionTreeItem, resolvedChildren?: ExtensionTreeItem[]): HoverTarget | null {
+  const cached = hoverTargetCache.get(item)
+  if (cached !== undefined) return cached
+
+  const own = resolveItemEntityIds(item)
+  const found = new Set<string>(own)
+  if (item.subtreeEntityIds) {
+    for (const id of item.subtreeEntityIds()) found.add(id)
+  } else {
+    const walk = (nodes: ExtensionTreeItem[]) => {
+      for (const n of nodes) {
+        for (const id of resolveItemEntityIds(n)) found.add(id)
+        if (n.children && n.children.length > 0) walk(n.children)
+      }
+    }
+    walk(resolvedChildren ?? item.children ?? EmptyItems)
+  }
+
+  const target = found.size > 0
+    ? { anchor: own[0] ?? item.key ?? item.id, ids: Array.from(found) }
+    : null
+  // Lazily loaded children may still arrive; only cache once nothing is pending
+  if (item.subtreeEntityIds || !item.loadChildren || resolvedChildren) hoverTargetCache.set(item, target)
+  return target
 }
 
 /** Find the chain of items from root to the first item matching `targetId` (by id, key, or entityIds) */
@@ -215,6 +293,7 @@ const UnifiedTreeRow = React.memo(({
     [item, resolvedChildren]
   )
   const primaryEntityId = entityIds[0] ?? null
+  const hoverAnchor = primaryEntityId ?? item.key ?? item.id
   const hasEntity = entityIds.length > 0
   const hasVisibilityTargets = visibilityEntityIds.length > 0
 
@@ -228,14 +307,20 @@ const UnifiedTreeRow = React.memo(({
     primaryEntityId !== null && state.selectedNodePath.includes(primaryEntityId)
   )
   const isGlobalHovered = useStore(state =>
-    primaryEntityId !== null &&
-    (state.hoveredNodeId === primaryEntityId ||
-      entityIds.includes(state.hoveredNodeId ?? '') ||
-      (state.linkEntities && areLinked(state.hoveredNodeId, primaryEntityId)))
+    state.hoveredNodeId === hoverAnchor ||
+    (primaryEntityId !== null &&
+      (entityIds.includes(state.hoveredNodeId ?? '') ||
+        (state.linkEntities && areLinked(state.hoveredNodeId, primaryEntityId))))
   )
   const isTrailHovered = useExplorerStore(state => asSet(state.hoverTrailIds).has(item.id))
 
   const inactiveRevision = useEntityRegistry(state => state.inactiveRevision)
+  const registryRevision = useEntityRegistry(state => state.revision)
+  const entryState = useMemo(() => {
+    void inactiveRevision
+    void registryRevision
+    return getEntryState(item, entityIds)
+  }, [item, entityIds, inactiveRevision, registryRevision])
   const hiddenSet = useContext(HiddenSetContext)
   const isHidden = useMemo(() => {
     void hiddenSet
@@ -256,11 +341,12 @@ const UnifiedTreeRow = React.memo(({
   const isExpanded = useExplorerStore(state => asSet(state.expandedByTree[treeId] ?? EmptyIds).has(item.id))
   const isLoadingChildren = useExplorerStore(state => Boolean(state.loadingChildren[`${treeId}:${item.id}`]))
   const hasChildren = Boolean(item.hasChildren || (resolvedChildren && resolvedChildren.length > 0))
-  const isLeaf = item.kind === 'leaf' || (!hasChildren && hasEntity && !openTarget)
-  const isUnloaded = Boolean(item.unloaded)
+  const isUnloaded = Boolean(item.unloaded) || (!hasChildren && entryState === 'unavailable')
 
   const textRef = useRef<HTMLSpanElement>(null)
   const [isRowHovered, setIsRowHovered] = useState(false)
+  /** Whether this row announced the current hover (so leaving only clears its own) */
+  const didHoverRef = useRef(false)
   const isHovered = isRowHovered || isGlobalHovered
   const [laserPos, setLaserPos] = useState<{ top: number; left: number; height: number } | null>(null)
 
@@ -344,15 +430,14 @@ const UnifiedTreeRow = React.memo(({
           : (isHidden || isUnloaded ? 'var(--text-secondary)' : (isExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'))
       }
     />
-  ) : isLeaf ? (
-    <AssemblyIcon
-      size={14}
-      color={isSelected || isSelectedAncestor ? 'var(--accent-selection)' : (isHidden || isUnloaded ? 'var(--text-secondary)' : 'var(--tree-icon-leaf)')}
-    />
-  ) : openTarget ? (
-    <FileText size={13} color={isOpenTarget ? 'var(--text-interactive)' : 'var(--text-secondary)'} />
   ) : (
-    <span style={{ width: 14 }} />
+    entryIcon(item, entryState, isSelected || isSelectedAncestor ? 'var(--accent-selection)' : null, isHidden) ?? (
+      openTarget ? (
+        <FileText size={13} color={isOpenTarget ? 'var(--text-interactive)' : 'var(--text-secondary)'} />
+      ) : (
+        <span style={{ width: 14 }} />
+      )
+    )
   )
 
   const eyeIcon = isHidden ? (
@@ -395,7 +480,11 @@ const UnifiedTreeRow = React.memo(({
         }}
         onMouseEnter={(e) => {
           setIsRowHovered(true)
-          if (primaryEntityId) hoverEntity(primaryEntityId)
+          const target = getHoverTarget(item, resolvedChildren)
+          if (target) {
+            hoverEntity(target.anchor, target.ids)
+            didHoverRef.current = true
+          }
           if (!item.trailing && textRef.current && textRef.current.scrollWidth > textRef.current.clientWidth + 1) {
             const rect = e.currentTarget.getBoundingClientRect()
             setLaserPos({ top: rect.top, left: rect.left, height: rect.height })
@@ -403,7 +492,10 @@ const UnifiedTreeRow = React.memo(({
         }}
         onMouseLeave={() => {
           setIsRowHovered(false)
-          if (primaryEntityId) hoverEntity(null)
+          if (didHoverRef.current) {
+            hoverEntity(null)
+            didHoverRef.current = false
+          }
           setLaserPos(null)
         }}
       >
@@ -503,19 +595,20 @@ const UnifiedTreeRow = React.memo(({
  */
 const GuideSegment = React.memo(({
   label,
-  hoverId,
+  hover,
   top,
   height,
   left,
   onCollapse
 }: {
   label: string
-  hoverId: string | null
+  hover: HoverTarget | null
   top: number
   height: number
   left: number
   onCollapse: () => void
 }) => {
+  const hoverId = hover?.anchor ?? null
   const isGlobalHovered = useStore(state =>
     hoverId !== null &&
     (state.hoveredNodeId === hoverId || (state.linkEntities && areLinked(state.hoveredNodeId, hoverId)))
@@ -540,8 +633,8 @@ const GuideSegment = React.memo(({
           e.stopPropagation()
           onCollapse()
         }}
-        onMouseEnter={() => { if (hoverId) hoverEntity(hoverId) }}
-        onMouseLeave={() => { if (hoverId) hoverEntity(null) }}
+        onMouseEnter={() => { if (hover) hoverEntity(hover.anchor, hover.ids) }}
+        onMouseLeave={() => { if (hover) hoverEntity(null) }}
         title={`Click to collapse ${label}`}
       >
         <div
@@ -575,6 +668,7 @@ const HoverStackRow = ({
   const isExpanded = useExplorerStore(state => asSet(state.expandedByTree[treeId] ?? EmptyIds).has(item.id))
   const hasChildren = Boolean(item.hasChildren || (item.children && item.children.length > 0))
   const isLeaf = item.kind === 'leaf'
+  const entryState = getEntryState(item, resolveItemEntityIds(item))
 
   const rowRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
@@ -590,9 +684,7 @@ const HoverStackRow = ({
 
   const icon = hasChildren ? (
     <RegionIcon size={14} isExpanded={isExpanded} color={isExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'} />
-  ) : isLeaf ? (
-    <AssemblyIcon size={14} color="var(--tree-icon-leaf)" />
-  ) : null
+  ) : entryIcon(item, entryState, null, false)
 
   return (
     <>
@@ -953,7 +1045,7 @@ const ExplorerTreeView: React.FC<{
               <GuideSegment
                 key={r.item.id}
                 label={r.item.label}
-                hoverId={resolveItemEntityIds(r.item)[0] ?? null}
+                hover={getHoverTarget(r.item, getChildren(r.item))}
                 onCollapse={() => useExplorerStore.getState().toggleTreeNodeExpansion(tree.id, r.item.id)}
                 top={rowTop(r.index + 1)}
                 height={(r.end - r.index - 1) * ROW_H}

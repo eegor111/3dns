@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useMemo } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { GizmoHelper, GizmoViewport, Grid, Line } from '@react-three/drei'
+import { Grid, Line } from '@react-three/drei'
 import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
 import { useCameraStore } from './cameraStore'
@@ -15,7 +15,6 @@ export const CameraScene: React.FC = () => {
   const {
     showAxes,
     showGrid,
-    showGizmo,
     showVaporwaveChamber,
     showSelectionBounds,
     showTargetReticle,
@@ -31,7 +30,6 @@ export const CameraScene: React.FC = () => {
   } = useCameraStore(useShallow(state => ({
     showAxes: state.showAxes,
     showGrid: state.showGrid,
-    showGizmo: state.showGizmo,
     showVaporwaveChamber: state.showVaporwaveChamber,
     showSelectionBounds: state.showSelectionBounds,
     showTargetReticle: state.showTargetReticle,
@@ -50,7 +48,6 @@ export const CameraScene: React.FC = () => {
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
   const cutawayAnchor = useRenderStore(state => state.cutawayAnchor)
   const cutawayAlwaysOn = useRenderStore(state => state.cutawayAlwaysOn)
-  const postActive = useRenderStore(state => state.contoursEnabled || state.aoEnabled)
   const targetBounds = useStore(state => state.targetBounds)
   const selectedNodeId = useStore(state => state.selectedNodeId)
   const previewNodeId = useStore(state => state.previewNodeId)
@@ -349,16 +346,7 @@ export const CameraScene: React.FC = () => {
         />
       )}
 
-      {/* 7. Interactive Orientation Gizmo (Corner) */}
-      {/* Priority 2 while EffectComposer (priority 1) is mounted so the gizmo HUD draws on top instead of re-rendering the scene without post/tonemapping */}
-      {showGizmo && (
-        <GizmoHelper alignment="bottom-right" margin={[80, 80]} renderPriority={postActive ? 2 : 1}>
-          <GizmoViewport
-            axisColors={['#ff4d4d', '#4dff4d', '#4d94ff']}
-            labelColor="#ffffff"
-          />
-        </GizmoHelper>
-      )}
+      {/* 7. Pivot gizmo lives outside the scene now: see camera/PivotGizmo.tsx (SVG overlay, mounted in Viewport3D) */}
     </group>
   )
 }
