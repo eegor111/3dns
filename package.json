@@ -38,6 +38,8 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@emnapi/core": "^2.0.0-beta.2",
+    "@emnapi/runtime": "^2.0.0-beta.2",
     "@eslint/js": "^10.0.1",
     "@types/cytoscape": "^3.21.9",
     "@types/node": "^24.13.3",
