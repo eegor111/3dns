@@ -119,6 +119,24 @@ export interface RenderState {
   triggerResetView: () => void
 }
 
+/** Values that changed in v6; forced onto existing users once (see migrate). Keep in sync with the initial state below */
+const V6_DEFAULTS: Partial<RenderState> = {
+  cutawayAlwaysOn: true,
+  cutawayMode: 'hide-sight',
+  cutawayGhostEnabled: false,
+  matcapAngle: 265,
+  lookBrightness: 1.35,
+  lookShadowLift: 0.15,
+  rimStrength: 0.15,
+  rimPower: 4.75,
+  rimMode: 'glow',
+  contextFade: 0.6,
+  depthFade: 0.45,
+  depthFadeStart: 0.75,
+  highlightTint: 0.25,
+  aoRadius: 0.046
+}
+
 export const useRenderStore = create<RenderState>()(
   persist(
     (set) => ({
@@ -131,35 +149,35 @@ export const useRenderStore = create<RenderState>()(
 
       cutawayEnabled: true,
       cutawayAnchor: 'selection',
-      cutawayAlwaysOn: false,
-      cutawayMode: 'slice',
-      cutawayGhostEnabled: true,
+      cutawayAlwaysOn: true,
+      cutawayMode: 'hide-sight',
+      cutawayGhostEnabled: false,
       cutawayGhostOpacity: 0.15,
       cutawayGhostColor: '#B8C4CC',
       cutawayGhostFullAt: 2.0,
       cutawayGhostGoneAt: 1.0,
 
       matcapId: BUILTIN_MATCAP_ID,
-      matcapAngle: 0,
-      lookBrightness: 1,
-      lookShadowLift: 0,
-      rimStrength: 0,
-      rimPower: 2.5,
-      rimMode: 'ink',
+      matcapAngle: 265,
+      lookBrightness: 1.35,
+      lookShadowLift: 0.15,
+      rimStrength: 0.15,
+      rimPower: 4.75,
+      rimMode: 'glow',
       contextDesaturate: 0,
-      contextFade: 0,
-      depthFade: 0,
-      depthFadeStart: 0,
+      contextFade: 0.6,
+      depthFade: 0.45,
+      depthFadeStart: 0.75,
       depthFadeLength: 1,
       highlightFill: 'none',
-      highlightTint: 0.5,
+      highlightTint: 0.25,
 
       hullOutlineEnabled: true,
       hullOutlineOnHover: true,
       hullOutlineThickness: 3.5,
 
       aoEnabled: false,
-      aoRadius: 0.02,
+      aoRadius: 0.046,
       aoIntensity: 2,
       aoHalfRes: true,
       postMultisampling: 4,
@@ -189,7 +207,8 @@ export const useRenderStore = create<RenderState>()(
       // v1: inner walls (both faces) became the default; v2: Studio Contrast (#79) replaced #64 as default matcap;
       // v4: matcaps are local only (3DNS Studio + Blender greys); online library ids reset to the built-in one
       // v5: contour lines removed; highlight = own color + outside outline (3.5 px) by default
-      version: 5,
+      // v6: new look + cutaway defaults (V6_DEFAULTS)
+      version: 6,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<RenderState>
         if (version < 1) state.meshSide = 'double'
@@ -207,6 +226,7 @@ export const useRenderStore = create<RenderState>()(
             delete legacy[key]
           }
         }
+        if (version < 6) Object.assign(state, V6_DEFAULTS)
         return state as RenderState
       },
       // Diagnostic overlays (wireframe, points, phantom highlight) reset on reload so a debug view never sticks

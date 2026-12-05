@@ -81,21 +81,31 @@ export interface CameraState {
   setKeyboardZoomSpeed: (speed: number) => void
 }
 
+/** Values that changed in v1; forced onto existing users once (see migrate). Keep in sync with the initial state below */
+const V1_DEFAULTS: Partial<CameraState> = {
+  showAxes: false,
+  showSelectionBounds: false,
+  showCutawayHelper: false,
+  fov: 28,
+  smoothTime: 0.15,
+  touchpadPinchSpeed: 1.7
+}
+
 export const useCameraStore = create<CameraState>()(persist((set) => ({
-  showAxes: true,
+  showAxes: false,
   showGrid: false,
   showGizmo: true,
   showVaporwaveChamber: true, // Vaporwave laser grid floor and ceiling
-  showSelectionBounds: true,  // Bounding box, bounding sphere, and centroid
+  showSelectionBounds: false, // Bounding box, bounding sphere, and centroid
   showTargetReticle: true,    // Camera focal target indicator
-  showCutawayHelper: true,    // Active cutaway slice plane and anchor
+  showCutawayHelper: false,   // Active cutaway slice plane and anchor
   allowTilt: true, // Full 3D orbit on right drag (or Shift/Ctrl+Left drag)
-  fov: 50,
+  fov: 28,
   cameraPosition: [0, 1.0, 3],
   cameraTarget: [0, 1.0, 0],
 
   dollyToCursor: true,
-  smoothTime: 0.25,
+  smoothTime: 0.15,
   autoRotate: false,
   autoRotateSpeed: 1.0,
   rotateViewAction: null,
@@ -110,7 +120,7 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   mouseZoomSpeed: 1.0,
 
   touchpadScrollSpeed: 1.0,
-  touchpadPinchSpeed: 1.0,
+  touchpadPinchSpeed: 1.7,
   scrollInput: 'auto',
 
   keyboardEnabled: true,
@@ -163,6 +173,13 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   setKeyboardZoomSpeed: (keyboardZoomSpeed) => set({ keyboardZoomSpeed })
 }), {
   name: '3dns:camera',
+  // v1: new camera defaults (V1_DEFAULTS)
+  version: 1,
+  migrate: (persisted, version) => {
+    const state = (persisted ?? {}) as Partial<CameraState>
+    if (version < 1) Object.assign(state, V1_DEFAULTS)
+    return state as CameraState
+  },
   // Preferences persist; live telemetry and one-shot view commands do not
   partialize: (s) => ({
     showAxes: s.showAxes, showGrid: s.showGrid, showGizmo: s.showGizmo,

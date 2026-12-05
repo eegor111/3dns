@@ -105,7 +105,7 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
       customPalette: {},
       hideUnavailable: false,
       editChunkMode: false,
-      eyeTracking: false,
+      eyeTracking: true,
       chunkVersion: 0,
 
       toggleSystem: (systemId, forceValue) => {
@@ -171,10 +171,12 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
     {
       name: '3dns:zanatomy',
       // v2: default systems = everything except muscular; drop saved toggles once so they apply
-      version: 2,
+      // v3: eye tracking on by default
+      version: 3,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<ZAnatomyState>
         if (version < 2) state.visibleSystems = {}
+        if (version < 3) state.eyeTracking = true
         return state as ZAnatomyState
       },
       partialize: (state) => ({

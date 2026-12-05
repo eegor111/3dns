@@ -3,6 +3,7 @@ import type { SettingSpec } from '@core/types'
 import { bind, read } from '@core/store'
 import { useRenderStore, type RenderState } from '../renderStore'
 import { MatcapControl } from './MatcapControl'
+import { BUILTIN_MATCAP_ID } from './matcapLibrary'
 
 /**
  * Look playground: every visual aid as a setting on the core render store.
@@ -18,25 +19,25 @@ type LookKey = Exclude<keyof RenderState, `set${string}`>
 
 /** Defaults the Reset button restores (mirrors renderStore's initial values) */
 const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
-  matcapId: 79,
-  matcapAngle: 0,
-  lookBrightness: 1,
-  lookShadowLift: 0,
-  rimStrength: 0,
-  rimPower: 2.5,
-  rimMode: 'ink',
+  matcapId: BUILTIN_MATCAP_ID,
+  matcapAngle: 265,
+  lookBrightness: 1.35,
+  lookShadowLift: 0.15,
+  rimStrength: 0.15,
+  rimPower: 4.75,
+  rimMode: 'glow',
   contextDesaturate: 0,
-  contextFade: 0,
-  depthFade: 0,
-  depthFadeStart: 0,
+  contextFade: 0.6,
+  depthFade: 0.45,
+  depthFadeStart: 0.75,
   depthFadeLength: 1,
   highlightFill: 'none',
-  highlightTint: 0.5,
+  highlightTint: 0.25,
   hullOutlineEnabled: true,
   hullOutlineOnHover: true,
   hullOutlineThickness: 3.5,
   aoEnabled: false,
-  aoRadius: 0.02,
+  aoRadius: 0.046,
   aoIntensity: 2,
   aoHalfRes: true,
   postMultisampling: 4
