@@ -95,7 +95,7 @@ export const useExtensionStore = create<ExtensionState>()(persist((set, get) => 
 }), {
   // Keep persisted storage key so existing users retain their enabled/disabled extension choices
   name: '3dns:modules',
-  version: 4,
+  version: 5,
   migrate: (persisted, version) => {
     const legacy = persisted as { activeExtensions?: Record<string, boolean>; activeModules?: Record<string, boolean> } | undefined;
     const active = { ...(legacy?.activeExtensions ?? legacy?.activeModules ?? {}) };
@@ -109,6 +109,10 @@ export const useExtensionStore = create<ExtensionState>()(persist((set, get) => 
     }
     if (version < 4) {
       delete active['connectome'];
+    }
+    if (version < 5) {
+      // AI agent became off by default; switch it off once for existing users
+      active['agent'] = false;
     }
     return { activeExtensions: active };
   },

@@ -170,6 +170,13 @@ export const useZAnatomyStore = create<ZAnatomyState>()(
     }),
     {
       name: '3dns:zanatomy',
+      // v2: default systems = everything except muscular; drop saved toggles once so they apply
+      version: 2,
+      migrate: (persisted, version) => {
+        const state = (persisted ?? {}) as Partial<ZAnatomyState>
+        if (version < 2) state.visibleSystems = {}
+        return state as ZAnatomyState
+      },
       partialize: (state) => ({
         visibleSystems: state.visibleSystems,
         chunkMode: state.chunkMode,

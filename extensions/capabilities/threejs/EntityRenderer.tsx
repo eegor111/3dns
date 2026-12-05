@@ -52,7 +52,7 @@ function applyVertexColorsToMesh(mesh: THREE.Mesh, vertexColors: EntityVertexCol
 import { FRAME_PADDING } from './CameraController'
 import {
   applyLook, setLookTint,
-  HIGHLIGHT_SELECT_LAYER, HIGHLIGHT_HOVER_LAYER, HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR, HIGHLIGHT_MARKED_COLOR
+  HIGHLIGHT_SELECT_COLOR, HIGHLIGHT_HOVER_COLOR, HIGHLIGHT_MARKED_COLOR
 } from './look/lookMaterial'
 import { BUILTIN_MATCAP_ID, BUILTIN_MATCAP_URL, getMatcap } from './look/matcapLibrary'
 import { registerAuditScene } from './meshAudit'
@@ -331,7 +331,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   }), [])
 
   // Dedicated highlight materials. They keep vertex colors so the fill can be solid (tint mix 1,
-  // the classic neon look), a tint over the entity's own color, or none (contour lines only).
+  // the classic neon look), a tint over the entity's own color, or none (outside outline only).
   const hoverMaterial = useMemo(() => {
     const mat = new THREE.MeshMatcapMaterial({
       matcap: matcap,
@@ -671,12 +671,8 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
 
   // Helper to determine and assign the material for a mesh based on state priority
   const applyMaterialToMesh = (mesh: THREE.Mesh, isSelected: boolean, isHovered: boolean, isMarked = false) => {
-    // Highlight layers feed the contour pass; cut-away and phantom-flagged meshes never outline
+    // Cut-away and phantom-flagged meshes never outline
     const canHighlight = !mesh.userData.cutHidden && !(highlightUnmapped && mesh.userData.isUnmapped)
-    if (canHighlight && isSelected) mesh.layers.enable(HIGHLIGHT_SELECT_LAYER)
-    else mesh.layers.disable(HIGHLIGHT_SELECT_LAYER)
-    if (canHighlight && isHovered && !isSelected) mesh.layers.enable(HIGHLIGHT_HOVER_LAYER)
-    else mesh.layers.disable(HIGHLIGHT_HOVER_LAYER)
 
     const isTranslucentSurface = mesh.userData.surfaceKind === 'glass' || mesh.userData.surfaceKind === 'clear'
 

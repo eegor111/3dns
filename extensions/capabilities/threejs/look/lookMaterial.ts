@@ -14,12 +14,8 @@ import { useThemeStore } from '@core/store'
  *               never faded, so the focus stays readable.
  */
 
-/** Layers a mesh joins while highlighted; the contour pass renders only these */
-export const HIGHLIGHT_SELECT_LAYER = 11
-export const HIGHLIGHT_HOVER_LAYER = 12
-
 /**
- * Highlight colors, shared by the fill materials and the contour lines. They come from theme roles
+ * Highlight colors, shared by the fill materials and the outside outline. They come from theme roles
  * (the same cyan as the selection in every panel), read once when the 3D code loads.
  */
 const theme = useThemeStore.getState()

@@ -67,9 +67,13 @@ export const zanatomyGroups: ZAnatomyNode[] = Object.entries(jsonModules)
   })
   .filter((sys): sys is ZAnatomyNode => Boolean(sys))
 
-/** Until the user toggles systems explicitly, only the nervous system loads by default */
-export const isZAnatomyGroupVisibleByDefault = (group: { id: string; name: string }): boolean =>
-  group.name.toLowerCase().includes('nervous')
+/** Systems that load until the user toggles them explicitly (matched against the system name) */
+const DEFAULT_VISIBLE_SYSTEMS = ['visceral', 'cardiovascular', 'nervous', 'skeletal', 'joints', 'lymphoid']
+
+export const isZAnatomyGroupVisibleByDefault = (group: { id: string; name: string }): boolean => {
+  const name = group.name.toLowerCase()
+  return DEFAULT_VISIBLE_SYSTEMS.some(key => name.includes(key))
+}
 
 /** The node's id and the ids of everything below it */
 export const collectIds = (node: ZAnatomyNode): string[] => {

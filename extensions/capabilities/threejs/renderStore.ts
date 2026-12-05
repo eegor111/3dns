@@ -84,23 +84,6 @@ export interface RenderState {
   /** Outside outline thickness in CSS pixels */
   hullOutlineThickness: number
 
-  /** Post: contour lines on highlighted entities (outline + occluding contours) */
-  contoursEnabled: boolean
-  /** Also draw contours on the hovered entity */
-  contoursOnHover: boolean
-  /** Draw the outer outline */
-  contourSilhouette: boolean
-  /** Draw sharp creases (normal breaks), not just depth jumps */
-  contourCreases: boolean
-  /** Line width in device pixels */
-  contourThickness: number
-  /** Depth jump that counts as a contour, relative to distance (0.02 = 2 %) */
-  contourDepthThreshold: number
-  /** Normal break that counts as a crease, in degrees */
-  contourCreaseAngle: number
-  /** Contour lines hidden behind other geometry */
-  contourHidden: 'hide' | 'xray' | 'show'
-
   /** Post: screen-space ambient occlusion (N8AO) */
   aoEnabled: boolean
   /** AO sampling radius in meters (scene units) */
@@ -168,21 +151,12 @@ export const useRenderStore = create<RenderState>()(
       depthFade: 0,
       depthFadeStart: 0,
       depthFadeLength: 1,
-      highlightFill: 'solid',
+      highlightFill: 'none',
       highlightTint: 0.5,
 
-      hullOutlineEnabled: false,
+      hullOutlineEnabled: true,
       hullOutlineOnHover: true,
-      hullOutlineThickness: 2.5,
-
-      contoursEnabled: false,
-      contoursOnHover: true,
-      contourSilhouette: true,
-      contourCreases: false,
-      contourThickness: 1.5,
-      contourDepthThreshold: 0.02,
-      contourCreaseAngle: 40,
-      contourHidden: 'xray',
+      hullOutlineThickness: 3.5,
 
       aoEnabled: false,
       aoRadius: 0.02,
@@ -214,7 +188,8 @@ export const useRenderStore = create<RenderState>()(
       name: '3dns:render',
       // v1: inner walls (both faces) became the default; v2: Studio Contrast (#79) replaced #64 as default matcap;
       // v4: matcaps are local only (3DNS Studio + Blender greys); online library ids reset to the built-in one
-      version: 4,
+      // v5: contour lines removed; highlight = own color + outside outline (3.5 px) by default
+      version: 5,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<RenderState>
         if (version < 1) state.meshSide = 'double'
@@ -222,6 +197,15 @@ export const useRenderStore = create<RenderState>()(
         if (version < 4) {
           if (state.matcapId === undefined || !isKnownMatcap(state.matcapId)) state.matcapId = BUILTIN_MATCAP_ID
           delete (state as Record<string, unknown>).curatedMatcapIds
+        }
+        if (version < 5) {
+          state.highlightFill = 'none'
+          state.hullOutlineEnabled = true
+          state.hullOutlineThickness = 3.5
+          const legacy = state as Record<string, unknown>
+          for (const key of ['contoursEnabled', 'contoursOnHover', 'contourSilhouette', 'contourCreases', 'contourThickness', 'contourDepthThreshold', 'contourCreaseAngle', 'contourHidden']) {
+            delete legacy[key]
+          }
         }
         return state as RenderState
       },
@@ -255,14 +239,6 @@ export const useRenderStore = create<RenderState>()(
         hullOutlineEnabled: state.hullOutlineEnabled,
         hullOutlineOnHover: state.hullOutlineOnHover,
         hullOutlineThickness: state.hullOutlineThickness,
-        contoursEnabled: state.contoursEnabled,
-        contoursOnHover: state.contoursOnHover,
-        contourSilhouette: state.contourSilhouette,
-        contourCreases: state.contourCreases,
-        contourThickness: state.contourThickness,
-        contourDepthThreshold: state.contourDepthThreshold,
-        contourCreaseAngle: state.contourCreaseAngle,
-        contourHidden: state.contourHidden,
         aoEnabled: state.aoEnabled,
         aoRadius: state.aoRadius,
         aoIntensity: state.aoIntensity,

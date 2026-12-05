@@ -1,4 +1,4 @@
-import { Highlighter, PenLine, Focus, Sun, Mountain, Layers2, RotateCcw, Sparkles } from 'lucide-react'
+import { Highlighter, Focus, Sun, Mountain, Layers2, RotateCcw, Sparkles } from 'lucide-react'
 import type { SettingSpec } from '@core/types'
 import { bind, read } from '@core/store'
 import { useRenderStore, type RenderState } from '../renderStore'
@@ -30,19 +30,11 @@ const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
   depthFade: 0,
   depthFadeStart: 0,
   depthFadeLength: 1,
-  highlightFill: 'solid',
+  highlightFill: 'none',
   highlightTint: 0.5,
-  hullOutlineEnabled: false,
+  hullOutlineEnabled: true,
   hullOutlineOnHover: true,
-  hullOutlineThickness: 2.5,
-  contoursEnabled: false,
-  contoursOnHover: true,
-  contourSilhouette: true,
-  contourCreases: false,
-  contourThickness: 1.5,
-  contourDepthThreshold: 0.02,
-  contourCreaseAngle: 40,
-  contourHidden: 'xray',
+  hullOutlineThickness: 3.5,
   aoEnabled: false,
   aoRadius: 0.02,
   aoIntensity: 2,
@@ -53,7 +45,6 @@ const LOOK_DEFAULTS: Partial<Pick<RenderState, LookKey>> = {
 export const resetLook = () => useRenderStore.setState(LOOK_DEFAULTS)
 
 const hullOn = bind(useRenderStore, 'hullOutlineEnabled')
-const contoursOn = bind(useRenderStore, 'contoursEnabled')
 const aoOn = bind(useRenderStore, 'aoEnabled')
 
 export const lookSettings: SettingSpec[] = [
@@ -65,7 +56,7 @@ export const lookSettings: SettingSpec[] = [
         options: [
           { value: 'solid', label: 'Solid', title: 'Flat highlight color (original look)' },
           { value: 'tint', label: 'Tint', title: 'Highlight color over the structure\'s own color' },
-          { value: 'none', label: 'None', title: 'Own color; rely on contour lines' }
+          { value: 'none', label: 'None', title: 'Own color; rely on the outside outline' }
         ],
         bind: bind(useRenderStore, 'highlightFill')
       },
@@ -85,35 +76,6 @@ export const lookSettings: SettingSpec[] = [
       },
       { kind: 'toggle', id: 'hullOutlineOnHover', label: 'On hover too', showIf: hullOn, bind: bind(useRenderStore, 'hullOutlineOnHover') },
       { kind: 'slider', id: 'hullOutlineThickness', label: 'Thickness', min: 1, max: 6, step: 0.5, unit: 'px', showIf: hullOn, bind: bind(useRenderStore, 'hullOutlineThickness') }
-    ]
-  },
-  {
-    kind: 'group', id: 'contours', title: 'Contour lines', icon: PenLine, aside: 'Medium', collapsible: true, children: [
-      { kind: 'toggle', id: 'contoursEnabled', label: 'Contour lines', description: 'Outline and inner crests of the selected structure', bind: contoursOn },
-      { kind: 'toggle', id: 'contoursOnHover', label: 'On hover too', showIf: contoursOn, bind: bind(useRenderStore, 'contoursOnHover') },
-      { kind: 'toggle', id: 'contourSilhouette', label: 'Outer outline', showIf: contoursOn, bind: bind(useRenderStore, 'contourSilhouette') },
-      { kind: 'slider', id: 'contourThickness', label: 'Thickness', min: 1, max: 4, step: 0.5, unit: 'px', showIf: contoursOn, bind: bind(useRenderStore, 'contourThickness') },
-      {
-        kind: 'slider', id: 'contourDepthThreshold', label: 'Crest sensitivity',
-        description: 'Depth jump that counts as a crest, relative to distance. Lower draws more lines',
-        min: 0.005, max: 0.2, step: 0.005, format: (v) => `${(v * 100).toFixed(1)}%`, ends: ['More lines', 'Fewer'],
-        showIf: contoursOn, bind: bind(useRenderStore, 'contourDepthThreshold')
-      },
-      { kind: 'toggle', id: 'contourCreases', label: 'Sharp creases', description: 'Also draw where the surface folds sharply without a depth jump', showIf: contoursOn, bind: bind(useRenderStore, 'contourCreases') },
-      {
-        kind: 'slider', id: 'contourCreaseAngle', label: 'Crease angle', min: 10, max: 90, step: 5, unit: '°',
-        showIf: read(useRenderStore, s => s.contoursEnabled && s.contourCreases),
-        bind: bind(useRenderStore, 'contourCreaseAngle')
-      },
-      {
-        kind: 'choice', id: 'contourHidden', label: 'Hidden lines',
-        options: [
-          { value: 'hide', label: 'Hide', title: 'Lines behind other structures are not drawn' },
-          { value: 'xray', label: 'X-ray', title: 'Lines behind other structures are dimmed' },
-          { value: 'show', label: 'Show', title: 'Lines draw through everything' }
-        ],
-        showIf: contoursOn, bind: bind(useRenderStore, 'contourHidden')
-      }
     ]
   },
   {

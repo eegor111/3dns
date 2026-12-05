@@ -45,7 +45,7 @@ export const threejsSettings: ExtensionSettingsSection = {
           kind: 'choice',
           id: 'postMultisampling',
           label: 'Post anti-aliasing',
-          description: 'Used while contours or ambient occlusion are on; replaces the canvas\' own anti-aliasing',
+          description: 'Used while ambient occlusion is on; replaces the canvas\' own anti-aliasing',
           options: [
             { value: 0, label: 'Off' },
             { value: 2, label: '2×' },

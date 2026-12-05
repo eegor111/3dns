@@ -9,6 +9,7 @@ export const AgentExtension: ExtensionManifest = {
   description: 'Interactive AI assistant panel powered by Gemini.',
   icon: Bot,
   category: 'tools',
+  defaultActive: false,
   sidebarPanels: [
     {
       id: 'agent',
