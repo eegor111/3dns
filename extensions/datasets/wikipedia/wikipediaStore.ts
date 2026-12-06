@@ -4,7 +4,8 @@ import { findNodeAndPath, getIdsWithPrefix, hierarchyData, resolveEntityKey, tra
 
 /**
  * Standalone Wikipedia dataset extension (CC BY-SA 4.0 texts, CC0-1.0 title links).
- * Reads only `public/data/wikipedia/{links.json, texts.json, sections.json}`, lazy-loaded on first use.
+ * Reads `public/data/wikipedia/{links.json, articles.json}` on first use, then one
+ * `articles/<pageid>.json` per article when it is opened (lead, priority sections, term mentions).
  * `links.json` is keyed by canonical FIPAT key or `wikidata:<QID>`.
  */
 
@@ -14,11 +15,19 @@ export interface WikipediaLink {
   section?: string
 }
 
-export interface WikipediaText {
-  text: string
-  pageid: number
-  revid: number | null
-  retrieved: string
+/** A structure or substance named in a text, by character offsets into that text (unchecked matches). */
+export interface WikipediaMention {
+  start: number
+  end: number
+  key?: string
+  substance?: string
+  how: string
+}
+
+/** Index entry: which file holds the article, plus a short lead excerpt for search. */
+export interface WikipediaArticleMeta {
+  id: number
+  excerpt?: string
 }
 
 /** One priority section (function / wiring / innervation) of an article; sub-headings are `=== X ===` lines. */
@@ -26,24 +35,34 @@ export interface WikipediaSection {
   heading: string
   group: 'function' | 'wiring' | 'innervation'
   text: string
+  mentions: WikipediaMention[]
 }
 
-/** Priority sections of one article, already ordered for its group (neuro: function first; body: innervation first). */
-export interface WikipediaArticleSections {
-  group: 'neuro' | 'body'
+/** One packed article file: lead text and priority sections (already ordered for its group), each with mentions. */
+export interface WikipediaArticle {
+  title: string
   pageid: number
-  revid: number | null
-  retrieved: string
-  sections: WikipediaSection[]
+  revid?: number | null
+  retrieved?: string
+  text?: string
+  mentions?: WikipediaMention[]
+  group?: 'neuro' | 'body'
+  sectionsRevid?: number | null
+  sections?: WikipediaSection[]
 }
+
+type ArticleEntry = WikipediaArticle | 'loading' | 'error'
 
 interface WikipediaState {
   status: 'idle' | 'loading' | 'ready' | 'error'
   links: Record<string, WikipediaLink>
-  texts: Record<string, WikipediaText>
-  sections: Record<string, WikipediaArticleSections>
+  /** Article index by title (articles.json). */
+  articles: Record<string, WikipediaArticleMeta>
+  /** Opened articles by title. */
+  loaded: Record<string, ArticleEntry>
   licence: { licence: string; url: string } | null
   load: () => Promise<void>
+  loadArticle: (title: string) => Promise<void>
 }
 
 const FIPAT_KEY_RE = /^(TNA|TA2):\d+(?:\.[lr])?$/
@@ -80,8 +99,8 @@ export function resolveWikipediaKey(entityId: string | null | undefined): string
 export const useWikipediaStore = create<WikipediaState>((set, get) => ({
   status: 'idle',
   links: {},
-  texts: {},
-  sections: {},
+  articles: {},
+  loaded: {},
   licence: null,
   load: async () => {
     if (get().status === 'ready') return
@@ -91,32 +110,27 @@ export const useWikipediaStore = create<WikipediaState>((set, get) => ({
       try {
         const json = (path: string) =>
           fetch(dataUrl(path)).then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        const [linksDoc, textsDoc, sectionsDoc] = await Promise.all([
-          json('links.json'),
-          json('texts.json'),
-          json('sections.json').catch(() => null)
-        ])
+        const [linksDoc, indexDoc] = await Promise.all([json('links.json'), json('articles.json')])
         const links: Record<string, WikipediaLink> = linksDoc?.links ?? {}
-        const texts: Record<string, WikipediaText> = textsDoc?.texts ?? {}
-        const sections: Record<string, WikipediaArticleSections> = sectionsDoc?.sections ?? {}
+        const articles: Record<string, WikipediaArticleMeta> = indexDoc?.articles ?? {}
 
         set({
           status: 'ready',
           links,
-          texts,
-          sections,
-          licence: textsDoc?.licence_url
-            ? { licence: 'CC BY-SA 4.0', url: textsDoc.licence_url }
-            : { licence: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
+          articles,
+          licence: {
+            licence: 'CC BY-SA 4.0',
+            url: indexDoc?.licence_url ?? 'https://creativecommons.org/licenses/by-sa/4.0/'
+          }
         })
 
-        const wikiSources = Object.entries(texts).map(([title, item]) => ({
+        const wikiSources = Object.entries(articles).map(([title, item]) => ({
           id: `wikipedia:${title}`,
           title,
           topics: [],
           url: `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`,
           kind: 'wikipedia',
-          excerpt: item.text ? item.text.slice(0, 200) : undefined
+          excerpt: item.excerpt
         }))
         useTopicRegistry.getState().registerSources(wikiSources, 'wikipedia')
       } catch (e) {
@@ -126,18 +140,32 @@ export const useWikipediaStore = create<WikipediaState>((set, get) => ({
       }
     })())
     return loadPromise
+  },
+  loadArticle: async (title: string) => {
+    const meta = get().articles[title]
+    if (!meta || get().loaded[title]) return
+    set(s => ({ loaded: { ...s.loaded, [title]: 'loading' } }))
+    try {
+      const r = await fetch(dataUrl(`articles/${meta.id}.json`))
+      if (!r.ok) throw new Error(String(r.status))
+      const article = (await r.json()) as WikipediaArticle
+      set(s => ({ loaded: { ...s.loaded, [title]: article } }))
+    } catch (e) {
+      console.warn(`[wikipedia] Failed to load article "${title}":`, e)
+      set(s => ({ loaded: { ...s.loaded, [title]: 'error' } }))
+    }
   }
 }))
 
 /**
  * For a 3D mesh without its own Wikipedia article: find the nearest ancestor group in the
- * loaded entity tree (below the body-system root) that has an article text.
+ * loaded entity tree (below the body-system root) that has a saved article.
  */
 export function findGroupArticle(
   entityId: string | null,
   links: Record<string, WikipediaLink>,
-  texts: Record<string, WikipediaText>
-): { group: string; title: string; text: WikipediaText } | undefined {
+  articles: Record<string, WikipediaArticleMeta>
+): { group: string; title: string } | undefined {
   if (!entityId || FIPAT_KEY_RE.test(entityId)) return undefined
   const path = findNodeAndPath(hierarchyData, entityId)?.path ?? []
   const systemKey = path[1]?.structure as string | undefined
@@ -145,12 +173,8 @@ export function findGroupArticle(
     const key = path[i].structure as string | undefined
     if (!key || key === systemKey) continue
     const link = links[key]
-    if (link && link.kind !== 'section' && texts[link.title]) {
-      return {
-        group: (path[i].name as string) || link.title,
-        title: link.title,
-        text: texts[link.title]
-      }
+    if (link && link.kind !== 'section' && articles[link.title]) {
+      return { group: (path[i].name as string) || link.title, title: link.title }
     }
   }
   return undefined

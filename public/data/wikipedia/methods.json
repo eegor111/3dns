@@ -1,6 +1,6 @@
 {
   "title": "English Wikipedia anatomy summaries",
-  "dataset": "# English Wikipedia anatomy summaries\n\nSTEP_ORDER: build\n\n## Monument\n\nEnglish Wikipedia is the largest collaboratively written reference work in history, maintained by\nvolunteer editors, clinicians, and educators under an open share-alike licence. Anchoring its articles\nto canonical FIPAT identifiers gives learners quick, plain-language anatomical orientation alongside\nexact revision links back to the source article.\n\n- **Built from:** English Wikipedia Action API (`en.wikipedia.org/w/api.php`, TextExtracts & Revisions)\n- **People:** English Wikipedia volunteer editors and WikiProject Anatomy contributors\n- **Years:** Launched 2001; exact article revision IDs (`oldid`) pinned per extract\n- **Scale:** Thousands of anatomical articles, redirects, and section links covering whole-body and neuroanatomical structures\n- **Links:** [English Wikipedia](https://en.wikipedia.org) · [WikiProject Anatomy](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Anatomy) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\n## What the source contains\n\n- Full encyclopedia articles, redirect tables, section anchors, and exact revision histories for\n  anatomical structures across the human body.\n\n## What we took, and why\n\n- Canonical FIPAT key (`TNA:<uid>` / `TA2:<id>`) → English Wikipedia article, redirect, or section link\n  (`links.json` and `maps/structures_links.tsv`), found via Wikidata English sitelinks first and\n  anatomical-filtered title lookup second.\n- `wikidata:<QID>` → English Wikipedia article for Wikidata items no FIPAT key covers (mostly FMA-only\n  structures via `bundles/wikidata/maps/fma.sssom.tsv`). The app reaches these from any ID in the same\n  crosswalk cluster.\n- Plain-text article lead extracts keyed by article title (`texts.json`) with exact `pageid` and\n  `revid` (`oldid`) so every excerpt links back to the exact CC BY-SA 4.0 version copied.\n- **Left out:** article wikitext markup, references/citations, images, and full article bodies (planned\n  for a future section-level reader redesign).\n\n## Outputs\n\n- `bundles/wikipedia/maps/structures_links.tsv`: FIPAT key → Wikipedia article title, kind, and section.\n- `public/data/wikipedia/links.json`: compact app link lookup keyed by canonical FIPAT ID.\n- `public/data/wikipedia/texts.json`: plain-text lead extracts keyed by article title (CC BY-SA 4.0).\n- `bundles/wikipedia/reports/build_report.json`: coverage counts by namespace and link kind.\n\n## Version\n\nFetched via the English Wikipedia Action API and cached locally under `.temp/source_cache/` by\n`pipeline/lib/wiki_client.py`; every entry in `public/data/wikipedia/texts.json` pins its exact `revid`\nand retrieval date.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **Title links (`structures_links.tsv`, `links.json`):** CC0 1.0 (factual title mappings).\n- **Article texts (`texts.json`):** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/),\n  with per-article `oldid` attribution link.\n\n## Requires\n\n- `fipat`: canonical FIPAT trees (`public/data/fipat/{tna_tree.json, ta2_tree.json}`).\n- `wikidata`: `bundles/wikidata/maps/*.sssom.tsv` (`structures.sssom.tsv` for FIPAT keys,\n  `fma.sssom.tsv` for FMA-only structures) for Wikidata QID sitelink resolution.\n\n## Rebuild\n\n```\npython bundles/wikipedia/scripts/build.py\npython pipeline/methods.py wikipedia\n```\n\n## Known gaps\n\n- Currently stores lead sections only (`exintro=1`); future redesign will extract relevant body sections\n  and provide a dedicated reader view.\n- Section redirects (`kind: \"section\"`) link out without pulling lead text, since a broader article's\n  lead is not about the specific sub-structure.\n- Automated title matches are unreviewed.\n",
+  "dataset": "# English Wikipedia anatomy summaries\n\nSTEP_ORDER: build, link_terms\n\n## Monument\n\nEnglish Wikipedia is the largest collaboratively written reference work in history, maintained by\nvolunteer editors, clinicians, and educators under an open share-alike licence. Anchoring its articles\nto canonical FIPAT identifiers gives learners quick, plain-language anatomical orientation alongside\nexact revision links back to the source article.\n\n- **Built from:** English Wikipedia Action API (`en.wikipedia.org/w/api.php`, TextExtracts & Revisions)\n- **People:** English Wikipedia volunteer editors and WikiProject Anatomy contributors\n- **Years:** Launched 2001; exact article revision IDs (`oldid`) pinned per extract\n- **Scale:** Thousands of anatomical articles, redirects, and section links covering whole-body and neuroanatomical structures\n- **Links:** [English Wikipedia](https://en.wikipedia.org) · [WikiProject Anatomy](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Anatomy) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)\n\n## What the source contains\n\n- Full encyclopedia articles, redirect tables, section anchors, and exact revision histories for\n  anatomical structures across the human body.\n\n## What we took, and why\n\n- Canonical FIPAT key (`TNA:<uid>` / `TA2:<id>`) → English Wikipedia article, redirect, or section link\n  (`links.json` and `maps/structures_links.tsv`), found via Wikidata English sitelinks first and\n  anatomical-filtered title lookup second.\n- `wikidata:<QID>` → English Wikipedia article for Wikidata items no FIPAT key covers (mostly FMA-only\n  structures via `bundles/wikidata/maps/fma.sssom.tsv`). The app reaches these from any ID in the same\n  crosswalk cluster.\n- Plain-text article lead extracts keyed by article title (`extracts/texts.json`) with exact `pageid` and\n  `revid` (`oldid`) so every excerpt links back to the exact CC BY-SA 4.0 version copied.\n- Priority sections (`extracts/sections.json`): headings Function / Functions / Physiology, Connections /\n  Afferents / Efferents / Projections, and Innervation / Nerve supply (25+ words; sub-headings kept as\n  `=== X ===` lines). Ordered per article: \"neuro\" articles (linked from a TNA key, or a TA2 key under\n  nervous system / sense organs) put function first; \"body\" articles put innervation first. Why: the\n  lead says what a part is; for a nervous-system-centric atlas, what it does and how it is wired or\n  innervated matters more.\n- Term mentions (`link_terms`): structure and substance names in each lead and section, found with\n  the OpenStax Pass A matcher (FIPAT names/synonyms + substances, generic words like \"process\" or\n  \"back\" skipped when alone). Stored as character offsets next to the text, so the wording stays\n  exactly as copied. Unchecked: no second pass yet.\n- **Left out:** article wikitext markup, references/citations, images, and all other sections. Full\n  articles are read live from the Wikipedia API in the app.\n\n## Outputs\n\n- `bundles/wikipedia/maps/structures_links.tsv`: FIPAT key → Wikipedia article title, kind, and section.\n- `public/data/wikipedia/links.json`: compact app link lookup keyed by canonical FIPAT ID.\n- `bundles/wikipedia/extracts/{texts,sections}.json`: fetched leads and priority sections by title\n  (CC BY-SA 4.0); input to `link_terms`, not shipped to the app.\n- `public/data/wikipedia/articles.json`: title -> `{id, excerpt}` index (CC BY-SA 4.0 excerpts).\n- `public/data/wikipedia/articles/<pageid>.json`: one article's lead, sections and term mentions,\n  with `revid` (CC BY-SA 4.0). Loaded only when opened.\n- `bundles/wikipedia/reports/mentions_report.json`: mention counts.\n- `bundles/wikipedia/reports/build_report.json`: coverage counts by namespace and link kind.\n\n## Version\n\nFetched via the English Wikipedia Action API and cached locally under `.temp/source_cache/` by\n`pipeline/lib/wiki_client.py`; every entry in `extracts/texts.json` pins its exact `revid`\nand retrieval date.\n\n## Licences\n\n- **Code (scripts):** same as the 3DNS repository (MIT intended).\n- **Title links (`structures_links.tsv`, `links.json`):** CC0 1.0 (factual title mappings).\n- **Article texts (`extracts/*.json`, `articles.json`, `articles/*.json`):** [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/),\n  with per-article `oldid` attribution link.\n\n## Requires\n\n- `fipat`: canonical FIPAT trees (`public/data/fipat/{tna_tree.json, ta2_tree.json}`).\n- `wikidata`: `bundles/wikidata/maps/*.sssom.tsv` (`structures.sssom.tsv` for FIPAT keys,\n  `fma.sssom.tsv` for FMA-only structures) for Wikidata QID sitelink resolution.\n\n## Rebuild\n\n```\npython bundles/wikipedia/scripts/build.py\npython bundles/wikipedia/scripts/link_terms.py\npython pipeline/methods.py wikipedia\n```\n\n## Known gaps\n\n- Wikidata-only articles (FMA structures without a FIPAT key, e.g. Glia) always count as \"body\";\n  checking FMA's own hierarchy would fix that.\n- ~33% of neuro articles and ~28% of body articles have only a lead section.\n- Section redirects (`kind: \"section\"`) link out without pulling lead text, since a broader article's\n  lead is not about the specific sub-structure.\n- Automated title matches are unreviewed.\n- Term mentions are unchecked (OpenStax shows only mentions its AI pass agreed with; Wikipedia shows all).\n- `link_terms` imports the matcher from `bundles/openstax/scripts/link_openstax.py`; moving it to\n  `pipeline/lib/` would let this bundle run without the OpenStax bundle.\n",
   "methods_doc": null,
   "monument": {
     "Story": "English Wikipedia is the largest collaboratively written reference work in history, maintained by volunteer editors, clinicians, and educators under an open share-alike licence. Anchoring its articles to canonical FIPAT identifiers gives learners quick, plain-language anatomical orientation alongside exact revision links back to the source article.",
@@ -12,20 +12,20 @@
   },
   "about": "How the wikipedia data was made. Generated by pipeline/methods.py from the bundle's scripts, inputs and reports; do not edit.",
   "bundle": "wikipedia",
-  "generated": "2026-12-05",
-  "commit": "a61dbf15f52834d21c77dcc75d1fdd30ae024a5c",
+  "generated": "2026-12-06",
+  "commit": "4d1eca2d0da0362057c9bd09d7a852fa2e32ca72",
   "repo": "https://github.com/eegor111/3dns",
   "steps": [
     {
       "script": "bundles/wikipedia/scripts/build.py",
-      "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py",
+      "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py",
       "doc": {
         "summary": "Canonical FIPAT structure keys (TNA:<uid> / TA2:<id>) -> English Wikipedia: which article each\nstructure uses, and the article's lead section as plain text.",
         "Why": "Wikipedia provides readable summaries for students. Texts are CC BY-SA 4.0, so they live in\ntheir own bundle, never mixed with other sources. Keyed by article title, so structures that\nshare an article share one text, while links.json points canonical FIPAT keys at titles.",
         "How": "1. Load all canonical FIPAT structures (kind=\"structure\") from\n   public/data/fipat/{tna_tree.json, ta2_tree.json}.\n2. Load canonical key -> Wikidata QID from bundles/wikidata/maps/structures.sssom.tsv.\n3. Find Wikipedia links:\n   a) If the structure's Wikidata item has an English Wikipedia sitelink -> use that title\n      (classifying redirects and section redirects cleanly).\n   b) Otherwise try the structure's canonical English name as a Wikipedia title, keeping it\n      only when the resolved page (or redirect target) is an anatomical Wikidata item (and\n      for Wikidata-matched keys, only if it is the same QID or a redirect).\n   c) Every other Wikidata item in bundles/wikidata/maps/*.sssom.tsv (e.g. FMA-only structures\n      from fma.sssom.tsv) with an English Wikipedia sitelink -> link keyed `wikidata:<QID>`.\n      The app reaches it from any ID in the same crosswalk cluster. Skipped when it is the\n      same article a FIPAT key already links.\n4. Fetch plain-text lead extracts (TextExtracts API, 20 per request, cached in\n   .temp/source_cache) with exact revision IDs for CC BY-SA 4.0 attribution.\n5. Sections: fetch each article's full plain text (1 per request, cached), cut it at headings\n   (a heading keeps its sub-headings), and keep only headings on the priority list\n   (function / wiring / innervation, >= MIN_SECTION_WORDS words). Order them per article\n   group: \"neuro\" (linked from a TNA key, or a TA2 key under nervous system / sense organs)\n   puts function first; \"body\" puts innervation first. Full articles are read live in the app.",
         "Requires": "fipat-build, wikidata-map-structures.",
         "Sources": "- public/data/fipat/{tna_tree.json, ta2_tree.json} (FIPAT/IFAA, CC BY-ND 4.0)\n- bundles/wikidata/maps/*.sssom.tsv (CC0-1.0)\n- English Wikipedia API + Wikidata SPARQL via pipeline/lib/wiki_client.py, cached in\n  .temp/source_cache.",
-        "Outputs": "- bundles/wikipedia/maps/structures_links.tsv (key -> name, title, kind, section)\n- public/data/wikipedia/links.json (for the app: key -> title, kind, section)\n- public/data/wikipedia/texts.json (for the app: title -> lead text; CC BY-SA 4.0)\n- public/data/wikipedia/sections.json (for the app: title -> priority sections; CC BY-SA 4.0)\n- bundles/wikipedia/reports/build_report.json",
+        "Outputs": "- bundles/wikipedia/maps/structures_links.tsv (key -> name, title, kind, section)\n- public/data/wikipedia/links.json (for the app: key -> title, kind, section)\n- bundles/wikipedia/extracts/texts.json (title -> lead text; CC BY-SA 4.0; packed per article by link_terms.py)\n- bundles/wikipedia/extracts/sections.json (title -> priority sections; CC BY-SA 4.0; packed by link_terms.py)\n- bundles/wikipedia/reports/build_report.json",
         "Usage": "python bundles/wikipedia/scripts/build.py"
       },
       "step": {
@@ -44,8 +44,8 @@
         },
         "outputs": {
           "links": "bundles/wikipedia/maps/structures_links.tsv",
-          "texts": "public/data/wikipedia/texts.json",
-          "sections": "public/data/wikipedia/sections.json",
+          "texts": "bundles/wikipedia/extracts/texts.json",
+          "sections": "bundles/wikipedia/extracts/sections.json",
           "app_links": "public/data/wikipedia/links.json",
           "report": "bundles/wikipedia/reports/build_report.json"
         }
@@ -58,7 +58,7 @@
             107,
             115
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L107-L115"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L107-L115"
         },
         {
           "name": "load_fipat_names",
@@ -67,7 +67,7 @@
             118,
             149
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L118-L149"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L118-L149"
         },
         {
           "name": "wikidata_qids",
@@ -76,7 +76,7 @@
             152,
             162
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L152-L162"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L152-L162"
         },
         {
           "name": "find_links",
@@ -85,7 +85,7 @@
             165,
             199
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L165-L199"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L165-L199"
         },
         {
           "name": "all_wikidata_qids",
@@ -94,7 +94,7 @@
             202,
             212
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L202-L212"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L202-L212"
         },
         {
           "name": "enwiki_sitelinks",
@@ -103,7 +103,7 @@
             215,
             233
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L215-L233"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L215-L233"
         },
         {
           "name": "find_wikidata_links",
@@ -112,7 +112,7 @@
             236,
             252
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L236-L252"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L236-L252"
         },
         {
           "name": "fetch_texts",
@@ -121,7 +121,7 @@
             255,
             290
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L255-L290"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L255-L290"
         },
         {
           "name": "neuro_keys",
@@ -130,7 +130,7 @@
             293,
             310
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L293-L310"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L293-L310"
         },
         {
           "name": "split_sections",
@@ -139,7 +139,7 @@
             313,
             332
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L313-L332"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L313-L332"
         },
         {
           "name": "fetch_sections",
@@ -148,7 +148,7 @@
             335,
             370
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L335-L370"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L335-L370"
         },
         {
           "name": "main",
@@ -157,7 +157,68 @@
             373,
             508
           ],
-          "url": "https://github.com/eegor111/3dns/blob/a61dbf15f52834d21c77dcc75d1fdd30ae024a5c/bundles/wikipedia/scripts/build.py#L373-L508"
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/build.py#L373-L508"
+        }
+      ]
+    },
+    {
+      "script": "bundles/wikipedia/scripts/link_terms.py",
+      "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/link_terms.py",
+      "doc": {
+        "summary": "Pack saved Wikipedia extracts into one small file per article, with hoverable term mentions.",
+        "Why": "The app used to load every lead and section at once (~5 MB). One file per article loads only\nwhat is opened, and keeps each text next to the positions of its structure/substance mentions.",
+        "How": "1. Build the OpenStax Pass A dictionary (FIPAT names/synonyms + substances; no book index).\n2. For every article in bundles/wikipedia/extracts/{texts.json, sections.json}: match the lead\n   and each priority section; write public/data/wikipedia/articles/<pageid>.json.\n3. Write public/data/wikipedia/articles.json: title -> {id, excerpt} for lookups and search.\nNo network. Mentions are unchecked (no second pass yet).",
+        "Requires": "wikipedia-build, fipat-build. Reuses bundles/openstax/scripts/link_openstax.py code.",
+        "Outputs": "- public/data/wikipedia/articles.json (index; CC BY-SA 4.0 excerpts)\n- public/data/wikipedia/articles/<pageid>.json (text + mentions; CC BY-SA 4.0 texts)\n- bundles/wikipedia/reports/mentions_report.json (counts)",
+        "Usage": "python bundles/wikipedia/scripts/link_terms.py"
+      },
+      "step": {
+        "name": "wikipedia-link-terms",
+        "requires": [
+          "fipat-build",
+          "wikipedia-build"
+        ],
+        "sources": {
+          "tna_tree": "public/data/fipat/tna_tree.json",
+          "ta2_tree": "public/data/fipat/ta2_tree.json",
+          "wikidata_map": "bundles/wikidata/maps/structures.sssom.tsv",
+          "substances": "public/data/substances.json",
+          "texts": "bundles/wikipedia/extracts/texts.json",
+          "sections": "bundles/wikipedia/extracts/sections.json"
+        },
+        "outputs": {
+          "index": "public/data/wikipedia/articles.json",
+          "articles": "public/data/wikipedia/articles",
+          "report": "bundles/wikipedia/reports/mentions_report.json"
+        }
+      },
+      "functions": [
+        {
+          "name": "link_text",
+          "does": "Return mentions in one text field: {start, end, key | substance, how}.",
+          "lines": [
+            67,
+            80
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/link_terms.py#L67-L80"
+        },
+        {
+          "name": "write_json",
+          "does": "",
+          "lines": [
+            83,
+            85
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/link_terms.py#L83-L85"
+        },
+        {
+          "name": "main",
+          "does": "",
+          "lines": [
+            88,
+            156
+          ],
+          "url": "https://github.com/eegor111/3dns/blob/4d1eca2d0da0362057c9bd09d7a852fa2e32ca72/bundles/wikipedia/scripts/link_terms.py#L88-L156"
         }
       ]
     }
@@ -183,6 +244,23 @@
         "structures_links.tsv": 310279,
         "sections.json": 2359913
       }
+    },
+    "bundles/wikipedia/reports/mentions_report.json": {
+      "articles": 3834,
+      "mentions": 61878,
+      "uniqueKeys": 3716,
+      "uniqueSubstances": 382,
+      "byHow": {
+        "substance-synonym": 3265,
+        "substance-name": 4017,
+        "structure-variant": 3718,
+        "substance-variant": 292,
+        "structure-synonym": 6806,
+        "wikipedia-article": 5127,
+        "structure-name": 38653
+      },
+      "topKeys (count)": 30,
+      "topSubstances (count)": 30
     }
   }
 }

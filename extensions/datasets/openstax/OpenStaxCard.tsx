@@ -92,7 +92,7 @@ export const OpenStaxCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const bookUrl = section.source.bookUrl || linksMeta?.bookUrl || DEFAULT_BOOK_URL
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-strong)', minWidth: 0 }}>
           <BookOpen size={12} color="var(--text-secondary)" style={{ flexShrink: 0 }} />

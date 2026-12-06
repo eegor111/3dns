@@ -145,6 +145,14 @@ D_BIO_SUGAR_KEYS = {
     "d-mannose", "d-xylose",
 }
 
+# Official FIPAT names that are also everyday or generic words. Never matched alone
+# ("process" -> apophysis, "back", "base" -> metacarpal base); still matched inside longer
+# phrases ("spinous process", "base of skull"). Measured on Wikipedia extracts, 2026-12-06.
+GENERIC_STRUCTURE_WORDS = {
+    "process", "processes", "back", "backs", "layer", "layers", "base", "bases",
+    "head", "heads", "attachment", "attachments", "compartment", "compartments",
+}
+
 # Match ranks: smaller number wins when two rules nominate the same phrase or span.
 RANK_STRUCTURE_NAME = 0
 RANK_STRUCTURE_SHORT = 1
@@ -273,7 +281,7 @@ def build_structure_candidates(structures):
     def nominate(tokens, key, term_label, how, rank):
         if not tokens:
             return
-        if len(tokens) == 1 and len(tokens[0]) < 3:
+        if len(tokens) == 1 and (len(tokens[0]) < 3 or tokens[0] in GENERIC_STRUCTURE_WORDS):
             return
         entry = buckets.setdefault(tokens, {})
         existing = entry.get(key)

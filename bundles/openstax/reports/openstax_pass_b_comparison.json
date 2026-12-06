@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-25",
+  "generated": "2026-12-06",
   "passA": {
-    "date": "2026-11-25",
+    "date": "2026-12-06",
     "commit": "5ae32b3f4bc24ed003e91dc38bf47dba80751044"
   },
   "passB": {
@@ -9,17 +9,17 @@
     "runDate": "2026-11-12"
   },
   "legacyTranslation": {
-    "translatedMentions": 3296,
-    "unmappedLegacyKeys": 53,
-    "unmappedLegacyMentions": 81
+    "translatedMentions": 3297,
+    "unmappedLegacyKeys": 52,
+    "unmappedLegacyMentions": 80
   },
   "counts": {
-    "agreed": 3683,
-    "passAOnly": 4841,
+    "agreed": 3684,
+    "passAOnly": 4410,
     "passBOnly": 1824
   },
   "sectionsCompared": 198,
-  "flagsGenerated": 6665,
+  "flagsGenerated": 6234,
   "perSection": [
     {
       "sectionId": "m45981",
@@ -30,7 +30,7 @@
     {
       "sectionId": "m45983",
       "agreed": 4,
-      "passAOnly": 17,
+      "passAOnly": 16,
       "passBOnly": 2
     },
     {
@@ -42,7 +42,7 @@
     {
       "sectionId": "m45986",
       "agreed": 6,
-      "passAOnly": 19,
+      "passAOnly": 17,
       "passBOnly": 13
     },
     {
@@ -54,211 +54,211 @@
     {
       "sectionId": "m45989",
       "agreed": 16,
-      "passAOnly": 16,
+      "passAOnly": 14,
       "passBOnly": 17
     },
     {
       "sectionId": "m45990",
       "agreed": 17,
-      "passAOnly": 48,
+      "passAOnly": 42,
       "passBOnly": 1
     },
     {
       "sectionId": "m45991",
       "agreed": 5,
-      "passAOnly": 11,
+      "passAOnly": 10,
       "passBOnly": 2
     },
     {
       "sectionId": "m45996",
       "agreed": 4,
-      "passAOnly": 9,
+      "passAOnly": 8,
       "passBOnly": 0
     },
     {
       "sectionId": "m45998",
       "agreed": 3,
-      "passAOnly": 11,
+      "passAOnly": 9,
       "passBOnly": 0
     },
     {
       "sectionId": "m46000",
       "agreed": 7,
-      "passAOnly": 7,
+      "passAOnly": 6,
       "passBOnly": 1
     },
     {
       "sectionId": "m46004",
       "agreed": 3,
-      "passAOnly": 12,
+      "passAOnly": 11,
       "passBOnly": 7
     },
     {
       "sectionId": "m46006",
       "agreed": 19,
-      "passAOnly": 18,
+      "passAOnly": 16,
       "passBOnly": 9
     },
     {
       "sectionId": "m46008",
       "agreed": 48,
-      "passAOnly": 26,
+      "passAOnly": 21,
       "passBOnly": 5
     },
     {
       "sectionId": "m46016",
       "agreed": 0,
-      "passAOnly": 9,
+      "passAOnly": 8,
       "passBOnly": 4
     },
     {
       "sectionId": "m46021",
       "agreed": 21,
-      "passAOnly": 15,
+      "passAOnly": 11,
       "passBOnly": 6
     },
     {
       "sectionId": "m46023",
       "agreed": 20,
-      "passAOnly": 19,
+      "passAOnly": 17,
       "passBOnly": 7
     },
     {
       "sectionId": "m46032",
       "agreed": 12,
-      "passAOnly": 4,
+      "passAOnly": 1,
       "passBOnly": 2
     },
     {
       "sectionId": "m46034",
       "agreed": 2,
-      "passAOnly": 8,
+      "passAOnly": 6,
       "passBOnly": 4
     },
     {
       "sectionId": "m46036",
       "agreed": 2,
-      "passAOnly": 12,
+      "passAOnly": 10,
       "passBOnly": 3
     },
     {
       "sectionId": "m46045",
       "agreed": 0,
-      "passAOnly": 4,
+      "passAOnly": 3,
       "passBOnly": 0
     },
     {
       "sectionId": "m46046",
       "agreed": 8,
-      "passAOnly": 23,
+      "passAOnly": 21,
       "passBOnly": 5
     },
     {
       "sectionId": "m46048",
       "agreed": 21,
-      "passAOnly": 25,
+      "passAOnly": 21,
       "passBOnly": 6
     },
     {
       "sectionId": "m46049",
       "agreed": 19,
-      "passAOnly": 40,
+      "passAOnly": 38,
       "passBOnly": 5
     },
     {
       "sectionId": "m46055",
       "agreed": 2,
-      "passAOnly": 11,
+      "passAOnly": 10,
       "passBOnly": 7
     },
     {
       "sectionId": "m46057",
       "agreed": 6,
-      "passAOnly": 8,
+      "passAOnly": 6,
       "passBOnly": 4
     },
     {
       "sectionId": "m46058",
       "agreed": 16,
-      "passAOnly": 19,
+      "passAOnly": 18,
       "passBOnly": 7
     },
     {
       "sectionId": "m46059",
       "agreed": 0,
-      "passAOnly": 4,
+      "passAOnly": 2,
       "passBOnly": 1
     },
     {
       "sectionId": "m46060",
       "agreed": 18,
-      "passAOnly": 43,
+      "passAOnly": 41,
       "passBOnly": 8
     },
     {
       "sectionId": "m46062",
       "agreed": 5,
-      "passAOnly": 41,
+      "passAOnly": 37,
       "passBOnly": 7
     },
     {
       "sectionId": "m46064",
       "agreed": 15,
-      "passAOnly": 29,
+      "passAOnly": 26,
       "passBOnly": 9
     },
     {
       "sectionId": "m46066",
       "agreed": 6,
-      "passAOnly": 25,
+      "passAOnly": 21,
       "passBOnly": 6
     },
     {
       "sectionId": "m46073",
       "agreed": 9,
-      "passAOnly": 10,
+      "passAOnly": 8,
       "passBOnly": 2
     },
     {
       "sectionId": "m46281",
       "agreed": 9,
-      "passAOnly": 52,
+      "passAOnly": 48,
       "passBOnly": 9
     },
     {
       "sectionId": "m46282",
       "agreed": 13,
-      "passAOnly": 24,
+      "passAOnly": 23,
       "passBOnly": 5
     },
     {
       "sectionId": "m46290",
       "agreed": 2,
-      "passAOnly": 3,
+      "passAOnly": 2,
       "passBOnly": 3
     },
     {
       "sectionId": "m46295",
       "agreed": 11,
-      "passAOnly": 13,
+      "passAOnly": 12,
       "passBOnly": 10
     },
     {
       "sectionId": "m46301",
       "agreed": 11,
-      "passAOnly": 36,
+      "passAOnly": 33,
       "passBOnly": 9
     },
     {
       "sectionId": "m46305",
       "agreed": 19,
-      "passAOnly": 25,
+      "passAOnly": 24,
       "passBOnly": 12
     },
     {
       "sectionId": "m46308",
       "agreed": 6,
-      "passAOnly": 12,
+      "passAOnly": 8,
       "passBOnly": 6
     },
     {
@@ -270,25 +270,25 @@
     {
       "sectionId": "m46316",
       "agreed": 22,
-      "passAOnly": 39,
+      "passAOnly": 36,
       "passBOnly": 11
     },
     {
       "sectionId": "m46319",
       "agreed": 23,
-      "passAOnly": 40,
+      "passAOnly": 37,
       "passBOnly": 19
     },
     {
       "sectionId": "m46325",
       "agreed": 18,
-      "passAOnly": 14,
+      "passAOnly": 13,
       "passBOnly": 10
     },
     {
       "sectionId": "m46335",
       "agreed": 10,
-      "passAOnly": 23,
+      "passAOnly": 21,
       "passBOnly": 12
     },
     {
@@ -300,103 +300,103 @@
     {
       "sectionId": "m46341",
       "agreed": 14,
-      "passAOnly": 23,
+      "passAOnly": 20,
       "passBOnly": 7
     },
     {
       "sectionId": "m46342",
       "agreed": 2,
-      "passAOnly": 15,
+      "passAOnly": 14,
       "passBOnly": 4
     },
     {
       "sectionId": "m46344",
       "agreed": 17,
-      "passAOnly": 29,
+      "passAOnly": 26,
       "passBOnly": 6
     },
     {
       "sectionId": "m46347",
       "agreed": 7,
-      "passAOnly": 13,
+      "passAOnly": 12,
       "passBOnly": 4
     },
     {
       "sectionId": "m46348",
       "agreed": 15,
-      "passAOnly": 26,
+      "passAOnly": 23,
       "passBOnly": 7
     },
     {
       "sectionId": "m46350",
       "agreed": 17,
-      "passAOnly": 22,
+      "passAOnly": 18,
       "passBOnly": 2
     },
     {
       "sectionId": "m46352",
       "agreed": 17,
-      "passAOnly": 69,
+      "passAOnly": 63,
       "passBOnly": 7
     },
     {
       "sectionId": "m46353",
       "agreed": 28,
-      "passAOnly": 41,
+      "passAOnly": 37,
       "passBOnly": 18
     },
     {
       "sectionId": "m46355",
       "agreed": 34,
-      "passAOnly": 130,
+      "passAOnly": 124,
       "passBOnly": 21
     },
     {
       "sectionId": "m46364",
       "agreed": 20,
-      "passAOnly": 58,
+      "passAOnly": 55,
       "passBOnly": 11
     },
     {
       "sectionId": "m46368",
       "agreed": 23,
-      "passAOnly": 68,
+      "passAOnly": 64,
       "passBOnly": 11
     },
     {
       "sectionId": "m46370",
       "agreed": 3,
-      "passAOnly": 20,
+      "passAOnly": 19,
       "passBOnly": 5
     },
     {
       "sectionId": "m46374",
       "agreed": 13,
-      "passAOnly": 41,
+      "passAOnly": 37,
       "passBOnly": 2
     },
     {
       "sectionId": "m46375",
       "agreed": 14,
-      "passAOnly": 57,
+      "passAOnly": 55,
       "passBOnly": 4
     },
     {
       "sectionId": "m46376",
       "agreed": 3,
-      "passAOnly": 40,
+      "passAOnly": 36,
       "passBOnly": 13
     },
     {
       "sectionId": "m46377",
       "agreed": 49,
-      "passAOnly": 98,
+      "passAOnly": 93,
       "passBOnly": 26
     },
     {
       "sectionId": "m46381",
       "agreed": 13,
-      "passAOnly": 31,
+      "passAOnly": 30,
       "passBOnly": 2
     },
     {
@@ -414,43 +414,43 @@
     {
       "sectionId": "m46388",
       "agreed": 2,
-      "passAOnly": 16,
+      "passAOnly": 12,
       "passBOnly": 4
     },
     {
       "sectionId": "m46392",
       "agreed": 15,
-      "passAOnly": 71,
+      "passAOnly": 66,
       "passBOnly": 17
     },
     {
       "sectionId": "m46394",
       "agreed": 37,
-      "passAOnly": 75,
+      "passAOnly": 71,
       "passBOnly": 17
     },
     {
       "sectionId": "m46398",
       "agreed": 21,
-      "passAOnly": 50,
+      "passAOnly": 47,
       "passBOnly": 9
     },
     {
       "sectionId": "m46400",
       "agreed": 28,
-      "passAOnly": 32,
+      "passAOnly": 27,
       "passBOnly": 14
     },
     {
       "sectionId": "m46402",
       "agreed": 7,
-      "passAOnly": 12,
+      "passAOnly": 11,
       "passBOnly": 8
     },
     {
       "sectionId": "m46403",
       "agreed": 10,
-      "passAOnly": 27,
+      "passAOnly": 24,
       "passBOnly": 11
     },
     {
@@ -462,25 +462,25 @@
     {
       "sectionId": "m46407",
       "agreed": 3,
-      "passAOnly": 9,
+      "passAOnly": 7,
       "passBOnly": 3
     },
     {
       "sectionId": "m46408",
       "agreed": 16,
-      "passAOnly": 15,
+      "passAOnly": 13,
       "passBOnly": 9
     },
     {
       "sectionId": "m46409",
       "agreed": 20,
-      "passAOnly": 13,
+      "passAOnly": 10,
       "passBOnly": 5
     },
     {
       "sectionId": "m46411",
       "agreed": 24,
-      "passAOnly": 30,
+      "passAOnly": 27,
       "passBOnly": 8
     },
     {
@@ -492,85 +492,85 @@
     {
       "sectionId": "m46414",
       "agreed": 26,
-      "passAOnly": 21,
+      "passAOnly": 19,
       "passBOnly": 20
     },
     {
       "sectionId": "m46415",
       "agreed": 0,
-      "passAOnly": 4,
+      "passAOnly": 3,
       "passBOnly": 5
     },
     {
       "sectionId": "m46416",
       "agreed": 16,
-      "passAOnly": 8,
+      "passAOnly": 7,
       "passBOnly": 12
     },
     {
       "sectionId": "m46424",
       "agreed": 25,
-      "passAOnly": 12,
+      "passAOnly": 11,
       "passBOnly": 11
     },
     {
       "sectionId": "m46427",
       "agreed": 15,
-      "passAOnly": 33,
+      "passAOnly": 29,
       "passBOnly": 6
     },
     {
       "sectionId": "m46429",
       "agreed": 10,
-      "passAOnly": 36,
+      "passAOnly": 34,
       "passBOnly": 3
     },
     {
       "sectionId": "m46430",
       "agreed": 8,
-      "passAOnly": 5,
+      "passAOnly": 4,
       "passBOnly": 5
     },
     {
       "sectionId": "m46431",
       "agreed": 17,
-      "passAOnly": 16,
+      "passAOnly": 13,
       "passBOnly": 11
     },
     {
       "sectionId": "m46432",
       "agreed": 18,
-      "passAOnly": 5,
+      "passAOnly": 4,
       "passBOnly": 5
     },
     {
       "sectionId": "m46433",
       "agreed": 7,
-      "passAOnly": 5,
+      "passAOnly": 4,
       "passBOnly": 4
     },
     {
       "sectionId": "m46434",
       "agreed": 33,
-      "passAOnly": 7,
+      "passAOnly": 4,
       "passBOnly": 17
     },
     {
       "sectionId": "m46435",
       "agreed": 9,
-      "passAOnly": 9,
+      "passAOnly": 8,
       "passBOnly": 8
     },
     {
       "sectionId": "m46438",
       "agreed": 13,
-      "passAOnly": 12,
+      "passAOnly": 10,
       "passBOnly": 4
     },
     {
       "sectionId": "m46443",
       "agreed": 27,
-      "passAOnly": 16,
+      "passAOnly": 12,
       "passBOnly": 12
     },
     {
@@ -582,25 +582,25 @@
     {
       "sectionId": "m46447",
       "agreed": 19,
-      "passAOnly": 11,
+      "passAOnly": 6,
       "passBOnly": 8
     },
     {
       "sectionId": "m46450",
       "agreed": 3,
-      "passAOnly": 10,
+      "passAOnly": 9,
       "passBOnly": 3
     },
     {
       "sectionId": "m46451",
       "agreed": 36,
-      "passAOnly": 10,
+      "passAOnly": 8,
       "passBOnly": 11
     },
     {
       "sectionId": "m46456",
       "agreed": 7,
-      "passAOnly": 10,
+      "passAOnly": 7,
       "passBOnly": 10
     },
     {
@@ -612,13 +612,13 @@
     {
       "sectionId": "m46462",
       "agreed": 29,
-      "passAOnly": 9,
+      "passAOnly": 7,
       "passBOnly": 7
     },
     {
       "sectionId": "m46466",
       "agreed": 25,
-      "passAOnly": 7,
+      "passAOnly": 5,
       "passBOnly": 13
     },
     {
@@ -630,25 +630,25 @@
     {
       "sectionId": "m46470",
       "agreed": 9,
-      "passAOnly": 19,
+      "passAOnly": 16,
       "passBOnly": 5
     },
     {
       "sectionId": "m46473",
       "agreed": 5,
-      "passAOnly": 16,
+      "passAOnly": 12,
       "passBOnly": 6
     },
     {
       "sectionId": "m46476",
       "agreed": 13,
-      "passAOnly": 25,
+      "passAOnly": 22,
       "passBOnly": 11
     },
     {
       "sectionId": "m46478",
       "agreed": 14,
-      "passAOnly": 18,
+      "passAOnly": 15,
       "passBOnly": 12
     },
     {
@@ -660,85 +660,85 @@
     {
       "sectionId": "m46482",
       "agreed": 38,
-      "passAOnly": 43,
+      "passAOnly": 38,
       "passBOnly": 33
     },
     {
       "sectionId": "m46484",
       "agreed": 50,
-      "passAOnly": 49,
+      "passAOnly": 47,
       "passBOnly": 41
     },
     {
       "sectionId": "m46485",
       "agreed": 30,
-      "passAOnly": 62,
+      "passAOnly": 60,
       "passBOnly": 22
     },
     {
       "sectionId": "m46487",
       "agreed": 20,
-      "passAOnly": 57,
+      "passAOnly": 52,
       "passBOnly": 14
     },
     {
       "sectionId": "m46489",
       "agreed": 34,
-      "passAOnly": 22,
+      "passAOnly": 21,
       "passBOnly": 13
     },
     {
       "sectionId": "m46492",
       "agreed": 4,
-      "passAOnly": 9,
+      "passAOnly": 7,
       "passBOnly": 1
     },
     {
       "sectionId": "m46493",
       "agreed": 30,
-      "passAOnly": 10,
+      "passAOnly": 9,
       "passBOnly": 9
     },
     {
       "sectionId": "m46495",
       "agreed": 43,
-      "passAOnly": 59,
+      "passAOnly": 55,
       "passBOnly": 37
     },
     {
       "sectionId": "m46496",
       "agreed": 34,
-      "passAOnly": 32,
+      "passAOnly": 29,
       "passBOnly": 10
     },
     {
       "sectionId": "m46498",
       "agreed": 15,
-      "passAOnly": 20,
+      "passAOnly": 18,
       "passBOnly": 4
     },
     {
       "sectionId": "m46500",
       "agreed": 21,
-      "passAOnly": 26,
+      "passAOnly": 23,
       "passBOnly": 12
     },
     {
       "sectionId": "m46501",
       "agreed": 45,
-      "passAOnly": 18,
+      "passAOnly": 16,
       "passBOnly": 4
     },
     {
       "sectionId": "m46502",
       "agreed": 30,
-      "passAOnly": 19,
+      "passAOnly": 15,
       "passBOnly": 6
     },
     {
       "sectionId": "m46503",
       "agreed": 30,
-      "passAOnly": 13,
+      "passAOnly": 11,
       "passBOnly": 6
     },
     {
@@ -756,61 +756,61 @@
     {
       "sectionId": "m46506",
       "agreed": 43,
-      "passAOnly": 35,
+      "passAOnly": 32,
       "passBOnly": 16
     },
     {
       "sectionId": "m46509",
       "agreed": 18,
-      "passAOnly": 18,
+      "passAOnly": 15,
       "passBOnly": 5
     },
     {
       "sectionId": "m46511",
       "agreed": 41,
-      "passAOnly": 75,
+      "passAOnly": 71,
       "passBOnly": 17
     },
     {
       "sectionId": "m46512",
       "agreed": 45,
-      "passAOnly": 54,
+      "passAOnly": 50,
       "passBOnly": 8
     },
     {
       "sectionId": "m46517",
       "agreed": 28,
-      "passAOnly": 25,
+      "passAOnly": 22,
       "passBOnly": 7
     },
     {
       "sectionId": "m46518",
       "agreed": 6,
-      "passAOnly": 14,
+      "passAOnly": 13,
       "passBOnly": 3
     },
     {
       "sectionId": "m46521",
       "agreed": 8,
-      "passAOnly": 7,
+      "passAOnly": 5,
       "passBOnly": 2
     },
     {
       "sectionId": "m46523",
       "agreed": 4,
-      "passAOnly": 3,
+      "passAOnly": 2,
       "passBOnly": 1
     },
     {
       "sectionId": "m46524",
       "agreed": 7,
-      "passAOnly": 10,
+      "passAOnly": 9,
       "passBOnly": 2
     },
     {
       "sectionId": "m46526",
       "agreed": 12,
-      "passAOnly": 8,
+      "passAOnly": 6,
       "passBOnly": 5
     },
     {
@@ -822,97 +822,97 @@
     {
       "sectionId": "m46531",
       "agreed": 8,
-      "passAOnly": 17,
+      "passAOnly": 14,
       "passBOnly": 6
     },
     {
       "sectionId": "m46533",
       "agreed": 52,
-      "passAOnly": 60,
+      "passAOnly": 56,
       "passBOnly": 31
     },
     {
       "sectionId": "m46535",
       "agreed": 26,
-      "passAOnly": 22,
+      "passAOnly": 18,
       "passBOnly": 5
     },
     {
       "sectionId": "m46545",
       "agreed": 12,
-      "passAOnly": 9,
+      "passAOnly": 8,
       "passBOnly": 5
     },
     {
       "sectionId": "m46548",
       "agreed": 28,
-      "passAOnly": 50,
+      "passAOnly": 47,
       "passBOnly": 17
     },
     {
       "sectionId": "m46549",
       "agreed": 17,
-      "passAOnly": 19,
+      "passAOnly": 18,
       "passBOnly": 10
     },
     {
       "sectionId": "m46551",
       "agreed": 17,
-      "passAOnly": 32,
+      "passAOnly": 30,
       "passBOnly": 7
     },
     {
       "sectionId": "m46553",
       "agreed": 77,
-      "passAOnly": 76,
+      "passAOnly": 73,
       "passBOnly": 28
     },
     {
       "sectionId": "m46557",
       "agreed": 32,
-      "passAOnly": 57,
+      "passAOnly": 54,
       "passBOnly": 23
     },
     {
       "sectionId": "m46558",
       "agreed": 5,
-      "passAOnly": 6,
+      "passAOnly": 4,
       "passBOnly": 1
     },
     {
       "sectionId": "m46560",
       "agreed": 13,
-      "passAOnly": 4,
+      "passAOnly": 3,
       "passBOnly": 3
     },
     {
       "sectionId": "m46561",
       "agreed": 12,
-      "passAOnly": 16,
+      "passAOnly": 15,
       "passBOnly": 12
     },
     {
       "sectionId": "m46563",
       "agreed": 31,
-      "passAOnly": 50,
+      "passAOnly": 45,
       "passBOnly": 10
     },
     {
       "sectionId": "m46566",
       "agreed": 15,
-      "passAOnly": 13,
+      "passAOnly": 11,
       "passBOnly": 7
     },
     {
       "sectionId": "m46569",
       "agreed": 5,
-      "passAOnly": 5,
+      "passAOnly": 4,
       "passBOnly": 2
     },
     {
       "sectionId": "m46571",
       "agreed": 13,
-      "passAOnly": 15,
+      "passAOnly": 13,
       "passBOnly": 10
     },
     {
@@ -924,49 +924,49 @@
     {
       "sectionId": "m46574",
       "agreed": 37,
-      "passAOnly": 56,
+      "passAOnly": 54,
       "passBOnly": 17
     },
     {
       "sectionId": "m46577",
       "agreed": 70,
-      "passAOnly": 84,
+      "passAOnly": 79,
       "passBOnly": 37
     },
     {
       "sectionId": "m46579",
       "agreed": 35,
-      "passAOnly": 41,
+      "passAOnly": 38,
       "passBOnly": 23
     },
     {
       "sectionId": "m46581",
       "agreed": 27,
-      "passAOnly": 27,
+      "passAOnly": 25,
       "passBOnly": 14
     },
     {
       "sectionId": "m46582",
       "agreed": 41,
-      "passAOnly": 43,
+      "passAOnly": 42,
       "passBOnly": 24
     },
     {
       "sectionId": "m46583",
       "agreed": 11,
-      "passAOnly": 18,
+      "passAOnly": 17,
       "passBOnly": 5
     },
     {
       "sectionId": "m46586",
       "agreed": 7,
-      "passAOnly": 16,
+      "passAOnly": 14,
       "passBOnly": 5
     },
     {
       "sectionId": "m46587",
       "agreed": 23,
-      "passAOnly": 21,
+      "passAOnly": 19,
       "passBOnly": 13
     },
     {
@@ -990,7 +990,7 @@
     {
       "sectionId": "m46597",
       "agreed": 28,
-      "passAOnly": 36,
+      "passAOnly": 32,
       "passBOnly": 10
     },
     {
@@ -1002,79 +1002,79 @@
     {
       "sectionId": "m46603",
       "agreed": 41,
-      "passAOnly": 33,
+      "passAOnly": 30,
       "passBOnly": 20
     },
     {
       "sectionId": "m46604",
       "agreed": 20,
-      "passAOnly": 45,
+      "passAOnly": 41,
       "passBOnly": 12
     },
     {
       "sectionId": "m46607",
       "agreed": 66,
-      "passAOnly": 56,
+      "passAOnly": 54,
       "passBOnly": 22
     },
     {
       "sectionId": "m46610",
       "agreed": 10,
-      "passAOnly": 25,
+      "passAOnly": 23,
       "passBOnly": 3
     },
     {
       "sectionId": "m46635",
       "agreed": 28,
-      "passAOnly": 38,
+      "passAOnly": 35,
       "passBOnly": 12
     },
     {
       "sectionId": "m46640",
       "agreed": 22,
-      "passAOnly": 47,
+      "passAOnly": 46,
       "passBOnly": 22
     },
     {
       "sectionId": "m46646",
       "agreed": 163,
-      "passAOnly": 122,
+      "passAOnly": 118,
       "passBOnly": 40
     },
     {
       "sectionId": "m46650",
-      "agreed": 14,
-      "passAOnly": 25,
+      "agreed": 15,
+      "passAOnly": 20,
       "passBOnly": 4
     },
     {
       "sectionId": "m46656",
       "agreed": 24,
-      "passAOnly": 14,
+      "passAOnly": 12,
       "passBOnly": 16
     },
     {
       "sectionId": "m46658",
       "agreed": 23,
-      "passAOnly": 11,
+      "passAOnly": 8,
       "passBOnly": 9
     },
     {
       "sectionId": "m46661",
       "agreed": 11,
-      "passAOnly": 9,
+      "passAOnly": 8,
       "passBOnly": 6
     },
     {
       "sectionId": "m46664",
       "agreed": 20,
-      "passAOnly": 27,
+      "passAOnly": 25,
       "passBOnly": 7
     },
     {
       "sectionId": "m46667",
       "agreed": 58,
-      "passAOnly": 22,
+      "passAOnly": 21,
       "passBOnly": 27
     },
     {
@@ -1086,25 +1086,25 @@
     {
       "sectionId": "m46672",
       "agreed": 26,
-      "passAOnly": 31,
+      "passAOnly": 28,
       "passBOnly": 11
     },
     {
       "sectionId": "m46673",
       "agreed": 8,
-      "passAOnly": 18,
+      "passAOnly": 15,
       "passBOnly": 4
     },
     {
       "sectionId": "m46676",
       "agreed": 45,
-      "passAOnly": 81,
+      "passAOnly": 75,
       "passBOnly": 15
     },
     {
       "sectionId": "m46679",
       "agreed": 3,
-      "passAOnly": 9,
+      "passAOnly": 7,
       "passBOnly": 0
     },
     {
@@ -1122,13 +1122,13 @@
     {
       "sectionId": "m46684",
       "agreed": 39,
-      "passAOnly": 26,
+      "passAOnly": 24,
       "passBOnly": 20
     },
     {
       "sectionId": "m46685",
       "agreed": 22,
-      "passAOnly": 16,
+      "passAOnly": 15,
       "passBOnly": 17
     },
     {
@@ -1140,7 +1140,7 @@
     {
       "sectionId": "m46691",
       "agreed": 15,
-      "passAOnly": 20,
+      "passAOnly": 19,
       "passBOnly": 9
     },
     {
@@ -1152,61 +1152,61 @@
     {
       "sectionId": "m46699",
       "agreed": 38,
-      "passAOnly": 42,
+      "passAOnly": 39,
       "passBOnly": 24
     },
     {
       "sectionId": "m46700",
       "agreed": 23,
-      "passAOnly": 14,
+      "passAOnly": 12,
       "passBOnly": 12
     },
     {
       "sectionId": "m46701",
       "agreed": 11,
-      "passAOnly": 15,
+      "passAOnly": 14,
       "passBOnly": 4
     },
     {
       "sectionId": "m46703",
       "agreed": 3,
-      "passAOnly": 6,
+      "passAOnly": 5,
       "passBOnly": 0
     },
     {
       "sectionId": "m46705",
       "agreed": 23,
-      "passAOnly": 14,
+      "passAOnly": 11,
       "passBOnly": 5
     },
     {
       "sectionId": "m46707",
       "agreed": 25,
-      "passAOnly": 14,
+      "passAOnly": 13,
       "passBOnly": 6
     },
     {
       "sectionId": "m46708",
       "agreed": 6,
-      "passAOnly": 7,
+      "passAOnly": 6,
       "passBOnly": 0
     },
     {
       "sectionId": "m46710",
       "agreed": 16,
-      "passAOnly": 16,
+      "passAOnly": 13,
       "passBOnly": 10
     },
     {
       "sectionId": "m46719",
       "agreed": 45,
-      "passAOnly": 47,
+      "passAOnly": 43,
       "passBOnly": 18
     },
     {
       "sectionId": "m46844",
       "agreed": 0,
-      "passAOnly": 23,
+      "passAOnly": 21,
       "passBOnly": 0
     }
   ]

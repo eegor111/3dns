@@ -13,9 +13,9 @@ import {
 export function hasWikipediaData(entityId: string | null): boolean {
   const key = resolveWikipediaKey(entityId)
   if (!key) return false
-  const { status, links, texts } = useWikipediaStore.getState()
+  const { status, links, articles } = useWikipediaStore.getState()
   if (status !== 'ready') return true
-  return Boolean(links[key] || findGroupArticle(entityId, links, texts))
+  return Boolean(links[key] || findGroupArticle(entityId, links, articles))
 }
 
 /** Standalone Wikipedia dataset extension (CC BY-SA 4.0). */

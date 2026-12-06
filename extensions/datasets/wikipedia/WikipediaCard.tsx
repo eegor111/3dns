@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { Note, Telemetry } from '@core/ui'
+import { hoverEntity } from '@core/store'
 import { findGroupArticle, resolveWikipediaKey, useWikipediaStore } from './wikipediaStore'
+import type { WikipediaMention } from './wikipediaStore'
+import { LinkedText } from './LinkedText'
 
 const wikiUrl = (title: string, section?: string) =>
   `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}${
@@ -43,21 +46,25 @@ interface CardItem {
   heading: string
   text: string
   revid: number | null
+  mentions?: WikipediaMention[]
 }
 
 /** Plain text with `=== Sub-heading ===` lines, shortened to a preview until expanded. */
-const SectionText: React.FC<{ text: string; expanded: boolean; onToggle: () => void }> = ({
-  text,
-  expanded,
-  onToggle
-}) => {
-  const lines = text.split(/\n+/).filter(Boolean)
-  const paragraphCount = lines.filter(l => !SUBHEADING_RE.test(l)).length
+const SectionText: React.FC<{
+  text: string
+  mentions?: WikipediaMention[]
+  expanded: boolean
+  onToggle: () => void
+}> = ({ text, mentions, expanded, onToggle }) => {
+  // Lines with their start offset in `text`, so mention offsets still line up.
+  const lines: { text: string; offset: number }[] = []
+  for (const m of text.matchAll(/[^\n]+/g)) lines.push({ text: m[0], offset: m.index ?? 0 })
+  const paragraphCount = lines.filter(l => !SUBHEADING_RE.test(l.text)).length
   let shownParagraphs = 0
   const shown = expanded
     ? lines
     : lines.filter(l => {
-        if (SUBHEADING_RE.test(l)) return shownParagraphs < PREVIEW_PARAGRAPHS
+        if (SUBHEADING_RE.test(l.text)) return shownParagraphs < PREVIEW_PARAGRAPHS
         shownParagraphs += 1
         return shownParagraphs <= PREVIEW_PARAGRAPHS
       })
@@ -66,14 +73,14 @@ const SectionText: React.FC<{ text: string; expanded: boolean; onToggle: () => v
   return (
     <>
       {shown.map((line, i) => {
-        const sub = SUBHEADING_RE.exec(line)
+        const sub = SUBHEADING_RE.exec(line.text)
         return sub ? (
-          <div key={i} style={{ ...paragraphStyle, fontWeight: 600, marginTop: i > 0 ? '4px' : 0 }}>
+          <div key={i} style={{ ...paragraphStyle, fontWeight: 600, color: 'var(--text-strong)', marginTop: i > 0 ? '6px' : 0 }}>
             {sub[1]}
           </div>
         ) : (
           <p key={i} style={paragraphStyle}>
-            {line}
+            <LinkedText text={line.text} offset={line.offset} mentions={mentions} />
           </p>
         )
       })}
@@ -108,9 +115,9 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   const status = useWikipediaStore(s => s.status)
   const load = useWikipediaStore(s => s.load)
   const links = useWikipediaStore(s => s.links)
-  const texts = useWikipediaStore(s => s.texts)
-  const sections = useWikipediaStore(s => s.sections)
-  const licence = useWikipediaStore(s => s.licence)
+  const articles = useWikipediaStore(s => s.articles)
+  const loaded = useWikipediaStore(s => s.loaded)
+  const loadArticle = useWikipediaStore(s => s.loadArticle)
   // Open item and "Show more" state, remembered only for the entity they were set on.
   const [openState, setOpenState] = useState<{ entityId: string; id: string | null } | null>(null)
   const [expandedState, setExpandedState] = useState<{ entityId: string; id: string } | null>(null)
@@ -118,34 +125,42 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   useEffect(() => {
     void load()
   }, [load])
+  // Clear any 3D hover left by a linked name when the card closes.
+  useEffect(() => () => hoverEntity(null), [])
 
   const key = useMemo(() => resolveWikipediaKey(entityId), [entityId])
   const link = key ? links[key] : undefined
   const groupArticle = useMemo(
-    () => findGroupArticle(entityId, links, texts),
-    [entityId, links, texts]
+    () => findGroupArticle(entityId, links, articles),
+    [entityId, links, articles]
   )
+  const article: { title: string; group?: string } | undefined =
+    link && link.kind !== 'section' && articles[link.title] ? { title: link.title } : groupArticle
+
+  const articleTitle = article?.title
+  useEffect(() => {
+    if (articleTitle) void loadArticle(articleTitle)
+  }, [articleTitle, loadArticle])
 
   if (status === 'loading' || status === 'idle') return <Note>Loading Wikipedia…</Note>
   if (status === 'error') return <Note>Wikipedia data could not be loaded.</Note>
 
-  const ownText = link && link.kind !== 'section' ? texts[link.title] : undefined
-  const article =
-    ownText && link
-      ? { title: link.title, text: ownText, group: undefined as string | undefined }
-      : groupArticle
-
   if (!article && !link) return null
 
-  const articleSections = article ? sections[article.title] : undefined
-  const sectionItems: CardItem[] = (articleSections?.sections ?? []).map(s => ({
+  const entry = article ? loaded[article.title] : undefined
+  if (article && (entry === undefined || entry === 'loading')) return <Note>Loading Wikipedia…</Note>
+  if (entry === 'error') return <Note>This Wikipedia article could not be loaded.</Note>
+  const saved = typeof entry === 'object' ? entry : undefined
+
+  const sectionItems: CardItem[] = (saved?.sections ?? []).map(s => ({
     id: `section:${s.heading}`,
     heading: s.heading,
     text: s.text,
-    revid: articleSections?.revid ?? null
+    revid: saved?.sectionsRevid ?? null,
+    mentions: s.mentions
   }))
-  const overview: CardItem | null = article
-    ? { id: 'overview', heading: 'Overview', text: article.text.text, revid: article.text.revid }
+  const overview: CardItem | null = saved?.text
+    ? { id: 'overview', heading: 'Overview', text: saved.text, revid: saved.revid ?? null, mentions: saved.mentions }
     : null
   const items: CardItem[] = [
     ...sectionItems.slice(0, 1),
@@ -154,10 +169,10 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
   ]
   const openId = openState?.entityId === entityId ? openState.id : (items[0]?.id ?? null)
   const openItem = items.find(i => i.id === openId)
-  const attributionRevid = openItem?.revid ?? article?.text.revid ?? null
+  const attributionRevid = openItem?.revid ?? saved?.revid ?? null
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {article ? (
         <>
           {article.group && (
@@ -170,7 +185,7 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             const open = item.id === openId
             const expanded = expandedState?.entityId === entityId && expandedState.id === item.id
             return (
-              <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <div key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <button
                   type="button"
                   aria-expanded={open}
@@ -185,7 +200,7 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
                     cursor: 'pointer',
                     fontSize: '12px',
                     fontWeight: 600,
-                    color: open ? 'var(--text-primary)' : 'var(--text-secondary)'
+                    color: open ? 'var(--text-strong)' : 'var(--text-secondary)'
                   }}
                 >
                   {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
@@ -194,6 +209,7 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
                 {open && (
                   <SectionText
                     text={item.text}
+                    mentions={item.mentions}
                     expanded={expanded}
                     onToggle={() => setExpandedState(expanded ? null : { entityId, id: item.id })}
                   />
@@ -213,12 +229,7 @@ export const WikipediaCard: React.FC<{ entityId: string }> = ({ entityId }) => {
             >
               “{article.title}”
             </ExternalLink>
-            {licence && (
-              <>
-                , <ExternalLink href={licence.url}>{licence.licence}</ExternalLink>
-              </>
-            )}
-            . Plain-text extract, matched automatically.
+            . Plain-text extract, matched automatically; underlined names are automatic matches.
           </Note>
         </>
       ) : null}

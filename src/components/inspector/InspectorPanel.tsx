@@ -63,7 +63,7 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
     <section className="ctl ctl-section">
       <header
         className="ctl-section-head"
-        style={{ cursor: 'pointer', userSelect: 'none' }}
+        style={{ cursor: 'pointer', userSelect: 'none', paddingBottom: '10px' }}
         onClick={() => toggleCardCollapsed(id)}
       >
         <span className="ctl-section-title" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -83,7 +83,7 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
               tabIndex={0}
               style={{
                 cursor: 'pointer',
-                color: 'var(--text-interactive)'
+                color: 'var(--text-strong)'
               }}
               onClick={(e) => {
                 e.stopPropagation()
@@ -102,7 +102,7 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
               {title}
             </span>
           ) : (
-            <span>{title}</span>
+            <span style={{ color: 'var(--text-strong)' }}>{title}</span>
           )}
           {extension && (
             <button
@@ -134,7 +134,7 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
         <>
           {children}
           {opens && destLabel && (
-            <div style={{ marginTop: '8px', paddingTop: '4px' }}>
+            <div style={{ marginTop: '12px' }}>
               <button
                 type="button"
                 onClick={() => openDestination(opens)}
@@ -253,7 +253,7 @@ export const InspectorPanel = () => {
           {/* Optional breadcrumbs + selection heading */}
           <div>
             {meta.breadcrumbs && meta.breadcrumbs.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px', fontSize: '12px', color: 'var(--text-secondary)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '10px', fontSize: '12px', color: 'var(--text-secondary)' }}>
                 {meta.breadcrumbs.map((crumb, i) => (
                   <React.Fragment key={`${crumb.id}-${i}`}>
                     {crumbLink(crumb, crumb.label)}
@@ -266,12 +266,12 @@ export const InspectorPanel = () => {
               {meta.label}
             </h2>
             {meta.subtitle && (
-              <div style={{ marginTop: '2px', fontSize: '12.5px', fontStyle: 'italic', color: 'var(--text-secondary)' }}>
+              <div style={{ marginTop: '4px', fontSize: '12.5px', fontStyle: 'italic', color: 'var(--text-strong)' }}>
                 {meta.subtitle}
               </div>
             )}
             {(meta.previous || meta.next) && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '8px', fontSize: '12px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '12px', fontSize: '12px' }}>
                 <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {meta.previous && crumbLink(meta.previous, <><ChevronLeft size={13} />{meta.previous.label}</>, `Previous: ${meta.previous.label}`)}
                 </span>

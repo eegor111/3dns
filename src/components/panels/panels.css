@@ -68,3 +68,9 @@
   display: contents;
   --text-interactive: var(--accent-primary);
 }
+
+/* Inspector is reading content: more breathing room than tool panels */
+.panel-body[data-layout="stack"]:has(> .inspector-accent) {
+  padding: 14px 16px 24px;
+  gap: 28px;
+}
