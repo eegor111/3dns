@@ -55,7 +55,7 @@ Last checked 2026-12-02. Fix anything that is no longer true.
 - **Model sources declare, viewers follow** (2026-11-28): a mesh dataset calls `registerEntitySource({ id, groups, files, inactiveIds, vertexColors, entitySurfaces })` and `updateEntitySource(id, patch)` when its controls change (`src/store/entityRegistry.ts`). The viewer and Explorer know nothing of the source's own concepts (systems, fidelity, chunks). Z-Anatomy's chunk fields live on its own `ZAnatomyNode`, not on core's `EntityNode`.
 - **Panels:** wrap content in `PanelShell` (`title`, `settingsId`, `actions`, `toolbar`, `layout`) and use `Tabs` for sub-tabs; never hand-build the header (`@core/ui`). Explorer and OpenStax still have custom headers.
 - **`requires` works** (2026-11-28): on a manifest it stops/restarts the extension with its requirements (`resolveRunning` in `extensionStore`); on any `SettingSpec` (or group) it greys the control with "Needs X" (`SettingsList`).
-- **Corrections are data with a reason:** Z-Anatomy display fixes (iris colour, eye surfaces) live in `public/data/anatomy/palette.overrides.json`; code only knows the kinds of correction.
+- **Corrections are data with a reason:** Z-Anatomy display fixes (iris colour, eye surfaces) live in `bundles/zanatomy/inputs/palette.overrides.json` (moved 2026-12-06, imported at build time); code only knows the kinds of correction.
 - Extensions never import each other; they meet on canonical FIPAT keys and the core stores.
 
 ## Open questions (the maintainer's to decide)

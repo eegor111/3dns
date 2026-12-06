@@ -5,7 +5,7 @@ import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
 import { useStore, useActiveExtensions, useThemeStore } from '@core/store'
 import { useRenderStore } from './renderStore'
-import { useCameraStore } from './camera/cameraStore'
+import { useCameraStore, HOME_VIEW } from './camera/cameraStore'
 import type { ScrollInput } from './camera/cameraStore'
 import { CameraController } from './CameraController'
 import { EntityRenderer } from './EntityRenderer'
@@ -264,10 +264,10 @@ export function Viewport3D() {
         onPointerUpCapture={() => {
           useRenderStore.getState().setActiveNavAction(null)
         }}
-        camera={{ position: [0, 1.0, 3], near: 0.001, far: 100 }}
+        camera={{ position: HOME_VIEW.position, near: 0.001, far: 100 }}
         onPointerMissed={(e) => {
           if (e.type === 'click' && (e as MouseEvent).detail === 2) {
-            useStore.getState().setTargetBounds({ center: [0, 1.0, 0], radius: 1.0 })
+            useStore.getState().setTargetBounds({ center: HOME_VIEW.target, radius: 1.0 })
           }
         }}
       >

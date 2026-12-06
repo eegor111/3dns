@@ -81,6 +81,15 @@ export interface CameraState {
   setKeyboardZoomSpeed: (speed: number) => void
 }
 
+/**
+ * Start / reset view: front of the body, pivot at about heart height.
+ * Assumes metres with the feet near y = 0 (Z-Anatomy). Change here only; start, reset and double-click read it.
+ */
+export const HOME_VIEW = {
+  position: [0, 1.3, 3] as [number, number, number],
+  target: [0, 1.3, 0] as [number, number, number]
+}
+
 /** Values that changed in v1; forced onto existing users once (see migrate). Keep in sync with the initial state below */
 const V1_DEFAULTS: Partial<CameraState> = {
   showAxes: false,
@@ -101,8 +110,8 @@ export const useCameraStore = create<CameraState>()(persist((set) => ({
   showCutawayHelper: false,   // Active cutaway slice plane and anchor
   allowTilt: true, // Full 3D orbit on right drag (or Shift/Ctrl+Left drag)
   fov: 28,
-  cameraPosition: [0, 1.0, 3],
-  cameraTarget: [0, 1.0, 0],
+  cameraPosition: HOME_VIEW.position,
+  cameraTarget: HOME_VIEW.target,
 
   dollyToCursor: true,
   smoothTime: 0.15,

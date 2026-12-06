@@ -101,6 +101,8 @@ export interface RenderState {
   showNavCluster: boolean
   /** Navigation happening right now (canvas, keyboard or nav controls); lights up the matching nav button */
   activeNavAction: NavAction | null
+  /** True while CameraControls is actively moving or damping to rest (not persisted; read imperatively) */
+  cameraMoving: boolean
   resetViewTrigger: number
 
   setWireframeMode: (val: boolean) => void
@@ -116,6 +118,7 @@ export interface RenderState {
   setCutawayGhostGoneAt: (val: number) => void
   setShowNavCluster: (show: boolean) => void
   setActiveNavAction: (action: NavAction | null) => void
+  setCameraMoving: (moving: boolean) => void
   triggerResetView: () => void
 }
 
@@ -185,6 +188,7 @@ export const useRenderStore = create<RenderState>()(
       lastAudit: null,
       showNavCluster: true,
       activeNavAction: null,
+      cameraMoving: false,
       resetViewTrigger: 0,
 
       setWireframeMode: (wireframeMode) => set({ wireframeMode }),
@@ -200,6 +204,7 @@ export const useRenderStore = create<RenderState>()(
       setCutawayGhostGoneAt: (cutawayGhostGoneAt) => set({ cutawayGhostGoneAt }),
       setShowNavCluster: (showNavCluster) => set({ showNavCluster }),
       setActiveNavAction: (activeNavAction) => set({ activeNavAction }),
+      setCameraMoving: (cameraMoving) => set((state) => (state.cameraMoving === cameraMoving ? state : { cameraMoving })),
       triggerResetView: () => set((state) => ({ resetViewTrigger: state.resetViewTrigger + 1 }))
     }),
     {

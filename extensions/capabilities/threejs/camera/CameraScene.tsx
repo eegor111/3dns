@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Grid, Line } from '@react-three/drei'
 import { useShallow } from 'zustand/react/shallow'
 import * as THREE from 'three'
-import { useCameraStore } from './cameraStore'
+import { useCameraStore, HOME_VIEW } from './cameraStore'
 import { useRenderStore } from '../renderStore'
 import { cutFrameBounds, isCutPlaneOn, resolveCutAnchor } from '../cutawayAnchor'
 import { useStore, hierarchyData, findNodeAndPath } from '@core/store'
@@ -56,7 +56,7 @@ export const CameraScene: React.FC = () => {
   const reticleGroupRef = useRef<THREE.Group>(null)
   const cutawayGroupRef = useRef<THREE.Group>(null)
   const pivotLineRef = useRef<THREE.Line>(null)
-  const tempTargetVecRef = useRef<THREE.Vector3>(new THREE.Vector3(0, 1.0, 0))
+  const tempTargetVecRef = useRef<THREE.Vector3>(new THREE.Vector3(...HOME_VIEW.target))
   const tempAnchorVecRef = useRef<THREE.Vector3>(new THREE.Vector3())
   const tempNormalVecRef = useRef<THREE.Vector3>(new THREE.Vector3())
 
@@ -302,7 +302,7 @@ export const CameraScene: React.FC = () => {
 
       {/* 4. Camera Orbit Target Reticle: Shows the focal pivot point when panning */}
       {showTargetReticle && (
-        <group ref={reticleGroupRef} position={[0, 1.0, 0]}>
+        <group ref={reticleGroupRef} position={HOME_VIEW.target}>
           {/* Circular reticle ring */}
           <mesh rotation={[Math.PI / 2, 0, 0]}>
             <ringGeometry args={[0.018, 0.024, 32]} />

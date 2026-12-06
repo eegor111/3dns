@@ -1403,6 +1403,7 @@ const ModelFile = ({ url, sourceId, fileEntityId, hiddenIds }: { url: string, so
   }
 
   const handlePointerOver = (e: any) => {
+    if (useRenderStore.getState().cameraMoving) return
     if (!e.object.visible) return
     if (filterUnmapped && e.object.userData.isUnmapped && !highlightUnmapped) return
     const objectName = e.object.userData.canonicalId || e.object.userData.nodeId || e.object.userData.name || e.object.name

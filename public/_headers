@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers (copied into dist/ by Vite).
+# Keep the app out of search engines on every address (pages.dev and any custom domain).
+# Note: this only hides it from search; it does not block access. Use Cloudflare Access for that.
+/*
+  X-Robots-Tag: noindex, nofollow

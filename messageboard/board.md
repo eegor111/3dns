@@ -2,23 +2,6 @@
 
 Cleaned 2026-11-24 (removed superseded refactor/key-design drafts now shipped in code).
 
-## 2026-11-18 · Claude · hover feels congested (unfixed, read-only findings)
-
-Reported: hovering a row in the ENIGMA Inspector card feels congested (<0.5s). Nothing measured yet.
-
-Findings from code:
-- Card and Explorer rows call `hoverEntity` (`src/store/useStore.ts`): highlight now, then after
-  `hoverRestMs` (150 ms) set `previewNodeId`, switching the 3D view to x-ray isolate
-  (`extensions/capabilities/viewer-3d/EntityRenderer.tsx`, per-frame cutaway). With a selection active
-  this leaves the plane cutaway and walks **every mesh of every loaded GLB**, ghosting all non-focus
-  meshes, then walks them all again on mouse-leave. Likely the main cost.
-- Every `hoveredNodeId` change re-renders each `MonolithicSystem` (7 GLBs, 15 MB). Its bindings effect
-  lists `applyMaterialToMesh` (new function every render) and `hoveredNodeId` in deps; with simulation
-  bindings active it disposes and re-clones materials on every hover.
-- Contours-on-hover (`RenderPipeline.tsx`) add a highlight pass while anything is hovered.
-- Proposals (not decided): split `hoverEntity` into highlight-only (card/list rows) vs highlight +
-  x-ray (Explorer); fix bindings effect deps; add a dev-only frame-time / draw-call readout first.
-
 ## 2026-11-19 · Claude · FIPAT licence & dataset attachment notes (reference)
 
 CC BY-ND 4.0 rules (read from legal code; not legal advice):
@@ -73,7 +56,7 @@ Landed (ready for testing + commit, then run `npm run docs:methods`):
 ### Next up (maintainer's next message always wins)
 1. **Test in app, commit, and run `npm run docs:methods`** so GitHub line links in `public/data/*/methods.json` match HEAD.
 2. **Redesign Wikipedia extension (`bundles/wikipedia/` + `extensions/datasets/wikipedia/`):** extract relevant body sections for Inspector + add a dedicated reader window (replacing lead-only extracts).
-3. **3D interaction & UX polish pass:** fix hover congestion (`EntityRenderer.tsx` cutaway + bindings deps), investigate camera scroll quirk (mouse wheel moving camera up/down), and clean up raw data tokens leaking into UI (`.l`, `(BVIII)`).
+3. ~~3D interaction & UX polish pass~~: hover lag, camera scroll quirk and raw tokens in labels all confirmed gone by maintainer 2026-12-06.
 4. **Longer-term parked ideas:**
    - Zero-React declarative Inspector cards for simple dataset extensions.
    - Move `paletteService.ts` out of `viewer-3d` if/when a second 3D model arrives.
@@ -95,7 +78,7 @@ Still open from the review (maintainer's order wins):
 - Viewer hard-codes human-body coordinates (start camera, double-click reset, 2.1 m chamber); should frame `entityBounds`, optional source-declared views.
 - Split `EntityRenderer.tsx` (~1,500 lines) into hooks per concern.
 - Later contracts: visual layers (marks + static colour/opacity, bindings fold in), overlays as data (ENIGMA without Three.js), named views.
-- `ARCHITECTURE.md` stale (paths, extension list, entityRegistry description); `palette.overrides.json` belongs in `bundles/zanatomy/inputs/`.
+- `ARCHITECTURE.md` stale (paths, extension list, entityRegistry description). (`palette.overrides.json` moved to `bundles/zanatomy/inputs/` 2026-12-06.)
 
 Next foundational step discussed (not started, maintainer decides when):
 1. **Crosswalk script** in `pipeline/` (belongs to no bundle): one SSSOM file mapping existing IDs (FIPAT TA2/TNA, FMA, UBERON, Wikidata, MeSH, NeuroNames) with match grades. No new keys; a translation table. FIPAT TA2 already carries FMA IDs.
@@ -228,3 +211,25 @@ Next (not started, maintainer decides order):
    would move to `@core/store` (or be duplicated). Check first what `link_openstax.py` can be reused.
 3. Wikidata-only articles (FMA structures, e.g. Glia) always count as "body"; FMA's own hierarchy
    could fix that.
+
+## 2026-12-06 · Claude (Opus 5.5) · publish prep: noindex, palette move, camera home view
+
+Landed (not type-checked; maintainer to run `npx tsc --noEmit -p tsconfig.app.json`):
+- **`public/_headers`:** `X-Robots-Tag: noindex, nofollow` on every path (Cloudflare Pages). Hides the app
+  from search only; access control would be Cloudflare Access. No `robots.txt` on purpose (it would stop
+  crawlers seeing the noindex).
+- **`palette.overrides.json`** moved `public/data/anatomy/` → `bundles/zanatomy/inputs/`; import in
+  `extensions/datasets/zanatomy/zanatomyPalette.ts` updated (bundled at build, never fetched).
+- **Camera home view:** new `HOME_VIEW` in `extensions/capabilities/threejs/camera/cameraStore.ts`:
+  position `[0, 1.3, 3]`, target `[0, 1.3, 0]` (about heart height; assumes metres, feet near y = 0).
+  Used by start (`CameraController.tsx`, set once when controls appear), Reset, double-click on empty
+  space (`Viewport3D.tsx`) and the reticle (`CameraScene.tsx`). Cause of the old "starts at the feet":
+  the controls' pivot was never set at start, so it stayed at the origin.
+
+Open:
+- **`context_tissue_override` (Trapezius material on 8 vessel meshes)** still not applied. Colour is per
+  material, so it can't differ per system. Proposed: reassign those meshes' material in the Z-Anatomy
+  pipeline. Unknown: which 8 meshes, vein or artery.
+- **ENIGMA / HCP terms:** derived data may be redistributed only under the same terms; HCP
+  acknowledgment not yet shown in the app (`bundles/enigma/DATASET.md` known gaps). `DATASET.md` says
+  code licence "not chosen yet"; ADR 0019 chose MIT.

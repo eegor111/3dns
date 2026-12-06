@@ -135,7 +135,7 @@ function InlineLinks({ text }: { text: string }) {
   return <>{parts}</>
 }
 
-function MonumentFields({ monument }: { monument: Monument }) {
+export function MonumentFields({ monument }: { monument: Monument }) {
   const { Story, ...fields } = monument
   return (
     <>

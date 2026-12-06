@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react'
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import React, { useMemo, useState } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight, Info } from 'lucide-react'
 import { hoverEntity, useStore } from '../../store/useStore'
 import { useActiveExtensions, useExtensionStore } from '../../store/extensionStore'
 import { useCrosswalkStore } from '../../store/crosswalkRegistry'
@@ -10,6 +10,7 @@ import { selectEntity } from '../explorer/explorerActions'
 import { getEntityIdsByStructure } from '../../store/entityLinks'
 import { Note, Telemetry } from '../../components/controls'
 import { PanelShell } from '../panels/PanelShell'
+import { ExtensionInfoModal } from './ExtensionInfoModal'
 import type { EntityBreadcrumb, ExtensionManifest, IconComponent } from '../../types/engine'
 
 function getDestinationLabel(targetId: string, registeredExtensions: Record<string, ExtensionManifest>): string {
@@ -35,6 +36,8 @@ export interface InspectorCardProps {
   icon?: IconComponent
   aside?: React.ReactNode
   opens?: string
+  /** Extension that contributed the card: shows an info icon that opens its overview */
+  extension?: ExtensionManifest
   children: React.ReactNode
 }
 
@@ -44,8 +47,10 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
   icon: Icon,
   aside,
   opens,
+  extension,
   children
 }) => {
+  const [infoOpen, setInfoOpen] = useState(false)
   const collapsedCardIds = useLayoutStore(state => state.collapsedCardIds)
   const toggleCardCollapsed = useLayoutStore(state => state.toggleCardCollapsed)
   const openDestination = useLayoutStore(state => state.openDestination)
@@ -99,6 +104,28 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
           ) : (
             <span>{title}</span>
           )}
+          {extension && (
+            <button
+              type="button"
+              aria-label={`About ${extension.name || extension.id}`}
+              title={`About ${extension.name || extension.id}`}
+              onClick={(e) => {
+                e.stopPropagation()
+                setInfoOpen(true)
+              }}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                color: 'var(--text-secondary)'
+              }}
+            >
+              <Info size={12} />
+            </button>
+          )}
         </span>
         {aside && <span className="ctl-section-aside">{aside}</span>}
       </header>
@@ -131,6 +158,7 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
           )}
         </>
       )}
+      {infoOpen && extension && <ExtensionInfoModal extension={extension} onClose={() => setInfoOpen(false)} />}
     </section>
   )
 }
@@ -153,8 +181,8 @@ export const InspectorPanel = () => {
 
   const inspectorContributions = useMemo(() => {
     return activeExtensions
-      .flatMap(ext => ext.inspectorContributions || [])
-      .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0))
+      .flatMap(ext => (ext.inspectorContributions || []).map(contrib => ({ contrib, ext })))
+      .sort((a, b) => (a.contrib.priority ?? 0) - (b.contrib.priority ?? 0))
   }, [activeExtensions])
 
   const meta = useMemo(
@@ -166,7 +194,7 @@ export const InspectorPanel = () => {
 
   const matchingCards = useMemo(() => {
     if (!selectedNodeId || crosswalkRevision < 0) return []
-    return inspectorContributions.filter(contrib => !contrib.predicate || contrib.predicate(selectedNodeId))
+    return inspectorContributions.filter(({ contrib }) => !contrib.predicate || contrib.predicate(selectedNodeId))
   }, [inspectorContributions, selectedNodeId, crosswalkRevision])
 
   // Same as clicking the item in the Explorer: a key with meshes selects and frames its first mesh
@@ -255,13 +283,14 @@ export const InspectorPanel = () => {
           </div>
 
           {/* Dynamic extension inspector contributions */}
-          {matchingCards.map(contrib => (
+          {matchingCards.map(({ contrib, ext }) => (
             <InspectorCard
               key={`${contrib.id}:${crosswalkRevision}`}
               id={contrib.id}
               title={contrib.label || contrib.id}
               icon={contrib.icon}
               opens={contrib.opens}
+              extension={ext}
             >
               <contrib.component entityId={selectedNodeId} />
             </InspectorCard>

@@ -1,6 +1,7 @@
 import type { EntitySurfaceKind, RgbTuple } from '@core/types'
 import paletteSourceRaw from '../../../public/data/anatomy/palette.source.json'
-import paletteOverridesRaw from '../../../public/data/anatomy/palette.overrides.json'
+// Hand-made corrections are a pipeline input of the Z-Anatomy bundle; Vite bundles them into the JS
+import paletteOverridesRaw from '../../../bundles/zanatomy/inputs/palette.overrides.json'
 
 export type ColorMode = 'natural' | 'functional' | 'contrast' | 'simplified' | 'custom'
 

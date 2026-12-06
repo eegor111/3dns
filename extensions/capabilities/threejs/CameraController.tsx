@@ -3,7 +3,7 @@ import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useStore } from '@core/store'
 import { useRenderStore } from './renderStore'
-import { useCameraStore } from './camera/cameraStore'
+import { useCameraStore, HOME_VIEW } from './camera/cameraStore'
 
 /** Padding applied to a target's radius when framing it (also used to predict the fly-in distance) */
 export const FRAME_PADDING = 1.5
@@ -12,8 +12,85 @@ export function CameraController() {
   const targetBounds = useStore(state => state.targetBounds)
   const entityBounds = useStore(state => state.entityBounds)
   const resetViewTrigger = useRenderStore(state => state.resetViewTrigger)
-  const { camera, controls } = useThree()
+  const { camera, controls, setEvents } = useThree()
   const prevResetRef = useRef(0)
+
+  // Suppress 3D hover while the camera is moving or damping (drag, wheel, keyboard, nav tiles, fly-to)
+  // and pause R3F raycasting during active pointer drags (clicks remain unaffected).
+  useEffect(() => {
+    if (!controls) return
+    const ctrl = controls as unknown as {
+      addEventListener?: (type: string, fn: () => void) => void
+      removeEventListener?: (type: string, fn: () => void) => void
+    }
+    if (typeof ctrl.addEventListener !== 'function' || typeof ctrl.removeEventListener !== 'function') return
+
+    let isPointerDragging = false
+    let eventsPaused = false
+
+    const setMoving = (moving: boolean) => {
+      useRenderStore.getState().setCameraMoving(moving)
+      if (moving) {
+        const s = useStore.getState()
+        // Clear stale 3D hover without clobbering an active Explorer sidebar preview
+        if (s.hoveredNodeId !== null && s.previewNodeId === null) {
+          s.setHoveredNodeId(null)
+        }
+      }
+    }
+
+    const onControlStart = () => {
+      isPointerDragging = true
+    }
+
+    const onControl = () => {
+      if (isPointerDragging && !eventsPaused) {
+        eventsPaused = true
+        setEvents({ enabled: false })
+      }
+    }
+
+    const onControlEnd = () => {
+      isPointerDragging = false
+      if (eventsPaused) {
+        eventsPaused = false
+        setEvents({ enabled: true })
+      }
+    }
+
+    const onWake = () => setMoving(true)
+    const onSettle = () => setMoving(false)
+
+    ctrl.addEventListener('controlstart', onControlStart)
+    ctrl.addEventListener('control', onControl)
+    ctrl.addEventListener('controlend', onControlEnd)
+    ctrl.addEventListener('wake', onWake)
+    ctrl.addEventListener('rest', onSettle)
+    ctrl.addEventListener('sleep', onSettle)
+    window.addEventListener('blur', onControlEnd)
+
+    return () => {
+      ctrl.removeEventListener?.('controlstart', onControlStart)
+      ctrl.removeEventListener?.('control', onControl)
+      ctrl.removeEventListener?.('controlend', onControlEnd)
+      ctrl.removeEventListener?.('wake', onWake)
+      ctrl.removeEventListener?.('rest', onSettle)
+      ctrl.removeEventListener?.('sleep', onSettle)
+      window.removeEventListener('blur', onControlEnd)
+      if (eventsPaused) setEvents({ enabled: true })
+      useRenderStore.getState().setCameraMoving(false)
+    }
+  }, [controls, setEvents])
+  const startedRef = useRef(false)
+
+  // Start view: the controls' pivot defaults to the origin (the feet), so set it once when they appear
+  useEffect(() => {
+    if (!controls || startedRef.current) return
+    const ctrl = controls as unknown as { setLookAt?: (cx: number, cy: number, cz: number, tx: number, ty: number, tz: number, enableTransition?: boolean) => void }
+    if (typeof ctrl.setLookAt !== 'function') return
+    startedRef.current = true
+    ctrl.setLookAt(...HOME_VIEW.position, ...HOME_VIEW.target, false)
+  }, [controls])
 
   // Keep the orbit pivot (target) inside the union of loaded entity bounds; the camera itself stays free
   useEffect(() => {
@@ -56,7 +133,7 @@ export function CameraController() {
       prevResetRef.current = resetViewTrigger
       const ctrl = controls as unknown as { setLookAt?: (cx: number, cy: number, cz: number, tx: number, ty: number, tz: number, enableTransition?: boolean) => void }
       if (typeof ctrl.setLookAt === 'function') {
-        ctrl.setLookAt(0, 1.0, 3, 0, 1.0, 0, true)
+        ctrl.setLookAt(...HOME_VIEW.position, ...HOME_VIEW.target, true)
       }
     }
   }, [resetViewTrigger, controls])
