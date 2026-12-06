@@ -122,6 +122,7 @@
 }
 .ctl-label > svg { flex-shrink: 0; color: var(--ctl-muted); }
 .ctl-label-text { display: flex; flex-direction: column; min-width: 0; }
+.ctl-label-head { display: flex; align-items: baseline; gap: 8px; }
 .ctl-label-title { color: var(--ctl-text); }
 .ctl-desc { margin-top: 2px; font-size: 12px; color: var(--ctl-muted); }
 

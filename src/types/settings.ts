@@ -33,11 +33,15 @@ interface SettingBase {
    * While one is off, the setting is greyed out with a note saying which; on a group, its whole content is.
    */
   requires?: string[]
+  /** Greys the setting out on purpose; the text is shown as the reason (e.g. "Coming later") */
+  disabled?: string
 }
 
 export interface ToggleSetting extends SettingBase {
   kind: 'toggle'
   icon?: IconComponent
+  /** Short muted note next to the title, e.g. a GPU cost ('Low') */
+  aside?: string
   bind: Binding<boolean>
 }
 

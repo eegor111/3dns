@@ -12,9 +12,16 @@ type ThreeJSTab = 'view' | 'controls' | 'shading'
 
 const setFov = (fov: number) => useCameraStore.getState().setFov(fov)
 
+/**
+ * Group captions show estimated GPU cost (same scale as the Shading tab, see look/lookSettings.ts):
+ *  - Camera, Free: lens math only, nothing extra drawn
+ *  - Cutaway, Free: plane clipping is per-pixel shader math
+ *    - X-ray ghosts, Low: redraw each cut mesh once more, translucent
+ *  - Overlays, Low: a few small extra draw calls (grid, gizmo, helpers)
+ */
 const viewControlSpecs: SettingSpec[] = [
   {
-    kind: 'group', id: 'camera', title: 'Camera', icon: Camera, collapsible: true, children: [
+    kind: 'group', id: 'camera', title: 'Camera', icon: Camera, aside: 'Free', collapsible: true, children: [
       { kind: 'slider', id: 'fov', label: 'Field of view', min: 20, max: 90, step: 1, unit: '°', bind: bind(useCameraStore, 'fov') },
       {
         kind: 'actions', id: 'lensPresets', label: 'Lens presets', actions: [
@@ -26,7 +33,7 @@ const viewControlSpecs: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, collapsible: true, children: [
+    kind: 'group', id: 'cutaway', title: 'View cutaway', icon: Scissors, aside: 'Free', collapsible: true, children: [
       { kind: 'toggle', id: 'cutawayEnabled', label: 'Cutaway', description: 'Clear what blocks the view of the selection (or of the orbit pivot)', bind: bind(useRenderStore, 'cutawayEnabled') },
       {
         kind: 'choice', id: 'cutawayAnchor', label: 'Plane through',
@@ -56,7 +63,7 @@ const viewControlSpecs: SettingSpec[] = [
         bind: bind(useRenderStore, 'cutawayMode')
       },
       {
-        kind: 'toggle', id: 'cutawayGhostEnabled', label: 'X-ray ghosts',
+        kind: 'toggle', id: 'cutawayGhostEnabled', label: 'X-ray ghosts', aside: 'Low',
         description: 'Show cut-away meshes as translucent shells; turn off to hide them and save GPU work',
         showIf: bind(useRenderStore, 'cutawayEnabled'),
         bind: bind(useRenderStore, 'cutawayGhostEnabled')
@@ -67,7 +74,7 @@ const viewControlSpecs: SettingSpec[] = [
     ]
   },
   {
-    kind: 'group', id: 'overlays', title: 'Viewport overlays', icon: Eye, collapsible: true, children: [
+    kind: 'group', id: 'overlays', title: 'Viewport overlays', icon: Eye, aside: 'Low', collapsible: true, children: [
       { kind: 'toggle', id: 'chamber', label: 'Laser chamber', description: 'Floor grid at 0 m and ceiling at 2.1 m', bind: bind(useCameraStore, 'showVaporwaveChamber') },
       { kind: 'toggle', id: 'selectionBounds', label: 'Selection bounds', description: 'Bounding box, sphere and centroid of the selection', bind: bind(useCameraStore, 'showSelectionBounds') },
       { kind: 'toggle', id: 'cutawayHelper', label: 'Cutaway plane', description: 'Show the active cut plane, its anchor and offset from the pivot', bind: bind(useCameraStore, 'showCutawayHelper') },
@@ -100,8 +107,8 @@ export function ThreeJSPanel() {
           tabs={TABS}
           value={activeTab}
           onChange={setActiveTab}
-          aside={activeTab === 'shading'
-            ? <span title="Estimated GPU cost for each shading section (Free, Low, Medium, High)">GPU cost</span>
+          aside={activeTab === 'shading' || activeTab === 'view'
+            ? <span title={`Estimated GPU cost for each ${activeTab} section (Free, Low, Medium, High)`}>GPU cost</span>
             : undefined}
         />
       }

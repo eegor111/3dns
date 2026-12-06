@@ -1,16 +1,9 @@
-import { Compass, Layers, Palette, RotateCcw } from 'lucide-react'
+import { Layers, Palette } from 'lucide-react'
 import type { Binding, SettingSpec } from '@core/types'
 import { PanelShell, SettingsList } from '@core/ui'
-import { bind, useStore } from '@core/store'
+import { bind } from '@core/store'
 import { zanatomyGroups } from './zanatomyData'
 import { isZAnatomySystemVisible, useZAnatomyStore, type ChunkMode, type ColorMode } from './zanatomyStore'
-
-const REGION_PRESETS: { id: string; label: string; icon?: typeof RotateCcw; center: [number, number, number]; radius: number }[] = [
-  { id: 'whole', label: 'Whole body', icon: RotateCcw, center: [0, 1.0, 0], radius: 1.0 },
-  { id: 'head', label: 'Head / Brain', center: [0, 1.6, 0], radius: 0.3 },
-  { id: 'torso', label: 'Torso / Organs', center: [0, 1.1, 0], radius: 0.5 },
-  { id: 'lower', label: 'Lower body', center: [0, 0.5, 0], radius: 0.6 }
-]
 
 const systemToggles: SettingSpec[] = zanatomyGroups.map((sys) => {
   const binding: Binding<boolean> = {
@@ -27,10 +20,11 @@ const zanatomyPanelSpecs: SettingSpec[] = [
       {
         kind: 'choice',
         id: 'chunkMode',
-        label: 'Fidelity',
+        label: 'Detail level',
+        disabled: 'To keep the app quick to load, only the essential 3D models are included for now',
         options: [
-          { value: 'core', label: 'Core', title: 'Essential structures only; fastest' },
-          { value: 'anatomical', label: 'Anatomical', title: 'Also loads detail chunks' }
+          { value: 'core', label: 'Essential', title: 'Main body parts only; loads fastest' },
+          { value: 'anatomical', label: 'Full', title: 'Every small part too; slower to load' }
         ],
         bind: bind(useZAnatomyStore, 'chunkMode', (v: ChunkMode) => useZAnatomyStore.getState().setChunkMode(v))
       },
@@ -59,24 +53,10 @@ const zanatomyPanelSpecs: SettingSpec[] = [
   },
   {
     kind: 'group', id: 'systems', title: 'Body systems', icon: Layers, aside: 'Off saves RAM', children: systemToggles
-  },
-  {
-    kind: 'group', id: 'regions', title: 'Body regions', icon: Compass, requires: ['threejs'], children: [
-      {
-        kind: 'actions',
-        id: 'regionPresets',
-        actions: REGION_PRESETS.map(p => ({
-          id: p.id,
-          label: p.label,
-          icon: p.icon,
-          run: () => useStore.getState().setTargetBounds({ center: p.center, radius: p.radius })
-        }))
-      }
-    ]
   }
 ]
 
-/** Live Z-Anatomy controls: fidelity, tissue palette, body systems, and region framing (all data, see specs above). */
+/** Live Z-Anatomy controls: detail level (locked to essential), tissue palette, and body systems (all data, see specs above). */
 export function ZAnatomyPanel() {
   return (
     <PanelShell title="Z-Anatomy" settingsId="zanatomy">

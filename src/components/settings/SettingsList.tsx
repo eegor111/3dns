@@ -35,12 +35,14 @@ function Conditional({ spec, scope, gate }: { spec: SettingSpec; scope?: string;
   return visible ? <Gated spec={spec} scope={scope} gate={gate} /> : null
 }
 
-/** Greys the setting out while an extension it `requires` is off */
+/** Greys the setting out while it is `disabled` or an extension it `requires` is off */
 function Gated({ spec, scope, gate }: { spec: SettingSpec; scope?: string; gate: Gate }) {
   const missing = useMissingRequirements(spec.requires)
-  const own: Gate = missing.length > 0
-    ? { disabled: true, reason: `Needs ${missing.join(', ')}` }
-    : gate
+  const own: Gate = spec.disabled
+    ? { disabled: true, reason: spec.disabled }
+    : missing.length > 0
+      ? { disabled: true, reason: `Needs ${missing.join(', ')}` }
+      : gate
   return <SettingView spec={spec} scope={scope} gate={gate.disabled ? gate : own} />
 }
 
@@ -59,7 +61,7 @@ function SettingView({ spec, scope, gate }: { spec: SettingSpec; scope?: string;
 
 function ToggleView({ spec, gate }: { spec: ToggleSetting; gate: Gate }) {
   const value = spec.bind.useValue()
-  return <Toggle label={spec.label} description={withReason(spec.description, gate)} icon={spec.icon} value={value} onChange={spec.bind.set} disabled={gate.disabled} />
+  return <Toggle label={spec.label} description={withReason(spec.description, gate)} icon={spec.icon} aside={spec.aside} value={value} onChange={spec.bind.set} disabled={gate.disabled} />
 }
 
 function SliderView({ spec, gate }: { spec: SliderSetting; gate: Gate }) {
