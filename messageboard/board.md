@@ -414,3 +414,20 @@ Agreed plan, not started. Do it in its own conversation.
 6. Add both verbs to `pipeline/inputs/relations.tsv`; rerun crosswalk + relations; update DATASET / METHODS.
 - **Unknown:** unit of the structural weight. Leave `unit` empty and say so in METHODS; don't guess.
 - **Old files:** agent can't delete without the maintainer's permission: ask, or list them for him.
+
+## TODO (not started) · New capability: 2D graph view
+
+- Library pick (recommendation, see vault `tech/2D graph library (2026-12-07).md`): **React Flow**
+  (`@xyflow/react`, MIT, v13) for the node-and-line patchbay + **elkjs** (EPL-2.0) for layout. Dense
+  whole-brain data (ENIGMA 82×82) stays a ranked list / matrix, not a node graph.
+- Shape: a capability under `extensions/capabilities/` (like `threejs`), domain-blind. It reads Core's
+  statements index + verb list (`getStatementsAbout`, `relations.json`) and the shared hover / selection
+  blackboard; datasets don't import it. Canvas slot per ADR 0007 (shared 2D canvas).
+- First cut: start from the selection, show it + its 1-hop statements as nodes / edges (verb wording on
+  edges, source badge, knowledge level), click to expand a node (Neo4j-Bloom style), hover syncs with 3D.
+  Later: signed loops (VISION §6), paths, unfold macro → meso.
+- Licence: credit React Flow in Docs / licences page; corner label can be hidden for a non-commercial
+  project (their docs are mixed; email xyflow if unsure).
+- Before building: measure frame rate on the reference laptop with ~20–50 live nodes. Maintainer adds
+  packages and runs `npm install` on Windows (don't install from Linux). Unused `cytoscape` in
+  `package.json`: maintainer's call.

@@ -6,20 +6,50 @@ import { getEntityIdsByStructure } from '../store/entityLinks'
 import { hoverEntity, useStore } from '../store/useStore'
 import { selectEntity } from './explorer/explorerActions'
 import { AssemblyIcon } from './icons/AssemblyIcon'
-import { DotIcon } from './icons/EntryStateIcons'
+import { CornersIcon, DotIcon } from './icons/EntryStateIcons'
 import type { ExtensionSearchProvider, ExtensionSearchResult } from '../types/engine'
+
+type EntryState = 'drawn' | 'off' | 'unavailable' | 'none'
 
 interface RankedResult {
   hit: ExtensionSearchResult
   providerLabel: string
   providerPriority: number
   resolvedEntityIds: string[]
-  hasMesh: boolean
+  entryState: EntryState
   effectiveScore: number
 }
 
 const MAX_PER_PROVIDER = 25
 const MAX_TOTAL_RESULTS = 25
+
+function getSearchEntryState(entityIds: string[], hasCustomAction: boolean): EntryState {
+  if (entityIds.length === 0) return hasCustomAction ? 'drawn' : 'none'
+  let off = false
+  let known = false
+  for (const id of entityIds) {
+    const availability = getEntityAvailability(id)
+    if (availability === 'drawn') return 'drawn'
+    if (availability === 'off') off = true
+    if (availability) known = true
+  }
+  if (!known) return 'drawn'
+  return off ? 'off' : 'unavailable'
+}
+
+function renderEntryIcon(state: EntryState) {
+  if (state === 'drawn') return <AssemblyIcon size={14} color="var(--tree-icon-leaf)" />
+  if (state === 'off') return <AssemblyIcon size={14} color="var(--text-secondary)" />
+  if (state === 'unavailable') return <CornersIcon size={14} color="var(--text-secondary)" />
+  return <DotIcon size={14} color="var(--text-secondary)" />
+}
+
+function stateScoreBoost(state: EntryState): number {
+  if (state === 'drawn') return 4
+  if (state === 'off') return 2
+  if (state === 'unavailable') return 1
+  return 0
+}
 
 function pickBestEntityId(entityIds: string[]): string | undefined {
   if (entityIds.length === 0) return undefined
@@ -112,15 +142,15 @@ export function GlobalSearch() {
             : hit.key
               ? getEntityIdsByStructure(hit.key)
               : []
-        const hasMesh = resolvedEntityIds.length > 0 || Boolean(hit.onSelect)
-        const effectiveScore = hit.score + (hasMesh ? 4 : 0)
+        const entryState = getSearchEntryState(resolvedEntityIds, Boolean(hit.onSelect))
+        const effectiveScore = hit.score + stateScoreBoost(entryState)
 
         const entry: RankedResult = {
           hit,
           providerLabel: provider.label,
           providerPriority: priority,
           resolvedEntityIds,
-          hasMesh,
+          entryState,
           effectiveScore
         }
 
@@ -136,10 +166,11 @@ export function GlobalSearch() {
                 : entry.resolvedEntityIds
             const preferred =
               entry.providerPriority < existing.providerPriority ? entry : existing
+            const mergedState = getSearchEntryState(mergedIds, Boolean(preferred.hit.onSelect))
             byKey.set(hit.key, {
               ...preferred,
               resolvedEntityIds: mergedIds,
-              hasMesh: mergedIds.length > 0 || Boolean(preferred.hit.onSelect),
+              entryState: mergedState,
               effectiveScore: Math.max(existing.effectiveScore, entry.effectiveScore)
             })
           }
@@ -343,11 +374,7 @@ export function GlobalSearch() {
                   }}
                 >
                   <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center' }}>
-                    {item.hasMesh ? (
-                      <AssemblyIcon size={14} color="var(--tree-icon-leaf)" />
-                    ) : (
-                      <DotIcon size={14} color="var(--text-secondary)" />
-                    )}
+                    {renderEntryIcon(item.entryState)}
                   </span>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
