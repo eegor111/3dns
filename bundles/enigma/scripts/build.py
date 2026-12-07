@@ -233,7 +233,7 @@ def count_connected_components(adj, num_nodes=82):
 
 # Directory paths
 SOURCES_DIR = CACHE_DIR
-OUTPUT_CONNECTOME_DIR = os.path.join(ROOT_DIR, "public", "data", "enigma")
+OUTPUT_CONNECTOME_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "enigma", "data")
 OUTPUT_JSON_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "graph.json")
 OUTPUT_VARIANTS_DIR = os.path.join(OUTPUT_CONNECTOME_DIR, "variants")
 OUTPUT_MANIFEST_PATH = os.path.join(OUTPUT_CONNECTOME_DIR, "manifest.json")

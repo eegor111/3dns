@@ -8,7 +8,7 @@ import re
 OUTPUT_JSON_DIR = os.getenv("PIPELINE_OUTPUT_JSON_DIR")
 if not OUTPUT_JSON_DIR:
     ROOT_DIR_FALLBACK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-    OUTPUT_JSON_DIR = os.path.join(ROOT_DIR_FALLBACK, "public", "data", "anatomy")
+    OUTPUT_JSON_DIR = os.path.join(ROOT_DIR_FALLBACK, "extensions", "datasets", "zanatomy", "data", "anatomy")
 os.makedirs(OUTPUT_JSON_DIR, exist_ok=True)
 
 # Load existing JSON files into memory to preserve state (like 'chunk' flags)

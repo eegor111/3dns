@@ -1,6 +1,6 @@
 """
 Generate a bundle's methods page (how its data was made) from its own scripts, inputs and reports.
-Belongs to no bundle. Output: public/data/<bundle>/methods.json, read by the app.
+Belongs to no bundle. Output: extensions/datasets/<bundle>/data/methods.json, read by the app.
 
 Why:
     Every number and link in 3DNS should be traceable: which source, which version, which steps,
@@ -246,7 +246,7 @@ def main(bundle):
         "decisions": decisions(bundle_dir),
         "numbers": numbers(bundle_dir),
     }
-    out = os.path.join(ROOT_DIR, "public", "data", bundle, "methods.json")
+    out = os.path.join(ROOT_DIR, "extensions", "datasets", bundle, "data", "methods.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(page, f, indent=2, ensure_ascii=False)

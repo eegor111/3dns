@@ -62,7 +62,7 @@ from pipeline.lib.wiki_match import (  # noqa: E402
     wikidata_by_qid,
 )
 
-FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
+FIPAT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
 
 STEP = {
     "name": "wikidata-map-structures",
@@ -76,7 +76,7 @@ STEP = {
     "outputs": {
         "map": os.path.join(BUNDLE_DIR, "maps", "structures.sssom.tsv"),
         "report": os.path.join(BUNDLE_DIR, "reports", "map_structures_report.json"),
-        "app": os.path.join(ROOT_DIR, "public", "data", "wikidata", "structures.json"),
+        "app": os.path.join(ROOT_DIR, "extensions", "datasets", "wikidata", "data", "structures.json"),
     },
 }
 

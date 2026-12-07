@@ -1,0 +1,18 @@
+# Wikipedia Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from **English Wikipedia** articles (Wikimedia contributors).
+
+- **Source:** https://en.wikipedia.org/
+- **Article text (`articles.json`, `articles/*.json`):** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+- **Title links (`links.json`):** CC0 1.0 (factual key-to-article title mappings).
+
+### Attribution
+Text is available under CC BY-SA 4.0; each stored article carries its Wikipedia `revid` (`oldid` link) to the revision history and contributors.
+
+### Changes made by 3DNS
+- Extracted lead summaries and selected functional/innervation sections into JSON, and added precomputed links to anatomical terms.

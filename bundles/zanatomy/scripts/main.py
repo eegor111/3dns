@@ -44,7 +44,7 @@ OUTPUT_GLB_DIR = os.getenv("OUTPUT_GLB_DIR")
 TEMP_DIR = os.getenv("TEMP_DIR", ".temp")
 
 # Resolve absolute paths to ensure subprocesses don't get lost
-OUTPUT_JSON_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, OUTPUT_JSON_DIR)) if OUTPUT_JSON_DIR else os.path.join(ROOT_DIR, "public", "data", "anatomy")
+OUTPUT_JSON_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, OUTPUT_JSON_DIR)) if OUTPUT_JSON_DIR else os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy")
 TEMP_DIR_ABS = os.path.abspath(os.path.join(ROOT_DIR, TEMP_DIR))
 RAW_GLB_DIR_ABS = os.path.join(TEMP_DIR_ABS, "raw")
 OPTIMIZED_GLB_DIR_ABS = os.path.join(TEMP_DIR_ABS, "optimized")

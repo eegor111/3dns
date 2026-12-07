@@ -58,7 +58,7 @@ STEP = {
         "regions": os.path.join(BUNDLE, "inputs", "regions.json"),
     },
     "outputs": {
-        "app": os.path.join(ROOT_DIR, "public", "data", "yeo", "networks.json"),
+        "app": os.path.join(ROOT_DIR, "extensions", "datasets", "yeo", "data", "networks.json"),
         "passports": os.path.join(BUNDLE, "maps", "networks.sssom.tsv"),
         "report": os.path.join(BUNDLE, "reports", "build_report.json"),
     },

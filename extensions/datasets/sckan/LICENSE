@@ -1,0 +1,20 @@
+# SCKAN Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from the **SPARC Connectivity Knowledge base of the Autonomic Nervous system (SCKAN)** / **NIF-Ontology** (NIH SPARC / SciCrunch), with term labels from **InterLex** and **UBERON**.
+
+- **SCKAN / NIF-Ontology:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+  (Verbatim upstream notice: `bundles/sckan/sources/LICENSE-NIF-Ontology`)
+- **InterLex terms:** SciCrunch Terms of Use (Creative Commons Attribution; cite SciCrunch and original source).
+- **UBERON identifiers/labels:** Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+
+### Attribution
+Connectivity from SCKAN (NIH SPARC), CC BY 4.0; terms from InterLex (SciCrunch) and UBERON.
+
+### Changes made by 3DNS
+- Extracted neuron populations, route trees, references, and 1-hop connectivity assertions from `npo-merged.ttl` into `keys.json` and `statements.tsv`.

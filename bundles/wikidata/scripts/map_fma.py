@@ -47,7 +47,7 @@ STEP = {
     "name": "wikidata-map-fma",
     "requires": ["fma-build"],
     "sources": {
-        "fma_keys": os.path.join(ROOT_DIR, "public", "data", "fma", "keys.json"),
+        "fma_keys": os.path.join(ROOT_DIR, "extensions", "datasets", "fma", "data", "keys.json"),
         "wikidata": "https://query.wikidata.org/sparql",
     },
     "outputs": {

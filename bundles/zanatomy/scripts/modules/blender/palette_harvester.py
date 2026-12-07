@@ -8,7 +8,7 @@ import re
 OUTPUT_DIR = os.getenv("PIPELINE_OUTPUT_JSON_DIR")
 if not OUTPUT_DIR:
     ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-    OUTPUT_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
+    OUTPUT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 OUT_PATH = os.path.join(OUTPUT_DIR, "palette.source.json")

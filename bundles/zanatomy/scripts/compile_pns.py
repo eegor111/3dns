@@ -27,7 +27,7 @@ from rich.table import Table
 from modules.neuro_modalities import classify_nerve_modality, get_modality_metadata, get_neurochemistry
 from modules.runners.skeleton_runner import run_mesh_skeletonization
 
-NERVOUS_SYSTEM_PATH = os.path.join(ROOT_DIR, "public", "data", "anatomy", "nervous_system_and_sense_organs.json")
+NERVOUS_SYSTEM_PATH = os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy", "nervous_system_and_sense_organs.json")
 OUTPUT_BUNDLES_PATH = os.path.join(ROOT_DIR, "public", "data", "connectome", "body_nerve_bundles.json")
 SKELETON_CACHE_PATH = os.path.join(ROOT_DIR, ".temp", "nerve_mesh_skeletons.json")
 QUALITY_LOG_PATH = os.path.join(ROOT_DIR, ".temp", "pns_compilation_quality.log")

@@ -39,7 +39,7 @@ if ROOT_DIR not in sys.path:
 from pipeline import ui  # noqa: E402
 from pipeline.lib.wiki_client import sparql, action_api, chunks, ENWIKI_API  # noqa: E402
 
-DEFAULT_ANATOMY_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
+DEFAULT_ANATOMY_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy")
 STRUCTURES_PATH = os.path.join(ROOT_DIR, "public", "data", "structures.json")
 REPORT_PATH = os.path.join(ROOT_DIR, ".temp", "match_report.json")
 

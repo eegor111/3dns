@@ -1,0 +1,18 @@
+# Z-Anatomy Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+3D anatomical meshes (`data/models/*.glb`) and extracted hierarchy/palette metadata (`data/anatomy/*.json`) adapted from **Z-Anatomy**, which itself builds on **BodyParts3D** (Database Center for Life Science, DBCLS).
+
+- **Z-Anatomy:** https://www.z-anatomy.com/ and https://github.com/LluisV/Z-Anatomy
+- **BodyParts3D (DBCLS):** https://lifesciencedb.jp/bp3d/
+- **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+### Attribution
+Adapted from Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D by the Database Center for Life Science (DBCLS).
+
+### Changes made by 3DNS
+- Split meshes into progressive `core` and `detail` chunks, decimated geometry for web performance, baked per-vertex tissue tags and vertex colours, compressed with `EXT_meshopt_compression`, and extracted bounding spheres and FIPAT key mappings into JSON. All adapted 3D assets and derived anatomy JSONs are shared under CC BY-SA 4.0.

@@ -26,10 +26,17 @@ export function CameraController() {
     if (typeof ctrl.addEventListener !== 'function' || typeof ctrl.removeEventListener !== 'function') return
 
     let isPointerDragging = false
+    let isCameraMoving = false
     let eventsPaused = false
 
+    const syncHoverSuspended = () => {
+      useStore.getState().setHoverSuspended(isCameraMoving || isPointerDragging)
+    }
+
     const setMoving = (moving: boolean) => {
+      isCameraMoving = moving
       useRenderStore.getState().setCameraMoving(moving)
+      syncHoverSuspended()
       if (moving) {
         const s = useStore.getState()
         // Clear stale 3D hover without clobbering an active Explorer sidebar preview
@@ -41,6 +48,7 @@ export function CameraController() {
 
     const onControlStart = () => {
       isPointerDragging = true
+      syncHoverSuspended()
     }
 
     const onControl = () => {
@@ -52,6 +60,7 @@ export function CameraController() {
 
     const onControlEnd = () => {
       isPointerDragging = false
+      syncHoverSuspended()
       if (eventsPaused) {
         eventsPaused = false
         setEvents({ enabled: true })
@@ -79,6 +88,7 @@ export function CameraController() {
       window.removeEventListener('blur', onControlEnd)
       if (eventsPaused) setEvents({ enabled: true })
       useRenderStore.getState().setCameraMoving(false)
+      useStore.getState().setHoverSuspended(false)
     }
   }, [controls, setEvents])
   const startedRef = useRef(false)

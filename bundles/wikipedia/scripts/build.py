@@ -64,7 +64,7 @@ if ROOT_DIR not in sys.path:
 from pipeline.lib.wiki_client import ENWIKI_API, action_api, chunks, sparql  # noqa: E402
 from pipeline.lib.wiki_match import ID_PROPS, enwiki_title, resolve_titles, wiki_link, wikidata_by_qid  # noqa: E402
 
-FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
+FIPAT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
 
 STEP = {
     "name": "wikipedia-build",
@@ -80,7 +80,7 @@ STEP = {
         "links": os.path.join(BUNDLE, "maps", "structures_links.tsv"),
         "texts": os.path.join(BUNDLE, "extracts", "texts.json"),
         "sections": os.path.join(BUNDLE, "extracts", "sections.json"),
-        "app_links": os.path.join(ROOT_DIR, "public", "data", "wikipedia", "links.json"),
+        "app_links": os.path.join(ROOT_DIR, "extensions", "datasets", "wikipedia", "data", "links.json"),
         "report": os.path.join(BUNDLE, "reports", "build_report.json"),
     },
 }

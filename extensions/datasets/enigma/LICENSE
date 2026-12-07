@@ -1,0 +1,19 @@
+# ENIGMA Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from the **ENIGMA Toolbox** (`saratheriver/ENIGMA`) and averaged connectivity matrices from the **Human Connectome Project (WU-Minn Consortium)**.
+
+- **ENIGMA Toolbox:** BSD 3-Clause License (`Copyright (c) 2020, saratheriver`; full notice in `bundles/yeo/sources/LICENSE-ENIGMA-TOOLBOX`).
+  https://github.com/MICA-MNI/ENIGMA
+- **Human Connectome Project (HCP) derived data:** Subject to the **WU-Minn HCP Open Access Data Use Terms**:
+  https://www.humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms
+  Derived data may be redistributed only under the same terms.
+
+### Required acknowledgment
+> Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+
+### Changes made by 3DNS
+- Extracted the 82-region Desikan-Killiany + subcortical structural and functional connectivity matrices, mapped regions to canonical anatomical keys, and precomputed thresholded graph variants for in-app viewing.

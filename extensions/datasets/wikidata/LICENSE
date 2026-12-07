@@ -1,0 +1,14 @@
+# Wikidata Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from **Wikidata** (Wikimedia Foundation).
+
+- **Source:** https://www.wikidata.org/
+- **Licence:** Creative Commons CC0 1.0 Universal (Public Domain Dedication)
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+### Changes made by 3DNS
+- Queried anatomical ontology identifiers (`TA2`, `FMA`, `UBERON`, `TA98`, `MeSH`) and English Wikipedia sitelinks and packaged them into `structures.json`.

@@ -25,7 +25,7 @@ for p in (ROOT_DIR, CURRENT_DIR):
 
 from pipeline import ui  # noqa: E402
 
-DEFAULT_ANATOMY_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
+DEFAULT_ANATOMY_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy")
 RULES_PATH = os.path.join(BUNDLE_DIR, "inputs", "chunk_rules.json")
 
 

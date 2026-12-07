@@ -39,7 +39,7 @@ COMMITS_API_URL = f"https://api.github.com/repos/{REPO_SLUG}/commits/main"
 COLLECTION_REL = "collections/anatomy-and-physiology-2e.collection.xml"
 LICENSE_REL = "LICENSE"
 
-OUT_DIR = os.path.join(ROOT_DIR, "public", "data", "text", "openstax")
+OUT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "openstax", "data")
 SECTIONS_DIR = os.path.join(OUT_DIR, "sections")
 HEAD_CACHE_PATH = os.path.join(CACHE_DIR, "openstax-head.json")
 

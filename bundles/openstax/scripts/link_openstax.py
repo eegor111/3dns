@@ -54,7 +54,7 @@ for p in (ROOT_DIR, CURRENT_DIR):
 from fetch_openstax import OUT_DIR, SECTIONS_DIR, write_utf8_json  # noqa: E402
 from pipeline import ui  # noqa: E402
 
-FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
+FIPAT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
 TNA_TREE_PATH = os.path.join(FIPAT_DIR, "tna_tree.json")
 TA2_TREE_PATH = os.path.join(FIPAT_DIR, "ta2_tree.json")
 WIKIDATA_MAP_PATH = os.path.join(ROOT_DIR, "bundles", "wikidata", "maps", "structures.sssom.tsv")

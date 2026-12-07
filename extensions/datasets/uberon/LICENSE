@@ -1,0 +1,18 @@
+# UBERON Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from **UBERON (Uber-anatomy ontology)**, OBO Foundry.
+
+- **Source:** https://obophenotype.github.io/uberon/
+- **Licence:** Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+- **Verbatim upstream notice:** `bundles/uberon/sources/LICENSE-UBERON`
+
+### Attribution
+Credit: Uber-anatomy ontology (UBERON) contributors / OBO Foundry (CC BY 3.0).
+
+### Changes made by 3DNS
+- Extracted human-view anatomical classes and 1-hop ontology relationships into `keys.json` and `statements.tsv`.

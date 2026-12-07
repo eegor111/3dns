@@ -68,7 +68,7 @@ _fetch_mod = _load_local_fetch()
 VERSION = _fetch_mod.VERSION
 ZIP_PATH = _fetch_mod.ZIP_PATH
 
-OUT_DATA_DIR = os.path.join(ROOT_DIR, "public", "data", "fma")
+OUT_DATA_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fma", "data")
 MAPS_DIR = os.path.join(BUNDLE_DIR, "maps")
 REPORTS_DIR = os.path.join(BUNDLE_DIR, "reports")
 
@@ -77,8 +77,8 @@ STATEMENTS_OUT_PATH = os.path.join(OUT_DATA_DIR, "statements.tsv")
 PASSPORTS_TSV_PATH = os.path.join(MAPS_DIR, "passports.sssom.tsv")
 REPORT_JSON_PATH = os.path.join(REPORTS_DIR, "build_report.json")
 
-FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
-WIKIDATA_PATH = os.path.join(ROOT_DIR, "public", "data", "wikidata", "structures.json")
+FIPAT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
+WIKIDATA_PATH = os.path.join(ROOT_DIR, "extensions", "datasets", "wikidata", "data", "structures.json")
 
 STEP = {
     "name": "fma-build",

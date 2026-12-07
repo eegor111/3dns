@@ -128,8 +128,8 @@ def infer_missing_sides(seen, report):
             report["side_inferred"].append({"id": bare[0]["id"], "side": side, "partner_side": sided[0]})
 
 
-FIPAT_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
-ANATOMY_DIR = os.path.join(ROOT_DIR, "public", "data", "anatomy")
+FIPAT_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
+ANATOMY_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "zanatomy", "data", "anatomy")
 LEGACY_MAP_PATH = os.path.join(BUNDLE, "maps", "nodes_to_structures.tsv")
 FIPAT_OVERRIDES_PATH = os.path.join(BUNDLE, "inputs", "fipat_overrides.tsv")
 

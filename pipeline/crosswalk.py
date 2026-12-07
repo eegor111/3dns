@@ -41,6 +41,7 @@ from datetime import date
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUNDLES_DIR = os.path.join(ROOT_DIR, "bundles")
+DATASETS_DIR = os.path.join(ROOT_DIR, "extensions", "datasets")
 PUBLIC_DATA_DIR = os.path.join(ROOT_DIR, "public", "data")
 
 OUT_DIR = os.path.join(PUBLIC_DATA_DIR, "crosswalk")
@@ -188,9 +189,9 @@ def collect_fipat_passports():
     if os.path.exists(cw_path):
         sources_used.append("bundles/fipat/maps/crosswalk.tsv")
 
-    tna_path = os.path.join(PUBLIC_DATA_DIR, "fipat", "tna_tree.json")
+    tna_path = os.path.join(DATASETS_DIR, "fipat", "data", "tna_tree.json")
     if os.path.exists(tna_path):
-        sources_used.append("public/data/fipat/tna_tree.json")
+        sources_used.append("extensions/datasets/fipat/data/tna_tree.json")
         with open(tna_path, "r", encoding="utf-8") as f:
             tna_data = json.load(f)
         seen_tna_fma = set()
@@ -265,7 +266,7 @@ def collect_wikidata_passports():
 def collect_fma_passports():
     """Load FMA v5.1.0 TA98/RadLex SSSOM passports and `keys.json` class metadata."""
     sssom_path = os.path.join(BUNDLES_DIR, "fma", "maps", "passports.sssom.tsv")
-    keys_path = os.path.join(PUBLIC_DATA_DIR, "fma", "keys.json")
+    keys_path = os.path.join(DATASETS_DIR, "fma", "data", "keys.json")
     exact = []
     non_exact = []
     fma_keys = {}
@@ -286,7 +287,7 @@ def collect_fma_passports():
                 non_exact.append((subj, obj, SSSOM_NON_EXACT_GRADES.get(pred, "related"), method))
 
     if os.path.exists(keys_path):
-        sources_used.append("public/data/fma/keys.json")
+        sources_used.append("extensions/datasets/fma/data/keys.json")
         with open(keys_path, "r", encoding="utf-8") as f:
             fma_keys = json.load(f).get("keys", {})
 

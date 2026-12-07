@@ -31,6 +31,8 @@ interface AppState {
   hiddenNodeIds: string[]
   /** How long the pointer rests on an item before the 3D view isolates it in x-ray (ms) */
   hoverRestMs: number
+  /** When true (e.g. while a viewport camera is moving), new hover highlights/previews are ignored */
+  hoverSuspended: boolean
   /** Linked entities (same group key, e.g. left + right copies) select and hover together. See entityLinks.ts */
   linkEntities: boolean
 
@@ -48,6 +50,7 @@ interface AppState {
 
   // Actions
   setHoverRestMs: (ms: number) => void
+  setHoverSuspended: (suspended: boolean) => void
   setSelectedNodeId: (id: string | null, groupIds?: string[]) => void
   setHoveredNodeId: (id: string | null, groupIds?: string[]) => void
   setPreviewNodeId: (id: string | null, groupIds?: string[]) => void
@@ -98,6 +101,7 @@ export const useStore = create<AppState>()(
 
       targetBounds: null,
       entityBounds: {},
+      hoverSuspended: false,
       linkEntities: true,
 
       // Core Clock / Transport State
@@ -109,6 +113,13 @@ export const useStore = create<AppState>()(
 
       // Actions
       setHoverRestMs: (ms) => set({ hoverRestMs: ms }),
+      setHoverSuspended: (hoverSuspended) => {
+        if (hoverSuspended) clearTimeout(previewTimer)
+        if (typeof document !== 'undefined') {
+          document.documentElement.toggleAttribute('data-hover-suspended', hoverSuspended)
+        }
+        set((state) => (state.hoverSuspended === hoverSuspended ? state : { hoverSuspended }))
+      },
       setSelectedNodeId: (id, groupIds = NO_IDS) => set(() => {
         if (!id) return { selectedNodeId: null, selectedNodePath: [], selectedGroupIds: NO_IDS }
         const result = findNodeAndPath(hierarchyData, id)
@@ -125,6 +136,7 @@ export const useStore = create<AppState>()(
         if (!id) {
           return state.hoveredNodeId === null && state.hoveredGroupIds === groups ? state : { hoveredNodeId: null, hoveredGroupIds: groups }
         }
+        if (state.hoverSuspended) return state
         if (state.hoveredNodeId === id && state.hoveredGroupIds === groups) return state
         const result = findNodeAndPath(hierarchyData, id)
         const resolvedId = result ? result.node.id : id
@@ -258,6 +270,7 @@ let previewTimer: ReturnType<typeof setTimeout> | undefined
  */
 export function hoverEntity(id: string | null, groupIds: string[] = NO_IDS) {
   const state = useStore.getState()
+  if (id && state.hoverSuspended) return
   state.setHoveredNodeId(id, groupIds)
   clearTimeout(previewTimer)
   if (id && state.previewNodeId !== null) {

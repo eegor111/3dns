@@ -1,0 +1,18 @@
+# FMA (Foundational Model of Anatomy) Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from the **Foundational Model of Anatomy (FMA) v5.1.0**, Structural Informatics Group, University of Washington.
+
+- **Source:** https://si.washington.edu/projects/fma
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+- **Verbatim upstream notice:** `bundles/fma/sources/LICENSE-FMA`
+
+### Attribution
+Credit: Foundational Model of Anatomy (FMA), Structural Informatics Group, University of Washington (CC BY 4.0).
+
+### Changes made by 3DNS
+- Parsed FMA OWL/RDF classes and anatomical relationships into `keys.json` and 1-hop `statements.tsv` for in-app exploration.

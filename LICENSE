@@ -23,12 +23,12 @@ SOFTWARE.
 ---
 
 Note on datasets and 3D assets (ADR 0019):
-The MIT License above applies to the 3DNS software, UI shell, capabilities,
-pipeline tooling, and bundle scripts (`src/`, `extensions/`, `pipeline/`,
-`bundles/*/scripts/`).
+The MIT License above covers the 3DNS software code only (`src/`, `pipeline/`,
+`bundles/*/scripts/`, and the `.ts`/`.tsx` code in `extensions/`).
 
-Dataset bundles and their generated data and 3D models (`bundles/<name>/`,
-`public/data/`, `public/models/`) retain the licences and attribution terms of
-their respective upstream sources (such as CC BY-SA 4.0, CC BY-NC-SA 4.0,
-CC BY-ND 4.0, CC0-1.0, and BSD-3-Clause). See each `bundles/<name>/DATASET.md`
-and the in-app Credits page for per-dataset licence notices and attributions.
+Each dataset's processed data and 3D models live inside its own extension folder
+(`extensions/datasets/<name>/data/`) under the licence and attribution terms of
+its upstream source (such as CC BY-SA 4.0, CC BY-NC-SA 4.0, CC BY-ND 4.0,
+CC BY 4.0, CC BY 3.0, CC0 1.0, BSD 3-Clause, or HCP Data Use Terms). See each
+`extensions/datasets/<name>/LICENSE` and the in-app Credits page for full
+notices and attributions.

@@ -41,7 +41,7 @@ from link_openstax import (  # noqa: E402
     build_dictionary, load_json, load_structure_keys, match_text, scan_tokens,
 )
 
-WIKI_DIR = os.path.join(ROOT_DIR, "public", "data", "wikipedia")
+WIKI_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "wikipedia", "data")
 TEXTS_PATH = os.path.join(BUNDLE_DIR, "extracts", "texts.json")
 SECTIONS_PATH = os.path.join(BUNDLE_DIR, "extracts", "sections.json")
 INDEX_PATH = os.path.join(WIKI_DIR, "articles.json")

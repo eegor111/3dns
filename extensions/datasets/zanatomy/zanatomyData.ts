@@ -1,8 +1,8 @@
 import type { EntityNode } from '@core/types'
 
 /**
- * Loads Z-Anatomy modular hierarchy JSONs and GLB asset URLs from `public/data/anatomy/`
- * and `public/models/anatomy/`. Owned exclusively by the `zanatomy` dataset extension.
+ * Loads Z-Anatomy modular hierarchy JSONs and GLB asset URLs from `./data/anatomy/`
+ * and `./data/models/`. Owned exclusively by the `zanatomy` dataset extension.
  */
 
 /** Z-Anatomy's own node fields on top of Core's generic EntityNode */
@@ -24,11 +24,11 @@ export interface ZAnatomyGroupFiles {
   detail?: string
 }
 
-const jsonModules = import.meta.glob<ZAnatomyNode>('../../../public/data/anatomy/*.json', {
+const jsonModules = import.meta.glob<ZAnatomyNode>('./data/anatomy/*.json', {
   eager: true,
   import: 'default'
 })
-const glbModules = import.meta.glob<string>('../../../public/models/anatomy/*.glb', {
+const glbModules = import.meta.glob<string>('./data/models/*.glb', {
   query: '?url',
   eager: true,
   import: 'default'

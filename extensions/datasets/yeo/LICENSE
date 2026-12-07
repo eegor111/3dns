@@ -1,0 +1,18 @@
+# Yeo 2011 / Schaefer 2018 Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Derived from the **Yeo 2011** 7-network cortical parcellation and **Schaefer 2018** parcellation via the **ENIGMA Toolbox** (`MICA-MNI/ENIGMA`) and **CBIG** (`ThomasYeoLab/CBIG`).
+
+- **ENIGMA Toolbox:** BSD 3-Clause License (`Copyright (c) 2020, saratheriver`; verbatim notice in `bundles/yeo/sources/LICENSE-ENIGMA-TOOLBOX`).
+  https://github.com/MICA-MNI/ENIGMA
+- **Schaefer 2018 / CBIG parcellation:** MIT License (`ThomasYeoLab/CBIG`).
+  https://github.com/ThomasYeoLab/CBIG
+
+### Attribution
+Credit: Yeo et al. (2011), Schaefer et al. (2018), Thomas Yeo Lab (CBIG), and the ENIGMA Toolbox team (Larivière et al., 2021).
+
+### Changes made by 3DNS
+- Aggregated cortical region memberships into the 7 resting-state networks and anchored regions to canonical FIPAT keys in `networks.json`.

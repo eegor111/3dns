@@ -77,7 +77,7 @@ VERSION = _fetch.VERSION
 NPO_PATH = _fetch.NPO_PATH
 TERMS_PATH = _fetch.TERMS_PATH
 
-OUT_DATA_DIR = os.path.join(ROOT_DIR, "public", "data", "sckan")
+OUT_DATA_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "sckan", "data")
 KEYS_OUT_PATH = os.path.join(OUT_DATA_DIR, "keys.json")
 STATEMENTS_OUT_PATH = os.path.join(OUT_DATA_DIR, "statements.tsv")
 MAPS_DIR = os.path.join(BUNDLE_DIR, "maps")
@@ -406,7 +406,7 @@ def part_of_parents(statements, passports):
     """Parents for roll-up: `BFO:0000050` (part of) from FMA, UBERON and SCKAN, plus ILX broader kinds."""
     parents = defaultdict(set)
     for rel in ("fma", "uberon"):
-        path = os.path.join(ROOT_DIR, "public", "data", rel, "statements.tsv")
+        path = os.path.join(ROOT_DIR, "extensions", "datasets", rel, "data", "statements.tsv")
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as f:

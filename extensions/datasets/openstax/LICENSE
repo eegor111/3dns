@@ -1,3 +1,17 @@
+# OpenStax Anatomy and Physiology 2e Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+Adapted from **OpenStax *Anatomy and Physiology 2e*** (Rice University, `openstax/osbooks-anatomy-physiology`).
+- Source: https://openstax.org/details/books/anatomy-and-physiology-2e
+- Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+- Changes made by 3DNS: Parsed CNXML chapters into per-section JSON for in-app reading and cross-linked anatomical terms to canonical keys.
+
+---
+
 Attribution-NonCommercial-ShareAlike 4.0 International
 
 =======================================================================

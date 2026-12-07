@@ -1,6 +1,6 @@
 /**
  * OpenStax extension bundle — CC-BY-NC-SA-4.0
- * Adapts openstax/osbooks-anatomy-physiology (public/data/text/openstax/).
+ * Adapts openstax/osbooks-anatomy-physiology (extensions/datasets/openstax/data/).
  */
 import { create } from 'zustand'
 import type { ExtensionTreeItem } from '@core/types'
@@ -187,7 +187,7 @@ export const useOpenStaxStore = create<OpenStaxState>((set, get) => ({
     if (tocInFlight) return tocInFlight
 
     set({ tocStatus: 'loading', tocError: null })
-    tocInFlight = fetch(dataUrl('text/openstax/toc.json'))
+    tocInFlight = fetch(dataUrl('openstax/toc.json'))
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const toc = (await res.json()) as OpenStaxToc
@@ -219,7 +219,7 @@ export const useOpenStaxStore = create<OpenStaxState>((set, get) => ({
     if (linksInFlight) return linksInFlight
 
     set({ linksStatus: 'loading', linksError: null })
-    linksInFlight = fetch(dataUrl('text/openstax/links.json'))
+    linksInFlight = fetch(dataUrl('openstax/links.json'))
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const data = (await res.json()) as OpenStaxLinksFile
@@ -247,7 +247,7 @@ export const useOpenStaxStore = create<OpenStaxState>((set, get) => ({
 
         if (data.passB?.model && data.passB?.runDate) {
           const flagsFile = data.passB.flagsFile ?? 'pass_b_flags.json'
-          fetch(dataUrl(`text/openstax/${flagsFile}`))
+          fetch(dataUrl(`openstax/${flagsFile}`))
             .then(async (flagsRes) => {
               if (!flagsRes.ok) return
               const payload = (await flagsRes.json()) as { flags?: ReviewFlag[] }
@@ -303,7 +303,7 @@ export const useOpenStaxStore = create<OpenStaxState>((set, get) => ({
     if (indexInFlight) return indexInFlight
 
     set({ indexStatus: 'loading', indexError: null })
-    indexInFlight = fetch(dataUrl('text/openstax/index.json'))
+    indexInFlight = fetch(dataUrl('openstax/index.json'))
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const data = (await res.json()) as OpenStaxIndexFile
@@ -339,7 +339,7 @@ export const useOpenStaxStore = create<OpenStaxState>((set, get) => ({
       sectionErrors: Object.fromEntries(Object.entries(s.sectionErrors).filter(([k]) => k !== sectionId))
     }))
 
-    const req = fetch(dataUrl(`text/openstax/sections/${encodeURIComponent(sectionId)}.json`))
+    const req = fetch(dataUrl(`openstax/sections/${encodeURIComponent(sectionId)}.json`))
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         const section = (await res.json()) as OpenStaxSection

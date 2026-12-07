@@ -407,3 +407,11 @@ body:has([data-separator="active"]) .main-canvas {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Suspend pointer/hover events on sidepanels while a viewport drag or camera move is active */
+[data-hover-suspended] .sidebar,
+[data-hover-suspended] .right-sidebar,
+[data-hover-suspended] .bottom-panel,
+[data-hover-suspended] .activity-bar {
+  pointer-events: none;
+}

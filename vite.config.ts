@@ -122,9 +122,83 @@ const engineDataPlugin = () => ({
   }
 })
 
+// Serve extensions/datasets/<name>/data/* at /data/<name>/* in dev and copy into dist/data/<name>/* on build.
+// Keeps each dataset's served files inside its own extension folder alongside its LICENSE (ADR 0019).
+const MIME_BY_EXT: Record<string, string> = {
+  '.json': 'application/json; charset=utf-8',
+  '.tsv': 'text/tab-separated-values; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.glb': 'model/gltf-binary',
+}
+
+const datasetDataPlugin = () => {
+  const datasetsRoot = path.resolve(import.meta.dirname, 'extensions', 'datasets')
+  let outDir = path.resolve(import.meta.dirname, 'dist')
+
+  return {
+    name: 'dataset-data',
+    configResolved(config: { build: { outDir: string } }) {
+      outDir = path.resolve(import.meta.dirname, config.build.outDir)
+    },
+    configureServer(server: any) {
+      server.middlewares.use((req: any, res: any, next: any) => {
+        const rawUrl: string | undefined = req.url
+        if (!rawUrl || !rawUrl.startsWith('/data/')) return next()
+
+        const cleanPath = decodeURIComponent(rawUrl.split('?')[0])
+        const parts = cleanPath.slice('/data/'.length).split('/').filter(Boolean)
+        if (parts.length < 2) return next()
+
+        const [datasetName, ...rest] = parts
+        const dataRoot = path.resolve(datasetsRoot, datasetName, 'data')
+        const target = path.resolve(dataRoot, ...rest)
+        if (!target.startsWith(dataRoot + path.sep) && target !== dataRoot) return next()
+
+        if (fs.existsSync(target) && fs.statSync(target).isFile()) {
+          const ext = path.extname(target).toLowerCase()
+          res.setHeader('Content-Type', MIME_BY_EXT[ext] ?? 'application/octet-stream')
+          fs.createReadStream(target).pipe(res)
+          return
+        }
+        next()
+      })
+    },
+    closeBundle() {
+      if (!fs.existsSync(datasetsRoot)) return
+      for (const entry of fs.readdirSync(datasetsRoot, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue
+        const dsDir = path.join(datasetsRoot, entry.name)
+        const dataDir = path.join(dsDir, 'data')
+        if (!fs.existsSync(dataDir)) continue
+
+        const destDir = path.join(outDir, 'data', entry.name)
+        fs.mkdirSync(destDir, { recursive: true })
+        fs.cpSync(dataDir, destDir, {
+          recursive: true,
+          filter: (src) => {
+            // Z-Anatomy anatomy JSONs & GLBs are bundled/emitted by Vite via import.meta.glob
+            if (entry.name === 'zanatomy') {
+              const rel = path.relative(dataDir, src).split(path.sep)[0]
+              if (rel === 'models' || rel === 'anatomy') return false
+            }
+            return true
+          }
+        })
+
+        // Include the dataset's LICENSE alongside its copied data
+        const licensePath = path.join(dsDir, 'LICENSE')
+        if (fs.existsSync(licensePath)) {
+          fs.copyFileSync(licensePath, path.join(destDir, 'LICENSE'))
+        }
+      }
+    }
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), engineDataPlugin()],
+  plugins: [react(), engineDataPlugin(), datasetDataPlugin()],
   // Module workers (e.g. the BVH builder) so worker code can import packages like three
   worker: { format: 'es' },
   resolve: {

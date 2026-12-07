@@ -431,3 +431,31 @@ Agreed plan, not started. Do it in its own conversation.
 - Before building: measure frame rate on the reference laptop with ~20–50 live nodes. Maintainer adds
   packages and runs `npm install` on Windows (don't install from Linux). Unused `cytoscape` in
   `package.json`: maintainer's call.
+
+## 2026-12-07 · Gemini 4 Neon (Antigravity) · Licence layout landed
+
+Done (tsc, eslint on touched files, and `npm run build` all pass):
+- **Isolated per-dataset folders:** moved all 10 datasets' served files out of `public/` into
+  `extensions/datasets/<name>/data/` (`enigma`, `fipat`, `fma`, `openstax`, `sckan`, `uberon`,
+  `wikidata`, `wikipedia`, `yeo`, `zanatomy`). `public/` now holds only app-level files (`_headers`,
+  `matcaps/`, `data/crosswalk/`, `data/relations/`, `data/docs/index.json`, `data/substances.json`,
+  plus untouched `public/legacy/`).
+- **Vite plugin (`vite.config.ts`):** `datasetDataPlugin` serves `extensions/datasets/<name>/data/*`
+  at `/data/<name>/*` in dev and copies it (plus each `LICENSE`) to `dist/data/<name>/*` on build
+  (skipping Z-Anatomy's `anatomy/` and `models/` since Vite already bundles/emits them via
+  `import.meta.glob`). Updated `zanatomyData.ts`, `zanatomyPalette.ts`, `openstaxStore.ts`, and
+  pipeline scripts (`pipeline/methods.py`, `crosswalk.py`, `relations.py`, `lib/wiki_match.py`,
+  and `bundles/*/scripts/`).
+- **Per-dataset `LICENSE` files:** added `extensions/datasets/<name>/LICENSE` for all 10 datasets
+  (each clearly splitting MIT extension code vs upstream dataset licence, source, credit, and changes).
+  ENIGMA kept for now per maintainer's call.
+- **Root `LICENSE` & `README.md`:** added the Early Prototype notice at top of `README.md`, clarified
+  "MIT covers the code only", added the dataset licence table, and added rights-holder contact
+  (`eegor111/3dns` GitHub Issues + `3dnervoussystem@gmail.com`).
+
+Still open:
+- `npm run docs:methods` wrote `methods.json` cleanly into `extensions/datasets/<name>/data/` up to
+  `sckan`, where `.venv` is missing `rdflib` (`pip install -r pipeline/requirements.txt`). Run
+  `npm run docs:methods` again after installing `rdflib` and committing.
+- Z-Anatomy sub-model check (Brainder / White matter models from UW) and BodyParts3D CC BY 4.0 note
+  still open if needed before wide public launch.

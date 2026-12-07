@@ -69,7 +69,7 @@ _fetch_mod = _load_local_fetch()
 CACHE_DIR = _fetch_mod.CACHE_DIR
 VERSION = _fetch_mod.VERSION
 
-OUT_DATA_DIR = os.path.join(ROOT_DIR, "public", "data", "fipat")
+OUT_DATA_DIR = os.path.join(ROOT_DIR, "extensions", "datasets", "fipat", "data")
 MAPS_DIR = os.path.join(BUNDLE_DIR, "maps")
 REPORTS_DIR = os.path.join(BUNDLE_DIR, "reports")
 OVERRIDES_PATH = os.path.join(BUNDLE_DIR, "inputs", "crosswalk_overrides.tsv")

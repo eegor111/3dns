@@ -46,7 +46,7 @@ RO_URL = f"https://raw.githubusercontent.com/oborel/obo-relations/{RO_VERSION}/r
 RO_SHA = "f2145eaecd649b395f5a908906f429fd6ac6dca2bc6816045b5c8a80da9a6b10"
 RO_PATH = os.path.join(ROOT_DIR, ".temp", "source_cache", "ro", RO_VERSION, "ro.obo")
 INPUT_PATH = os.path.join(ROOT_DIR, "pipeline", "inputs", "relations.tsv")
-STATEMENTS_GLOB = os.path.join(ROOT_DIR, "public", "data", "*", "statements.tsv")
+STATEMENTS_GLOB = os.path.join(ROOT_DIR, "extensions", "datasets", "*", "data", "statements.tsv")
 OUT_PATH = os.path.join(ROOT_DIR, "public", "data", "relations", "relations.json")
 REPORT_PATH = os.path.join(ROOT_DIR, "pipeline", "reports", "relations_report.json")
 MATCHES = {"exact", "close", "narrower", "broader"}
@@ -101,7 +101,7 @@ def used_verbs():
     counts = defaultdict(Counter)
     names = defaultdict(set)
     for path in sorted(glob.glob(STATEMENTS_GLOB)):
-        bundle = os.path.basename(os.path.dirname(path))
+        bundle = os.path.basename(os.path.dirname(os.path.dirname(path)))
         with open(path, encoding="utf-8") as f:
             for row in csv.DictReader(f, delimiter="\t"):
                 pred = row.get("predicate")
