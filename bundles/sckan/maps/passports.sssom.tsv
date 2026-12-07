@@ -1,0 +1,341 @@
+# mapping_set_id: 3dns/bundles/sckan/passports
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: 2026-12-06
+# mapping_tool: bundles/sckan/scripts/build.py
+# subject_vocabulary: InterLex terms used by SCKAN sckan-2026-11-11 (ILX:<id>)
+# curie_map:
+#   ILX: http://uri.interlex.org/base/ilx_
+#   UBERON: http://purl.obolibrary.org/obo/UBERON_
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	match_method	review	comment
+ILX:0738290	inferior cervical ganglion - middle cervical ganglion interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0000407	sympathetic trunk	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738291	T1 - inferior cervical ganglion interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0000407	sympathetic trunk	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738292	middle cervical ganglion - superior cervical ganglion interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0000407	sympathetic trunk	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738293	Ganglioglomerular nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738304	Wall of arch of aorta	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738305	wall of internal carotid artery	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738306	Neural tissue of T1	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738308	External branch of inferior laryngeal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738309	Internal branch of inferior laryngeal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738312	Aortic arch depressor nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738313	Rami glomi carotici	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738316	Aortic arch baroreceptors	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738317	Laryngeal mechanoreceptors	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738318	Epiglottic mechanoreceptors	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738319	T1-T2 intercostal muscle	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738320	Neural tissue of medulla	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738321	Neural tissue of C4	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738322	Neural tissue of C5	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738324	Phrenic nucleus of C4	skos:broadMatch	UBERON:0016850	nucleus of phrenic nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738325	Phrenic nucleus of C5	skos:broadMatch	UBERON:0016850	nucleus of phrenic nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738326	Wall of larynx	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738432	L6 segment of lumbar spinal cord	skos:broadMatch	UBERON:0007716	lumbar subsegment of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738433	Dome of the Bladder	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0738444	interscapular brown adipose tissue	skos:broadMatch	UBERON:0001348	brown adipose tissue	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739241	ansa subclavia	skos:broadMatch	UBERON:0001990	middle cervical ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739295	T13 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739296	L5 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739297	L6 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739303	gray communicating ramus of second thoracic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0739304	gray communicating ramus of third thoracic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0770759	Lamina propria mucosae of descending colon	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0771089	Serosa of descending colon	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0771304	hepatic plexus	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0773760	Circular muscle layer of descending colon	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0774266	T1 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0774562	Proximal half of duodenum	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0776070	Longitudinal muscle layer of descending colon	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777086	T12 - T13 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777087	T13 - L1 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777088	L1 - L2 interganglionic segment	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777089	L2 - L3 interganglionic segment	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777090	L3 - L4 interganglionic segment	skos:broadMatch	UBERON:0000407	sympathetic trunk	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777091	L4 - L5 interganglionic segment	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777092	L5 - L6 interganglionic segment	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777093	L6 - S1 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777094	T1 - T2 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777095	T2 - T3 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777096	T3 - T4 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777097	T4 - T5 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0777098	T5 - T6 interganglionic segment of the sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0784378	T9 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0784569	T10 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0784694	Fourth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0784721	T8 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0784804	ventral root of the third thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785076	Tenth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785409	Left second lumbar spinal ganglion	skos:broadMatch	UBERON:0002856	second lumbar dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785421	ventral root of the first lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785435	Third intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785659	Right eleventh thoracic spinal ganglion	skos:broadMatch	UBERON:0002854	eleventh thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0785729	Left ninth thoracic spinal ganglion	skos:broadMatch	UBERON:0002852	ninth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786141	T5 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786163	ventral root of the eighth cervical spinal cord segment	skos:broadMatch	UBERON:0014634	Ventral nerve root of cervical spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786228	T2 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786272	T4 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786372	Right tenth thoracic spinal ganglion	skos:broadMatch	UBERON:0002853	tenth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786477	Left first lumbar spinal ganglion	skos:broadMatch	UBERON:0002857	first lumbar dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786722	T3 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786933	L2 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0786989	Right twelfth thoracic spinal ganglion	skos:broadMatch	UBERON:0002855	twelfth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787009	T12 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787015	T11 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787443	Fifth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787520	ventral root of the third lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787722	ventral root of the first thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787810	Left twelfth thoracic spinal ganglion	skos:broadMatch	UBERON:0002855	twelfth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0787969	Eighth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788026	ventral root of the eighth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788315	L3 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788647	Right seventh thoracic spinal ganglion	skos:broadMatch	UBERON:0002850	seventh thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788670	ventral root of the tenth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788675	ventral root of the second lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0788711	Right ninth thoracic spinal ganglion	skos:broadMatch	UBERON:0002852	ninth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789109	S1 sympathetic chain ganglion	skos:broadMatch	UBERON:8600122	sacral ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789287	Sixth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789339	Pharyngeal branch of glossopharyngeal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789482	Second intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789655	S2 sympathetic chain ganglion	skos:broadMatch	UBERON:8600122	sacral ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789862	L1 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789894	ventral root of the second thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789947	T6 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789966	ventral root of the seventh thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0789968	ventral root of the fourth lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790146	ventral root of the fifth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790316	left nodose ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790394	S3 sympathetic chain ganglion	skos:broadMatch	UBERON:8600122	sacral ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790472	L4 sympathetic chain ganglion	skos:broadMatch	UBERON:8600121	lumbar ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790482	T7 sympathetic chain ganglion	skos:broadMatch	UBERON:0000961	thoracic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790494	Left eighth thoracic spinal ganglion	skos:broadMatch	UBERON:0002851	eighth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790497	Gray communicating ramus of cervicothoracic ganglion to first thoracic spinal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0790602	ventral root of the eleventh thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791062	ventral root of the sixth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791148	ventral root of the fifth lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791153	Right eighth thoracic spinal ganglion	skos:broadMatch	UBERON:0002851	eighth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791527	Right sixth thoracic spinal ganglion	skos:broadMatch	UBERON:0002849	sixth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791808	Seventh intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0791932	ventral root of the ninth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792048	ventral root of the twelveth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792057	Left eleventh thoracic spinal ganglion	skos:broadMatch	UBERON:0002854	eleventh thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792132	Eleventh intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792193	First intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792433	right nodose ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792508	Left tenth thoracic spinal ganglion	skos:broadMatch	UBERON:0002853	tenth thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792543	Ninth intercostal nerve	skos:broadMatch	UBERON:0003727	intercostal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792838	ventral root of the fourth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0792853	ventral root of the first sacral spinal cord segment	skos:broadMatch	UBERON:0023623	Ventral nerve root of sacral spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793082	celiac ganglion- superior mesenteric ganglion complex	skos:broadMatch	UBERON:0001806	sympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793141	urethral rhabdosphincter	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793178	intrapancreatic ganglia	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793207	ventral root of the thirteenth thoracic spinal cord segment	skos:broadMatch	UBERON:0014617	Ventral nerve root of thoracic spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793335	T5 sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793336	T6 sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793357	T13 segment of thoracic spinal cord	skos:broadMatch	UBERON:0007715	thoracic subsegment of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793359	thirteenth thoracic dorsal root ganglion	skos:broadMatch	UBERON:0002835	thoracic dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793360	sixth lumbar dorsal root ganglion	skos:broadMatch	UBERON:0002836	lumbar dorsal root ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793362	White communicating ramus of fourth lumbar anterior ramus	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793550	mediastinal ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793555	Atrial intrinsic cardiac ganglion	skos:broadMatch	UBERON:0014463	cardiac ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793556	ventricular intrinsic cardiac ganglion	skos:broadMatch	UBERON:0014463	cardiac ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793559	bladder nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793560	External branch of superior laryngeal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793561	Internal branch of superior laryngeal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793563	splenic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793570	trachea parasympathetic ganglia	skos:broadMatch	UBERON:0001808	parasympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793571	bronchus parasympathetic ganglia	skos:broadMatch	UBERON:0001808	parasympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793572	bronchiole parasympathetic ganglia	skos:broadMatch	UBERON:0001808	parasympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793573	terminal bronchiole parasympathetic ganglia	skos:broadMatch	UBERON:0001808	parasympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793613	Epithelium of pancreatic acinus	skos:broadMatch	UBERON:0000483	epithelium	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793615	ventral root of the sixth lumbar spinal cord segment	skos:broadMatch	UBERON:0024382	Ventral nerve root of lumbar spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793617	T2 sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793618	T3 sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793619	T4 sympathetic chain	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793621	External carotid nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793626	ventrolateral periaqueductal gray	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793632	lumbar colonic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793641	Arteriole in circular muscle layer of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793642	Arteriole in lamina propria of mucosa of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793643	Arteriole in longitudinal muscle layer of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793644	Arteriole in myenteric nerve plexus of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793645	Arteriole in serosa of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793646	Arteriole in submucous nerve plexus of descending colon	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793656	myenteric nerve plexus of stomach	skos:broadMatch	UBERON:0002439	myenteric nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793657	Myenteric nerve plexus of descending colon	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793658	proximal stomach	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793659	Submucosal nerve plexus of descending colon	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793660	myenteric nerve plexus of lower esophagus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793663	Arteriole in connective tissue of bladder neck	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793664	Arteriole in connective tissue of bladder dome	skos:broadMatch	UBERON:0001980	arteriole	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793667	myenteric plexus of gastric antrum	skos:broadMatch	UBERON:0002439	myenteric nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793668	myenteric plexus of proximal duodenum	skos:broadMatch	UBERON:0002439	myenteric nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793669	basement membrane of pancreatic acinus	skos:broadMatch	UBERON:0005769	basement membrane of epithelium	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793671	adventitia of superior mesenteric artery	skos:broadMatch	UBERON:0005734	tunica adventitia of blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793673	Nerve plexus in adventitia of splenic artery	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793674	nerve plexus in adventitia of inferior pancreaticoduodenal artery	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793675	adventitia of celiac trunk	skos:broadMatch	UBERON:0005734	tunica adventitia of blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793676	nerve plexus in adventitia of hepatic artery	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793680	Perimarginal cavernous sinus	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793681	Marginal zone network	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793697	Intermediolateral nucleus of second thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793698	Intermediolateral nucleus of third thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793699	Intermediolateral nucleus of fourth thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793700	Intermediolateral nucleus of fifth thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793701	Intermediolateral nucleus of sixth thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793702	Greater petrosal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793704	Esophageal nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793711	Communicating branch of zygomatic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793712	Zygomatic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793713	Deep petrosal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793714	Mesenteric nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793722	Lesser petrosal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793723	Auriculotemporal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793734	myenteric ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793737	Nerve fiber from submandibular ganglion to submandibular gland	skos:broadMatch	UBERON:0011929	postganglionic parasympathetic fiber	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793738	Nerve fiber from submandibular ganglion to mouth mucosa	skos:broadMatch	UBERON:0011929	postganglionic parasympathetic fiber	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793739	Nerve fiber from submandibular ganglion to sublingual gland	skos:broadMatch	UBERON:0011929	postganglionic parasympathetic fiber	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793764	Wall of bronchus	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793765	Wall of bronchiole	skos:broadMatch	UBERON:0000060	anatomical wall	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793800	S2 sacral parasympathetic nucleus	skos:broadMatch	UBERON:0011777	nucleus of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793801	S3 sacral parasympathetic nucleus	skos:broadMatch	UBERON:0011777	nucleus of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793802	S4 sacral parasympathetic nucleus	skos:broadMatch	UBERON:0011777	nucleus of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793803	inferior hypogastric nerve plexus ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793804	L6 parasympathetic nucleus	skos:broadMatch	UBERON:0011777	nucleus of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793805	S1 sacral parasympathetic nucleus	skos:broadMatch	UBERON:0011777	nucleus of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793806	prostatic nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793807	Penile cavernous nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793808	uterovaginal nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793809	Clitoral cavernous nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793811	Intermediolateral nucleus of seventh thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793812	Intermediolateral nucleus of eighth thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793813	Intermediolateral nucleus of ninth thoracic segment	skos:broadMatch	UBERON:0002175	intermediolateral nucleus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793814	Intermediolateral nucleus of tenth thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793815	Intermediolateral nucleus of eleventh thoracic segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793816	Intermediolateral nucleus of twelfth thoracic segment	skos:broadMatch	UBERON:0002175	intermediolateral nucleus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793817	Intermediolateral nucleus of thirteenth thoracic segment	skos:broadMatch	UBERON:0002175	intermediolateral nucleus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793818	Intermediolateral nucleus of first lumbar segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793819	Intermediolateral nucleus of second lumbar segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793821	prevertebral sympathetic ganglion in abdominal aortic plexus	skos:broadMatch	UBERON:0003964	prevertebral ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793822	Superior ovarian nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793823	major pelvic ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793826	anterior abdominal vagal trunk	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793827	posterior abdominal vagal trunk	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793832	ovarian nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793834	accessory pelvic ganglion	skos:broadMatch	UBERON:0003964	prevertebral ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793877	Intermediolateral nucleus of sixth lumbar segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793878	Intermediolateral nucleus of first sacral segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793879	Intermediolateral nucleus of second sacral segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793880	Intermediolateral nucleus of third sacral segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793881	Intermediolateral nucleus of fourth sacral segment	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793882	Dorsal gray commissure of first lumbar segment	skos:broadMatch	UBERON:0014631	dorsal gray commissure of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0793883	Dorsal gray commissure of second lumbar segment	skos:broadMatch	UBERON:0014631	dorsal gray commissure of spinal cord	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794142	left cervical vagus nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794473	abdominal branch of vagus nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794476	abdominal branch of vagus nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794730	aorticorenal ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794732	intermesenteric plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794734	blood vessel of the vagina	skos:broadMatch	UBERON:0001981	blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794736	blood vessel of the isthmus of the Fallopian tube	skos:broadMatch	UBERON:0001981	blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794737	blood vessel of the uterus	skos:broadMatch	UBERON:0001981	blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794738	blood vessel of the cervix	skos:broadMatch	UBERON:0001981	blood vessel	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794764	suprarenal ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794769	upper uterine segment	skos:broadMatch	UBERON:0005156	reproductive structure	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794770	lower uterine segment	skos:broadMatch	UBERON:0005156	reproductive structure	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794853	esophageal vagus trunk	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794910	ovarian ganglion	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794916	white ramus communicans	skos:broadMatch	UBERON:0017642	communicating branch of spinal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794948	medial portion of the brachialis muscle	skos:broadMatch	UBERON:0001506	brachialis muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794949	recurrent branch of the median nerve	skos:broadMatch	UBERON:0001148	median nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794951	lateral cutaneous nerve of the forearm	skos:broadMatch	UBERON:0001027	sensory nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794952	Medial cutaneous nerve of the arm	skos:broadMatch	UBERON:0003433	arm nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794953	medial cutaneous nerve of the forearm	skos:broadMatch	UBERON:0001027	sensory nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794954	dorsum of the hand	skos:broadMatch	UBERON:0002398	manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794955	dorsum of ulnar 11/2 fingers	skos:broadMatch	UBERON:0002398	manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794956	obliquus capitis superior muscle	skos:broadMatch	UBERON:0002377	muscle of neck	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794957	obliquus capitis inferior muscle	skos:broadMatch	UBERON:0002377	muscle of neck	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794958	Flexor digiti minimi brevis of the foot	skos:broadMatch	UBERON:0014377	hypothenar muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794960	flexor surface of ulnar 11/2 finger	skos:broadMatch	UBERON:0002398	manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794961	periosteum of the forearm	skos:broadMatch	UBERON:0002515	periosteum	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794962	Interosseous membrane of arm	skos:broadMatch	UBERON:0002384	connective tissue	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794963	pronator quadratus muscle	skos:broadMatch	UBERON:0004254	forelimb zeugopod muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794964	opponens pollicis muscle	skos:broadMatch	UBERON:0014376	thenar muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794965	subacromial bursa	skos:broadMatch	UBERON:0001467	shoulder	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794966	suprascapular nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794967	posterior interosseous nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794969	deep branch of ulnar nerve	skos:broadMatch	UBERON:0001494	ulnar nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794971	ulnar collateral ligament	skos:broadMatch	UBERON:0001461	elbow	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794973	upper subscapular nerve	skos:broadMatch	UBERON:0001814	brachial nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794975	medial pectoral nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794976	long head of triceps brachii muscle	skos:broadMatch	UBERON:0001499	muscle of arm	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794977	deep branch of radial nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794978	extensor indicis muscle	skos:broadMatch	UBERON:0004254	forelimb zeugopod muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794979	dorsal scapular nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794980	rhomboid major muscle	skos:broadMatch	UBERON:0002324	muscle of back	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794981	rhomboid minor muscle	skos:broadMatch	UBERON:0002324	muscle of back	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794983	serratus anterior muscle	skos:broadMatch	UBERON:0002426	chest muscle	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794984	deep part of external anal sphincter	skos:broadMatch	UBERON:0001367	external anal sphincter	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794985	superficial part of external anal sphincter	skos:broadMatch	UBERON:0001367	external anal sphincter	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794986	subcutaneous part of external anal sphincter	skos:broadMatch	UBERON:0001367	external anal sphincter	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794987	skin of the perineum	skos:broadMatch	UBERON:0002356	perineum	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794988	nerve to obturator internus	skos:broadMatch	UBERON:0034986	sacral nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794989	serratus posterior superior muscle	skos:broadMatch	UBERON:0002324	muscle of back	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794990	superior gluteal nerve	skos:broadMatch	UBERON:0034986	sacral nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794991	inferior gluteal nerve	skos:broadMatch	UBERON:0034986	sacral nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794992	extensor hallucis longus muscle	skos:broadMatch	UBERON:0001498	muscle of pes	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794993	Abductor digiti minimi muscle of foot	skos:broadMatch	UBERON:0001498	muscle of pes	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794994	Abductor digiti minimi muscle of hand	skos:broadMatch	UBERON:0001500	muscle of manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794995	quadratus plantae muscle	skos:broadMatch	UBERON:0001498	muscle of pes	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794996	Ilioinguinal nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794997	femoral branch of genitofemoral nerve	skos:broadMatch	UBERON:0034987	lumbar nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794998	Genital branch of genitofemoral nerve	skos:broadMatch	UBERON:0034987	lumbar nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0794999	Lateral cutaneous nerve of thigh	skos:broadMatch	UBERON:0001027	sensory nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795000	posterior cutaneous nerve of thigh	skos:broadMatch	UBERON:0034986	sacral nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795001	perforating cutaneous nerve	skos:broadMatch	UBERON:0034986	sacral nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795002	iliohypogastric nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795003	Skin of buttock	skos:broadMatch	UBERON:0013691	buttock	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795004	Skin of lower abdomen	skos:broadMatch	UBERON:0000916	abdomen	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795005	Posterior cutaneous nerve of arm	skos:broadMatch	UBERON:0003433	arm nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795006	Suboccipital nerve	skos:broadMatch	UBERON:0006839	dorsal ramus of spinal nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795010	parasympathetic ganglia of the liver	skos:broadMatch	UBERON:0001808	parasympathetic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795016	peribiliary gland	skos:broadMatch	UBERON:0002530	gland	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795018	proper palmar digital branches of median nerve	skos:broadMatch	UBERON:0001027	sensory nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795019	superficial transverse perineal muscle	skos:broadMatch	UBERON:0004486	musculature of perineum	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795020	deep transverse perineal muscle	skos:broadMatch	UBERON:0004486	musculature of perineum	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795053	tunica adventitia of the renal artery	skos:broadMatch	UBERON:0007240	tunica adventitia of artery	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795054	upper ureter	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795055	lower ureter	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795056	intramural ganglion of the kidney	skos:broadMatch	UBERON:0000045	ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795057	renal nerve plexus ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795058	segmental renal artery	skos:broadMatch	UBERON:0001637	artery	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795059	eccrine sweat gland of the upper limb	skos:broadMatch	UBERON:0000423	eccrine sweat gland	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795060	eccrine sweat gland of the face	skos:broadMatch	UBERON:0000423	eccrine sweat gland	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795061	eccrine sweat gland of the trunk	skos:broadMatch	UBERON:0000423	eccrine sweat gland	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795062	eccrine sweat gland of the lower limb	skos:broadMatch	UBERON:0000423	eccrine sweat gland	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795064	first lumbrical muscle of the hand	skos:broadMatch	UBERON:0001501	lumbrical muscle of manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795065	second lumbrical muscle of the hand	skos:broadMatch	UBERON:0001501	lumbrical muscle of manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795340	celiac periarterial nerve plexus	skos:broadMatch	UBERON:0001810	nerve plexus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795341	muscle layer of proximal colon	skos:broadMatch	UBERON:0012367	muscle layer of intestine	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795342	upper part of the anal canal	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795343	myenteric nerve plexus ganglion of esophagus	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795344	myenteric nerve plexus ganglion of stomach	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795345	myenteric nerve plexus ganglion of large intestine	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795346	myenteric nerve plexus ganglion of rectum	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795347	myenteric nerve plexus ganglion of anus	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795348	submucosal nerve plexus ganglion of small intestine	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795349	submucosal nerve plexus ganglion of large intestine	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795350	submucosal nerve plexus ganglion of rectum	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795351	submucosal nerve plexus ganglion of anus	skos:broadMatch	UBERON:0001809	enteric ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795494	dorsal grey horn of T13	skos:broadMatch	UBERON:0014609	thoracic spinal cord dorsal horn	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795507	vagosympthetic trunk	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795513	right celiac ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795514	right superior mesenteric ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795515	left celiac ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0795516	left superior mesenteric ganglion	skos:broadMatch	UBERON:0001805	autonomic ganglion	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0796487	third lumbrical muscle of the hand	skos:broadMatch	UBERON:0001501	lumbrical muscle of manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0796488	fourth lumbrical muscle of the hand	skos:broadMatch	UBERON:0001501	lumbrical muscle of manus	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0796498	dorsal grey horn of left T7	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0796679	cardiac interganglionic nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797391	superficial branch of radial nerve	skos:broadMatch	UBERON:0001021	nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797431	dorsal grey horn of left C8	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797432	dorsal grey horn of left T1	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797433	dorsal grey horn of left T2	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797434	dorsal grey horn of left T3	skos:broadMatch	UBERON:0001062	anatomical entity	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind
+ILX:0797451	subcostal nerve	skos:broadMatch	UBERON:0003726	thoracic nerve	semapv:ManualMappingCuration	sckan:subClassOf	unreviewed	ILX place is a narrower kind

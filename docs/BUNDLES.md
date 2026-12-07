@@ -94,6 +94,25 @@ heading into a lens (see `LEGACY_LENS` in `DocsPage.tsx`). Move them to the grid
   - **Native IDs & Core crosswalk (0015, 0020):** bundles keep whatever standard IDs their source uses (`TA2:`, `TNA:`, `FMA:`, `UBERON:`, `wikidata:`, or own prefix like `yeo7:`), with `.l`/`.r` as first-class sided keys (`TNA:….l` = `UBERON:….l` = left `FMA:…`). Each bundle publishes only the passports its own source knows; `pipeline/` compiles them into one Core crosswalk (`public/data/crosswalk/`, chaining `exact` matches only) so datasets meet at runtime without translating IDs. `pipeline/run.py` orders builds from `DATASET.md` `Requires`.
   - **Statements & qualifiers (0016, 0018):** bundles with relationships (`enigma`, `yeo`, FIPAT trees, ontologies) publish an optional tabular `statements` file in their native IDs (`subject · predicate · object` + qualifiers + source + unscaled measurements; 1-hop claims only) using Core's shared OBO Relation Ontology IDs (`relations`).
 
+### `statements.tsv` columns (agreed 2026-12-06)
+
+Tab-separated, one 1-hop claim per row, native IDs. New readers parse **by header name**; empty cell = not applicable.
+
+| Column | Required | Meaning |
+| :--- | :--- | :--- |
+| `subject` · `predicate` · `object` | yes | the claim; `predicate` is a Core relation ID (RO, or own prefix with a passport) |
+| `source_predicate` | yes | the verb as the source wrote it |
+| `knowledge_level` | yes | `definition` (ontology) · `assertion` (curated from literature) · `observation` (measured) · `association` (statistical). Last three follow Biolink's `knowledge_level` terms |
+| `source` | yes | dataset and version (`fma:5.1.0`) |
+| `value` · `unit` · `n` | no | measurement exactly as the source gives it; never rescaled |
+| `reference` | no | evidence for this row (DOI, PMID, record ID) |
+
+- New columns are only appended at the end (`fma` / `uberon` readers parse by position 0–5).
+- One measurement per row: two measured things (e.g. ENIGMA structural vs functional) = two rows, two predicates.
+- Properties of a thing are statements about it, not repeated columns (SCKAN: `population · has characteristic · sympathetic`).
+- A new verb needs a row in `pipeline/inputs/relations.tsv` (plain two-way wording, group, passport to the nearest shared verb); `pipeline/relations.py` fails while any verb in use has no wording.
+- Not yet: `direction`, `via`, `context`, `timescale` (ADR 0018). Added when the app renders them; a via is usually its own statement. Possible later: `rank` for ordered routes.
+
 ## 6. App extension (optional)
 
 - `id` = bundle name. One source only.

@@ -4,6 +4,7 @@ import {
   getBaseId,
   getEntityIdsByStructure,
   getIdsWithPrefix,
+  loadStatementRows,
   perfSync,
   resolveEntityKey,
   trackTask,
@@ -65,26 +66,6 @@ let fmaMeta: Pick<FmaKeysFile, 'source' | 'licence' | 'version'> = {
 }
 
 let loadPromise: Promise<void> | null = null
-
-function parseStatementsTsv(text: string): FmaStatement[] {
-  const lines = text.split(/\r?\n/)
-  const out: FmaStatement[] = []
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i]
-    if (!line) continue
-    const cols = line.split('\t')
-    if (cols.length < 6) continue
-    out.push({
-      subject: cols[0],
-      predicate: cols[1],
-      object: cols[2],
-      sourcePredicate: cols[3],
-      knowledgeLevel: cols[4],
-      source: cols[5]
-    })
-  }
-  return out
-}
 
 function addToBucket<T>(map: Map<string, T[]>, key: string, item: T): void {
   const existing = map.get(key)
@@ -253,7 +234,7 @@ function liftUnsidedClasses(
  * Builds all FMA indexes in timed steps, yielding to the browser between them so the app never
  * freezes for the whole build (was ~0.6 s in one block). Steps are labelled in the dev perf log.
  */
-async function buildIndexes(keysPayload: FmaKeysFile, statements: FmaStatement[]): Promise<void> {
+async function buildIndexes(keysPayload: FmaKeysFile, statements: readonly FmaStatement[]): Promise<void> {
   const step = async (label: string, fn: () => void) => {
     await yieldToMain()
     perfSync(`FMA index: ${label}`, fn)
@@ -293,7 +274,11 @@ async function buildIndexes(keysPayload: FmaKeysFile, statements: FmaStatement[]
       addToBucket(outgoingMap, stmt.subject, stmt)
       addToBucket(incomingMap, stmt.object, stmt)
 
-      if (stmt.predicate === 'BFO:0000050' || stmt.predicate === 'RO:0002350') {
+      if (
+        stmt.predicate === 'BFO:0000050' ||
+        stmt.predicate === 'RO:0002350' ||
+        stmt.predicate === 'FMA_REL:related_part_of'
+      ) {
         addToBucket(arrangementChildren.parts, stmt.object, {
           childId: stmt.subject,
           sourcePredicate: stmt.sourcePredicate
@@ -395,18 +380,13 @@ export const useFmaStore = create<FmaState>()(
         set({ status: 'loading' })
         loadPromise = trackTask('fma:load', 'Loading FMA ontology', (async () => {
           try {
-            const [keysRes, stmtRes] = await Promise.all([
+            // statements.tsv is loaded once by Core's statements index and shared (same URL as the manifest)
+            const [keysRes, statements] = await Promise.all([
               fetch(dataUrl('keys.json')),
-              fetch(dataUrl('statements.tsv'))
+              loadStatementRows(dataUrl('statements.tsv'), 'fma')
             ])
             if (!keysRes.ok) throw new Error(`keys.json HTTP ${keysRes.status}`)
-            if (!stmtRes.ok) throw new Error(`statements.tsv HTTP ${stmtRes.status}`)
-
-            const [keysPayload, stmtText] = await Promise.all([
-              keysRes.json() as Promise<FmaKeysFile>,
-              stmtRes.text()
-            ])
-            const statements = perfSync('FMA parse statements.tsv', () => parseStatementsTsv(stmtText))
+            const keysPayload = (await keysRes.json()) as FmaKeysFile
             await buildIndexes(keysPayload, statements)
 
             set(s => ({ status: 'ready', revision: s.revision + 1 }))

@@ -4,6 +4,7 @@ import {
   getEntityIdsByStructure,
   getIdsWithPrefix,
   getSideOfId,
+  loadStatementRows,
   perfSync,
   resolveEntityKey,
   trackTask,
@@ -100,19 +101,15 @@ export const useUberonStore = create<UberonState>((set, get) => ({
     loadPromise = trackTask('uberon:load', 'Loading UBERON ontology', (async () => {
       try {
         void useCrosswalkStore.getState().load()
-        const [keysRes, stmtRes] = await Promise.all([
+        // statements.tsv is loaded once by Core's statements index and shared (same URL as the manifest)
+        const [keysRes, rows] = await Promise.all([
           fetch(KEYS_URL),
-          fetch(STATEMENTS_URL),
+          loadStatementRows(STATEMENTS_URL, 'uberon'),
         ])
         if (!keysRes.ok) throw new Error(`keys.json HTTP ${keysRes.status}`)
-        if (!stmtRes.ok) throw new Error(`statements.tsv HTTP ${stmtRes.status}`)
+        const keysPayload = (await keysRes.json()) as UberonKeysPayload
 
-        const [keysPayload, stmtText] = await Promise.all([
-          keysRes.json() as Promise<UberonKeysPayload>,
-          stmtRes.text(),
-        ])
-
-        await buildIndexes(keysPayload, stmtText)
+        await buildIndexes(keysPayload, rows)
         set(s => ({
           status: 'ready',
           error: null,
@@ -289,7 +286,7 @@ function buildArrangement(
 }
 
 /** Builds UBERON indexes in timed steps, yielding to the browser between them (labelled in the dev perf log) */
-async function buildIndexes(payload: UberonKeysPayload, stmtText: string): Promise<void> {
+async function buildIndexes(payload: UberonKeysPayload, rows: readonly UberonStatement[]): Promise<void> {
   const step = async (label: string, fn: () => void) => {
     await yieldToMain()
     perfSync(`UBERON index: ${label}`, fn)
@@ -313,20 +310,7 @@ async function buildIndexes(payload: UberonKeysPayload, stmtText: string): Promi
 
   const statements: UberonStatement[] = []
   await step('statements', () => {
-  const lines = stmtText.split(/\r?\n/)
-  for (let i = 1; i < lines.length; i++) {
-    const line = lines[i]
-    if (!line) continue
-    const cols = line.split('\t')
-    if (cols.length < 3) continue
-    const st: UberonStatement = {
-      subject: cols[0],
-      predicate: cols[1],
-      object: cols[2],
-      sourcePredicate: cols[3] ?? cols[1],
-      knowledgeLevel: cols[4] ?? '',
-      source: cols[5] ?? 'uberon',
-    }
+  for (const st of rows) {
     statements.push(st)
 
     let outList = outgoingBySubject.get(st.subject)

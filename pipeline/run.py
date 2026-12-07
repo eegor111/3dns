@@ -12,6 +12,7 @@ Usage:
     python pipeline/run.py fipat yeo         # Run several bundles in order
     python pipeline/run.py --all             # Run every bundle that has scripts + crosswalk + methods --all
     python pipeline/run.py --crosswalk       # Compile Core crosswalk only (pipeline/crosswalk.py)
+    python pipeline/run.py --relations       # Compile Core verb list only (pipeline/relations.py)
     python pipeline/run.py --methods         # Refresh Docs/Methods pages only (methods.py --all)
     python pipeline/run.py fipat --no-methods
 """
@@ -26,6 +27,7 @@ import time
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUNDLES_DIR = os.path.join(ROOT_DIR, "bundles")
 CROSSWALK_SCRIPT = os.path.join(ROOT_DIR, "pipeline", "crosswalk.py")
+RELATIONS_SCRIPT = os.path.join(ROOT_DIR, "pipeline", "relations.py")
 METHODS_SCRIPT = os.path.join(ROOT_DIR, "pipeline", "methods.py")
 
 if ROOT_DIR not in sys.path:
@@ -134,6 +136,13 @@ def run_crosswalk():
     return run_subprocess([sys.executable, CROSSWALK_SCRIPT], "pipeline/crosswalk.py")
 
 
+def run_relations():
+    """Compile the shared verb list into public/data/relations/relations.json."""
+    ui.console.print()
+    ui.print_header("Core Relations Compiler")
+    return run_subprocess([sys.executable, RELATIONS_SCRIPT], "pipeline/relations.py")
+
+
 def run_methods_all():
     """Regenerate methods.json for all bundles and public/data/docs/index.json."""
     ui.console.print()
@@ -197,6 +206,8 @@ def run_all_bundles(bundles, refresh_methods=True):
             return 1
     if not run_crosswalk():
         return 1
+    if not run_relations():
+        return 1
     if refresh_methods:
         if not run_methods_all():
             return 1
@@ -210,6 +221,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="List discovered bundles and exit")
     parser.add_argument("--all", action="store_true", help="Run all bundles that have scripts")
     parser.add_argument("--crosswalk", action="store_true", help="Run pipeline/crosswalk.py only")
+    parser.add_argument("--relations", action="store_true", help="Run pipeline/relations.py only")
     parser.add_argument("--methods", action="store_true", help="Run pipeline/methods.py --all only")
     parser.add_argument("--no-methods", action="store_true", help="Skip regenerating methods.json after building")
     args = parser.parse_args()
@@ -222,6 +234,8 @@ def main():
 
     if args.crosswalk:
         return 0 if run_crosswalk() else 1
+    if args.relations:
+        return 0 if run_relations() else 1
 
     if args.methods:
         return 0 if run_methods_all() else 1

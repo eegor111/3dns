@@ -13,7 +13,8 @@ import { PanelErrorBoundary } from './components/PanelErrorBoundary'
 import { StatusBar } from './components/StatusBar'
 import { LoadingTasks } from './components/LoadingTasks'
 import { TransportBar } from './components/TransportBar'
-import { TopicSearch, TopicCanvasBadge } from './components/TopicSearch'
+import { TopicCanvasBadge } from './components/TopicSearch'
+import { GlobalSearch } from './components/GlobalSearch'
 import { explorerPanel } from './components/explorer'
 import { inspectorPanel } from './components/inspector'
 
@@ -355,7 +356,7 @@ export default function App() {
     <div className="app-container">
       <div className="topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingRight: '10px' }}>
         <div style={{ fontWeight: 600, fontSize: '12px', letterSpacing: '0.5px' }}>3DNS - Neuro-Visualizer</div>
-        <TopicSearch />
+        <GlobalSearch />
         <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
           <button className={`topbar-btn ${showLeftSidebar ? 'active' : ''}`} onClick={() => setShowLeftSidebar(!showLeftSidebar)} title="Toggle Left Sidebar">
             <VSToggleIcon active={showLeftSidebar} type="left" />

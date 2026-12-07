@@ -55,6 +55,7 @@ export const FmaExtension: ExtensionManifest = {
       useRevision: useFmaTreeRevision
     }
   ],
+  statements: [{ url: `${import.meta.env.BASE_URL}data/fma/statements.tsv` }],
   resolveEntity: resolveFmaEntity,
   inspectorContributions: [
     {

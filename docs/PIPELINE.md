@@ -65,6 +65,7 @@ Update this section as each lands:
 2. **Core crosswalk compiler & ontology coverage (`pipeline/`, belongs to no bundle; ADR 0020):**
    - Compiles per-bundle passports (`TNA:`, `TA2:`, `FMA:`, `UBERON:`, `wikidata:`, `TA98`) into one Core crosswalk (`public/data/crosswalk/` + master `*.sssom.tsv`), chaining `exact` matches only (including 1-to-1 `.l`/`.r` sided keys ↔ FMA left/right IDs) and keeping `close`/`broader`/`narrower` separate.
    - Emits a coverage report measuring which ontologies reach each FIPAT key and which FIPAT tree edges are confirmed as `part of` vs `located in` vs untyped.
+   - **Relations compiler (`pipeline/relations.py`, built 2026-12-06):** runs after the crosswalk in `run.py --all` (or `--relations`); collects every verb in `public/data/*/statements.tsv`, joins the pinned Relation Ontology release (CC0) and `pipeline/inputs/relations.tsv` (plain two-way wording, group, passports), writes `public/data/relations/relations.json` + `pipeline/reports/relations_report.json`; exits non-zero if a verb in use has no wording.
 3. **Native IDs, feeder loop, and `Requires` build order (ADR 0015, 0020):**
    - Bundles keep their source's native IDs (`FMA:`, `UBERON:`, `TA2:`, `TNA:`, `yeo7:`) in trees and `statements` without build-time translation into FIPAT keys.
    - Feeders (`wikipedia`, `openstax`) cover published keys across bundles, and `pipeline/run.py --all` resolves topological order from each bundle's `DATASET.md` `Requires` section.

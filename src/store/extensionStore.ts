@@ -5,6 +5,7 @@ import type { ExtensionManifest } from '../types/engine'
 import { registerVariable, unregisterVariablesForExtension } from './variableRegistry'
 import { registerModel, unregisterModelsForExtension } from './simulationEngine'
 import { registerBinding, unregisterBindingsForExtension } from './bindingRegistry'
+import { registerStatementSources, unregisterStatementSources } from './statementsRegistry'
 
 /**
  * An extension runs when its own switch is on AND everything in its `requires` runs (ADR 0013).
@@ -37,6 +38,7 @@ function startExtension(extension: ExtensionManifest) {
   extension.variables?.forEach(v => registerVariable(v, extension.id))
   extension.models?.forEach(m => registerModel(m, extension.id))
   extension.bindings?.forEach(b => registerBinding(b, extension.id))
+  if (extension.statements?.length) registerStatementSources(extension.statements, extension.id)
   extension.onActivate?.()
 }
 
@@ -45,6 +47,7 @@ function stopExtension(extension: ExtensionManifest) {
   if (extension.variables) unregisterVariablesForExtension(extension.id)
   if (extension.models) unregisterModelsForExtension(extension.id)
   if (extension.bindings) unregisterBindingsForExtension(extension.id)
+  if (extension.statements) unregisterStatementSources(extension.id)
 }
 
 interface ExtensionState {

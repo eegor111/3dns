@@ -233,3 +233,184 @@ Open:
 - **ENIGMA / HCP terms:** derived data may be redistributed only under the same terms; HCP
   acknowledgment not yet shown in the app (`bundles/enigma/DATASET.md` known gaps). `DATASET.md` says
   code licence "not chosen yet"; ADR 0019 chose MIT.
+
+## 2026-12-06 · Claude (Opus 5.5) · SCKAN + ENIGMA + statements index: findings (no code)
+
+Measured:
+- No core statements index or `relations` vocabulary exists in code. `uberon` and `fma` each parse their
+  own `statements.tsv` privately; `enigma` uses a private `graph.json` + its own 3D edges
+  (`EnigmaScene`) and ships 100 cutoff files; `yeo` its own table. Inspector = per-source cards by priority.
+- `crosswalk.json`: 5.5 MB (0.94 MB gzipped), loaded at startup (`src/main.tsx`). 80k clusters;
+  **60k are FMA ↔ Wikidata pairs only** (no mesh / FIPAT / UBERON). For scale: `fma/keys.json` 12 MB,
+  `fma/statements.tsv` 5.4 MB.
+- Unmeasured: parse time on the reference laptop; whether the host gzips; who uses the FMA-only pairs
+  (likely only FMA-only tree nodes → Wikipedia).
+
+Maintainer's position (2026-12-06):
+- Tiny keys (ganglia, nuclei, branches) stay: they are what makes cross-reference and simulation
+  scientifically accurate. Simple, abstract UI on top; exact, sourced, checkable data underneath, so
+  experts can verify and update by rebuilding one bundle.
+- Keeping keys ≠ loading them at startup. Load on demand.
+
+Agreed direction:
+- SCKAN must not be flattened. A neuron population is its own key; its statements say where its parts
+  are (soma in / passes through / ends in, UBERON IDs) + qualifiers (sympathetic/parasympathetic,
+  pre/post-ganglionic, reference). One hop per row (ADR 0018).
+- ENIGMA becomes `region · connected to · region` statements with raw weights; cutoffs become a view
+  filter, not 100 files.
+- Statements are mainly machine-readable plumbing; the user-facing payoff is (1) one answer across
+  sources, (2) agreement / single-source / gaps visible, (3) paths and loops (Layer 3). For one dataset
+  alone a private card is enough.
+- Per-source cards keep what's unique (ENIGMA slider, Yeo networks, UBERON trees); a shared Connections
+  view shows the same verb from all sources side by side.
+- ENIGMA (brain) and SCKAN (brainstem/cord → organs) barely overlap; the missing brainstem nuclei are a
+  visible gap, not something to bridge by inference.
+
+Unknown: SCKAN export format (releases are ~1.3 GB RDF/graph-DB dumps), whether route order is explicit,
+size of the human subset, exact licence.
+
+### Later the same session · `statements.tsv` columns written down
+
+- `docs/BUNDLES.md` §5 now has the column table: the existing six (`subject · predicate · object ·
+  source_predicate · knowledge_level · source`) + optional `value · unit · n · reference`.
+- `knowledge_level` values fixed: `definition` / `assertion` / `observation` / `association`.
+- Rules: append-only columns (fma/uberon parse by position), new readers parse by header, one
+  measurement per row, properties of a thing are statements (not columns). No code changed.
+
+### Later the same session · SCKAN step 0 (research only)
+
+- Findings in vault: `data_import/SCKAN spike (2026-12-06).md`.
+- Short: SCKAN releases are git tags of `SciCrunch/NIF-Ontology`, a few MB of Turtle (CC BY 4.0), not
+  only the 1.3 GB dump. 613 populations, 294 with human. Route order explicit (`neuronPartialOrder`).
+  DOIs per population. Places = UBERON (463) + ILX (498).
+- Blocker to solve next: ILX labels and ILX → UBERON/FMA mapping (half the places).
+- Update: ILX blocker mostly solved. The release zip's `npo-merged.ttl` (8 MB) has populations + labels;
+  495/498 ILX places labelled, 323 link to UBERON (broader, not exact: ADR 0020 neighbours), ~175 no link.
+  Details in the vault note.
+
+### Later the same session · `bundles/sckan/` built (data only, no app code)
+
+- New: `bundles/sckan/{DATASET.md, METHODS.md, scripts/fetch.py, scripts/build.py, sources/, maps/passports.sssom.tsv, reports/build_report.json}`,
+  `public/data/sckan/{keys.json (383 KB), statements.tsv (1.6 MB)}`. `rdflib` added to `pipeline/requirements.txt`.
+- 626 SCKAN populations (sparc-nlp 349, apinat-complex 116, apinat-simple 114, composer 47); 309 include
+  human; 512 have a route tree (stored on the key); 474 have papers. 7,178 statements; nothing in SCKAN's
+  own sets was skipped. Predicates keep SCKAN's verbs (`ilxtr:`); RO mapping = step 2.
+- Places: 1,001 (498 UBERON, 503 ILX). 332 ILX → UBERON passports (`skos:broadMatch`).
+- **Mesh reach is low (measured):** 218 / 1,001 places reach a Z-Anatomy mesh through the crosswalk.
+  Of 309 human populations, 136 have an *end* on a mesh, only 3 a *start* (cell body). Starts are
+  spinal cord segments (C7, S2, T1 …) and ganglia: no segment meshes, and UBERON human-view gives the
+  segments no part-of link to "spinal cord" in our statements, so roll-up can't reach the spinal cord
+  mesh. Female organs (ovary, uterus) have no mesh in the current export; Z-Anatomy has them (maintainer): export → male / female toggle.
+- Not run: `pipeline/crosswalk.py` (would add the ILX passports to `public/data/crosswalk/`).
+- Leftover: `.temp/source_cache/sckan/sckan-2026-11-11/*.zip.part` (69 MB, interrupted download in the
+  agent VM; deletion not permitted from the agent). Safe to delete.
+- **Correction (same evening):** the low start-point reach was my measurement, not the data. Spinal segments
+  are in crosswalk clusters (e.g. C7 = `TNA:7993` = `FMA:71185`) and FMA says `regional_part_of` cervical
+  segment → spinal cord. Walking part-of through FMA + UBERON: of 309 human populations, **255 starts, 238
+  ends, 208 both** reach a mesh; 638 / 1,016 places. The build report's `mesh_reach` still counts exact
+  matches only (to fix: walk part-of through the crosswalk).
+- Positioning standards noted: MNI/ICBM152 (brain) + PAM50 (brainstem & spinal cord, same space, vertebral
+  levels). Brainstem Navigator licence forbids redistribution: not bundleable. SPARC uses 2D flatmaps for wiring.
+- Done (OK'd): SCKAN report now walks part-of (FMA + UBERON + SCKAN + ILX broader): 176 places own mesh,
+  462 via a larger part, 363 none; human pops start 255 / end 238 / both 208 of 309. `pipeline/crosswalk.py`
+  rerun: clusters unchanged (80,479), related 15,999 → 16,359 (+332 ILX broader), crosswalk.json
+  5.76 → 5.79 MB (gz 944 → 947 KB).
+
+### Later the same session · Core verb list (`relations`) built (data only)
+
+- `pipeline/relations.py` (+ `run.py --relations`, runs after crosswalk in `--all`), input
+  `pipeline/inputs/relations.tsv` (hand-drafted by Claude, UNREVIEWED), output
+  `public/data/relations/relations.json` (47 KB), report `pipeline/reports/relations_report.json`.
+- Relation Ontology pinned at `v2026-09-04` (`ro.obo`, CC0, SHA-256 in the script, cached in `.temp/`).
+- 165 verbs in use (FMA, UBERON, SCKAN); 16 already shared across bundles (same ID); 34 source-only verbs
+  carry a passport (e.g. SCKAN `hasSomaLocatedIn` → `RO:0002100` exact, `UBERON_REL:subdivision_of` →
+  part of, narrower). All verbs worded; no unknown targets.
+- Field changed vs the chat draft: verbs get a `group` (Connections heading: parts, place, position,
+  nerves, vessels and flow, wiring, cell traits, species, …), not a knowledge level (that stays per row).
+- Upstream quirks noticed (not fixed): FMA `continuous_proximally_with` and `related_part_of` are folded
+  into `RO:0002150` / `BFO:0000050` by the FMA build (direction / meaning lost; `related_part_of` may
+  make roll-ups wrong); one UBERON `bounding_layer_of` row lands on `RO:0002000`.
+- Docs touched: ARCHITECTURE (reference kinds line), BUNDLES §5 (new verb needs a wording row),
+  PIPELINE §2.
+- FMA merge fixed (quick): `bundles/fma/scripts/build.py` now emits `related_part` as
+  `FMA_REL:related_part_of` (35 rows, no longer part-of → no roll-ups) and `continuous_proximally_with` as
+  directed `FMA_REL:continuous_proximally_with` (1,948 rows, was symmetric RO:0002150). Only those rows
+  changed. `fmaStore.ts` keeps related parts in FMA's Parts tree (lint clean). Wording rows added;
+  relations: 167 verbs, 36 passports. Crosswalk + SCKAN report rerun.
+
+### Later the same session · Step 3: core statements index (no UI yet)
+
+- New `src/store/statementsRegistry.ts`, exported via `@core/store` (`useStatementsStore`, `loadStatements`,
+  `getStatementsAbout`, `getRelation`, `describeVerb`, `getStatementsStats`) and types via `@core/types`
+  (`StatementSource`, `Statement`, `StatementHit`, `RelationInfo`).
+- New manifest field `statements: [{ url }]`; `extensionStore` registers on start, drops rows on stop.
+  `fma` and `uberon` declare theirs. Nothing is fetched until `loadStatements()` is called (no caller yet).
+- Reads columns by header name; lookups go through the crosswalk (exact equivalents, optional unsided
+  base); each hit carries the verb's plain wording from the asked key's side.
+- Checked outside the browser (node, transpiled copy in the agent VM): FMA + UBERON + SCKAN = ~100k rows
+  load in ~0.3 s; heart (`UBERON:0000948`) → FMA, UBERON and SCKAN rows together, e.g. "gets nerves from
+  [fma]", "receives endings of [sckan]". tsc clean, lint clean on touched files. Not run in the browser.
+- Dev console: `await __statements.load(); __statements.about('UBERON:0000948')`.
+- Known: FMA / UBERON stores still fetch and parse their own copies; once a UI uses the index, they could
+  read from it instead (memory). SCKAN has no extension yet, so its statements aren't declared anywhere.
+- Duplicate loading fixed: `loadStatementRows(url, extensionId)` in `@core/store`; `fmaStore` and `uberonStore`
+  now get their rows from the index (same objects, one fetch, one parse). Checked: two concurrent calls +
+  `loadStatements()` = one fetch per file. tsc + lint clean.
+
+### Later the same session · Step 6 (first cut): Inspector "Connections" card (UNVERIFIED in browser)
+
+- New core `src/components/inspector/ConnectionsCard.tsx`, mounted by `InspectorPanel` after extension
+  cards when any running extension declares `statements`. Loads the index on first show.
+- Selection → key (`resolveEntityKey`, sided → base too) → `getStatementsAbout` → grouped by verb group
+  (wiring, nerves, vessels and flow, parts, …, position last) → by wording → other ends merged by crosswalk
+  cluster, each with source badges (e.g. "FMA · UBERON"); rows two sources agree on sort first. 4 per
+  wording, "Show all N". Hover lights the other end's meshes; click selects (mesh, else the key).
+  Tooltip: each source's raw statement + references.
+- Checked in node only: heart (`TA2:3932`) → 27 wordings across 8 groups; "gets blood from" 2 rows, both
+  stated by FMA and UBERON. tsc + lint clean. **Not looked at in the app yet.**
+- Known rough edges: position verbs (left of, below…) are noisy; no mesh fallback via part-of yet (rows
+  say "not in the 3D model"); labels come from `resolveEntityMetadata` per shown row.
+- **Maintainer, 23:09:** keep Inspector **per dataset** for now (cards and panels named after their dataset).
+  Combined card unmounted; `ConnectionsCard.tsx` kept but parked (header comment). "Connections" is
+  misleading in a nervous-system app; a unified cross-source **"Relations"** window/panel may come later.
+  Liked: browsing Yeo and ENIGMA separately on hover. Works but not yet layman-friendly.
+
+### Later the same session · SCKAN extension, Inspector card only (UNVERIFIED in browser)
+
+- Edits now go through the Filesystem edit tool (diffs visible), shell only for checks / pipeline.
+- `extensions/datasets/sckan/{index.ts, sckanStore.ts, SckanCard.tsx}`: card "SCKAN" (priority 30),
+  declares `statements`; rows come via `loadStatementRows` (shared with the index).
+- Build: `keys.json` gains `labels` (display names for UBERON places, phenotypes, species; 540) and
+  `summaryOf` on the 114 ApiNATOMY "simple" duplicates (card hides them).
+- Heart (checked in Python on the data, exact match only): ends 5, senses 4, passes 9. With UBERON/FMA
+  running, parts of the selection (part-of, 3 levels) are also searched (ventricles, epicardium…).
+- Quirk found: crosswalk `related` stores the same grade on both sides (UBERON:0000407 lists its narrower
+  ILX places as "broader"). The SCKAN store relies on `source = sckan:subClassOf` instead of the grade.
+- Known: if only part-matches exist, the card may need a reselect to appear (Inspector re-checks
+  predicates on selection / crosswalk change only). ENIGMA and Yeo untouched.
+- Maintainer (23:30): SCKAN card works as well as Yeo / ENIGMA: simple, raw, proof of concept.
+
+## TODO (next session, do carefully) · ENIGMA onto the shared statements format
+
+Agreed plan, not started. Do it in its own conversation.
+
+- **Found:** `enigmaStore.ts` loads only `manifest.json` + `variants/graph_p0.json` (all 1,190 edges) and
+  filters by `persistence` locally for the slider. The other 99 `variants/graph_p*.json` (~20 MB) and
+  `graph.json` are never read.
+1. **Native region IDs** `enigma:<ENIGMA id>` (e.g. `enigma:L_precuneus`), like `yeo7:`. New
+   `bundles/enigma/maps/passports.sssom.tsv`: `enigma:… → TNA:/TA2:` with the existing match grade from
+   `inputs/regions.json` (exact → `skos:exactMatch`; approximate / broader → close / broad). Crosswalk joins them.
+2. **`public/data/enigma/statements.tsv`** (BUNDLES.md §5 columns), two rows per region pair:
+   `enigma:fibres` ("is wired by fibres to", structural weight as given, `knowledge_level = observation`)
+   and `enigma:coactivates` ("rises and falls with", functional r, `association`); `n = 207`;
+   `source = enigma:<commit>`; `reference` = Toolbox DOI. Symmetric verbs: one row per unordered pair.
+3. **`public/data/enigma/keys.json`**: 82 regions (label, hemisphere, cortical / subcortical, MNI fallback
+   centre + radius, match), plus optimal / percolation percentiles as metadata.
+4. **Cutoff rank (`persistence`) computed in the app from the weights**, not stored (derived, not a
+   measurement). Stop writing `variants/`, `graph.json`, `manifest.json`.
+5. **App:** `extensions/datasets/enigma/index.ts` declares `statements`; `enigmaStore` loads `keys.json` +
+   `loadStatementRows(...)` and rebuilds the same `nodes` / `edges` shape, so Card / Panel / Scene stay as
+   they are. Check the 3D scene and slider still behave the same.
+6. Add both verbs to `pipeline/inputs/relations.tsv`; rerun crosswalk + relations; update DATASET / METHODS.
+- **Unknown:** unit of the structural weight. Leave `unit` empty and say so in METHODS; don't guess.
+- **Old files:** agent can't delete without the maintainer's permission: ask, or list them for him.

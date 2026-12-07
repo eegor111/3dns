@@ -1,11 +1,12 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "sources_used": [
     "bundles/fipat/maps/crosswalk.tsv",
     "public/data/fipat/tna_tree.json",
     "bundles/wikidata/maps/structures.sssom.tsv",
     "bundles/fma/maps/passports.sssom.tsv",
     "public/data/fma/keys.json",
+    "bundles/sckan/maps/passports.sssom.tsv",
     "bundles/uberon/maps/passports.sssom.tsv",
     "bundles/wikidata/maps/fma.sssom.tsv"
   ],
@@ -31,11 +32,12 @@
     "HBA": 569
   },
   "strict_namespace_collisions": 0,
-  "related_entries_keys": 15999,
+  "related_entries_keys": 16359,
   "related_pairs_by_grade": {
     "narrower": 6595,
     "ambiguous": 2705,
     "conflict": 1571,
+    "broader": 332,
     "close": 189
   },
   "tier_stats": {
@@ -87,7 +89,7 @@
     }
   },
   "output_bytes": {
-    "crosswalk.json": 5755181,
-    "crosswalk.sssom.tsv": 13756656
+    "crosswalk.json": 5791942,
+    "crosswalk.sssom.tsv": 13786868
   }
 }

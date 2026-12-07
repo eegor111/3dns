@@ -3,9 +3,11 @@ import type { SettingSpec } from './settings';
 import type { VariableDescriptor } from '../store/variableRegistry';
 import type { SimulationModel } from '../store/simulationEngine';
 import type { SimulationBinding } from '../store/bindingRegistry';
+import type { StatementSource } from '../store/statementsRegistry';
 export type { VariableDescriptor, VariableSource } from '../store/variableRegistry';
 export type { SimulationModel, ModelParameter, SimulationScenario, ScenarioEvent, EvidenceGrade } from '../store/simulationEngine';
 export type { SimulationBinding, VisualChannel } from '../store/bindingRegistry';
+export type { StatementSource, Statement, StatementHit, RelationInfo } from '../store/statementsRegistry';
 export type { TopicTag, TopicTaggedSource, TopicDefinition, TopicHighlightedEntity, TopicSearchResult } from './topic';
 
 /** Any icon component (lucide-react or our own SVG icons) that accepts the common icon props */
@@ -212,6 +214,37 @@ export interface ExtensionTree {
   hideAll?: () => string[];
 }
 
+/** One hit returned by an extension search provider */
+export interface ExtensionSearchResult {
+  /** Stable unique ID within the provider */
+  id: string;
+  /** Primary display label */
+  label: string;
+  /** Optional secondary line (e.g. alternate name, parent group, or key) */
+  subtitle?: string;
+  /** Canonical key or native ID (used for deduplication and crosswalk entity lookup) */
+  key?: string;
+  /** Optional exact 3D entity ID(s); when omitted, Core resolves `key` via entityLinks */
+  entityIds?: string[];
+  /** Relevance score from the provider (0–100, higher ranks first) */
+  score: number;
+  /** Optional custom action on click (e.g. highlight a multi-entity group). Default: select & frame entity. */
+  onSelect?: () => void;
+}
+
+/** Search provider contributed by an extension to Core's global search bar */
+export interface ExtensionSearchProvider {
+  id: string;
+  /** Short source badge shown on results */
+  label: string;
+  /** Lower priority wins when two providers return the same `key` (default 0) */
+  priority?: number;
+  /** Optional lazy loader called once when the user first interacts with search */
+  load?: () => Promise<void>;
+  /** Synchronous search over currently loaded data; returns up to `limit` hits */
+  search: (query: string, limit: number) => ExtensionSearchResult[];
+}
+
 /** The unified specification for a 3DNS pluggable extension */
 export interface ExtensionManifest {
   id: string;
@@ -264,6 +297,12 @@ export interface ExtensionManifest {
   /** Simulation variable bindings to 3D atlas visual channels */
   bindings?: SimulationBinding[];
 
+  /**
+   * `statements.tsv` files this extension publishes (ADR 0016, 0018). Core registers them while the
+   * extension runs and loads them only when something asks (`loadStatements()` in `@core/store`).
+   */
+  statements?: StatementSource[];
+
   // --- Core Surface Contributions ---
   /** Dynamic cards contributed to the unified Inspector when an entity is selected */
   inspectorContributions?: InspectorContribution[];
@@ -284,6 +323,9 @@ export interface ExtensionManifest {
 
   /** Registered commands for context menus, hotkeys, floating HUD, and command palette */
   commands?: ExtensionCommand[];
+
+  /** Search providers plugged into Core's top-bar search */
+  searchProviders?: ExtensionSearchProvider[];
 
   // --- Lifecycle Hooks ---
   /** Called once during application initialization */

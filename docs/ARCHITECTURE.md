@@ -36,7 +36,7 @@ Decided in ADRs 0014–0020 (plus remaining pieces of 0002, 0007, 0012).
   - Ontology definitions, statistical associations, and causal findings stay visibly distinct; **only 1-hop sourced statements** are stored (never baked multi-hop inferences).
   - Untyped tree parenting is `"under (unspecified)"`; roll-ups and mesh fallback walk only `"part of"`.
   - Control loops are cycles in directed dataset statements, never hand-built.
-- **Reference kinds** (0014): structures, substances (`substances.json`), receptors/genes (later), time in seconds, SI/UCUM units, plus relation IDs (0016).
+- **Reference kinds** (0014): structures, substances (`substances.json`), receptors/genes (later), time in seconds, SI/UCUM units, plus relation IDs (0016). Verbs: `public/data/relations/relations.json` (built 2026-12-06 by `pipeline/relations.py`): every verb any `statements.tsv` uses, with Relation Ontology label, plain two-way wording, group, and a passport to the nearest shared verb for source-only verbs. No app code reads it yet.
 - **Planned Core contracts:**
   - **In-app & self-describing Docs (`Overview · Science · Technical`):** reorganise `DocsPage` tabs by reader instead of `Dataset / Methods`; expose each dataset's structured Monument from `public/data/docs/index.json` as a reusable overview object for cards, Docs, and Settings; extend `pipeline/methods.py` to generate output schemas, counts, and sample rows; add a **Capabilities** Docs group backed by `extensions/capabilities/<name>/DOCS.md`.
   - **Dictionary vs structure (0017, 0020):** FIPAT is the dictionary (official IDs + global English/Latin switch; `kind: "term"` entries are first-class keys); ontologies (FMA first, UBERON second, keeping their native `FMA:` / `UBERON:` IDs resolved via Core's crosswalk) give structure without merging sources—Explorer adds an "Arranged by" switch (`Parts / Branches / Tributaries`), `is a` kinds become a filter, Inspector gets per-arrangement breadcrumbs and two-way supply/web relations, and disagreements show as marks.
@@ -70,7 +70,7 @@ Decided in ADRs 0014–0020 (plus remaining pieces of 0002, 0007, 0012).
 | `useStore` | blackboard: `selectedNodeId`, `hoveredNodeId`, `previewNodeId`, `markedEntityIds`, `hiddenNodeIds`, `linkEntities`, `targetBounds`, `entityBounds`; shared `hoverEntity()`; transport clock (`currentTime`, `speed`, `fixedTimestep`) |
 | `layoutStore` | shell layout: sidebars, tabs, bottom panel, canvas splits, Settings & Docs pages, `openPanel(panelId, ref)` |
 | `uiStateStore` | auto-persisted UI preference bag (`usePersistedState` for sub-tabs, collapsed sections, filters) |
-| `extensionStore` | registered + user-toggled extensions; `resolveRunning` cascades `requires`; starts/stops variables, models, bindings |
+| `extensionStore` | registered + user-toggled extensions; `resolveRunning` cascades `requires`; starts/stops variables, models, bindings, statement sources |
 | `entityRegistry` | domain-blind model/hierarchy sources (`registerEntitySource`, `updateEntitySource`); active GLB files, inactive IDs, vertex color tables, surface hints |
 | `entityLinks` | maps canonical structure keys (incl. `.l`/`.r`) to entity IDs (`getEntityIdsByStructure`) and pairs bilateral meshes (`getLinkedEntityIds`) |
 | `entityMeta` | resolves display label, key, bounds, and breadcrumbs across active extensions (`resolveEntity` → `explorerTrees` → fallback) |
@@ -78,6 +78,7 @@ Decided in ADRs 0014–0020 (plus remaining pieces of 0002, 0007, 0012).
 | `simulationEngine` | runs registered math models in fixed order and fixed timestep; scenarios; seek = replay from 0 |
 | `variableRegistry` | shared simulation numbers (id, unit, range, source); values live outside React (~10 Hz UI snapshots) |
 | `bindingRegistry` | variable → structure/entity → visual channel |
+| `statementsRegistry` | sourced 1-hop statements from running extensions' `statements.tsv` (read by header) + Core verb list (`relations.json`); fetched only on `loadStatements()`; `getStatementsAbout(id)` resolves exact crosswalk equivalents and returns rows from both ends with plain wording. Dev console: `__statements` |
 | `topicRegistry` | normalized topic IDs (`wikidata:Q…`, `mesh:D…`) across sources |
 | `flagRegistry` | local "this looks wrong" content flags, exportable for review (ADR 0010) |
 | `bind.ts` | connects store fields to declarative `SettingSpec` controls |
@@ -121,6 +122,7 @@ Source of truth: `ExtensionManifest` in `src/types/engine.ts` (`@core/types`).
 | `commands` | right-click entity context menu (other contexts declared, not rendered yet) |
 | `settingsSection` / `settingsSections` | Settings page (`SettingSpec[]` + optional `requires`) |
 | `variables`, `models`, `bindings`, `hasPlayableContent` | simulation engine & transport bar |
+| `statements` (`[{ url }]`) | Core statements index (`fma`, `uberon` declare theirs). No core UI: Inspector stays one card per dataset; a unified cross-source "Relations" view is undecided (`ConnectionsCard.tsx` parked, unmounted) |
 | `onActivate` / `onDeactivate` | lifecycle |
 
 Declared, not rendered yet: `floatingMenu`, `overlayComponent`, `init`, and `commands` contexts `canvas-context-menu`, `floating-toolbar`, `command-palette`, `sidebar-header`.

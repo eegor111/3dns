@@ -9,6 +9,7 @@ import {
   useYeoStore,
   useYeoTreeRevision
 } from './yeoStore'
+import { searchYeo } from './yeoSearch'
 
 /**
  * Yeo 2011 extension: the seven resting-state brain networks on the cortical regions.
@@ -47,6 +48,15 @@ export const YeoExtension: ExtensionManifest = {
       useYeoStore.getState().toggleHighlightNetwork(null)
     }
   },
+  searchProviders: [
+    {
+      id: 'yeo',
+      label: 'Yeo 2011',
+      priority: -5,
+      load: () => useYeoStore.getState().load(),
+      search: searchYeo
+    }
+  ],
   inspectorContributions: [
     {
       id: 'yeo.network',

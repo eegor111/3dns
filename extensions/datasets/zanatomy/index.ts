@@ -13,6 +13,7 @@ import { EyeTrackerScene } from './EyeTrackerScene'
 import { zanatomySettings } from './zanatomySettings'
 import { useZAnatomyStore, zanatomySourceState } from './zanatomyStore'
 import { zanatomyEntitySurfaces } from './zanatomyPalette'
+import { searchZAnatomy } from './zanatomySearch'
 
 /**
  * Z-Anatomy 3D human anatomy dataset extension (CC BY-SA 4.0; see bundles/zanatomy/).
@@ -47,6 +48,14 @@ export const ZAnatomyExtension: ExtensionManifest = {
     }
   ],
   resolveEntity: resolveZAnatomyEntity,
+  searchProviders: [
+    {
+      id: 'zanatomy',
+      label: 'Z-Anatomy',
+      priority: 0,
+      search: searchZAnatomy
+    }
+  ],
   sceneComponent: EyeTrackerScene,
   settingsSection: zanatomySettings,
   onActivate: () => {

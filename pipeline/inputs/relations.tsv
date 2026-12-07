@@ -1,0 +1,174 @@
+# Core verb list inputs (ADR 0016 point 2, ADR 0018). Read by pipeline/relations.py.
+# One row per verb ID that some bundle's statements.tsv uses. Hand-drafted 2026-12-06 by Claude (Opus 5.5); UNREVIEWED.
+# forward / backward: plain English, read as "<subject> <forward> <object>" / "<object> <backward> <subject>".
+# symmetric: y when A·verb·B means B·verb·A. group: heading for the Connections view.
+# nearest + match: passport to the closest shared verb for source-only verbs (exact / close / narrower / broader).
+# Official labels come from the Relation Ontology release, not from here. Licence of this file: CC0-1.0.
+id	forward	backward	symmetric	group	nearest	match	note
+BFO:0000050	is part of	has part	n	parts
+RO:0001000	derives from	gives rise to	n	development
+RO:0001015	is the location of	is located in	n	place			inverse of RO:0001025
+RO:0001025	is located in	contains	n	place
+RO:0002000	is the boundary of	is bounded by	n	place			FMA "bounds"; one UBERON bounding_layer_of row also lands here upstream
+RO:0002007	is the bounding layer of	is bounded by layer	n	place
+RO:0002131	overlaps	overlaps	y	place
+RO:0002134	supplies nerves to	gets nerves from	n	nerves
+RO:0002150	is continuous with	is continuous with	y	connections			
+RO:0002159	is serially homologous to	is serially homologous to	y	development
+RO:0002170	is connected to	is connected to	y	connections
+RO:0002176	connects	is connected by	n	connections
+RO:0002177	attaches to part of	has attached	n	muscles and joints
+RO:0002179	drains	is drained by	n	vessels and flow
+RO:0002180	has component	is a component of	n	parts
+RO:0002202	develops from	develops into	n	development
+RO:0002207	develops directly from	develops directly into	n	development
+RO:0002219	is surrounded by	surrounds	n	place
+RO:0002220	is next to	is next to	y	place
+RO:0002225	develops from part of	has part that develops into	n	development
+RO:0002226	develops in	is where develops	n	development
+RO:0002252	is a connecting branch of	has connecting branch	n	connections
+RO:0002254	has developmental contribution from	contributes to the development of	n	development
+RO:0002256	is induced in development by	induces the development of	n	development
+RO:0002285	replaces in development	is replaced in development by	n	development
+RO:0002350	is a member of	has member	n	parts
+RO:0002351	has member	is a member of	n	parts
+RO:0002371	attaches to	has attached	n	muscles and joints
+RO:0002372	has muscle origin at	is the origin of muscle	n	muscles and joints
+RO:0002373	has muscle insertion at	is the insertion of muscle	n	muscles and joints
+RO:0002374	has fused element	is fused into	n	parts
+RO:0002376	is a tributary of	has tributary	n	vessels and flow
+RO:0002380	is a branch of	has branch	n	parts
+RO:0002385	may contribute to the development of	may develop partly from	n	development
+RO:0002387	may develop into	may develop from	n	development
+RO:0002433	contributes to the shape of	is shaped partly by	n	development
+RO:0002473	is made mostly of	makes up most of	n	parts
+RO:0002494	is a transformation of	transforms into	n	development
+RO:0002495	is the direct transformation of	transforms directly into	n	development
+RO:0002551	has skeleton	is the skeleton of	n	parts
+RO:0002568	is the antagonist muscle of	is the antagonist muscle of	y	muscles and joints
+RO:0002570	is a conduit for	passes through	n	vessels and flow
+RO:0002571	is the lumen of	has lumen	n	place
+RO:0002572	is the inner space of	has inner space	n	place
+RO:0002576	is the skeleton of	has skeleton	n	parts
+RO:0003000	produces	is produced by	n	vessels and flow
+RO:0003001	is produced by	produces	n	vessels and flow
+RO:0020101	supplies blood to	gets blood from	n	vessels and flow
+RO:0020102	drains blood from	has blood drained by	n	vessels and flow
+BSPO:0000096	is in front of	is behind	n	position
+BSPO:0000097	is farther from the body than	is closer to the body than	n	position
+BSPO:0000098	is on the back side of	is on the belly side of	n	position
+BSPO:0000099	is behind	is in front of	n	position
+BSPO:0000102	is on the belly side of	is on the back side of	n	position
+BSPO:0000107	is deeper than	is closer to the surface than	n	position
+BSPO:0000108	is closer to the surface than	is deeper than	n	position
+BSPO:0000122	is in the back part of	has in its back part	n	position
+BSPO:0000123	is in the front part of	has in its front part	n	position
+BSPO:0000124	is in the near part of	has in its near part	n	position
+BSPO:0000125	is in the far part of	has in its far part	n	position
+BSPO:0000126	is in the outer side of	has on its outer side	n	position
+BSPO:0001100	is in the surface part of	has in its surface part	n	position
+BSPO:0001101	is in the deep part of	has in its deep part	n	position
+BSPO:0001106	is the nearest part of	has as nearest part	n	position
+BSPO:0001107	is just deep to	is just above	n	position
+BSPO:0001108	is the farthest part of	has as farthest part	n	position
+BSPO:0001113	is the thumb-side-most part of	has as thumb-side-most part	n	position
+BSPO:0001115	is the little-finger-side-most part of	has as little-finger-side-most part	n	position
+BSPO:0005001	crosses the midline of	is crossed at the midline by	n	position
+BSPO:0015009	is just in front of	is just behind	n	position
+BSPO:0015012	is just behind	is just in front of	n	position
+BSPO:0015014	is just above (towards the surface)	is just deep to	n	position
+BSPO:0015101	is in the back side of	has on its back side	n	position
+BSPO:0015102	is in the belly side of	has on its belly side	n	position
+BSPO:0020001	is in the central part of	has in its central part	n	position
+NCIT:C25228	is in the right side of	has on its right side	n	position
+NCIT:C25229	is in the left side of	has on its left side	n	position
+NCIT:C25236	is closer to the body than	is farther from the body than	n	position
+FMA_REL:adheres_to	adheres to	has adhering	n	muscles and joints
+FMA_REL:afferent_to	carries flow into	receives flow from	n	vessels and flow			mostly lymphatic vessels into nodes (unchecked)
+FMA_REL:anterior_to	is in front of	is behind	n	position	BSPO:0000096	exact
+FMA_REL:anteroinferior_to	is in front of and below	is behind and above	n	position
+FMA_REL:anterolateral_to	is in front of and to the side of	is behind and towards the middle of	n	position
+FMA_REL:anteromedial_to	is in front of and towards the middle of	is behind and to the side of	n	position
+FMA_REL:anterosuperior_to	is in front of and above	is behind and below	n	position
+FMA_REL:articulates_with	forms a joint with	forms a joint with	y	muscles and joints	RO:0002170	narrower
+FMA_REL:corresponds_to	corresponds to	corresponds to	y	development
+FMA_REL:direct_left_of	is directly left of	is directly right of	n	position
+FMA_REL:direct_right_of	is directly right of	is directly left of	n	position
+FMA_REL:distal_to	is farther from the body than	is closer to the body than	n	position	BSPO:0000097	exact
+FMA_REL:drains_into	drains into	receives drainage from	n	vessels and flow	UBERON_REL:channels_into	close
+FMA_REL:external_to	is outside	is inside	n	position
+FMA_REL:fuses_with	fuses with	fuses with	y	development
+FMA_REL:fusion_of	is the fusion of	fuses into	n	development
+FMA_REL:germ_origin	comes from the germ layer	is the germ layer of	n	development
+FMA_REL:inferior_to	is below	is above	n	position
+FMA_REL:inferolateral_to	is below and to the side of	is above and towards the middle of	n	position
+FMA_REL:inferomedial_to	is below and towards the middle of	is above and to the side of	n	position
+FMA_REL:lateral_to	is to the side of	is towards the middle from	n	position
+FMA_REL:left_lateral_to	is to the left side of	is to the right side of	n	position
+FMA_REL:left_medial_to	is left and towards the middle of	is right and towards the side of	n	position
+FMA_REL:matures_from	matures from	matures into	n	development	RO:0002494	close
+FMA_REL:medial_to	is towards the middle from	is to the side of	n	position
+FMA_REL:merges_with	merges with	merges with	y	connections	RO:0002170	narrower
+FMA_REL:posterior_to	is behind	is in front of	n	position	BSPO:0000099	exact
+FMA_REL:posteroinferior_to	is behind and below	is in front of and above	n	position
+FMA_REL:posterolateral_to	is behind and to the side of	is in front of and towards the middle of	n	position
+FMA_REL:posteromedial_to	is behind and towards the middle of	is in front of and to the side of	n	position
+FMA_REL:posterosuperior_to	is behind and above	is in front of and below	n	position
+FMA_REL:primary_segmental_supply_of	is the main spinal segment supplying	gets its main spinal segment supply from	n	nerves	FMA_REL:segmental_supply_of	narrower
+FMA_REL:projects_from	gets projections from	projects to	n	wiring
+FMA_REL:projects_to	projects to	gets projections from	n	wiring	RO:0013003	close
+FMA_REL:proximal_to	is closer to the body than	is farther from the body than	n	position	NCIT:C25236	exact
+FMA_REL:related_part_of	is a related part of	has related part	n	parts	BFO:0000050	broader	not a strict part-of: shown in FMA's Parts tree, never used for roll-ups
+FMA_REL:continuous_proximally_with	continues at its near end into	continues at its far end into	n	connections	RO:0002150	narrower
+FMA_REL:right_lateral_to	is to the right side of	is to the left side of	n	position
+FMA_REL:right_medial_to	is right and towards the middle of	is left and towards the side of	n	position
+FMA_REL:secondary_segmental_supply_of	is a minor spinal segment supplying	gets minor spinal segment supply from	n	nerves	FMA_REL:segmental_supply_of	narrower
+FMA_REL:segmental_composition_of	is a segment making up	is made of segment	n	parts	BFO:0000050	narrower
+FMA_REL:segmental_supply_of	is a spinal segment supplying	gets spinal segment supply from	n	nerves	RO:0002134	narrower
+FMA_REL:sends_output_to	sends output to	gets input from	n	wiring	RO:0013003	close
+FMA_REL:superior_to	is above	is below	n	position
+FMA_REL:superolateral_to	is above and to the side of	is below and towards the middle of	n	position
+FMA_REL:superomedial_to	is above and towards the middle of	is below and to the side of	n	position
+FMA_REL:transforms_from	transforms from	transforms into	n	development	RO:0002494	close
+UBERON_REL:anastomoses_with	joins up with	joins up with	y	vessels and flow	RO:0002170	narrower
+UBERON_REL:anteriorly_connected_to	is connected at the front to	is connected at the back to	n	connections	RO:0002170	narrower
+UBERON_REL:channel_for	is a channel for	flows through	n	vessels and flow	RO:0002570	close
+UBERON_REL:channels_from	carries flow from	sends flow through	n	vessels and flow
+UBERON_REL:channels_into	carries flow into	receives flow through	n	vessels and flow
+UBERON_REL:distally_connected_to	is connected at its far end to	is connected at its near end to	n	connections	RO:0002170	narrower
+UBERON_REL:extends_fibers_into	sends fibres into	receives fibres from	n	wiring
+UBERON_REL:filtered_through	is filtered through	filters	n	vessels and flow
+UBERON_REL:in_innermost_side_of	is the innermost layer of	has as innermost layer	n	position
+UBERON_REL:in_outermost_side_of	is the outermost layer of	has as outermost layer	n	position
+UBERON_REL:indirectly_supplies	supplies blood indirectly to	gets blood indirectly from	n	vessels and flow	RO:0020101	close
+UBERON_REL:layer_part_of	is a layer of	has layer	n	parts	BFO:0000050	narrower
+UBERON_REL:posteriorly_connected_to	is connected at the back to	is connected at the front to	n	connections	RO:0002170	narrower
+UBERON_REL:protects	protects	is protected by	n	place
+UBERON_REL:proximally_connected_to	is connected at its near end to	is connected at its far end to	n	connections	RO:0002170	narrower
+UBERON_REL:sexually_homologous_to	is the other-sex counterpart of	is the other-sex counterpart of	y	development
+UBERON_REL:subdivision_of	is a subdivision of	is subdivided into	n	parts	BFO:0000050	narrower
+UBERON_REL:trunk_part_of	is the trunk of	has trunk	n	parts	BFO:0000050	narrower
+ilxtr:hasSomaLocatedIn	has cell bodies in	contains cell bodies of	n	wiring	RO:0002100	exact
+ilxtr:hasDendriteLocatedIn	has dendrites in	contains dendrites of	n	wiring	RO:0002360	exact
+ilxtr:hasAxonLocatedIn	has fibres running through	carries fibres of	n	wiring	RO:0002101	close
+ilxtr:hasAxonPresynapticElementIn	ends in	receives endings of	n	wiring	RO:0002113	close
+ilxtr:hasAxonSensorySubcellularElementIn	senses in	is sensed by	n	wiring	RO:0013007	close
+ilxtr:hasAxonLeadingToSensorySubcellularElementIn	has sensory fibres running through	carries sensory fibres of	n	wiring	ilxtr:hasAxonLocatedIn	narrower
+ilxtr:hasAxonSensorySubcellularStructure	has sensory ending type	is the sensory ending type of	n	cell traits
+ilxtr:hasForwardConnectionPhenotype	passes signals to	gets signals from	n	wiring	RO:0002120	close
+ilxtr:isMemberOfCircuit	is part of circuit	has member	n	wiring	RO:0002350	narrower
+ilxtr:hasInstanceInTaxon	is described in species	is a species for	n	species	RO:0002162	exact
+ilxtr:hasBiologicalSex	is described in sex	is a sex for	n	species
+ilxtr:hasAnatomicalSystemPhenotype	belongs to system	is the system of	n	cell traits			sympathetic / parasympathetic, pre / post-ganglionic, enteric
+ilxtr:hasCircuitRolePhenotype	has circuit role	is the circuit role of	n	cell traits			projection / sensory / motor / intrinsic
+ilxtr:hasFunctionalCircuitRolePhenotype	has functional role	is the functional role of	n	cell traits
+ilxtr:hasProjectionPhenotype	projects in a way that is	is a projection type of	n	cell traits
+ilxtr:hasAxonPhenotype	has axon type	is the axon type of	n	cell traits
+ilxtr:hasSomaPhenotype	has cell body type	is the cell body type of	n	cell traits
+ilxtr:hasPhenotype	has trait	is a trait of	n	cell traits
+ilxtr:hasFunctionalPhenotype	has function	is a function of	n	cell traits
+ilxtr:hasMolecularPhenotype	has molecular trait	is a molecular trait of	n	cell traits
+ilxtr:hasNeurotransmitterPhenotype	uses transmitter	is the transmitter of	n	cell traits
+ilxtr:hasProteinExpressionPhenotype	expresses protein	is expressed by	n	cell traits
+ilxtr:hasThresholdPhenotype	has firing threshold type	is the threshold type of	n	cell traits
+ilxtr:hasProjectionLaterality	projects to side	is the projection side of	n	cell traits

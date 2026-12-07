@@ -2,7 +2,8 @@ import { BookOpen } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
 import { FipatCard } from './FipatCard'
 import { fipatSettings } from './fipatSettings'
-import { resolveFipatKeyForEntity } from './fipatStore'
+import { resolveFipatKeyForEntity, useFipatStore } from './fipatStore'
+import { searchFipat } from './fipatSearch'
 import {
   getTa2TreeItems,
   getTnaTreeItems,
@@ -53,6 +54,15 @@ export const FipatExtension: ExtensionManifest = {
   resolveEntity: resolveFipatEntity,
   /** FIPAT names the selection (title, Latin, anatomical breadcrumbs); mesh sources still supply bounds */
   resolveEntityPriority: -10,
+  searchProviders: [
+    {
+      id: 'fipat',
+      label: 'FIPAT',
+      priority: -10,
+      load: () => useFipatStore.getState().loadAll(),
+      search: searchFipat
+    }
+  ],
   inspectorContributions: [
     {
       id: 'fipat.terminology',

@@ -25,6 +25,17 @@ export {
 
 export { useFlagRegistry } from '../store/flagRegistry'
 
+// Sourced 1-hop statements across extensions + Core's shared verb list (ADR 0016, 0018)
+export {
+  useStatementsStore,
+  loadStatements,
+  loadStatementRows,
+  getStatementsAbout,
+  getRelation,
+  describeVerb,
+  getStatementsStats
+} from '../store/statementsRegistry'
+
 export {
   registerVariable,
   unregisterVariablesForExtension,

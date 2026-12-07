@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-06",
+  "ro_version": "v2026-09-04",
+  "verbs_in_use": 167,
+  "statements_by_bundle": {
+    "fma": 78376,
+    "uberon": 15124,
+    "sckan": 7178
+  },
+  "missing_wording": [],
+  "wording_unused": [],
+  "unknown_nearest": [],
+  "bad_match": [],
+  "ro_ids_not_in_ro": [],
+  "shared_across_bundles": [
+    "BFO:0000050",
+    "RO:0001025",
+    "RO:0002000",
+    "RO:0002134",
+    "RO:0002150",
+    "RO:0002170",
+    "RO:0002202",
+    "RO:0002219",
+    "RO:0002220",
+    "RO:0002371",
+    "RO:0002372",
+    "RO:0002373",
+    "RO:0002376",
+    "RO:0002380",
+    "RO:0020101",
+    "RO:0020102"
+  ],
+  "with_passport": 36,
+  "by_group": {
+    "position": 58,
+    "development": 21,
+    "vessels and flow": 15,
+    "parts": 14,
+    "cell traits": 14,
+    "wiring": 12,
+    "connections": 10,
+    "place": 10,
+    "muscles and joints": 7,
+    "nerves": 4,
+    "species": 2
+  }
+}

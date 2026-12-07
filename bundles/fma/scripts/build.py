@@ -146,7 +146,8 @@ RELATION_RULES = {
     "systemic_part": ("systemic_part_of", "BFO:0000050", "flip"),
     "part_of": ("part_of", "BFO:0000050", "direct"),
     "part": ("part_of", "BFO:0000050", "flip"),
-    "related_part": ("related_part_of", "BFO:0000050", "flip"),
+    # "related part" is not a real part-of (2026-12-06): own verb, so roll-ups don't follow it.
+    "related_part": ("related_part_of", "FMA_REL:related_part_of", "flip"),
     # Branching & membership (Child -> Trunk / Collection)
     "branch_of": ("branch_of", "RO:0002380", "direct"),
     "branch": ("branch_of", "RO:0002380", "flip"),
@@ -198,8 +199,9 @@ RELATION_RULES = {
     "has_location": ("has_location", "RO:0001025", "direct"),
     "location_of": ("has_location", "RO:0001025", "flip"),
     "continuous_with": ("continuous_with", "RO:0002150", "sym"),
-    "continuous_proximally_with": ("continuous_proximally_with", "RO:0002150", "direct"),
-    "continuous_distally_with": ("continuous_proximally_with", "RO:0002150", "flip"),
+    # Directed (2026-12-06): RO:0002150 is symmetric and would lose which end is proximal.
+    "continuous_proximally_with": ("continuous_proximally_with", "FMA_REL:continuous_proximally_with", "direct"),
+    "continuous_distally_with": ("continuous_proximally_with", "FMA_REL:continuous_proximally_with", "flip"),
     "connected_to": ("connected_to", "RO:0002170", "sym"),
     "bounds": ("bounds", "RO:0002000", "direct"),
     "bounded_by": ("bounds", "RO:0002000", "flip"),

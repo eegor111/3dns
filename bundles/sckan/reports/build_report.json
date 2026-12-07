@@ -1,0 +1,80 @@
+{
+  "source": "sckan-2026-11-11",
+  "generated": "2026-12-06",
+  "populations": {
+    "total": 626,
+    "by_set": {
+      "composer": 47,
+      "apinat-simple": 114,
+      "apinat-complex": 116,
+      "sparc-nlp": 349
+    },
+    "with_human": 309,
+    "human_only": 270,
+    "no_species": 188,
+    "species": {
+      "NCBITaxon:9606": 309,
+      "NCBITaxon:10116": 111,
+      "NCBITaxon:9615": 41,
+      "NCBITaxon:9825": 38,
+      "NCBITaxon:10090": 10,
+      "NCBITaxon:9685": 5,
+      "NCBITaxon:10141": 1
+    },
+    "with_route": 512,
+    "with_papers": 474
+  },
+  "statements": {
+    "total": 7178,
+    "by_predicate": {
+      "ilxtr:hasAxonLocatedIn": 1639,
+      "ilxtr:hasSomaLocatedIn": 1324,
+      "ilxtr:hasAxonPresynapticElementIn": 1095,
+      "ilxtr:hasCircuitRolePhenotype": 756,
+      "BFO:0000050": 611,
+      "ilxtr:hasInstanceInTaxon": 515,
+      "ilxtr:hasForwardConnectionPhenotype": 299,
+      "ilxtr:hasAxonSensorySubcellularElementIn": 255,
+      "ilxtr:hasAnatomicalSystemPhenotype": 245,
+      "ilxtr:hasAxonLeadingToSensorySubcellularElementIn": 177,
+      "ilxtr:hasBiologicalSex": 101,
+      "ilxtr:hasDendriteLocatedIn": 51,
+      "ilxtr:hasProjectionPhenotype": 24,
+      "ilxtr:hasAxonPhenotype": 22,
+      "ilxtr:isMemberOfCircuit": 21,
+      "ilxtr:hasFunctionalCircuitRolePhenotype": 10,
+      "ilxtr:hasSomaPhenotype": 8,
+      "ilxtr:hasProteinExpressionPhenotype": 6,
+      "ilxtr:hasPhenotype": 6,
+      "ilxtr:hasFunctionalPhenotype": 4,
+      "ilxtr:hasThresholdPhenotype": 3,
+      "ilxtr:hasAxonSensorySubcellularStructure": 2,
+      "ilxtr:hasMolecularPhenotype": 2,
+      "ilxtr:hasNeurotransmitterPhenotype": 1,
+      "ilxtr:hasProjectionLaterality": 1
+    }
+  },
+  "places": {
+    "total": 1001,
+    "by_prefix": {
+      "ILX": 503,
+      "UBERON": 498
+    },
+    "ilx_labelled": 503,
+    "ilx_with_uberon_passport": 332,
+    "mesh_reach": {
+      "places": 1001,
+      "own_mesh": 176,
+      "mesh_of_a_larger_part": 462,
+      "no_mesh": 363,
+      "note": "Mesh = FIPAT key in a Core crosswalk cluster that Z-Anatomy maps a node to. Roll-up walks 'part of' (FMA, UBERON, SCKAN) and ILX broader kinds."
+    }
+  },
+  "human_populations_on_mesh": {
+    "human": 309,
+    "start_lit": 255,
+    "end_lit": 238,
+    "both_lit": 208
+  },
+  "skipped_owl_shapes": {}
+}

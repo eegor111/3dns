@@ -42,6 +42,7 @@ export const manifest: ExtensionManifest = {
       useRevision: useUberonTreeRevision,
     },
   ],
+  statements: [{ url: `${import.meta.env.BASE_URL}data/uberon/statements.tsv` }],
   resolveEntity: resolveUberonEntity,
   inspectorContributions: [
     {
