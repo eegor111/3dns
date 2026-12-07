@@ -16,6 +16,8 @@ interface AppState {
   // Core Blackboard: Focus, Selection & Visibility
   selectedNodeId: string | null
   selectedNodePath: string[]
+  /** Extra entities selected together with `selectedNodeId` (e.g. multi-region networks or groups) */
+  selectedGroupIds: string[]
   hoveredNodeId: string | null
   /** Extra entities lit together with `hoveredNodeId`, e.g. everything under a hovered Explorer folder */
   hoveredGroupIds: string[]
@@ -46,7 +48,7 @@ interface AppState {
 
   // Actions
   setHoverRestMs: (ms: number) => void
-  setSelectedNodeId: (id: string | null) => void
+  setSelectedNodeId: (id: string | null, groupIds?: string[]) => void
   setHoveredNodeId: (id: string | null, groupIds?: string[]) => void
   setPreviewNodeId: (id: string | null, groupIds?: string[]) => void
   hoverEntity: (id: string | null, groupIds?: string[]) => void
@@ -74,6 +76,7 @@ export const useStore = create<AppState>()(
       // Initial State
       selectedNodeId: null,
       selectedNodePath: [],
+      selectedGroupIds: NO_IDS,
       hoveredNodeId: null,
       hoveredGroupIds: NO_IDS,
       previewNodeId: null,
@@ -106,14 +109,15 @@ export const useStore = create<AppState>()(
 
       // Actions
       setHoverRestMs: (ms) => set({ hoverRestMs: ms }),
-      setSelectedNodeId: (id) => set(() => {
-        if (!id) return { selectedNodeId: null, selectedNodePath: [] }
+      setSelectedNodeId: (id, groupIds = NO_IDS) => set(() => {
+        if (!id) return { selectedNodeId: null, selectedNodePath: [], selectedGroupIds: NO_IDS }
         const result = findNodeAndPath(hierarchyData, id)
         const canonicalId = result ? result.node.id : id
         const pathIds = result ? result.path.map((n: { id: string }) => n.id) : []
         return {
           selectedNodeId: canonicalId,
-          selectedNodePath: pathIds
+          selectedNodePath: pathIds,
+          selectedGroupIds: groupIds.length > 0 ? groupIds : NO_IDS
         }
       }),
       setHoveredNodeId: (id, groupIds = NO_IDS) => set((state) => {

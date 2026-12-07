@@ -1,5 +1,5 @@
 import type { ExtensionSearchResult } from '@core/types'
-import { regionEntityIds, useYeoStore } from './yeoStore'
+import { networkEntityIds, useYeoStore } from './yeoStore'
 
 const NETWORK_ALIASES: Record<string, string[]> = {
   Default: ['default mode network', 'dmn'],
@@ -46,19 +46,17 @@ export function searchYeo(query: string, limit: number): ExtensionSearchResult[]
     }
     if (score === 0) continue
 
-    const meshIds = net.regions.flatMap(id => (regions[id] ? regionEntityIds(regions[id]) : []))
+    const meshIds = networkEntityIds(net, regions)
+    const key = net.key || `yeo7:${net.id}`
     hits.push({
-      id: `yeo7:${net.id}`,
+      id: key,
       label: `${net.name} network`,
-      subtitle: `${net.regions.length} cortical regions`,
-      key: `yeo7:${net.id}`,
+      subtitle: `${net.regions.length} cortical regions · ${key}`,
+      key,
       entityIds: meshIds,
       score,
       onSelect: () => {
-        const store = useYeoStore.getState()
-        if (store.highlightedNetworkId !== net.id) {
-          store.toggleHighlightNetwork(net.id)
-        }
+        useYeoStore.getState().selectNetwork(net.id)
       }
     })
   }

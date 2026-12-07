@@ -1,17 +1,17 @@
 import { useEffect, useMemo } from 'react'
 import { Share2 } from 'lucide-react'
 import { hoverEntity, useStore } from '@core/store'
-import { ActionButton, ControlGroup, List, ListItem, Note, PanelShell } from '@core/ui'
-import { regionEntityIds, useYeoStore } from './yeoStore'
+import { ControlGroup, List, ListItem, Note, PanelShell } from '@core/ui'
+import { findYeoNetwork, networkEntityIds, regionEntityIds, useYeoStore } from './yeoStore'
 
-/** Live Yeo 2011 panel: highlight any of the 7 cortical resting-state networks and browse its regions. */
+/** Live Yeo 2011 panel: select any of the 7 cortical resting-state networks and browse its regions. */
 export function YeoPanel() {
   const status = useYeoStore(s => s.status)
   const networks = useYeoStore(s => s.networks)
   const regions = useYeoStore(s => s.regions)
-  const highlightedNetworkId = useYeoStore(s => s.highlightedNetworkId)
   const load = useYeoStore(s => s.load)
-  const toggleHighlightNetwork = useYeoStore(s => s.toggleHighlightNetwork)
+  const selectNetwork = useYeoStore(s => s.selectNetwork)
+  const selectedNodeId = useStore(s => s.selectedNodeId)
   const setSelectedNodeId = useStore(s => s.setSelectedNodeId)
 
   useEffect(() => {
@@ -19,8 +19,8 @@ export function YeoPanel() {
   }, [load])
 
   const activeNetwork = useMemo(
-    () => networks.find(n => n.id === highlightedNetworkId) ?? null,
-    [networks, highlightedNetworkId]
+    () => findYeoNetwork(networks, selectedNodeId) ?? null,
+    [networks, selectedNodeId]
   )
 
   return (
@@ -31,27 +31,27 @@ export function YeoPanel() {
         <Note>Yeo 2011 data could not be loaded.</Note>
       ) : (
         <>
-          <ControlGroup title="Resting-state networks" icon={Share2} aside="Click to highlight">
+          <ControlGroup title="Resting-state networks" icon={Share2} aside="Click to select">
             <List>
               {networks.map(net => {
-                const isLit = highlightedNetworkId === net.id
+                const isSelected = activeNetwork?.id === net.id
                 return (
                   <ListItem
                     key={net.id}
                     title={net.name}
-                    selected={isLit}
+                    selected={isSelected}
                     trailing={`${net.regions.length}`}
-                    hint={isLit ? 'Clear highlight' : `Highlight ${net.name} in 3D`}
-                    onClick={() => toggleHighlightNetwork(net.id)}
+                    hint={isSelected ? 'Deselect network' : `Select ${net.name} network`}
+                    onClick={() => selectNetwork(isSelected ? null : net.id)}
+                    onMouseEnter={() => {
+                      const meshes = networkEntityIds(net, regions)
+                      hoverEntity(meshes[0] ?? net.key, meshes)
+                    }}
+                    onMouseLeave={() => hoverEntity(null)}
                   />
                 )
               })}
             </List>
-            {highlightedNetworkId && (
-              <div style={{ paddingTop: '6px' }}>
-                <ActionButton label="Clear highlight" onTrigger={() => toggleHighlightNetwork(null)} />
-              </div>
-            )}
           </ControlGroup>
 
           {activeNetwork && (
@@ -69,7 +69,7 @@ export function YeoPanel() {
                       trailing={`${share}%`}
                       hint={meshes.length ? 'Select this region' : 'Not mapped to a loaded 3D mesh'}
                       onClick={() => { if (meshes[0]) setSelectedNodeId(meshes[0]) }}
-                      onMouseEnter={() => hoverEntity(meshes[0] ?? null)}
+                      onMouseEnter={() => hoverEntity(meshes[0] ?? null, meshes)}
                       onMouseLeave={() => hoverEntity(null)}
                     />
                   )

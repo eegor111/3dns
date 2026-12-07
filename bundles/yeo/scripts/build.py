@@ -36,9 +36,11 @@ Outputs:
 
 Usage: python bundles/yeo/scripts/build.py
 """
+import csv
 import json
 import os
 from collections import Counter, defaultdict
+from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = os.path.abspath(os.path.join(HERE, ".."))
@@ -57,19 +59,22 @@ STEP = {
     },
     "outputs": {
         "app": os.path.join(ROOT_DIR, "public", "data", "yeo", "networks.json"),
+        "passports": os.path.join(BUNDLE, "maps", "networks.sssom.tsv"),
         "report": os.path.join(BUNDLE, "reports", "build_report.json"),
     },
 }
 
-# Yeo 2011 network codes as used in Schaefer label names -> readable names (order as in Yeo 2011)
+# Yeo 2011 network codes -> (code, readable name, canonical yeo7: key, wikidata QID, SSSOM predicate, object label, note)
+# Per ADR 0015 & 0020: Yeo owns the `yeo7:` prefix; `visual` and `limbic` are closeMatch (not exactMatch)
+# because Yeo's cortex-only parcels differ from the textbook anatomical visual cortex / limbic system.
 NETWORKS = [
-    ("Vis", "Visual"),
-    ("SomMot", "Somatomotor"),
-    ("DorsAttn", "Dorsal attention"),
-    ("SalVentAttn", "Salience / ventral attention"),
-    ("Limbic", "Limbic"),
-    ("Cont", "Frontoparietal control (executive)"),
-    ("Default", "Default mode"),
+    ("Vis", "Visual", "yeo7:visual", "wikidata:Q75785", "skos:closeMatch", "Visual cortex", "Cortex-only resting-state visual network; close to anatomical visual cortex"),
+    ("SomMot", "Somatomotor", "yeo7:somatomotor", "wikidata:Q55632863", "skos:exactMatch", "Sensorimotor network", ""),
+    ("DorsAttn", "Dorsal attention", "yeo7:dorsal-attention", "wikidata:Q5298764", "skos:exactMatch", "Dorsal attention network", ""),
+    ("SalVentAttn", "Salience / ventral attention", "yeo7:salience-ventral-attention", "wikidata:Q48997354", "skos:exactMatch", "Salience network", ""),
+    ("Limbic", "Limbic", "yeo7:limbic", "wikidata:Q192560", "skos:closeMatch", "Limbic system", "Yeo limbic is orbitofrontal cortex + temporal pole (cortex only), not the textbook limbic system"),
+    ("Cont", "Frontoparietal control (executive)", "yeo7:frontoparietal-control", "wikidata:Q97193794", "skos:exactMatch", "Frontoparietal network", ""),
+    ("Default", "Default mode", "yeo7:default-mode", "wikidata:Q1182555", "skos:exactMatch", "Default mode network", ""),
 ]
 # aparc_fsa5 labels of the 68 regions, in strucLabels_ctx.csv order (skip 0, 4, 39)
 APARC_LABELS = list(range(1, 4)) + list(range(5, 39)) + list(range(40, 71))
@@ -113,7 +118,7 @@ def main():
         side, token = ("left" if dk.startswith("L_") else "right"), dk[2:]
         c = counts[dk]
         total = sum(c.values())
-        shares = {code: round(c[code] / total, 3) for code, _ in NETWORKS if c[code]} if total else {}
+        shares = {code: round(c[code] / total, 3) for code, *_ in NETWORKS if c[code]} if total else {}
         entry = region_map.get(token, {})
         regions[dk] = {
             "region": token,
@@ -128,12 +133,54 @@ def main():
         }
 
     networks = []
-    for code, name in NETWORKS:
+    sssom_rows = []
+    for code, name, key, qid, predicate, obj_label, comment in NETWORKS:
         members = sorted(
             (dk for dk, r in regions.items() if r["network"] == code),
             key=lambda dk: -regions[dk]["shares"].get(code, 0),
         )
-        networks.append({"id": code, "name": name, "regions": members})
+        networks.append({
+            "id": code,
+            "key": key,
+            "name": name,
+            "wikidata": qid,
+            "regions": members,
+        })
+        sssom_rows.append({
+            "subject_id": key,
+            "subject_label": f"{name} network (Yeo 7)",
+            "predicate_id": predicate,
+            "object_id": qid,
+            "object_label": obj_label,
+            "mapping_justification": "semapv:ManualMappingCuration",
+            "match_method": "yeo:passport",
+            "review": "unreviewed",
+            "comment": comment,
+        })
+
+    os.makedirs(os.path.dirname(STEP["outputs"]["passports"]), exist_ok=True)
+    with open(STEP["outputs"]["passports"], "w", encoding="utf-8", newline="") as f:
+        f.write("# mapping_set_id: 3dns/bundles/yeo/networks\n")
+        f.write("# license: https://creativecommons.org/publicdomain/zero/1.0/\n")
+        f.write(f"# mapping_date: {date.today().isoformat()}\n")
+        f.write("# mapping_tool: bundles/yeo/scripts/build.py\n")
+        f.write("# subject_vocabulary: Yeo et al. 2011 7-network parcellation (yeo7:<slug>)\n")
+        f.write("# curie_map:\n")
+        f.write("#   yeo7: https://3dns.local/yeo7/\n")
+        f.write("#   wikidata: http://www.wikidata.org/entity/\n")
+        f.write("#   skos: http://www.w3.org/2004/02/skos/core#\n")
+        f.write("#   semapv: https://w3id.org/semapv/vocab/\n")
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "subject_id", "subject_label", "predicate_id", "object_id",
+                "object_label", "mapping_justification", "match_method", "review", "comment",
+            ],
+            delimiter="\t",
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        writer.writerows(sssom_rows)
 
     os.makedirs(os.path.dirname(STEP["outputs"]["app"]), exist_ok=True)
     with open(STEP["outputs"]["app"], "w", encoding="utf-8", newline="\n") as f:

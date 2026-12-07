@@ -1,0 +1,18 @@
+# mapping_set_id: 3dns/bundles/yeo/networks
+# license: https://creativecommons.org/publicdomain/zero/1.0/
+# mapping_date: 2026-12-07
+# mapping_tool: bundles/yeo/scripts/build.py
+# subject_vocabulary: Yeo et al. 2011 7-network parcellation (yeo7:<slug>)
+# curie_map:
+#   yeo7: https://3dns.local/yeo7/
+#   wikidata: http://www.wikidata.org/entity/
+#   skos: http://www.w3.org/2004/02/skos/core#
+#   semapv: https://w3id.org/semapv/vocab/
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	match_method	review	comment
+yeo7:visual	Visual network (Yeo 7)	skos:closeMatch	wikidata:Q75785	Visual cortex	semapv:ManualMappingCuration	yeo:passport	unreviewed	Cortex-only resting-state visual network; close to anatomical visual cortex
+yeo7:somatomotor	Somatomotor network (Yeo 7)	skos:exactMatch	wikidata:Q55632863	Sensorimotor network	semapv:ManualMappingCuration	yeo:passport	unreviewed	
+yeo7:dorsal-attention	Dorsal attention network (Yeo 7)	skos:exactMatch	wikidata:Q5298764	Dorsal attention network	semapv:ManualMappingCuration	yeo:passport	unreviewed	
+yeo7:salience-ventral-attention	Salience / ventral attention network (Yeo 7)	skos:exactMatch	wikidata:Q48997354	Salience network	semapv:ManualMappingCuration	yeo:passport	unreviewed	
+yeo7:limbic	Limbic network (Yeo 7)	skos:closeMatch	wikidata:Q192560	Limbic system	semapv:ManualMappingCuration	yeo:passport	unreviewed	Yeo limbic is orbitofrontal cortex + temporal pole (cortex only), not the textbook limbic system
+yeo7:frontoparietal-control	Frontoparietal control (executive) network (Yeo 7)	skos:exactMatch	wikidata:Q97193794	Frontoparietal network	semapv:ManualMappingCuration	yeo:passport	unreviewed	
+yeo7:default-mode	Default mode network (Yeo 7)	skos:exactMatch	wikidata:Q1182555	Default mode network	semapv:ManualMappingCuration	yeo:passport	unreviewed	

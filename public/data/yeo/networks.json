@@ -4,7 +4,9 @@
   "networks": [
     {
       "id": "Vis",
+      "key": "yeo7:visual",
       "name": "Visual",
+      "wikidata": "wikidata:Q75785",
       "regions": [
         "L_cuneus",
         "L_lingual",
@@ -22,7 +24,9 @@
     },
     {
       "id": "SomMot",
+      "key": "yeo7:somatomotor",
       "name": "Somatomotor",
+      "wikidata": "wikidata:Q55632863",
       "regions": [
         "L_transversetemporal",
         "R_transversetemporal",
@@ -37,7 +41,9 @@
     },
     {
       "id": "DorsAttn",
+      "key": "yeo7:dorsal-attention",
       "name": "Dorsal attention",
+      "wikidata": "wikidata:Q5298764",
       "regions": [
         "R_superiorparietal",
         "L_superiorparietal"
@@ -45,7 +51,9 @@
     },
     {
       "id": "SalVentAttn",
+      "key": "yeo7:salience-ventral-attention",
       "name": "Salience / ventral attention",
+      "wikidata": "wikidata:Q48997354",
       "regions": [
         "R_insula",
         "L_caudalanteriorcingulate",
@@ -61,7 +69,9 @@
     },
     {
       "id": "Limbic",
+      "key": "yeo7:limbic",
       "name": "Limbic",
+      "wikidata": "wikidata:Q192560",
       "regions": [
         "L_entorhinal",
         "L_frontalpole",
@@ -79,7 +89,9 @@
     },
     {
       "id": "Cont",
+      "key": "yeo7:frontoparietal-control",
       "name": "Frontoparietal control (executive)",
+      "wikidata": "wikidata:Q97193794",
       "regions": [
         "R_caudalmiddlefrontal",
         "R_rostralmiddlefrontal",
@@ -88,7 +100,9 @@
     },
     {
       "id": "Default",
+      "key": "yeo7:default-mode",
       "name": "Default mode",
+      "wikidata": "wikidata:Q1182555",
       "regions": [
         "L_rostralanteriorcingulate",
         "R_rostralanteriorcingulate",

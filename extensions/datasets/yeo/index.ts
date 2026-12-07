@@ -1,11 +1,14 @@
 import { Share2 } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
+import { useStore } from '@core/store'
 import { YeoCard } from './YeoCard'
 import { YeoPanel } from './YeoPanel'
 import {
+  findYeoNetwork,
   getYeoTreeItems,
   loadYeoTree,
   regionsForEntity,
+  resolveYeoEntity,
   useYeoStore,
   useYeoTreeRevision
 } from './yeoStore'
@@ -44,10 +47,12 @@ export const YeoExtension: ExtensionManifest = {
     useYeoStore.getState().load()
   },
   onDeactivate: () => {
-    if (useYeoStore.getState().highlightedNetworkId) {
-      useYeoStore.getState().toggleHighlightNetwork(null)
+    const { networks } = useYeoStore.getState()
+    if (findYeoNetwork(networks, useStore.getState().selectedNodeId)) {
+      useStore.getState().setSelectedNodeId(null)
     }
   },
+  resolveEntity: resolveYeoEntity,
   searchProviders: [
     {
       id: 'yeo',
@@ -64,8 +69,9 @@ export const YeoExtension: ExtensionManifest = {
       icon: Share2,
       opens: 'yeo',
       predicate: (entityId) => {
-        const { status, regions } = useYeoStore.getState()
-        return status !== 'ready' || regionsForEntity(regions, entityId).length > 0
+        const { status, networks, regions } = useYeoStore.getState()
+        if (status !== 'ready') return true
+        return Boolean(findYeoNetwork(networks, entityId)) || regionsForEntity(regions, entityId).length > 0
       },
       component: YeoCard
     }

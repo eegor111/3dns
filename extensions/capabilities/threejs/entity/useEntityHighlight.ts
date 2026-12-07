@@ -20,6 +20,7 @@ export function useEntityHighlight({
   resolveEntityMeshes
 }: UseEntityHighlightArgs) {
   const selectedNodeId = useStore(state => state.selectedNodeId)
+  const selectedGroupIds = useStore(state => state.selectedGroupIds)
   const hoveredNodeId = useStore(state => state.hoveredNodeId)
   const hoveredGroupIds = useStore(state => state.hoveredGroupIds)
   const markedEntityIds = useStore(state => state.markedEntityIds)
@@ -57,11 +58,12 @@ export function useEntityHighlight({
     const isTranslucentSurface = mesh.userData.surfaceKind === 'glass' || mesh.userData.surfaceKind === 'clear'
 
     // Inverted-hull outside outline (BackSide extruded shell behind opaque meshes; skip on translucent glass/clear)
+    // Hover outline wins over selection outline so hovering a mesh inside a selected group still shows the red outline
     const hullMat = !hullOutlineEnabled || !canHighlight || isTranslucentSurface
       ? null
-      : isSelected
-        ? selectHullMaterial
-        : (isHovered && hullOutlineOnHover ? hoverHullMaterial : null)
+      : (isHovered && hullOutlineOnHover)
+        ? hoverHullMaterial
+        : (isSelected ? selectHullMaterial : null)
     let hull: THREE.Mesh | undefined = mesh.userData.hullOutline
     if (hullMat && !hull) {
       hull = new THREE.Mesh(mesh.geometry, hullMat)
@@ -83,7 +85,9 @@ export function useEntityHighlight({
     } else if (isSelected) {
       targetMat = isTranslucentSurface
         ? (highlightFill === 'none'
-            ? (hullOutlineEnabled ? glassOutlineSelectMaterial : (mesh.userData.defaultMaterial || glassMaterial))
+            ? (hullOutlineEnabled
+                ? (isHovered && hullOutlineOnHover ? glassOutlineHoverMaterial : glassOutlineSelectMaterial)
+                : (mesh.userData.defaultMaterial || glassMaterial))
             : glassSelectMaterial)
         : selectMaterial
     } else if (isHovered) {
@@ -135,6 +139,9 @@ export function useEntityHighlight({
   useEffect(() => {
     // 1. Resolve current selected meshes
     const currentSelectedMeshes = resolveEntityMeshes(selectedNodeId, true)
+    for (const entityId of selectedGroupIds) {
+      for (const m of resolveEntityMeshes(entityId, true)) currentSelectedMeshes.add(m)
+    }
 
     // 2. Resolve current hovered meshes
     const currentHoveredMeshes = resolveEntityMeshes(hoveredNodeId, true)
@@ -170,7 +177,7 @@ export function useEntityHighlight({
     prevHoveredMeshesRef.current = currentHoveredMeshes
     prevSelectedMeshesRef.current = currentSelectedMeshes
     prevMarkedMeshesRef.current = currentMarkedMeshes
-  }, [selectedNodeId, hoveredNodeId, hoveredGroupIds, markedEntityIds, linkEntities, resolveEntityMeshes, applyMaterialToMesh])
+  }, [selectedNodeId, selectedGroupIds, hoveredNodeId, hoveredGroupIds, markedEntityIds, linkEntities, resolveEntityMeshes, applyMaterialToMesh])
 
   // Re-apply materials across all meshes when unmapped-highlight mode toggles
   useEffect(() => {

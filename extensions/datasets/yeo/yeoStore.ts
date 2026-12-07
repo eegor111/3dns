@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { EntityNode, ExtensionTreeItem } from '@core/types'
-import { findNodeAndPath, getEntityIdsByStructure, hierarchyData, useEntityRegistry, useStore } from '@core/store'
+import type { EntityMetadata, EntityNode, ExtensionTreeItem } from '@core/types'
+import { findNodeAndPath, getEntityIdsByStructure, hierarchyData, invalidateEntityMetadata, useEntityRegistry, useStore } from '@core/store'
 
 /**
  * Standalone Yeo 2011 brain networks extension (bundles/yeo/).
@@ -25,7 +25,10 @@ export interface YeoRegion {
 
 export interface YeoNetwork {
   id: string
+  /** Canonical Yeo 7-network key, e.g. `yeo7:default-mode` (ADR 0015 / 0020) */
+  key: string
   name: string
+  wikidata?: string
   /** Region ids (e.g. L_precuneus) whose largest share is this network */
   regions: string[]
 }
@@ -34,21 +37,51 @@ interface YeoState {
   status: 'idle' | 'loading' | 'ready' | 'error'
   networks: YeoNetwork[]
   regions: Record<string, YeoRegion>
-  /** Network currently highlighted in 3D via markedEntityIds, or null */
-  highlightedNetworkId: string | null
   revision: number
   load: () => Promise<void>
-  toggleHighlightNetwork: (networkId: string | null) => void
+  selectNetwork: (networkId: string | null) => void
 }
 
 const FIPAT_KEY_RE = /^(TNA|TA2):\d+(?:\.[lr])?$/
 const dataUrl = (path: string) => `${import.meta.env.BASE_URL}data/yeo/${path}`
 
+/** Collect all 3D mesh entity IDs belonging to a Yeo network. */
+export function networkEntityIds(network: YeoNetwork, regions: Record<string, YeoRegion>): string[] {
+  return network.regions.flatMap(id => (regions[id] ? regionEntityIds(regions[id]) : []))
+}
+
+/** Combined bounding sphere of a set of entity IDs, for framing in 3D. */
+function combinedBounds(entityIds: string[]): { center: [number, number, number]; radius: number } | null {
+  let minX = Infinity, minY = Infinity, minZ = Infinity
+  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity
+  let count = 0
+  for (const id of entityIds) {
+    const node = findNodeAndPath(hierarchyData, id)?.node
+    const c = node?.center as [number, number, number] | undefined
+    if (!c) continue
+    const r = (node?.radius as number | undefined) || 0.02
+    if (c[0] - r < minX) minX = c[0] - r
+    if (c[1] - r < minY) minY = c[1] - r
+    if (c[2] - r < minZ) minZ = c[2] - r
+    if (c[0] + r > maxX) maxX = c[0] + r
+    if (c[1] + r > maxY) maxY = c[1] + r
+    if (c[2] + r > maxZ) maxZ = c[2] + r
+    count++
+  }
+  if (count === 0) return null
+  const cx = (minX + maxX) / 2
+  const cy = (minY + maxY) / 2
+  const cz = (minZ + maxZ) / 2
+  const dx = maxX - cx
+  const dy = maxY - cy
+  const dz = maxZ - cz
+  return { center: [cx, cy, cz], radius: Math.sqrt(dx * dx + dy * dy + dz * dz) || 0.1 }
+}
+
 export const useYeoStore = create<YeoState>((set, get) => ({
   status: 'idle',
   networks: [],
   regions: {},
-  highlightedNetworkId: null,
   revision: 0,
   load: async () => {
     if (get().status !== 'idle') return
@@ -61,23 +94,26 @@ export const useYeoStore = create<YeoState>((set, get) => ({
         regions: data.regions ?? {},
         revision: s.revision + 1
       }))
+      invalidateEntityMetadata()
     } catch (e) {
       console.warn('Yeo network data failed to load:', e)
       set({ status: 'error' })
     }
   },
-  toggleHighlightNetwork: (networkId) => {
-    const { highlightedNetworkId, networks, regions } = get()
-    if (!networkId || highlightedNetworkId === networkId) {
-      set({ highlightedNetworkId: null })
-      useStore.getState().setMarkedEntityIds([])
+  selectNetwork: (networkId) => {
+    const store = useStore.getState()
+    if (!networkId) {
+      store.setSelectedNodeId(null)
       return
     }
-    const net = networks.find(n => n.id === networkId)
+    const { networks, regions } = get()
+    const net = networks.find(n => n.id === networkId || n.key === networkId)
     if (!net) return
-    const meshIds = net.regions.flatMap(id => (regions[id] ? regionEntityIds(regions[id]) : []))
-    set({ highlightedNetworkId: networkId })
-    useStore.getState().setMarkedEntityIds(meshIds)
+    const key = net.key || `yeo7:${net.id}`
+    const meshIds = networkEntityIds(net, regions)
+    store.setSelectedNodeId(key, meshIds)
+    const bounds = combinedBounds(meshIds)
+    if (bounds) store.setTargetBounds(bounds)
   }
 }))
 
@@ -116,6 +152,28 @@ export function regionEntityIds(r: YeoRegion): string[] {
     }
   }
   return Array.from(found).sort()
+}
+
+/** Look up a Yeo network by its canonical `yeo7:` key (or legacy `yeo:<id>`). */
+export function findYeoNetwork(networks: YeoNetwork[], entityId: string | null | undefined): YeoNetwork | undefined {
+  if (!entityId) return undefined
+  return networks.find(n => n.key === entityId || `yeo:${n.id}` === entityId || `yeo7:${n.id}` === entityId)
+}
+
+/** Resolve display metadata for a selected `yeo7:` network key. */
+export function resolveYeoEntity(entityId: string): EntityMetadata | null {
+  const net = findYeoNetwork(useYeoStore.getState().networks, entityId)
+  if (!net) return null
+  return {
+    id: net.key,
+    label: `${net.name} network`,
+    subtitle: 'Yeo 2011 · 7-network parcellation',
+    key: net.key,
+    details: [
+      { label: 'Regions', value: String(net.regions.length) },
+      ...(net.wikidata ? [{ label: 'Wikidata', value: net.wikidata }] : [])
+    ]
+  }
 }
 
 /** Regions (ids) matching the selected 3D entity or canonical FIPAT key on the same side. */
@@ -159,7 +217,8 @@ export function getYeoTreeItems(): ExtensionTreeItem[] {
   if (cacheKey === cachedYeoTreeKey) return cachedYeoTreeItems
 
   cachedYeoTreeItems = networks.map(n => ({
-    id: `yeo:${n.id}`,
+    id: n.key || `yeo:${n.id}`,
+    key: n.key,
     label: `${n.name} (${n.regions.length})`,
     children: n.regions.map(id => {
       const r = regions[id]

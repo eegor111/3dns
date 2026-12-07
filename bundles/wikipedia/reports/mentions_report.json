@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-06",
-  "articles": 3834,
-  "mentions": 61878,
+  "generated": "2026-12-07",
+  "articles": 3839,
+  "mentions": 61903,
   "uniqueKeys": 3716,
   "uniqueSubstances": 382,
   "byHow": {
@@ -9,9 +9,9 @@
     "substance-name": 4017,
     "structure-variant": 3718,
     "substance-variant": 292,
-    "structure-synonym": 6806,
-    "wikipedia-article": 5127,
-    "structure-name": 38653
+    "structure-synonym": 6816,
+    "wikipedia-article": 5128,
+    "structure-name": 38667
   },
   "topKeys": [
     [
@@ -24,7 +24,7 @@
     ],
     [
       "TNA:5257",
-      1244
+      1254
     ],
     [
       "TNA:6334",

@@ -1,6 +1,6 @@
 # mapping_set_id: 3dns/core/crosswalk
 # license: https://creativecommons.org/publicdomain/zero/1.0/
-# mapping_date: 2026-12-06
+# mapping_date: 2026-12-07
 # mapping_tool: pipeline/crosswalk.py
 # curie_map:
 #   TNA: https://ifaa.unifr.ch/Public/EntryPage/TAH/
@@ -118368,6 +118368,11 @@ FMA:9996	skos:exactMatch	wikidata:Q66505256	semapv:MappingChaining	id-fma-p1402
 FMA:9997	skos:exactMatch	wikidata:Q66505257	semapv:MappingChaining	id-fma-p1402
 FMA:9998	skos:exactMatch	wikidata:Q66505258	semapv:MappingChaining	id-fma-p1402
 FMA:9999	skos:exactMatch	wikidata:Q66505259	semapv:MappingChaining	id-fma-p1402
+yeo7:somatomotor	skos:exactMatch	wikidata:Q55632863	semapv:MappingChaining	yeo:passport
+yeo7:dorsal-attention	skos:exactMatch	wikidata:Q5298764	semapv:MappingChaining	yeo:passport
+yeo7:salience-ventral-attention	skos:exactMatch	wikidata:Q48997354	semapv:MappingChaining	yeo:passport
+yeo7:frontoparietal-control	skos:exactMatch	wikidata:Q97193794	semapv:MappingChaining	yeo:passport
+yeo7:default-mode	skos:exactMatch	wikidata:Q1182555	semapv:MappingChaining	yeo:passport
 FMA:10103	skos:exactMatch	FMA:10102.r	semapv:LexicalMatching	fma:isA_sided_label
 FMA:10104	skos:exactMatch	FMA:10102.l	semapv:LexicalMatching	fma:isA_sided_label
 FMA:10106	skos:exactMatch	FMA:10105.r	semapv:LexicalMatching	fma:isA_sided_label
@@ -165537,3 +165542,5 @@ UBERON:8930054	skos:relatedMatch	FMA:18319	semapv:MappingChaining	uberon:obo_xre
 UBERON:8930070	skos:relatedMatch	FMA:18306	semapv:MappingChaining	uberon:obo_xref:ambiguous
 UBERON:8930078	skos:relatedMatch	FMA:18336	semapv:MappingChaining	uberon:obo_xref:ambiguous
 UBERON:8930088	skos:relatedMatch	FMA:18306	semapv:MappingChaining	uberon:obo_xref:ambiguous
+yeo7:limbic	skos:closeMatch	wikidata:Q192560	semapv:MappingChaining	yeo:passport:close
+yeo7:visual	skos:closeMatch	wikidata:Q75785	semapv:MappingChaining	yeo:passport:close

@@ -85,7 +85,7 @@ export function resolveWikipediaKey(entityId: string | null | undefined): string
   if (!key) return undefined
 
   const candidates = [
-    ...(FIPAT_KEY_RE.test(key) ? [key] : []),
+    key,
     ...getIdsWithPrefix(key, 'TNA', { fallbackToBase: true }),
     ...getIdsWithPrefix(key, 'TA2', { fallbackToBase: true }),
     ...getIdsWithPrefix(key, 'wikidata', { fallbackToBase: true })

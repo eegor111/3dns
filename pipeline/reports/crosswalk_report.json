@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "sources_used": [
     "bundles/fipat/maps/crosswalk.tsv",
     "public/data/fipat/tna_tree.json",
@@ -8,10 +8,11 @@
     "public/data/fma/keys.json",
     "bundles/sckan/maps/passports.sssom.tsv",
     "bundles/uberon/maps/passports.sssom.tsv",
-    "bundles/wikidata/maps/fma.sssom.tsv"
+    "bundles/wikidata/maps/fma.sssom.tsv",
+    "bundles/yeo/maps/networks.sssom.tsv"
   ],
-  "clusters_total": 80479,
-  "unsided_clusters": 44702,
+  "clusters_total": 80484,
+  "unsided_clusters": 44707,
   "sided_clusters": 35777,
   "sided_stats": {
     "candidates": 36014,
@@ -22,23 +23,24 @@
   },
   "ids_indexed_by_namespace": {
     "FMA": 79671,
-    "wikidata": 78854,
+    "wikidata": 78859,
     "TA2": 11216,
     "UBERON": 10832,
     "TA98": 7244,
     "TNA": 6184,
     "DHBA": 746,
     "RADLEX": 697,
-    "HBA": 569
+    "HBA": 569,
+    "yeo7": 5
   },
   "strict_namespace_collisions": 0,
-  "related_entries_keys": 16359,
+  "related_entries_keys": 16363,
   "related_pairs_by_grade": {
     "narrower": 6595,
     "ambiguous": 2705,
     "conflict": 1571,
     "broader": 332,
-    "close": 189
+    "close": 191
   },
   "tier_stats": {
     "1_fipat_ta2_tna": {
@@ -85,11 +87,11 @@
       "conflict:TNA": 7,
       "conflict:UBERON": 53,
       "conflict:wikidata": 195,
-      "merged": 76520
+      "merged": 76525
     }
   },
   "output_bytes": {
-    "crosswalk.json": 5791942,
-    "crosswalk.sssom.tsv": 13786868
+    "crosswalk.json": 5792458,
+    "crosswalk.sssom.tsv": 13787511
   }
 }
