@@ -1,9 +1,11 @@
 import React from 'react'
 import {
   findNodeAndPath,
+  getEntityAvailability,
   getEntityIdsByStructure,
   hierarchyData,
   hoverEntity,
+  useEntityRegistry,
   useStore
 } from '@core/store'
 import type { WikipediaMention } from './wikipediaStore'
@@ -20,6 +22,20 @@ function hoverKey(key: string | null): void {
   if (!key) return hoverEntity(null)
   const entityId = getEntityIdsByStructure(key)[0]
   if (entityId) hoverEntity(entityId)
+}
+
+/**
+ * Link colour for a structure: bright red when one of its meshes is drawn, dim red when it has
+ * meshes that aren't loaded (detail chunk, system switched off), accent when it has no mesh.
+ * Ids no source knows count as drawn (same rule as the Explorer).
+ */
+function linkColor(entityIds: string[]): string {
+  if (entityIds.length === 0) return 'var(--text-interactive)'
+  const drawn = entityIds.some(id => {
+    const a = getEntityAvailability(id)
+    return a === null || a === 'drawn'
+  })
+  return drawn ? 'var(--text-entity-link)' : 'var(--text-entity-link-off)'
 }
 
 function selectKey(key: string): void {
@@ -43,6 +59,9 @@ export const LinkedText: React.FC<{ text: string; offset: number; mentions?: Wik
   offset,
   mentions
 }) => {
+  // Re-render when meshes load/unload so link colours stay true
+  useEntityRegistry(s => s.revision)
+  useEntityRegistry(s => s.inactiveRevision)
   if (!mentions || mentions.length === 0) return <>{text}</>
   const parts: React.ReactNode[] = []
   let cursor = 0
@@ -52,7 +71,8 @@ export const LinkedText: React.FC<{ text: string; offset: number; mentions?: Wik
     const end = m.end - offset
     if (start < cursor || end > text.length) continue
     const key = m.key
-    const hasMesh = getEntityIdsByStructure(key).length > 0
+    const meshIds = getEntityIdsByStructure(key)
+    const hasMesh = meshIds.length > 0
     if (start > cursor) parts.push(text.slice(cursor, start))
     parts.push(
       <span
@@ -78,7 +98,7 @@ export const LinkedText: React.FC<{ text: string; offset: number; mentions?: Wik
           }
         }}
         style={{
-          color: 'var(--text-interactive)',
+          color: linkColor(meshIds),
           cursor: 'pointer',
           textDecoration: 'underline',
           textDecorationStyle: 'dotted',

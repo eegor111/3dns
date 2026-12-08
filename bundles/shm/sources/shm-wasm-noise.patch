@@ -1,0 +1,46 @@
+diff -ru shm/SHM/SeidelThesis/Components/Broaden.mo shm_patched/SHM/SeidelThesis/Components/Broaden.mo
+--- shm/SHM/SeidelThesis/Components/Broaden.mo	2026-12-08 23:45:35.857036548 +0100
++++ shm_patched/SHM/SeidelThesis/Components/Broaden.mo	2026-12-08 23:48:25.848989807 +0100
+@@ -5,7 +5,7 @@
+   parameter Real resolution = 1000 "calculation steps per second";
+   parameter Real eta = 0.15 "eta";
+   parameter Real sigma = 0.11 "sigma";
+-  parameter Real[n] gvals = SHM.SeidelThesis.Functions.CreateGreenArray(len,resolution,eta,sigma) "green's function values";
++  parameter Real[n] gvals = SHM.SeidelThesis.Functions.CreateGreenArray(len,resolution,eta,sigma) "green's function values" annotation(Evaluate=true);
+   output Real xbroad "broadened output";
+   Real history[n] "history needed for broadening";
+ protected
+diff -ru shm/SHM/SeidelThesis/Examples/FullModel/SeidelThesisFullExample.mo shm_patched/SHM/SeidelThesis/Examples/FullModel/SeidelThesisFullExample.mo
+--- shm/SHM/SeidelThesis/Examples/FullModel/SeidelThesisFullExample.mo	2026-12-08 23:45:35.857450636 +0100
++++ shm_patched/SHM/SeidelThesis/Examples/FullModel/SeidelThesisFullExample.mo	2026-12-08 23:52:01.676879037 +0100
+@@ -44,7 +44,7 @@
+   ) "the heart" annotation(Placement(visible = true, transformation(origin = {0, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+   SHM.Shared.Components.Compartments.BloodSystem blood(initialPressure=initial_p) "whole blood system of the body" annotation(Placement(visible = true, transformation(origin = {60, -60}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+ 
+-  inner Modelica.Blocks.Noise.GlobalSeed globalSeed(enableNoise=use_noise) "global seed for all noise terms in the model";
++  // 3DNS patch: GlobalSeed removed (its random init crashes in WebAssembly; noise is off)
+ 
+   parameter Real initial_p = 100 "initial blood pressure";
+ 
+diff -ru shm/SHM/Shared/Components/Noise/TriggeredNoise.mo shm_patched/SHM/Shared/Components/Noise/TriggeredNoise.mo
+--- shm/SHM/Shared/Components/Noise/TriggeredNoise.mo	2026-12-08 23:45:35.858051795 +0100
++++ shm_patched/SHM/Shared/Components/Noise/TriggeredNoise.mo	2026-12-08 23:50:20.533044333 +0100
+@@ -3,11 +3,13 @@
+   // NOTE: generator sample period must be smaller than trigger distances!
+   parameter Boolean enableNoise = true "if false, no noise is generated and the output is 0";
+   parameter Real samplePeriod = "sample period for noise generator (must be smaller than minimum distance between two trigger signals!)";
+-  replaceable Modelica.Blocks.Noise.NormalNoise generator(
+-    startTime=(if enableNoise then 0 else -1),
+-    samplePeriod=(if enableNoise then samplePeriod else 1e100),
+-    enableNoise=enableNoise
+-  );
++  // 3DNS patch: the MSL random generator crashes in WebAssembly builds (integer array copy at init).
++  // Noise is off in the published example (use_noise=false), so a zero source with the same "sigma" slot replaces it.
++  model ZeroNoise "stand-in with the parameters the Noise components set"
++    parameter Real sigma = 0;
++    Modelica.Blocks.Interfaces.RealOutput y = 0;
++  end ZeroNoise;
++  ZeroNoise generator;
+   input Boolean trigger;
+   discrete output Real noise(start=0, fixed=true);
+ protected

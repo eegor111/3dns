@@ -1,0 +1,30 @@
+# Seidel-Herzel Dataset Extension — Licence & Attribution
+
+## Extension code (`*.ts`, `*.tsx`)
+Licensed under the MIT License (see root `LICENSE`).
+
+## Dataset files (`data/`)
+`SHM_SeidelThesisFull.js` (the compiled simulator, WebAssembly inside) and `SHM_SeidelThesisFull.xml` (its variable list),
+built with OpenModelica and the Bodylight.js FMU compiler from the Modelica code below.
+
+- **Seidel-Herzel model, Modelica implementation (`CSchoel/shm` v1.7.0):** MIT License, Copyright (c) 2020 Christopher Schölzel.
+  https://github.com/CSchoel/shm
+- **Modelica Standard Library 3.2.3 (parts compiled in):** BSD 3-Clause, Copyright (c) Modelica Association.
+- **OpenModelica runtime (inside the `.js`):** used under the **BSD new license** option of the OSMC Public License.
+  Usage mode: BSD. Copyright (c) Open Source Modelica Consortium (OSMC). https://openmodelica.org
+- **SUNDIALS (CVODE solver), SuiteSparse AMD and COLAMD (inside the `.js`):** BSD 3-Clause.
+- **SuiteSparse KLU and BTF (inside the `.js`):** GNU LGPL 2.1 or later, Copyright (c) Timothy A. Davis and Ekanathan Palamadai.
+  Their full C sources ship in the model's FMU in `bundles/shm/sources/`, so anyone can rebuild the model with their own copy.
+- **Bodylight.js FMU compiler:** GPL-3.0. Used only as a build tool; not shipped in the app.
+
+### The science
+- Seidel H (1997). *Nonlinear dynamics of physiological rhythms: the baroreflex.* PhD thesis, Humboldt University Berlin (supervised by H. Herzel).
+- Schölzel C, Goesmann A, Ernst G, Dominik A (2015). Modeling biology in Modelica: the human baroreflex.
+  Proceedings of the 11th International Modelica Conference. doi:10.3384/ecp15118367
+
+### Changes made by 3DNS
+- Removed the model's random-noise generators, which crash in WebAssembly. The published full example runs with noise
+  switched off (`use_noise = false`), so results should be unchanged; not yet compared against the authors' reference data.
+  Patch: `bundles/shm/sources/shm-wasm-noise.patch`.
+- Mapped model outputs to canonical FIPAT structure keys. The heartbeat "flash" is a visual fade (0.18 s) after each beat, not a model quantity.
+- Situations (Stress, Atropine, Beta-blocker, …) are simplified teaching settings of the model's own parameters, not clinical doses.
