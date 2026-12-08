@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertCircle, ExternalLink, Mail, X } from 'lucide-react'
+import { AlertCircle, Check, Copy, ExternalLink, X } from 'lucide-react'
 import { useLayoutStore } from '../store/layoutStore'
 import { usePersistedState } from '../store/uiStateStore'
 import './PrototypeNoticeModal.css'
@@ -21,12 +21,35 @@ export function PrototypeNoticeModal() {
   const [neverShowAgain, setNeverShowAgain] = usePersistedState<boolean>(DISMISSED_KEY, false)
   const [closedThisVisit, setClosedThisVisit] = useState(false)
   const [dontShowChecked, setDontShowChecked] = useState(neverShowAgain)
+  const [copied, setCopied] = useState(false)
   const reopened = useLayoutStore(s => s.prototypeNoticeOpen)
   const closePrototypeNotice = useLayoutStore(s => s.closePrototypeNotice)
 
   const isOpen = reopened || (!neverShowAgain && !closedThisVisit)
   const dialogRef = useRef<HTMLDivElement>(null)
   const dismissBtnRef = useRef<HTMLButtonElement>(null)
+  const copyTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const handleCopyEmail = useCallback(() => {
+    const markCopied = () => {
+      setCopied(true)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false)
+        copyTimerRef.current = null
+      }, 2000)
+    }
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(markCopied).catch(() => {})
+    }
+  }, [])
 
   const handleClose = useCallback(() => {
     setNeverShowAgain(dontShowChecked)
@@ -144,13 +167,24 @@ export function PrototypeNoticeModal() {
         </div>
 
         <div className="prototype-notice-footer">
-          <a
+          <button
+            type="button"
             className="prototype-notice-btn prototype-notice-btn-secondary"
-            href={`mailto:${CONTACT_EMAIL}`}
+            onClick={handleCopyEmail}
+            title="Copy contact email to clipboard"
           >
-            <Mail size={13} aria-hidden="true" />
-            <span>Contact ({CONTACT_EMAIL})</span>
-          </a>
+            {copied ? (
+              <>
+                <Check size={13} aria-hidden="true" />
+                <span>Copied {CONTACT_EMAIL}</span>
+              </>
+            ) : (
+              <>
+                <Copy size={13} aria-hidden="true" />
+                <span>{CONTACT_EMAIL}</span>
+              </>
+            )}
+          </button>
           <button
             ref={dismissBtnRef}
             type="button"
