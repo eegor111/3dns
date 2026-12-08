@@ -459,3 +459,49 @@ Still open:
   `npm run docs:methods` again after installing `rdflib` and committing.
 - Z-Anatomy sub-model check (Brainder / White matter models from UW) and BodyParts3D CC BY 4.0 note
   still open if needed before wide public launch.
+
+## 2026-12-08 · Claude (Opus 5.5) · README rewritten; two TODOs below
+
+Done: `README.md` rewritten (professional tone): purpose, current state (built vs designed), architecture
+with the new terms (core / modules / extensions / bundles), a "Standards and established practice"
+section (FIPAT TA2/TNA, FMA, UBERON, OBO RO, SSSOM, CURIEs, Wikidata, SCKAN/NPO/InterLex,
+Desikan-Killiany, Yeo/Schaefer, Wikibase statement model, Biolink/KGX `knowledge_level`, glTF 2.0 +
+`EXT_meshopt_compression`; Modelica/FMI, CellML marked "under evaluation"), docs links, run steps,
+the existing licence table (unchanged in content), contact. Maintainer to read it over; check the
+reference-hardware line (EliteBook 840 G8, i5, 30-60 fps) and the standards list against reality.
+
+## TODO (not started) · Terminology: "modules" (capabilities) vs "extensions" (datasets)
+
+Maintainer, 2026-12-08: parts that add capabilities are **modules**, to signal each can be absent and
+replaced gracefully; dataset adaptations stay **extensions**.
+- Today: `extensions/capabilities/` holds `threejs` and `agent`; Explorer, Inspector, Settings and Docs
+  are **core** (`src/components/`), not modules. README says so and says they are "being moved".
+- Agent first proposes, maintainer approves before any move:
+  1. Rename in docs and UI wording first (ARCHITECTURE, VISION, ADR README, Settings labels).
+  2. Folder rename `extensions/capabilities/` → e.g. `modules/`: touches `discoverExtensions.ts`
+     globs, lint boundary rule (`eslint-rules/extension-boundaries.js`), `@core` paths, tsconfig, docs.
+     List every touch point before changing anything.
+  3. Moving Explorer / Inspector into modules is a real refactor (they are hosted by core and other
+     parts rely on them). Needs its own ADR; not part of the rename.
+- Check after: `tsc`, `eslint`, `npm run build`, app boots with each module toggled off.
+
+## TODO (not started) · Early-prototype notice (modal) on first open
+
+Maintainer, 2026-12-08. Content (plain, professional, short):
+- 3DNS is an early prototype under active development and contains many known inaccuracies and gaps.
+- Not for clinical, diagnostic or study use.
+- Shared for now with a small group; please don't pass it on to non-experts. Experts who want to advise
+  are welcome.
+- Source code: link to `https://github.com/eegor111/3dns` (repo is private until licence cleanup,
+  target end of year: show the link only when public, or label it "coming soon").
+- Report issues: `3dnervoussystem@gmail.com` (+ GitHub Issues once public).
+- Free and open, permanently.
+Behaviour:
+- Shown once per browser; dismiss button; remember via `uiStateStore` / `usePersistedState`
+  (wrap storage access; storage can fail). Reopenable from the status bar or Docs ("About this
+  prototype").
+- Small and calm: North Star says minimum friction. Keyboard and screen-reader accessible (focus trap,
+  Esc closes), respects reduced motion, theme tokens only (lint bans raw colours).
+- Core component (it is about the app, not a dataset). If an HCP terms click-through is ever needed for
+  ENIGMA, it can live here.
+- Check after: `tsc`, `eslint`, shows on first load, not on reload after dismissing.

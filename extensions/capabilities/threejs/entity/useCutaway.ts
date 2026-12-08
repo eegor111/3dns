@@ -6,6 +6,7 @@ import { useStore, hierarchyData, findNodeAndPath } from '@core/store'
 import { useRenderStore } from '../renderStore'
 import { FRAME_PADDING } from '../CameraController'
 import { cutFrameBounds, isCutPlaneOn, resolveCutAnchor } from '../cutawayAnchor'
+import { meshBvhHitsSightCone, setSightCone, sphereHitsSightCone, type SightCone } from './sightCone'
 
 /** Which cutaway mechanism is running (see docs/VIEWPORT_VISIBILITY.md) */
 type CutMode = 'isolate' | 'plane'
@@ -72,6 +73,7 @@ export function useCutaway({
 
   const cutawayEnabled = useRenderStore(state => state.cutawayEnabled)
   const cutawayMode = useRenderStore(state => state.cutawayMode)
+  const cutawaySightExact = useRenderStore(state => state.cutawaySightExact)
   const cutawayAnchor = useRenderStore(state => state.cutawayAnchor)
   const cutawayAlwaysOn = useRenderStore(state => state.cutawayAlwaysOn)
   const cutawayGhostEnabled = useRenderStore(state => state.cutawayGhostEnabled)
@@ -108,8 +110,16 @@ export function useCutaway({
   const cutActiveRef = useRef(false)
   const cutTargetRef = useRef(new THREE.Vector3())
   const cutForwardRef = useRef(new THREE.Vector3())
-  const cutOffsetRef = useRef(new THREE.Vector3())
   const cutPivotRef = useRef(new THREE.Vector3())
+  const sightConeRef = useRef<SightCone>({
+    origin: new THREE.Vector3(),
+    dir: new THREE.Vector3(),
+    length: 0,
+    endRadius: 0,
+    tanTheta: 0,
+    invCosTheta: 1,
+    secSq: 1
+  })
 
   // Inputs of the last classification; when none changed, the frame skips all per-mesh work
   const cutLastRef = useRef({
@@ -136,7 +146,7 @@ export function useCutaway({
   // Any input of the per-frame pass changed: force a full pass
   useEffect(() => {
     cutLastRef.current.meshes = null
-  }, [targetBounds, cutawayMode, cutawayGhostEnabled, cutawayGhostOpacity, cutawayGhostFullAt, cutawayGhostGoneAt])
+  }, [targetBounds, cutawayMode, cutawaySightExact, cutawayGhostEnabled, cutawayGhostOpacity, cutawayGhostFullAt, cutawayGhostGoneAt])
 
   // Hover isolate trigger: an Explorer row hover (previewNodeId). This scene's share of the hovered entity
   const previewMeshesRef = useRef<Set<THREE.Mesh>>(new Set())
@@ -373,9 +383,10 @@ export function useCutaway({
       return
     }
 
-    // 'hide-sight': only clear meshes whose bounding sphere intersects the viewing cone to the selection
+    // 'hide-sight': clear meshes intersecting the viewing cone to the selection.
+    // Fast broad-phase uses each mesh's bounding sphere; exact mode confirms against its BVH triangles.
     const selRadius = Math.max(frameBounds?.radius ?? 0.03, 0.015) * 1.15
-    const offset = cutOffsetRef.current
+    const sightCone = setSightCone(sightConeRef.current, camera.position, forward, cameraDistance, selRadius)
     for (const mesh of allMeshesRef.current) {
       if (focus.has(mesh) || !mesh.visible) {
         setMeshCut(mesh, 'none')
@@ -386,16 +397,12 @@ export function useCutaway({
         setMeshCut(mesh, 'hidden')
         continue
       }
-      offset.subVectors(sphere.center, camera.position)
-      const along = offset.dot(forward)
-      if (along <= 0 || along >= cameraDistance) {
+      if (!sphereHitsSightCone(sphere.center, sphere.radius, sightCone)) {
         setMeshCut(mesh, 'none')
         continue
       }
-      const coneRadius = (along / cameraDistance) * selRadius
-      const hitRadius = coneRadius + sphere.radius
-      const perpSq = offset.lengthSq() - along * along
-      setMeshCut(mesh, perpSq < hitRadius * hitRadius ? blockedState : 'none')
+      const blocked = cutawaySightExact ? meshBvhHitsSightCone(mesh, sightCone, target) : true
+      setMeshCut(mesh, blocked ? blockedState : 'none')
     }
   })
 

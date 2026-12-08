@@ -9,6 +9,7 @@ import type { ExtensionCanvas, IconComponent } from './types/engine'
 import { EntityContextMenu } from './components/EntityContextMenu'
 import { SettingsPage } from './components/settings/SettingsPage'
 import { DocsPage } from './components/docs/DocsPage'
+import { PrototypeNoticeModal } from './components/PrototypeNoticeModal'
 import { PanelErrorBoundary } from './components/PanelErrorBoundary'
 import { StatusBar } from './components/StatusBar'
 import { LoadingTasks } from './components/LoadingTasks'
@@ -379,6 +380,7 @@ export default function App() {
       <EntityContextMenu />
       <SettingsPage />
       <DocsPage />
+      <PrototypeNoticeModal />
 
       <div className="main-body">
         {contextMenu && (

@@ -33,6 +33,8 @@ export interface RenderState {
   cutawayAlwaysOn: boolean
   /** How blocking meshes are cleared on selection: slice on plane, hide whole meshes in front, or hide along line of sight */
   cutawayMode: CutawayMode
+  /** In 'hide-sight' mode: test actual mesh triangles via BVH (exact) vs bounding sphere only (fastest) */
+  cutawaySightExact: boolean
   /** Draw translucent x-ray ghost shells for cut-away / isolated meshes; off skips all ghost draw calls */
   cutawayGhostEnabled: boolean
   /** Opacity of the x-ray ghost (0..1) */
@@ -154,6 +156,7 @@ export const useRenderStore = create<RenderState>()(
       cutawayAnchor: 'selection',
       cutawayAlwaysOn: true,
       cutawayMode: 'hide-sight',
+      cutawaySightExact: true,
       cutawayGhostEnabled: false,
       cutawayGhostOpacity: 0.15,
       cutawayGhostColor: '#B8C4CC',
@@ -213,7 +216,8 @@ export const useRenderStore = create<RenderState>()(
       // v4: matcaps are local only (3DNS Studio + Blender greys); online library ids reset to the built-in one
       // v5: contour lines removed; highlight = own color + outside outline (3.5 px) by default
       // v6: new look + cutaway defaults (V6_DEFAULTS)
-      version: 6,
+      // v7: exact BVH line-of-sight cutaway forced on by default
+      version: 7,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<RenderState>
         if (version < 1) state.meshSide = 'double'
@@ -232,6 +236,7 @@ export const useRenderStore = create<RenderState>()(
           }
         }
         if (version < 6) Object.assign(state, V6_DEFAULTS)
+        if (version < 7) state.cutawaySightExact = true
         return state as RenderState
       },
       // Diagnostic overlays (wireframe, points, phantom highlight) reset on reload so a debug view never sticks
@@ -242,6 +247,7 @@ export const useRenderStore = create<RenderState>()(
         cutawayAnchor: state.cutawayAnchor,
         cutawayAlwaysOn: state.cutawayAlwaysOn,
         cutawayMode: state.cutawayMode,
+        cutawaySightExact: state.cutawaySightExact,
         cutawayGhostEnabled: state.cutawayGhostEnabled,
         cutawayGhostOpacity: state.cutawayGhostOpacity,
         cutawayGhostColor: state.cutawayGhostColor,

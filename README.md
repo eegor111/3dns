@@ -1,57 +1,167 @@
-# 3DNS (Neuro-Visualizer)
+# 3DNS — 3D Nervous System
 
-> **Early Prototype:** 3DNS is an early prototype, not yet shared widely nor encouraged to be shared. It is hosted live only so the maintainer can work with first collaborators.
+> **Early prototype.** 3DNS is under active development and contains known inaccuracies, gaps and rough
+> edges. It is shared with a small number of collaborators for feedback and is not yet intended for wide
+> distribution. Please do not rely on it for clinical, diagnostic or educational assessment purposes.
 
-An open-source, browser-based 3D explorer for the human nervous system and body — built to make empirical knowledge about how the body and brain regulate themselves accessible, navigable, and honest about certainty.
+3DNS is a free, browser-based, explorable model of the human body and nervous system. It brings existing
+public scientific datasets together on one 3D reference body, joined through shared identifiers, with
+every piece of information traceable to its source.
 
-**Free forever. No paywalls, no ads, no accounts required to learn.**
+**Free and open, permanently.** No paywalls, no advertising, no account required.
 
-## What 3DNS Is
+---
 
-Reading about individual brain regions, nerves, hormones, or reflexes in isolation rarely adds up to a single mental model. 3DNS puts them on **one shared stage** where you can zoom deep into one part without losing sight of the whole:
+## Purpose
 
-* **Brain & Body as One System:** Explore canonical reference human anatomy (`EXT_meshopt_compression` + progressive `Core` / `Detail` chunks, aiming for 15–20 FPS on older budget laptops).
-* **Independent, Replaceable Dataset Bundles:** Every public source lives in its own isolated bundle (`bundles/<name>/`) and app extension (`extensions/datasets/<name>/`), meeting at display time through canonical anatomical keys (`TNA:<uid>`, `TA2:<id>`):
-  * **FIPAT (`TA2` + `TNA`):** Official anatomical and neuroanatomical terminology, Latin/English names, synonyms, and deterministic crosswalk.
-  * **Z-Anatomy:** Sculpted 3D human body meshes across seven systems, tissue palettes, and spatial bounds.
-  * **Wikidata & Wikipedia:** Cross-referenced ontology IDs (`FMA`, `UBERON`, `TA98`, `TA2`) in SSSOM format and attributed article summaries.
-  * **OpenStax *Anatomy & Physiology 2e*:** Full 198-section open textbook in-app, cross-linked to structures and substances.
-  * **ENIGMA & Yeo 2011 / Schaefer 2018:** Normative human structural connectome (82 regions) and seven resting-state cortical networks.
-* **Self-Documenting Provenance & Monuments:** Every bundle carries a **Monument** crediting the people, years, and scale behind the source, alongside an auto-generated **Methods** page (`pipeline/methods.py`) linking every transformation step and judgment call to exact lines of code on GitHub.
-* **Next — Statements & Control Loops:** Attributed 1-hop `statements` (`subject · predicate · object` + physiological qualifiers, ADRs [0016](docs/adr/0016-links-between-keys.md)–[0018](docs/adr/0018-statements-and-qualifiers.md)) connecting ontology structure, nerve/vessel supply, and playable physiological feedback loops across timescales — showing both what is established and where the evidence thins out.
+Knowledge about how the body is built and how it regulates itself is widely published but fragmented:
+anatomy, nerve wiring, brain networks and physiology live in separate resources, each with its own
+identifiers, tools and assumed expertise. 3DNS aims to:
 
-> *3DNS is an educational and exploratory tool for thought. It organizes existing public evidence, makes no new scientific claims, and is not a clinical, diagnostic, or therapeutic device.*
+1. **Join, not replace.** Superimpose established public datasets on a shared 3D reference body, so a
+   structure can be explored across sources without losing its anatomical context.
+2. **Stay honest about certainty.** Every statement carries its source. Definitions, statistical
+   associations and causal findings are kept distinct, raw measurements are shown unscaled, and gaps
+   where no source speaks are left visible.
+3. **Remain accessible.** Run in an ordinary browser on modest hardware, so that self-taught learners,
+   students, educators and domain experts can use the same instrument.
+
+3DNS organises existing public evidence. It makes no new scientific claims and is not a clinical,
+diagnostic or therapeutic tool.
+
+## Current state
+
+Built and running (reference hardware: HP EliteBook 840 G8, Intel Core i5, integrated graphics,
+30–60 fps):
+
+- **3D reference anatomy** from Z-Anatomy, decimated for low-end hardware and loaded on demand.
+- **Official terminology** from FIPAT (Terminologia Anatomica 2 and Terminologia Neuroanatomica) as the
+  shared naming layer, with Latin and English names and synonyms.
+- **Anatomical ontologies:** FMA and UBERON (part-of, branch-of, tributary-of, nerve and vascular supply).
+- **Peripheral and autonomic wiring:** SCKAN neuron populations (origins, routes and targets, from
+  brainstem and spinal cord to organs).
+- **Brain data:** ENIGMA Toolbox structural and functional connectivity (82 regions) and the Yeo 2011
+  seven-network parcellation.
+- **Text:** OpenStax *Anatomy & Physiology 2e* (full text, cross-linked to structures), Wikipedia
+  summaries and Wikidata identifiers.
+- **Cross-source identity:** a crosswalk that joins identifiers across all sources using exact matches only.
+- **Statements index:** a core index of sourced, one-step statements from every dataset that publishes them.
+- **Provenance pages:** for each dataset, a *Monument* page crediting its authors and a generated
+  *Methods* page linking every processing step to the code that performed it.
+
+Designed, not yet built:
+
+- A 2D circuit view for signed (+/−) pathways and feedback loops, synchronised with the 3D view.
+- Playable physiological dynamics driven by published models, bound to the same structures.
+- Visible evidence grading using an established framework (statements are marked `ungraded` until then).
+
+## Architecture
+
+3DNS is a small core with independent, replaceable parts.
+
+- **Core** (`src/`) holds the application shell, the shared state (a blackboard of selection, hover and
+  time) and domain-neutral registries. It contains no anatomy-specific code and no 3D-engine code.
+- **Modules** add capabilities such as the 3D viewport or the optional AI assistant. Each module can be
+  disabled or replaced; anything that depends on it is suspended gracefully, not broken.
+  *(Folder: `extensions/capabilities/`. Explorer, Inspector, Settings and Docs currently live in the core
+  and are being moved to modules.)*
+- **Extensions** (`extensions/datasets/<name>/`) adapt one public dataset each. Extensions never import
+  one another; they meet only through shared identifiers and the core's public contracts
+  (`@core/types`, `@core/store`, `@core/ui`). Module and extension boundaries are enforced by lint rules.
+- **Bundles** (`bundles/<name>/`) are the offline, reproducible build for each dataset: pinned source
+  downloads (SHA-256), build scripts, mapping tables, reports and documentation.
+
+Design decisions are recorded as Architecture Decision Records in [`docs/adr/`](docs/adr/README.md).
+
+## Standards and established practice
+
+3DNS relies on established standards rather than inventing its own.
+
+**Anatomy, identifiers and ontologies**
+- [FIPAT](https://fipat.library.dal.ca/) *Terminologia Anatomica* 2nd ed. (TA2) and *Terminologia
+  Neuroanatomica* (TNA): official anatomical terminology and identifiers.
+- [Foundational Model of Anatomy (FMA)](http://si.washington.edu/projects/fma) and
+  [UBERON](https://obophenotype.github.io/uberon/): anatomical ontologies.
+- [OBO Relation Ontology (RO)](https://oborel.github.io/): shared definitions of relations such as
+  *part of* and *innervated by*.
+- [SSSOM](https://mapping-commons.github.io/sssom/): the Simple Standard for Sharing Ontological
+  Mappings, used for every cross-source identifier mapping, with explicit match types.
+- Prefixed identifiers (CURIEs, e.g. `UBERON:0000948`, `FMA:7088`), kept native to each source.
+- [Wikidata](https://www.wikidata.org/) as a public cross-reference hub.
+- [SCKAN](https://sparc.science/) (NIH SPARC) and the Neuron Phenotype Ontology, with
+  [InterLex](https://scicrunch.org/scicrunch/interlex/) identifiers.
+
+**Neuroimaging**
+- Desikan–Killiany parcellation (via the [ENIGMA Toolbox](https://enigma-toolbox.readthedocs.io/)).
+- Yeo et al. (2011) seven-network and Schaefer et al. (2018) parcellations.
+
+**Knowledge representation**
+- Statements follow the subject–predicate–object pattern with qualifiers and references, modelled on the
+  [Wikibase](https://www.mediawiki.org/wiki/Wikibase/DataModel) statement model and the flat-file layout
+  of [Biolink Model / KGX](https://biolink.github.io/biolink-model/), including Biolink's
+  `knowledge_level` distinction between definitions, assertions, observations and associations.
+- Only one-step, attributed statements are stored; multi-step paths are computed on demand and never
+  stored as facts.
+
+**3D and web**
+- [glTF 2.0](https://www.khronos.org/gltf/) with `EXT_meshopt_compression`.
+- WebGL via [Three.js](https://threejs.org/) and React Three Fiber; TypeScript, React, Vite, Zustand.
+- Runs entirely client-side; no backend and no user accounts.
+
+**Under evaluation for dynamics** (not yet in use)
+- [Modelica](https://modelica.org/) / FMI and [CellML](https://www.cellml.org/) model formats, and
+  published open physiology models such as Physiolibrary and the Pulse Physiology Engine.
 
 ## Documentation
 
-> Docs are written iteratively as the project grows; code and ADRs are the source of truth. Corrections and contributions welcome.
+Documentation is written alongside the code; where they disagree, the code is authoritative.
 
-* [**Vision & Epistemic Principles**](docs/VISION.md) — North Star, the two abstraction axes, and how certainty and gaps are shown.
-* [**Architecture**](docs/ARCHITECTURE.md) — One-page map of the domain-blind microkernel (`@core/*`), Zustand blackboard, capabilities, and dataset extensions.
-* [**Dataset Bundles**](docs/BUNDLES.md) & [**Data Pipeline**](docs/PIPELINE.md) — How public sources are fetched, checked, built, and self-documented offline.
-* [**Viewport Visibility Rules**](docs/VIEWPORT_VISIBILITY.md) — Hover isolation, selection cutaways, and ghosting behaviour.
-* [**Architecture Decision Records (ADRs)**](docs/adr/README.md) — Short records of *why* key structural choices were made (`0001`–`0019`).
+- [Vision and epistemic principles](docs/VISION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Dataset bundles](docs/BUNDLES.md) and [data pipeline](docs/PIPELINE.md)
+- [Viewport visibility rules](docs/VIEWPORT_VISIBILITY.md)
+- [Architecture Decision Records](docs/adr/README.md)
+
+## Running locally
+
+Requires Node.js. The data pipeline additionally requires Python with the packages in
+`pipeline/requirements.txt`.
+
+```
+npm install
+npm run dev
+```
 
 ## Licence
 
-**MIT covers the code only** ([ADR 0019](docs/adr/0019-mit-core-and-per-bundle-licences.md)):
+**The MIT licence covers the code only** ([ADR 0019](docs/adr/0019-mit-core-and-per-bundle-licences.md)).
 
-* **App & Tooling Code (`MIT`):** Core UI shell (`src/`), capabilities (`extensions/capabilities/`), pipeline tooling (`pipeline/`), bundle scripts (`bundles/*/scripts/`), and extension `.ts`/`.tsx` code are licensed under the [MIT License](LICENSE).
-* **Datasets & 3D Models (per extension):** Each dataset's served data lives inside its own extension folder (`extensions/datasets/<name>/data/`) next to its own `LICENSE` file and retains the licence of its upstream source. Dropping a folder from `extensions/datasets/` removes both that extension and its data from the build.
+- **Code (MIT):** the core (`src/`), modules (`extensions/capabilities/`), extension source code, the
+  pipeline (`pipeline/`) and bundle scripts (`bundles/*/scripts/`). See [`LICENSE`](LICENSE).
+- **Data and 3D models (per source):** each dataset's served files live in its own extension folder
+  (`extensions/datasets/<name>/data/`) next to its own `LICENSE`, and keep the licence of the upstream
+  source. Removing an extension folder removes both the extension and its data from the build.
 
-| Dataset | Upstream Source | Licence | Folder |
+| Dataset | Upstream source | Licence | Folder |
 | --- | --- | --- | --- |
-| **FIPAT (TA2 & TNA)** | FIPAT / IFAA | CC BY-ND 4.0 (terms & IDs public domain; format converted) | [`extensions/datasets/fipat/`](extensions/datasets/fipat/LICENSE) |
-| **FMA v5.1.0** | Univ. of Washington SIG | CC BY 4.0 | [`extensions/datasets/fma/`](extensions/datasets/fma/LICENSE) |
-| **UBERON** | OBO Foundry | CC BY 3.0 | [`extensions/datasets/uberon/`](extensions/datasets/uberon/LICENSE) |
-| **SCKAN** | NIH SPARC / SciCrunch | CC BY 4.0 (+ InterLex / UBERON) | [`extensions/datasets/sckan/`](extensions/datasets/sckan/LICENSE) |
-| **Z-Anatomy** | Z-Anatomy / BodyParts3D (DBCLS) | CC BY-SA 4.0 | [`extensions/datasets/zanatomy/`](extensions/datasets/zanatomy/LICENSE) |
-| **OpenStax A&P 2e** | OpenStax / Rice University | CC BY-NC-SA 4.0 | [`extensions/datasets/openstax/`](extensions/datasets/openstax/LICENSE) |
-| **Wikipedia** | English Wikipedia contributors | CC BY-SA 4.0 (links CC0 1.0) | [`extensions/datasets/wikipedia/`](extensions/datasets/wikipedia/LICENSE) |
-| **Wikidata** | Wikimedia Foundation | CC0 1.0 | [`extensions/datasets/wikidata/`](extensions/datasets/wikidata/LICENSE) |
-| **Yeo 2011 / Schaefer 2018** | CBIG / ENIGMA Toolbox | MIT / BSD 3-Clause | [`extensions/datasets/yeo/`](extensions/datasets/yeo/LICENSE) |
-| **ENIGMA (prototype)** | ENIGMA Toolbox / HCP (WU-Minn) | BSD 3-Clause / HCP Open Access Data Use Terms | [`extensions/datasets/enigma/`](extensions/datasets/enigma/LICENSE) |
+| FIPAT (TA2, TNA) | FIPAT / IFAA | CC BY-ND 4.0 (terms and IDs public domain; format converted) | [`fipat`](extensions/datasets/fipat/LICENSE) |
+| FMA | University of Washington, Structural Informatics Group | CC BY 4.0 | [`fma`](extensions/datasets/fma/LICENSE) |
+| UBERON | OBO Foundry / UBERON contributors | CC BY 3.0 | [`uberon`](extensions/datasets/uberon/LICENSE) |
+| SCKAN | NIH SPARC / SciCrunch | CC BY 4.0 | [`sckan`](extensions/datasets/sckan/LICENSE) |
+| Z-Anatomy | Z-Anatomy; BodyParts3D (DBCLS) | CC BY-SA 4.0 | [`zanatomy`](extensions/datasets/zanatomy/LICENSE) |
+| OpenStax *A&P 2e* | OpenStax, Rice University | CC BY-NC-SA 4.0 | [`openstax`](extensions/datasets/openstax/LICENSE) |
+| Wikipedia | English Wikipedia contributors | CC BY-SA 4.0 | [`wikipedia`](extensions/datasets/wikipedia/LICENSE) |
+| Wikidata | Wikimedia Foundation | CC0 1.0 | [`wikidata`](extensions/datasets/wikidata/LICENSE) |
+| Yeo 2011 / Schaefer 2018 | CBIG; ENIGMA Toolbox | MIT / BSD 3-Clause | [`yeo`](extensions/datasets/yeo/LICENSE) |
+| ENIGMA (prototype) | ENIGMA Toolbox; Human Connectome Project (WU-Minn) | BSD 3-Clause; HCP Open Access Data Use Terms | [`enigma`](extensions/datasets/enigma/LICENSE) |
 
-App matcaps (`public/matcaps/`) carry their own notice in [`public/matcaps/LICENSE.md`](public/matcaps/LICENSE.md). Core crosswalk & relation vocabularies (`public/data/crosswalk/`, `public/data/relations/`) are factual ID mappings (CC0 1.0).
+App matcaps (`public/matcaps/`) carry their own notice in [`public/matcaps/LICENSE.md`](public/matcaps/LICENSE.md).
+The core crosswalk and relation vocabularies (`public/data/crosswalk/`, `public/data/relations/`) are
+factual identifier mappings, released under CC0 1.0.
 
-**Rights holders:** If any dataset, asset, or attribution here is wrong or should not be included, please open an issue on [GitHub (`eegor111/3dns`)](https://github.com/eegor111/3dns/issues) or email `3dnervoussystem@gmail.com` and I will fix or remove it promptly.
+## Contact and corrections
+
+Corrections from domain experts are very welcome. If you find an error, or if you are a rights holder and
+something here is incorrect or should not be included, please open an issue on
+[GitHub](https://github.com/eegor111/3dns/issues) or email **3dnervoussystem@gmail.com**, and it will be
+corrected or removed promptly.

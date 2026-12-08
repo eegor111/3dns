@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { Info } from 'lucide-react'
 import { useLayoutStore } from '../store/layoutStore'
 import { useActiveExtensions } from '../store/extensionStore'
 import type { ExtensionStatusBarItem } from '../types/engine'
@@ -22,6 +23,7 @@ const renderItem = (item: ExtensionStatusBarItem) => (
  */
 export function StatusBar() {
   const show = useLayoutStore(s => s.showStatusBar)
+  const openPrototypeNotice = useLayoutStore(s => s.openPrototypeNotice)
   const activeExtensions = useActiveExtensions()
 
   const { left, right } = useMemo(() => {
@@ -36,7 +38,20 @@ export function StatusBar() {
 
   return (
     <div className="statusbar">
-      <div className="statusbar-side">{left.map(renderItem)}</div>
+      <div className="statusbar-side">
+        <div className="statusbar-item">
+          <button
+            type="button"
+            className="statusbar-notice-btn"
+            onClick={openPrototypeNotice}
+            title="About this prototype"
+          >
+            <Info size={12} aria-hidden="true" />
+            <span>Early prototype</span>
+          </button>
+        </div>
+        {left.map(renderItem)}
+      </div>
       {/* row-reverse: the first (lowest priority) item lands at the right edge */}
       <div className="statusbar-side" style={{ flexDirection: 'row-reverse' }}>{right.map(renderItem)}</div>
     </div>

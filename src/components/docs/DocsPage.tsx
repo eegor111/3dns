@@ -37,6 +37,7 @@ export function DocsPage() {
   const path = useLayoutStore(s => s.docsPath)
   const openDocs = useLayoutStore(s => s.openDocs)
   const closeDocs = useLayoutStore(s => s.closeDocs)
+  const openPrototypeNotice = useLayoutStore(s => s.openPrototypeNotice)
   const status = useDocsStore(s => s.status)
   const bundles = useDocsStore(s => s.bundles)
   const loadIndex = useDocsStore(s => s.loadIndex)
@@ -90,7 +91,10 @@ export function DocsPage() {
         backLabel: 'Back to the app (Esc)',
         onBack: closeDocs,
         groups: [
-          { items: [{ id: 'credits', label: 'Credits', active: path === 'credits', onClick: () => openDocs('credits') }] },
+          { items: [
+            { id: 'credits', label: 'Credits', active: path === 'credits', onClick: () => openDocs('credits') },
+            { id: 'about-prototype', label: 'About this prototype', active: false, onClick: openPrototypeNotice }
+          ] },
           { heading: 'Datasets', items: bundles.map(b => ({
             id: b.bundle, label: b.title,
             onClick: () => openDocs(`bundle/${b.bundle}/overview`)

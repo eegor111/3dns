@@ -63,6 +63,12 @@ const viewControlSpecs: SettingSpec[] = [
         bind: bind(useRenderStore, 'cutawayMode')
       },
       {
+        kind: 'toggle', id: 'cutawaySightExact', label: 'Exact line of sight', aside: 'Low',
+        description: 'Test actual mesh geometry so nothing covers the selection; turn off for a faster bounding-sphere check on slower laptops',
+        showIf: read(useRenderStore, s => s.cutawayEnabled && s.cutawayMode === 'hide-sight'),
+        bind: bind(useRenderStore, 'cutawaySightExact')
+      },
+      {
         kind: 'toggle', id: 'cutawayGhostEnabled', label: 'X-ray ghosts', aside: 'Low',
         description: 'Show cut-away meshes as translucent shells; turn off to hide them and save GPU work',
         showIf: bind(useRenderStore, 'cutawayEnabled'),

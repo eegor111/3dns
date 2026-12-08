@@ -208,12 +208,12 @@ export const InspectorPanel = () => {
     selectEntity(firstEntityId ?? crumb.id)
   }
 
-  const crumbLink = (crumb: EntityBreadcrumb, content: React.ReactNode, title?: string) => (
+  const crumbLink = (crumb: EntityBreadcrumb, content: React.ReactNode, title?: string, color = 'var(--text-interactive)') => (
     <span
       role="link"
       tabIndex={0}
       title={title}
-      style={{ cursor: 'pointer', color: 'var(--text-interactive)', display: 'inline-flex', alignItems: 'center', gap: '2px', minWidth: 0 }}
+      style={{ cursor: 'pointer', color, display: 'inline-flex', alignItems: 'center', gap: '2px', minWidth: 0 }}
       onClick={() => goTo(crumb)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -256,7 +256,7 @@ export const InspectorPanel = () => {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '10px', fontSize: '12px', color: 'var(--text-secondary)' }}>
                 {meta.breadcrumbs.map((crumb, i) => (
                   <React.Fragment key={`${crumb.id}-${i}`}>
-                    {crumbLink(crumb, crumb.label)}
+                    {crumbLink(crumb, crumb.label, undefined, 'var(--accent-selection)')}
                     <span>/</span>
                   </React.Fragment>
                 ))}

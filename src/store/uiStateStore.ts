@@ -1,6 +1,30 @@
 import { useCallback } from 'react'
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
+
+const safeStorage: StateStorage = {
+  getItem: (name) => {
+    try {
+      return window.localStorage.getItem(name)
+    } catch {
+      return null
+    }
+  },
+  setItem: (name, value) => {
+    try {
+      window.localStorage.setItem(name, value)
+    } catch {
+      // Storage can fail (private browsing, quota, blocked cookies); degrade to in-memory state.
+    }
+  },
+  removeItem: (name) => {
+    try {
+      window.localStorage.removeItem(name)
+    } catch {
+      // Ignore storage failures.
+    }
+  }
+}
 
 interface UIStateStore {
   values: Record<string, unknown>
@@ -31,7 +55,10 @@ export const useUIStateStore = create<UIStateStore>()(
           return { values: next }
         })
     }),
-    { name: '3dns:ui' }
+    {
+      name: '3dns:ui',
+      storage: createJSONStorage(() => safeStorage)
+    }
   )
 )
 

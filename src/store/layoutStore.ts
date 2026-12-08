@@ -41,6 +41,8 @@ export interface LayoutState {
   docsOpen: boolean
   /** Last viewed docs page: 'credits' | 'bundle/<name>/<page>' (persisted) */
   docsPath: string
+  /** Transient: whether the early-prototype notice modal was reopened */
+  prototypeNoticeOpen: boolean
 
   setLeftSidebarTabs: (tabs: string[]) => void
   setRightSidebarTabs: (tabs: string[]) => void
@@ -72,6 +74,8 @@ export interface LayoutState {
   /** Opens the docs page, optionally at a path ('credits', 'bundle/yeo/methods') */
   openDocs: (path?: string) => void
   closeDocs: () => void
+  openPrototypeNotice: () => void
+  closePrototypeNotice: () => void
 }
 
 export const useLayoutStore = create<LayoutState>()(
@@ -100,6 +104,7 @@ export const useLayoutStore = create<LayoutState>()(
       settingsTab: null,
       docsOpen: false,
       docsPath: 'credits',
+      prototypeNoticeOpen: false,
 
       setLeftSidebarTabs: (tabs) => set({ leftSidebarTabs: tabs }),
       setRightSidebarTabs: (tabs) => set({ rightSidebarTabs: tabs }),
@@ -176,7 +181,9 @@ export const useLayoutStore = create<LayoutState>()(
       openSettings: (tabId) => set((state) => ({ settingsOpen: true, docsOpen: false, settingsTab: tabId ?? state.settingsTab })),
       closeSettings: () => set({ settingsOpen: false }),
       openDocs: (path) => set((state) => ({ docsOpen: true, settingsOpen: false, docsPath: path ?? state.docsPath })),
-      closeDocs: () => set({ docsOpen: false })
+      closeDocs: () => set({ docsOpen: false }),
+      openPrototypeNotice: () => set({ prototypeNoticeOpen: true }),
+      closePrototypeNotice: () => set({ prototypeNoticeOpen: false })
     }),
     {
       name: '3dns:layout',

@@ -14,6 +14,7 @@ import { RenderPipeline } from './look/RenderPipeline'
 import { CameraScene } from './camera/CameraScene'
 import { NavControls } from './camera/NavControls'
 import { PerfProbe } from './perfProbe'
+import { PerfMeter } from './perfMeter'
 import { profileRender } from './perfHelpers'
 
 const ACTION_ROTATE = 1 as const
@@ -278,6 +279,7 @@ export function Viewport3D() {
 
         {/* Dev-only timing probe (temporary diagnostics) */}
         <PerfProbe />
+        <PerfMeter />
         <CameraController />
         {/* Look effects: material uniforms always; post chain only while a post effect is on */}
         <RenderPipeline />

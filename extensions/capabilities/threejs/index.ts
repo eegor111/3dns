@@ -3,6 +3,7 @@ import type { ExtensionManifest } from '@core/types'
 import { Viewport3D } from './Viewport3D'
 import { ThreeJSPanel } from './ThreeJSPanel'
 import { threejsSettings } from './threejsSettings'
+import { FpsStatusItem, DrawStatusItem, HeapStatusItem, FrozenStatusItem } from './perfMeter'
 
 /**
  * Three.js / React Three Fiber 3D canvas capability extension.
@@ -35,6 +36,12 @@ export const ThreeJSExtension: ExtensionManifest = {
       defaultPosition: 'right',
       order: 10
     }
+  ],
+  statusBarItems: [
+    { id: 'threejs.fps', side: 'left', priority: 0, component: FpsStatusItem },
+    { id: 'threejs.draws', side: 'left', priority: 1, component: DrawStatusItem },
+    { id: 'threejs.heap', side: 'left', priority: 2, component: HeapStatusItem },
+    { id: 'threejs.frozen', side: 'left', priority: 3, component: FrozenStatusItem }
   ],
   settingsSection: threejsSettings
 }
