@@ -77,7 +77,7 @@ Decided in ADRs 0014–0020 (plus remaining pieces of 0002, 0007, 0012).
 | `entityTransforms` | outside-React 60 fps pivot rotations applied per frame by viewport renderers |
 | `simulationEngine` | runs registered math models in fixed order and fixed timestep; scenarios; seek = replay from 0 |
 | `variableRegistry` | shared simulation numbers (id, unit, range, source); values live outside React (~10 Hz UI snapshots) |
-| `bindingRegistry` | variable → structure/entity → visual channel |
+| `bindingRegistry` | variable → structure/entity → visual channel; `getBindingsForEntity(id)` also matches entities inside a bound group. Bound meshes keep their binding when hovered/selected and show it as a binding-driven outline (threejs), and the Inspector adds a live card per extension owning a binding on the selection (`SimBindingsCard`; optional `description` on bindings and variables) |
 | `statementsRegistry` | sourced 1-hop statements from running extensions' `statements.tsv` (read by header) + Core verb list (`relations.json`); fetched only on `loadStatements()`; `getStatementsAbout(id)` resolves exact crosswalk equivalents and returns rows from both ends with plain wording. Dev console: `__statements` |
 | `topicRegistry` | normalized topic IDs (`wikidata:Q…`, `mesh:D…`) across sources |
 | `flagRegistry` | local "this looks wrong" content flags, exportable for review (ADR 0010) |

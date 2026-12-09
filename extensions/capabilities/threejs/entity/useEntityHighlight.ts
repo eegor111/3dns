@@ -4,6 +4,38 @@ import { useStore } from '@core/store'
 import { useRenderStore } from '../renderStore'
 import type { EntityMaterials } from '../look/entityMaterials'
 
+/**
+ * Per-mesh outline for a simulation-bound mesh: same shader as the shared hover/select outline, but its own colour
+ * and thickness so the binding can drive them every frame (useSimBindings). Created once, recoloured on state change.
+ */
+function boundHullFor(mesh: THREE.Mesh, base: THREE.ShaderMaterial, kind: 'hover' | 'select'): THREE.ShaderMaterial {
+  let hull = mesh.userData.boundHull as THREE.ShaderMaterial | undefined
+  if (!hull) {
+    hull = new THREE.ShaderMaterial({
+      vertexShader: base.vertexShader,
+      fragmentShader: base.fragmentShader,
+      uniforms: {
+        uColor: { value: new THREE.Color() },
+        uThickness: { value: base.uniforms.uThickness.value },
+        // Shared with the base outline so it follows viewport resizes
+        uResolution: base.uniforms.uResolution
+      },
+      side: base.side,
+      depthWrite: base.depthWrite,
+      depthTest: base.depthTest,
+      clipping: base.clipping
+    })
+    mesh.userData.boundHull = hull
+  }
+  if (mesh.userData.boundHullKind !== kind) {
+    hull.uniforms.uColor.value.copy(base.uniforms.uColor.value)
+    mesh.userData.boundHullKind = kind
+  }
+  // The frame loop scales these from the base outline's current colour and thickness
+  mesh.userData.boundHullBase = base
+  return hull
+}
+
 interface UseEntityHighlightArgs {
   materials: EntityMaterials
   allMeshesRef: React.MutableRefObject<THREE.Mesh[]>
@@ -11,7 +43,8 @@ interface UseEntityHighlightArgs {
 }
 
 /**
- * Manages the material priority ladder (unmapped -> cutHidden -> selected -> hovered -> bound -> marked -> default),
+ * Manages the material priority ladder (unmapped -> cutHidden -> bound -> selected -> hovered -> marked -> default),
+ * where bound meshes show hover/selection as a binding-driven outline,
  * inverted-hull outlines, and targeted O(1) hover / selection / marked updates.
  */
 export function useEntityHighlight({
@@ -57,13 +90,23 @@ export function useEntityHighlight({
 
     const isTranslucentSurface = mesh.userData.surfaceKind === 'glass' || mesh.userData.surfaceKind === 'clear'
 
+    // Simulation-bound meshes keep their bound material (the binding drives it); hover and selection show as an
+    // outline instead, whose colour strength and thickness the binding also drives (see useSimBindings)
+    const isBound = Boolean(mesh.userData.isBound && mesh.userData.boundMaterial)
+
     // Inverted-hull outside outline (BackSide extruded shell behind opaque meshes; skip on translucent glass/clear)
     // Hover outline wins over selection outline so hovering a mesh inside a selected group still shows the red outline
-    const hullMat = !hullOutlineEnabled || !canHighlight || isTranslucentSurface
-      ? null
-      : (isHovered && hullOutlineOnHover)
-        ? hoverHullMaterial
-        : (isSelected ? selectHullMaterial : null)
+    const hullMat = isBound
+      ? (!canHighlight || isTranslucentSurface
+          ? null
+          : isHovered
+            ? boundHullFor(mesh, hoverHullMaterial, 'hover')
+            : (isSelected ? boundHullFor(mesh, selectHullMaterial, 'select') : null))
+      : !hullOutlineEnabled || !canHighlight || isTranslucentSurface
+        ? null
+        : (isHovered && hullOutlineOnHover)
+          ? hoverHullMaterial
+          : (isSelected ? selectHullMaterial : null)
     let hull: THREE.Mesh | undefined = mesh.userData.hullOutline
     if (hullMat && !hull) {
       hull = new THREE.Mesh(mesh.geometry, hullMat)
@@ -82,6 +125,8 @@ export function useEntityHighlight({
       targetMat = unmappedMaterial
     } else if (mesh.userData.cutHidden) {
       targetMat = cutHiddenMaterial
+    } else if (isBound) {
+      targetMat = mesh.userData.boundMaterial
     } else if (isSelected) {
       targetMat = isTranslucentSurface
         ? (highlightFill === 'none'
@@ -96,8 +141,6 @@ export function useEntityHighlight({
             ? (hullOutlineEnabled && hullOutlineOnHover ? glassOutlineHoverMaterial : (mesh.userData.defaultMaterial || glassMaterial))
             : glassHoverMaterial)
         : hoverMaterial
-    } else if (mesh.userData.isBound && mesh.userData.boundMaterial) {
-      targetMat = mesh.userData.boundMaterial
     } else if (isMarked) {
       targetMat = markedMaterial
     } else {

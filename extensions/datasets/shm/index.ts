@@ -21,26 +21,27 @@ const binding = (
   variableId: string,
   structureKey: string,
   valueRange: [number, number],
-  outputRange: [number, number]
-): SimulationBinding => ({ id: `shm.${id}`, variableId, structureKey, channel: 'brightness', valueRange, outputRange })
+  outputRange: [number, number],
+  description: string
+): SimulationBinding => ({ id: `shm.${id}`, variableId, structureKey, channel: 'brightness', valueRange, outputRange, description })
 
 const BINDINGS: SimulationBinding[] = [
   // Each beat flashes the heart
-  binding('heart_beat', 'cardio.heartbeat', 'TA2:3932', [0, 1], [0.7, 2.6]),
+  binding('heart_beat', 'cardio.heartbeat', 'TA2:3932', [0, 1], [0.7, 2.6], 'Flashes at each heartbeat. The vagus nerve slows the beats down; fight-or-flight nerves speed them up and make them stronger.'),
   // Pressure in the aorta, rising and falling with every beat
-  binding('aorta_pressure', 'cardio.arterial_pressure', 'TA2:4175', [60, 180], [0.5, 2.2]),
+  binding('aorta_pressure', 'cardio.arterial_pressure', 'TA2:4175', [60, 180], [0.5, 2.2], 'Brighter when pressure in the arteries is higher. It rises with each beat and falls as blood drains into the body.'),
   // Carotid-sinus pressure sensors report through the glossopharyngeal nerve
-  binding('baro_nerve', 'nerve.baroreceptor_activity', 'TNA:6501', [20, 100], [0.4, 3]),
+  binding('baro_nerve', 'nerve.baroreceptor_activity', 'TNA:6501', [20, 100], [0.4, 3], 'Carries signals from the pressure sensors in the carotid sinus (neck) to the brainstem. Higher pressure, more signals.'),
   // Fight-or-flight outflow
-  binding('sympathetic_trunk', 'nerve.sympathetic_activity', 'TNA:6760', [0, 60], [0.4, 3]),
+  binding('sympathetic_trunk', 'nerve.sympathetic_activity', 'TNA:6760', [0, 60], [0.4, 3], 'Fight-or-flight outflow to the heart and blood vessels. Fires more when pressure drops, less when it rises.'),
   // Vagal outflow: the nerve and its two brainstem nuclei
-  binding('vagus_nerve', 'nerve.vagal_activity', 'TNA:6519', [40, 160], [0.4, 3]),
-  binding('vagus_nucleus_ambiguus', 'nerve.vagal_activity', 'TNA:5387', [40, 160], [0.4, 3]),
-  binding('vagus_dorsal_nucleus', 'nerve.vagal_activity', 'TNA:5363', [40, 160], [0.4, 3]),
+  binding('vagus_nerve', 'nerve.vagal_activity', 'TNA:6519', [40, 160], [0.4, 3], 'Rest-and-digest outflow that slows the heart. Fires more when pressure rises.'),
+  binding('vagus_nucleus_ambiguus', 'nerve.vagal_activity', 'TNA:5387', [40, 160], [0.4, 3], 'One of the brainstem nuclei where the vagus nerve\'s heart-slowing signals start.'),
+  binding('vagus_dorsal_nucleus', 'nerve.vagal_activity', 'TNA:5363', [40, 160], [0.4, 3], 'One of the brainstem nuclei where the vagus nerve\'s signals start.'),
   // Breathing
-  binding('left_lung', 'resp.breathing', 'TA2:3299', [0, 1], [0.8, 1.6]),
-  binding('right_lung', 'resp.breathing', 'TA2:3283', [0, 1], [0.8, 1.6]),
-  binding('diaphragm', 'resp.breathing', 'TA2:2327', [0, 1], [0.8, 1.6])
+  binding('left_lung', 'resp.breathing', 'TA2:3299', [0, 1], [0.8, 1.6], 'Brighter while breathing in. Breathing also nudges the heart rate up and down.'),
+  binding('right_lung', 'resp.breathing', 'TA2:3283', [0, 1], [0.8, 1.6], 'Brighter while breathing in. Breathing also nudges the heart rate up and down.'),
+  binding('diaphragm', 'resp.breathing', 'TA2:2327', [0, 1], [0.8, 1.6], 'Brighter while breathing in, when the diaphragm contracts.')
 ]
 
 let fmu: FmuInstance | null = null

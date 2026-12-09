@@ -23,8 +23,12 @@ built with OpenModelica and the Bodylight.js FMU compiler from the Modelica code
   Proceedings of the 11th International Modelica Conference. doi:10.3384/ecp15118367
 
 ### Changes made by 3DNS
-- Removed the model's random-noise generators, which crash in WebAssembly. The published full example runs with noise
-  switched off (`use_noise = false`), so results should be unchanged; not yet compared against the authors' reference data.
-  Patch: `bundles/shm/sources/shm-wasm-noise.patch`.
+- The model is unmodified. It runs the authors' full example with their noise terms switched on
+  (`use_noise = true`, a one-line wrapper model; see `bundles/shm/sources/build_shm_fmu.mos`).
+- Build fix, not a model change: OpenModelica's runtime shares an integer array instead of copying it on 32-bit targets
+  such as WebAssembly, which crashed the model's random-number generator. The build copies it, as on 64-bit.
+- Checked against native OpenModelica (200 s): with noise off, beat periods match within 0.3 ms (median); with noise on,
+  heart-rate variability matches (SD 3.2 vs 3.1 beats/min). Against Seidel's original C program, beat periods differ by
+  about 1 % (median 10 ms), the same for native OpenModelica and this build.
 - Mapped model outputs to canonical FIPAT structure keys. The heartbeat "flash" is a visual fade (0.18 s) after each beat, not a model quantity.
 - Situations (Stress, Atropine, Beta-blocker, …) are simplified teaching settings of the model's own parameters, not clinical doses.

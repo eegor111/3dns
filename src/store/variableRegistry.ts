@@ -22,6 +22,8 @@ export interface VariableDescriptor {
   source: VariableSource
   /** Baseline / resting default value */
   defaultValue: number
+  /** Plain sentence on what this number means (shown in the Inspector) */
+  description?: string
   /** Extension ID that declared ownership (writer) of this variable */
   ownerExtensionId?: string
 }

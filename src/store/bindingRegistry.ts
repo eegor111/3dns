@@ -1,3 +1,7 @@
+import { getEntityIdsByStructure } from './entityLinks'
+import { hierarchyData } from './entityRegistry'
+import { findNodeAndPath } from '../utils/treeUtils'
+
 /**
  * Domain-blind registry for simulation-to-visual bindings.
  *
@@ -24,6 +28,8 @@ export interface SimulationBinding {
   valueRange: [number, number]
   /** Target output range for the visual channel (default [0.4, 2.0] for brightness) */
   outputRange?: [number, number]
+  /** Plain sentence on what this structure lighting up means (shown in the Inspector) */
+  description?: string
   /** Extension ID owning this binding (for lifecycle management) */
   ownerExtensionId?: string
 }
@@ -99,6 +105,26 @@ export function getBindingsForStructure(structureKey: string, side?: 'left' | 'r
     if (b.structureKey === structureKey && (side === undefined || b.side === side)) {
       result.push(b)
     }
+  }
+  return result
+}
+
+/**
+ * All bindings that drive an entity: bound to its structure key directly, or to a group it sits in
+ * (e.g. a chamber inside a bound "Heart" group). Works for any entity ID from any source.
+ */
+export function getBindingsForEntity(entityId: string | null): SimulationBinding[] {
+  if (!entityId || bindings.size === 0) return []
+  const match = findNodeAndPath(hierarchyData, entityId)
+  const lineage = new Set<string>([entityId])
+  if (match) {
+    lineage.add(match.node?.id)
+    for (const ancestor of match.path ?? []) if (ancestor?.id) lineage.add(ancestor.id)
+  }
+  const result: SimulationBinding[] = []
+  for (const b of bindings.values()) {
+    const ids = getEntityIdsByStructure(b.structureKey, b.side)
+    if (ids.some((id) => lineage.has(id))) result.push(b)
   }
   return result
 }

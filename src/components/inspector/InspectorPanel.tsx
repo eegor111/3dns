@@ -8,6 +8,8 @@ import { resolveEntityMetadata, useEntityMetaStore } from '../../store/entityMet
 import { useExplorerStore } from '../explorer/explorerStore'
 import { selectEntity } from '../explorer/explorerActions'
 import { getEntityIdsByStructure } from '../../store/entityLinks'
+import { getBindingsForEntity } from '../../store/bindingRegistry'
+import { SimBindingsCard } from './SimBindingsCard'
 import { Note, Telemetry } from '../../components/controls'
 import { PanelShell } from '../panels/PanelShell'
 import { ExtensionInfoModal } from './ExtensionInfoModal'
@@ -197,6 +199,13 @@ export const InspectorPanel = () => {
     return inspectorContributions.filter(({ contrib }) => !contrib.predicate || contrib.predicate(selectedNodeId))
   }, [inspectorContributions, selectedNodeId, crosswalkRevision])
 
+  // Live simulation cards: one per active extension that owns a binding driving the selection (automatic for every model)
+  const liveCards = useMemo(() => {
+    if (!selectedNodeId || crosswalkRevision < 0) return []
+    const owners = new Set(getBindingsForEntity(selectedNodeId).map(b => b.ownerExtensionId))
+    return activeExtensions.filter(ext => owners.has(ext.id))
+  }, [activeExtensions, selectedNodeId, crosswalkRevision])
+
   // Same as clicking the item in the Explorer: a key with meshes selects and frames its first mesh
   const goTo = (crumb: EntityBreadcrumb) => {
     if (crumb.bounds) {
@@ -282,6 +291,20 @@ export const InspectorPanel = () => {
             )}
           </div>
 
+          {/* Live simulation values driving this selection (from any model's bindings) */}
+          {liveCards.map(ext => (
+            <InspectorCard
+              key={`${ext.id}.live`}
+              id={`${ext.id}.live`}
+              title={`${ext.name || ext.label || ext.id}: live`}
+              icon={ext.icon}
+              opens={ext.sidebarPanels?.[0]?.id}
+              extension={ext}
+            >
+              <SimBindingsCard entityId={selectedNodeId} ownerExtensionId={ext.id} />
+            </InspectorCard>
+          ))}
+
           {/* Dynamic extension inspector contributions */}
           {matchingCards.map(({ contrib, ext }) => (
             <InspectorCard
@@ -296,7 +319,7 @@ export const InspectorPanel = () => {
             </InspectorCard>
           ))}
 
-          {matchingCards.length === 0 && visibleDetails.length === 0 && (
+          {matchingCards.length === 0 && liveCards.length === 0 && visibleDetails.length === 0 && (
             <Note>No active extensions have details for this selection.</Note>
           )}
 

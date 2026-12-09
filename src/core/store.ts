@@ -57,6 +57,7 @@ export {
   getAllBindings,
   getBindingsForStructure,
   getBindingsForVariable,
+  getBindingsForEntity,
   subscribeToBindings
 } from '../store/bindingRegistry'
 

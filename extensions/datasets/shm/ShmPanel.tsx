@@ -1,8 +1,8 @@
 import { HeartPulse, SlidersHorizontal, Sparkles, BookOpen } from 'lucide-react'
-import { ActionGrid, ControlGroup, Note, PanelShell, Slider } from '@core/ui'
+import { ActionGrid, ControlGroup, Note, PanelShell, Slider, Toggle } from '@core/ui'
 import { useStore } from '@core/store'
 import { useShmStore } from './shmStore'
-import { SHM_CONTROLS, SHM_SITUATIONS, SHM_SOURCE } from './shmModel'
+import { SHM_CONTROLS, SHM_SITUATIONS, SHM_SOURCE, SHM_SWITCHES } from './shmModel'
 
 /** Side panel: what the model is, situations to try, and the sliders they move. Telemetry is in the bottom panel. */
 export function ShmPanel() {
@@ -63,7 +63,17 @@ export function ShmPanel() {
       </ControlGroup>
 
       <ControlGroup title="Push the system" icon={SlidersHorizontal} aside="% of rest">
-        {SHM_CONTROLS.map((c) => (
+        {SHM_CONTROLS.filter((c) => SHM_SWITCHES.has(c.key)).map((c) => (
+          <Toggle
+            key={c.key}
+            label={c.label}
+            description={c.description}
+            value={(controls[c.key] ?? 100) > 0}
+            onChange={(on) => setControl(c.key, on ? 100 : 0)}
+            disabled={!ready}
+          />
+        ))}
+        {SHM_CONTROLS.filter((c) => !SHM_SWITCHES.has(c.key)).map((c) => (
           <Slider
             key={c.key}
             label={c.label}

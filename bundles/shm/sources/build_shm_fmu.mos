@@ -1,5 +1,10 @@
+// Builds the Seidel-Herzel FMU used by 3DNS (OpenModelica 1.28).
+// Source: https://github.com/CSchoel/shm v1.7.0, cloned with submodules into ./shm
 installPackage(Modelica, "3.2.3"); getErrorString();
-loadFile("/home/claude/src/shm_patched/subprojects/shm-conduction/SHMConduction/package.mo"); getErrorString();
-loadFile("/home/claude/src/shm_patched/SHM/package.mo"); getErrorString();
+loadFile("shm/subprojects/shm-conduction/SHMConduction/package.mo"); getErrorString();
+loadFile("shm/SHM/package.mo"); getErrorString();
+// The authors' full example, unmodified, with its noise terms on
+loadString("model SHM_Noise \"Full Seidel-Herzel example with its built-in noise switched on\" extends SHM.SeidelThesis.Examples.FullModel.SeidelThesisFullExample(use_noise=true); end SHM_Noise;"); getErrorString();
 setCommandLineOptions("--fmiFlags=s:cvode --fmiSources=full"); getErrorString();
-buildModelFMU(SHM.SeidelThesis.Examples.FullModel.SeidelThesisFullExample, version="2.0", fmuType="me_cs", fileNamePrefix="SHM_SeidelThesisFull", platforms={"static"}); getErrorString();
+buildModelFMU(SHM_Noise, version="2.0", fmuType="me_cs", fileNamePrefix="SHM_SeidelThesisFull", platforms={"static"}); getErrorString();
+// Then: compile_nodocker.sh -o SHM_SeidelThesisFull.fmu  (Bodylight.js FMU compiler without Docker, with the 3DNS fixes in compile_patched.sh)

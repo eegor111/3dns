@@ -35,37 +35,37 @@ const OUTPUTS: ShmOutput[] = [
   {
     needs: ['blood.vessel.pressure'],
     read: (get) => get('blood.vessel.pressure'),
-    descriptor: { id: 'cardio.arterial_pressure', label: 'Blood pressure', unit: 'mm[Hg]', normalRange: [70, 140], defaultValue: 100, source: SHM_SOURCE }
+    descriptor: { id: 'cardio.arterial_pressure', label: 'Blood pressure', unit: 'mm[Hg]', normalRange: [70, 140], defaultValue: 100, source: SHM_SOURCE, description: 'Pressure in the arteries, rising with each beat and falling between beats.' }
   },
   {
     needs: ['heart.contraction.T'],
     read: (get) => 60 / Math.max(get('heart.contraction.T'), 0.2),
-    descriptor: { id: 'cardio.heart_rate', label: 'Heart rate', unit: '/min', normalRange: [55, 100], defaultValue: 62, source: SHM_SOURCE }
+    descriptor: { id: 'cardio.heart_rate', label: 'Heart rate', unit: '/min', normalRange: [55, 100], defaultValue: 62, source: SHM_SOURCE, description: 'Beats per minute, from the time between the last two beats.' }
   },
   {
     needs: ['heart.contraction.T_passed'],
     read: (get) => Math.exp(-get('heart.contraction.T_passed') / BEAT_FADE_S),
-    descriptor: { id: 'cardio.heartbeat', label: 'Heartbeat', unit: '1', normalRange: [0, 1], defaultValue: 0, source: SHM_SOURCE }
+    descriptor: { id: 'cardio.heartbeat', label: 'Heartbeat', unit: '1', normalRange: [0, 1], defaultValue: 0, source: SHM_SOURCE, description: '1 at the moment of a beat, fading over a fifth of a second (a visual cue, not a model quantity).' }
   },
   {
     needs: ['baro.signal.activation'],
     read: (get) => get('baro.signal.activation'),
-    descriptor: { id: 'nerve.baroreceptor_activity', label: 'Pressure sensors (baroreceptors)', unit: '1', normalRange: [35, 65], defaultValue: 49, source: SHM_SOURCE }
+    descriptor: { id: 'nerve.baroreceptor_activity', label: 'Pressure sensors (baroreceptors)', unit: '1', normalRange: [35, 65], defaultValue: 49, source: SHM_SOURCE, description: 'Firing of the pressure sensors in the neck, in the model\'s own units.' }
   },
   {
     needs: ['sym.signal.activation'],
     read: (get) => get('sym.signal.activation'),
-    descriptor: { id: 'nerve.sympathetic_activity', label: 'Fight-or-flight nerves (sympathetic)', unit: '1', normalRange: [5, 25], defaultValue: 14, source: SHM_SOURCE }
+    descriptor: { id: 'nerve.sympathetic_activity', label: 'Fight-or-flight nerves (sympathetic)', unit: '1', normalRange: [5, 25], defaultValue: 14, source: SHM_SOURCE, description: 'Sympathetic nerve activity, in the model\'s own units.' }
   },
   {
     needs: ['para.signal.activation'],
     read: (get) => get('para.signal.activation'),
-    descriptor: { id: 'nerve.vagal_activity', label: 'Rest-and-digest nerve (vagus)', unit: '1', normalRange: [60, 110], defaultValue: 84, source: SHM_SOURCE }
+    descriptor: { id: 'nerve.vagal_activity', label: 'Rest-and-digest nerve (vagus)', unit: '1', normalRange: [60, 110], defaultValue: 84, source: SHM_SOURCE, description: 'Vagal (parasympathetic) nerve activity, in the model\'s own units.' }
   },
   {
     needs: ['lung.signal.activation'],
     read: (get) => get('lung.signal.activation'),
-    descriptor: { id: 'resp.breathing', label: 'Breathing', unit: '1', normalRange: [0, 1], defaultValue: 0, source: SHM_SOURCE }
+    descriptor: { id: 'resp.breathing', label: 'Breathing', unit: '1', normalRange: [0, 1], defaultValue: 0, source: SHM_SOURCE, description: 'Breathing in (1) or out (0).' }
   }
 ]
 
@@ -73,7 +73,7 @@ export const SHM_VARIABLES: VariableDescriptor[] = OUTPUTS.map((o) => o.descript
 
 /**
  * Controls, in % of the resting value (100 = rest). `toModel` turns the % into the model value(s).
- * Every model setting here was checked to take effect while running (C:\repos\physio\scripts\shm_probe.js).
+ * Every model setting here was checked to take effect while running (bundles/shm/sources/shm_probe.js).
  */
 export interface ShmControl {
   key: string
@@ -142,6 +142,17 @@ export const SHM_CONTROLS: ShmControl[] = [
     targets: [{ name: 'heart_tau_wind0', scale: times }]
   },
   {
+    key: 'variability',
+    label: 'Natural variability',
+    description: 'Random beat-to-beat and breath-to-breath variation, as in real people (the model authors\' noise terms).',
+    min: 0,
+    max: 100,
+    targets: [
+      { name: 'sinus_sigma_T_0', scale: times },
+      { name: 'lung_sigma_T_r', scale: times }
+    ]
+  },
+  {
     key: 'breathing',
     label: 'Breathing rate',
     description: 'Breaths per minute, relative to rest (15 per minute).',
@@ -151,7 +162,10 @@ export const SHM_CONTROLS: ShmControl[] = [
   }
 ]
 
-/** Ready-made situations: each sets the sliders (all others go back to 100 %). */
+/** Controls shown as an on/off switch instead of a slider (0 % or 100 %) */
+export const SHM_SWITCHES = new Set(['variability'])
+
+/** Ready-made situations: each sets the sliders (all others go back to 100 %; switches stay as they are). */
 export interface ShmSituation {
   id: string
   label: string

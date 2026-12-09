@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { SHM_CONTROLS, SHM_PARAMETERS, SHM_SITUATIONS } from './shmModel'
+import { SHM_CONTROLS, SHM_PARAMETERS, SHM_SITUATIONS, SHM_SWITCHES } from './shmModel'
 
 export type ShmStatus = 'idle' | 'loading' | 'ready' | 'error'
 
@@ -31,13 +31,17 @@ export const useShmStore = create<ShmState>((set) => ({
   setControl: (key, percent) => {
     const parameter = SHM_PARAMETERS[key]
     if (parameter) parameter.value = percent
-    set((s) => ({ controls: { ...s.controls, [key]: percent }, situation: 'custom' }))
+    // Switches don't change the situation; sliders make it 'custom'
+    set((s) => ({ controls: { ...s.controls, [key]: percent }, situation: SHM_SWITCHES.has(key) ? s.situation : 'custom' }))
   },
   setSituation: (id) => {
     const situation = SHM_SITUATIONS.find((s) => s.id === id)
     if (!situation) return
-    const controls = { ...restingControls(), ...situation.controls }
-    applyToModel(controls)
-    set({ controls, situation: id })
+    set((s) => {
+      const switches = Object.fromEntries([...SHM_SWITCHES].map((k) => [k, s.controls[k] ?? 100]))
+      const controls = { ...restingControls(), ...switches, ...situation.controls }
+      applyToModel(controls)
+      return { controls, situation: id }
+    })
   }
 }))

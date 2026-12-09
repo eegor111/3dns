@@ -16,6 +16,15 @@ function unbindMesh(mesh: THREE.Mesh) {
   if (mesh.material === mesh.userData.boundMaterial) {
     mesh.material = mesh.userData.defaultMaterial || mesh.material
   }
+  // Drop the binding-driven outline; the highlight ladder gives the mesh a regular one when it is next refreshed
+  const hull = mesh.userData.hullOutline as THREE.Mesh | undefined
+  if (hull && hull.material === mesh.userData.boundHull) hull.visible = false
+  if (mesh.userData.boundHull) {
+    mesh.userData.boundHull.dispose()
+    delete mesh.userData.boundHull
+    delete mesh.userData.boundHullKind
+    delete mesh.userData.boundHullBase
+  }
   if (mesh.userData.boundMaterial) {
     mesh.userData.boundMaterial.dispose()
     delete mesh.userData.boundMaterial
@@ -34,7 +43,7 @@ interface UseSimBindingsArgs {
 
 /**
  * Reconciles simulation variable bindings targeting meshes in this scene and
- * drives their visual channels (brightness) each frame.
+ * drives their visual channels (brightness) each frame, plus the hover/selection outline of bound meshes.
  */
 export function useSimBindings({
   scene,
@@ -132,6 +141,14 @@ export function useSimBindings({
             boundMat.color.r = base.r * brightness
             boundMat.color.g = base.g * brightness
             boundMat.color.b = base.b * brightness
+          }
+          // Hover/selection outline follows the same value: dim and thin when quiet, full and thick when high
+          const hullMat = m.userData.boundHull as THREE.ShaderMaterial | undefined
+          const hullBase = m.userData.boundHullBase as THREE.ShaderMaterial | undefined
+          if (hullMat && hullBase) {
+            const strength = 0.2 + 0.8 * t
+            hullMat.uniforms.uColor.value.copy(hullBase.uniforms.uColor.value).multiplyScalar(strength)
+            hullMat.uniforms.uThickness.value = hullBase.uniforms.uThickness.value * (0.5 + t)
           }
         }
       }

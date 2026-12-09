@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fmiModelDescription
   fmiVersion="2.0"
-  modelName="SHM.SeidelThesis.Examples.FullModel.SeidelThesisFullExample"
-  guid="{5313cfd4-51ce-44fb-9334-b5fb88c557bc}"
-  description="Full baroreflex model as found in Dr. Seidel's PhD thesis"
+  modelName="SHM_Noise"
+  guid="{b03337ce-9aa7-4fb3-908f-cd58cf367d20}"
+  description="Full Seidel-Herzel example with its built-in noise switched on"
   version=""
   generationTool="OpenModelica Compiler v1.28.0-dev.beta.1.13+g2006a9d.cmake"
-  generationDateAndTime="2026-12-08T23:52:07Z"
+  generationDateAndTime="2026-12-09T00:48:16Z"
   variableNamingConvention="structured"
-  numberOfEventIndicators="114">
+  numberOfEventIndicators="116">
   <ModelExchange
     modelIdentifier="SHM_SeidelThesisFull"
     needsExecutionTool="false"
@@ -794,6 +794,11 @@
       <File name="ModelicaExternalC/zlib/zutil.c" />
     </SourceFiles>
   </CoSimulation>
+  <UnitDefinitions>
+    <Unit name="s">
+      <BaseUnit s="1" />
+    </Unit>
+  </UnitDefinitions>
   <LogCategories>
     <Category name="logEvents" />
     <Category name="logSingularLinearSystems" />
@@ -1877,8 +1882,9 @@
   <ScalarVariable
     name="lung.T_r_fluct.generator.y"
     valueReference="138"
-    initial="exact">
-    <Real start="0.0"/>
+    description="Connector of Real output signal"
+    >
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "135" -->
   <ScalarVariable
@@ -1932,8 +1938,9 @@
   <ScalarVariable
     name="sinus.T_fluct.generator.y"
     valueReference="149"
-    initial="exact">
-    <Real start="0.0"/>
+    description="Connector of Real output signal"
+    >
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "142" -->
   <ScalarVariable
@@ -2032,7 +2039,7 @@
   <!-- Index of variable = "153" -->
   <ScalarVariable
     name="lung.T_r_fluct.noise"
-    valueReference="165"
+    valueReference="167"
     variability="discrete"
     initial="exact">
     <Real start="0.0"/>
@@ -2040,7 +2047,7 @@
   <!-- Index of variable = "154" -->
   <ScalarVariable
     name="lung.T_r_fluct.noise_last1"
-    valueReference="166"
+    valueReference="168"
     description="last noise value output by this component"
     variability="discrete"
     initial="exact">
@@ -2049,7 +2056,7 @@
   <!-- Index of variable = "155" -->
   <ScalarVariable
     name="lung.T_r_fluct.noise_last2"
-    valueReference="167"
+    valueReference="169"
     description="second last noise value output by this component"
     variability="discrete"
     initial="exact">
@@ -2058,7 +2065,7 @@
   <!-- Index of variable = "156" -->
   <ScalarVariable
     name="sinus.T_0_noise"
-    valueReference="169"
+    valueReference="171"
     description="T0 with noise term"
     variability="discrete"
     >
@@ -2067,7 +2074,7 @@
   <!-- Index of variable = "157" -->
   <ScalarVariable
     name="sinus.T_fluct.noise"
-    valueReference="170"
+    valueReference="174"
     variability="discrete"
     initial="exact">
     <Real start="0.0"/>
@@ -2075,7 +2082,7 @@
   <!-- Index of variable = "158" -->
   <ScalarVariable
     name="sinus.T_fluct.noise_last"
-    valueReference="171"
+    valueReference="175"
     description="last noise value output by this component"
     variability="discrete"
     initial="exact">
@@ -2084,9 +2091,9 @@
   <!-- Index of variable = "159" -->
   <ScalarVariable
     name="baro.broad.eta"
-    valueReference="173"
+    valueReference="177"
     description="eta"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2094,9 +2101,9 @@
   <!-- Index of variable = "160" -->
   <ScalarVariable
     name="baro.broad.gvals[1]"
-    valueReference="174"
+    valueReference="178"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2104,9 +2111,9 @@
   <!-- Index of variable = "161" -->
   <ScalarVariable
     name="baro.broad.gvals[2]"
-    valueReference="175"
+    valueReference="179"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2114,9 +2121,9 @@
   <!-- Index of variable = "162" -->
   <ScalarVariable
     name="baro.broad.gvals[3]"
-    valueReference="176"
+    valueReference="180"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2124,9 +2131,9 @@
   <!-- Index of variable = "163" -->
   <ScalarVariable
     name="baro.broad.gvals[4]"
-    valueReference="177"
+    valueReference="181"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2134,9 +2141,9 @@
   <!-- Index of variable = "164" -->
   <ScalarVariable
     name="baro.broad.gvals[5]"
-    valueReference="178"
+    valueReference="182"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2144,9 +2151,9 @@
   <!-- Index of variable = "165" -->
   <ScalarVariable
     name="baro.broad.gvals[6]"
-    valueReference="179"
+    valueReference="183"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2154,9 +2161,9 @@
   <!-- Index of variable = "166" -->
   <ScalarVariable
     name="baro.broad.gvals[7]"
-    valueReference="180"
+    valueReference="184"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2164,9 +2171,9 @@
   <!-- Index of variable = "167" -->
   <ScalarVariable
     name="baro.broad.gvals[8]"
-    valueReference="181"
+    valueReference="185"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2174,9 +2181,9 @@
   <!-- Index of variable = "168" -->
   <ScalarVariable
     name="baro.broad.gvals[9]"
-    valueReference="182"
+    valueReference="186"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2184,9 +2191,9 @@
   <!-- Index of variable = "169" -->
   <ScalarVariable
     name="baro.broad.gvals[10]"
-    valueReference="183"
+    valueReference="187"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2194,9 +2201,9 @@
   <!-- Index of variable = "170" -->
   <ScalarVariable
     name="baro.broad.gvals[11]"
-    valueReference="184"
+    valueReference="188"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2204,9 +2211,9 @@
   <!-- Index of variable = "171" -->
   <ScalarVariable
     name="baro.broad.gvals[12]"
-    valueReference="185"
+    valueReference="189"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2214,9 +2221,9 @@
   <!-- Index of variable = "172" -->
   <ScalarVariable
     name="baro.broad.gvals[13]"
-    valueReference="186"
+    valueReference="190"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2224,9 +2231,9 @@
   <!-- Index of variable = "173" -->
   <ScalarVariable
     name="baro.broad.gvals[14]"
-    valueReference="187"
+    valueReference="191"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2234,9 +2241,9 @@
   <!-- Index of variable = "174" -->
   <ScalarVariable
     name="baro.broad.gvals[15]"
-    valueReference="188"
+    valueReference="192"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2244,9 +2251,9 @@
   <!-- Index of variable = "175" -->
   <ScalarVariable
     name="baro.broad.gvals[16]"
-    valueReference="189"
+    valueReference="193"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2254,9 +2261,9 @@
   <!-- Index of variable = "176" -->
   <ScalarVariable
     name="baro.broad.gvals[17]"
-    valueReference="190"
+    valueReference="194"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2264,9 +2271,9 @@
   <!-- Index of variable = "177" -->
   <ScalarVariable
     name="baro.broad.gvals[18]"
-    valueReference="191"
+    valueReference="195"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2274,9 +2281,9 @@
   <!-- Index of variable = "178" -->
   <ScalarVariable
     name="baro.broad.gvals[19]"
-    valueReference="192"
+    valueReference="196"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2284,9 +2291,9 @@
   <!-- Index of variable = "179" -->
   <ScalarVariable
     name="baro.broad.gvals[20]"
-    valueReference="193"
+    valueReference="197"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2294,9 +2301,9 @@
   <!-- Index of variable = "180" -->
   <ScalarVariable
     name="baro.broad.gvals[21]"
-    valueReference="194"
+    valueReference="198"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2304,9 +2311,9 @@
   <!-- Index of variable = "181" -->
   <ScalarVariable
     name="baro.broad.gvals[22]"
-    valueReference="195"
+    valueReference="199"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2314,9 +2321,9 @@
   <!-- Index of variable = "182" -->
   <ScalarVariable
     name="baro.broad.gvals[23]"
-    valueReference="196"
+    valueReference="200"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2324,9 +2331,9 @@
   <!-- Index of variable = "183" -->
   <ScalarVariable
     name="baro.broad.gvals[24]"
-    valueReference="197"
+    valueReference="201"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2334,9 +2341,9 @@
   <!-- Index of variable = "184" -->
   <ScalarVariable
     name="baro.broad.gvals[25]"
-    valueReference="198"
+    valueReference="202"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2344,9 +2351,9 @@
   <!-- Index of variable = "185" -->
   <ScalarVariable
     name="baro.broad.gvals[26]"
-    valueReference="199"
+    valueReference="203"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2354,9 +2361,9 @@
   <!-- Index of variable = "186" -->
   <ScalarVariable
     name="baro.broad.gvals[27]"
-    valueReference="200"
+    valueReference="204"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2364,9 +2371,9 @@
   <!-- Index of variable = "187" -->
   <ScalarVariable
     name="baro.broad.gvals[28]"
-    valueReference="201"
+    valueReference="205"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2374,9 +2381,9 @@
   <!-- Index of variable = "188" -->
   <ScalarVariable
     name="baro.broad.gvals[29]"
-    valueReference="202"
+    valueReference="206"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2384,9 +2391,9 @@
   <!-- Index of variable = "189" -->
   <ScalarVariable
     name="baro.broad.gvals[30]"
-    valueReference="203"
+    valueReference="207"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2394,9 +2401,9 @@
   <!-- Index of variable = "190" -->
   <ScalarVariable
     name="baro.broad.gvals[31]"
-    valueReference="204"
+    valueReference="208"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2404,9 +2411,9 @@
   <!-- Index of variable = "191" -->
   <ScalarVariable
     name="baro.broad.gvals[32]"
-    valueReference="205"
+    valueReference="209"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2414,9 +2421,9 @@
   <!-- Index of variable = "192" -->
   <ScalarVariable
     name="baro.broad.gvals[33]"
-    valueReference="206"
+    valueReference="210"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2424,9 +2431,9 @@
   <!-- Index of variable = "193" -->
   <ScalarVariable
     name="baro.broad.gvals[34]"
-    valueReference="207"
+    valueReference="211"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2434,9 +2441,9 @@
   <!-- Index of variable = "194" -->
   <ScalarVariable
     name="baro.broad.gvals[35]"
-    valueReference="208"
+    valueReference="212"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2444,9 +2451,9 @@
   <!-- Index of variable = "195" -->
   <ScalarVariable
     name="baro.broad.gvals[36]"
-    valueReference="209"
+    valueReference="213"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2454,9 +2461,9 @@
   <!-- Index of variable = "196" -->
   <ScalarVariable
     name="baro.broad.gvals[37]"
-    valueReference="210"
+    valueReference="214"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2464,9 +2471,9 @@
   <!-- Index of variable = "197" -->
   <ScalarVariable
     name="baro.broad.gvals[38]"
-    valueReference="211"
+    valueReference="215"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2474,9 +2481,9 @@
   <!-- Index of variable = "198" -->
   <ScalarVariable
     name="baro.broad.gvals[39]"
-    valueReference="212"
+    valueReference="216"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2484,9 +2491,9 @@
   <!-- Index of variable = "199" -->
   <ScalarVariable
     name="baro.broad.gvals[40]"
-    valueReference="213"
+    valueReference="217"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2494,9 +2501,9 @@
   <!-- Index of variable = "200" -->
   <ScalarVariable
     name="baro.broad.gvals[41]"
-    valueReference="214"
+    valueReference="218"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2504,9 +2511,9 @@
   <!-- Index of variable = "201" -->
   <ScalarVariable
     name="baro.broad.gvals[42]"
-    valueReference="215"
+    valueReference="219"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2514,9 +2521,9 @@
   <!-- Index of variable = "202" -->
   <ScalarVariable
     name="baro.broad.gvals[43]"
-    valueReference="216"
+    valueReference="220"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2524,9 +2531,9 @@
   <!-- Index of variable = "203" -->
   <ScalarVariable
     name="baro.broad.gvals[44]"
-    valueReference="217"
+    valueReference="221"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2534,9 +2541,9 @@
   <!-- Index of variable = "204" -->
   <ScalarVariable
     name="baro.broad.gvals[45]"
-    valueReference="218"
+    valueReference="222"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2544,9 +2551,9 @@
   <!-- Index of variable = "205" -->
   <ScalarVariable
     name="baro.broad.gvals[46]"
-    valueReference="219"
+    valueReference="223"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2554,9 +2561,9 @@
   <!-- Index of variable = "206" -->
   <ScalarVariable
     name="baro.broad.gvals[47]"
-    valueReference="220"
+    valueReference="224"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2564,9 +2571,9 @@
   <!-- Index of variable = "207" -->
   <ScalarVariable
     name="baro.broad.gvals[48]"
-    valueReference="221"
+    valueReference="225"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2574,9 +2581,9 @@
   <!-- Index of variable = "208" -->
   <ScalarVariable
     name="baro.broad.gvals[49]"
-    valueReference="222"
+    valueReference="226"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2584,9 +2591,9 @@
   <!-- Index of variable = "209" -->
   <ScalarVariable
     name="baro.broad.gvals[50]"
-    valueReference="223"
+    valueReference="227"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2594,9 +2601,9 @@
   <!-- Index of variable = "210" -->
   <ScalarVariable
     name="baro.broad.gvals[51]"
-    valueReference="224"
+    valueReference="228"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2604,9 +2611,9 @@
   <!-- Index of variable = "211" -->
   <ScalarVariable
     name="baro.broad.gvals[52]"
-    valueReference="225"
+    valueReference="229"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2614,9 +2621,9 @@
   <!-- Index of variable = "212" -->
   <ScalarVariable
     name="baro.broad.gvals[53]"
-    valueReference="226"
+    valueReference="230"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2624,9 +2631,9 @@
   <!-- Index of variable = "213" -->
   <ScalarVariable
     name="baro.broad.gvals[54]"
-    valueReference="227"
+    valueReference="231"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2634,9 +2641,9 @@
   <!-- Index of variable = "214" -->
   <ScalarVariable
     name="baro.broad.gvals[55]"
-    valueReference="228"
+    valueReference="232"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2644,9 +2651,9 @@
   <!-- Index of variable = "215" -->
   <ScalarVariable
     name="baro.broad.gvals[56]"
-    valueReference="229"
+    valueReference="233"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2654,9 +2661,9 @@
   <!-- Index of variable = "216" -->
   <ScalarVariable
     name="baro.broad.gvals[57]"
-    valueReference="230"
+    valueReference="234"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2664,9 +2671,9 @@
   <!-- Index of variable = "217" -->
   <ScalarVariable
     name="baro.broad.gvals[58]"
-    valueReference="231"
+    valueReference="235"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2674,9 +2681,9 @@
   <!-- Index of variable = "218" -->
   <ScalarVariable
     name="baro.broad.gvals[59]"
-    valueReference="232"
+    valueReference="236"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2684,9 +2691,9 @@
   <!-- Index of variable = "219" -->
   <ScalarVariable
     name="baro.broad.gvals[60]"
-    valueReference="233"
+    valueReference="237"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2694,9 +2701,9 @@
   <!-- Index of variable = "220" -->
   <ScalarVariable
     name="baro.broad.gvals[61]"
-    valueReference="234"
+    valueReference="238"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2704,9 +2711,9 @@
   <!-- Index of variable = "221" -->
   <ScalarVariable
     name="baro.broad.gvals[62]"
-    valueReference="235"
+    valueReference="239"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2714,9 +2721,9 @@
   <!-- Index of variable = "222" -->
   <ScalarVariable
     name="baro.broad.gvals[63]"
-    valueReference="236"
+    valueReference="240"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2724,9 +2731,9 @@
   <!-- Index of variable = "223" -->
   <ScalarVariable
     name="baro.broad.gvals[64]"
-    valueReference="237"
+    valueReference="241"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2734,9 +2741,9 @@
   <!-- Index of variable = "224" -->
   <ScalarVariable
     name="baro.broad.gvals[65]"
-    valueReference="238"
+    valueReference="242"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2744,9 +2751,9 @@
   <!-- Index of variable = "225" -->
   <ScalarVariable
     name="baro.broad.gvals[66]"
-    valueReference="239"
+    valueReference="243"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2754,9 +2761,9 @@
   <!-- Index of variable = "226" -->
   <ScalarVariable
     name="baro.broad.gvals[67]"
-    valueReference="240"
+    valueReference="244"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2764,9 +2771,9 @@
   <!-- Index of variable = "227" -->
   <ScalarVariable
     name="baro.broad.gvals[68]"
-    valueReference="241"
+    valueReference="245"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2774,9 +2781,9 @@
   <!-- Index of variable = "228" -->
   <ScalarVariable
     name="baro.broad.gvals[69]"
-    valueReference="242"
+    valueReference="246"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2784,9 +2791,9 @@
   <!-- Index of variable = "229" -->
   <ScalarVariable
     name="baro.broad.gvals[70]"
-    valueReference="243"
+    valueReference="247"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2794,9 +2801,9 @@
   <!-- Index of variable = "230" -->
   <ScalarVariable
     name="baro.broad.gvals[71]"
-    valueReference="244"
+    valueReference="248"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2804,9 +2811,9 @@
   <!-- Index of variable = "231" -->
   <ScalarVariable
     name="baro.broad.gvals[72]"
-    valueReference="245"
+    valueReference="249"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2814,9 +2821,9 @@
   <!-- Index of variable = "232" -->
   <ScalarVariable
     name="baro.broad.gvals[73]"
-    valueReference="246"
+    valueReference="250"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2824,9 +2831,9 @@
   <!-- Index of variable = "233" -->
   <ScalarVariable
     name="baro.broad.gvals[74]"
-    valueReference="247"
+    valueReference="251"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2834,9 +2841,9 @@
   <!-- Index of variable = "234" -->
   <ScalarVariable
     name="baro.broad.gvals[75]"
-    valueReference="248"
+    valueReference="252"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2844,9 +2851,9 @@
   <!-- Index of variable = "235" -->
   <ScalarVariable
     name="baro.broad.gvals[76]"
-    valueReference="249"
+    valueReference="253"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2854,9 +2861,9 @@
   <!-- Index of variable = "236" -->
   <ScalarVariable
     name="baro.broad.gvals[77]"
-    valueReference="250"
+    valueReference="254"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2864,9 +2871,9 @@
   <!-- Index of variable = "237" -->
   <ScalarVariable
     name="baro.broad.gvals[78]"
-    valueReference="251"
+    valueReference="255"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2874,9 +2881,9 @@
   <!-- Index of variable = "238" -->
   <ScalarVariable
     name="baro.broad.gvals[79]"
-    valueReference="252"
+    valueReference="256"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2884,9 +2891,9 @@
   <!-- Index of variable = "239" -->
   <ScalarVariable
     name="baro.broad.gvals[80]"
-    valueReference="253"
+    valueReference="257"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2894,9 +2901,9 @@
   <!-- Index of variable = "240" -->
   <ScalarVariable
     name="baro.broad.gvals[81]"
-    valueReference="254"
+    valueReference="258"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2904,9 +2911,9 @@
   <!-- Index of variable = "241" -->
   <ScalarVariable
     name="baro.broad.gvals[82]"
-    valueReference="255"
+    valueReference="259"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2914,9 +2921,9 @@
   <!-- Index of variable = "242" -->
   <ScalarVariable
     name="baro.broad.gvals[83]"
-    valueReference="256"
+    valueReference="260"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2924,9 +2931,9 @@
   <!-- Index of variable = "243" -->
   <ScalarVariable
     name="baro.broad.gvals[84]"
-    valueReference="257"
+    valueReference="261"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2934,9 +2941,9 @@
   <!-- Index of variable = "244" -->
   <ScalarVariable
     name="baro.broad.gvals[85]"
-    valueReference="258"
+    valueReference="262"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2944,9 +2951,9 @@
   <!-- Index of variable = "245" -->
   <ScalarVariable
     name="baro.broad.gvals[86]"
-    valueReference="259"
+    valueReference="263"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2954,9 +2961,9 @@
   <!-- Index of variable = "246" -->
   <ScalarVariable
     name="baro.broad.gvals[87]"
-    valueReference="260"
+    valueReference="264"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2964,9 +2971,9 @@
   <!-- Index of variable = "247" -->
   <ScalarVariable
     name="baro.broad.gvals[88]"
-    valueReference="261"
+    valueReference="265"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2974,9 +2981,9 @@
   <!-- Index of variable = "248" -->
   <ScalarVariable
     name="baro.broad.gvals[89]"
-    valueReference="262"
+    valueReference="266"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2984,9 +2991,9 @@
   <!-- Index of variable = "249" -->
   <ScalarVariable
     name="baro.broad.gvals[90]"
-    valueReference="263"
+    valueReference="267"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -2994,9 +3001,9 @@
   <!-- Index of variable = "250" -->
   <ScalarVariable
     name="baro.broad.gvals[91]"
-    valueReference="264"
+    valueReference="268"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3004,9 +3011,9 @@
   <!-- Index of variable = "251" -->
   <ScalarVariable
     name="baro.broad.gvals[92]"
-    valueReference="265"
+    valueReference="269"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3014,9 +3021,9 @@
   <!-- Index of variable = "252" -->
   <ScalarVariable
     name="baro.broad.gvals[93]"
-    valueReference="266"
+    valueReference="270"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3024,9 +3031,9 @@
   <!-- Index of variable = "253" -->
   <ScalarVariable
     name="baro.broad.gvals[94]"
-    valueReference="267"
+    valueReference="271"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3034,9 +3041,9 @@
   <!-- Index of variable = "254" -->
   <ScalarVariable
     name="baro.broad.gvals[95]"
-    valueReference="268"
+    valueReference="272"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3044,9 +3051,9 @@
   <!-- Index of variable = "255" -->
   <ScalarVariable
     name="baro.broad.gvals[96]"
-    valueReference="269"
+    valueReference="273"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3054,9 +3061,9 @@
   <!-- Index of variable = "256" -->
   <ScalarVariable
     name="baro.broad.gvals[97]"
-    valueReference="270"
+    valueReference="274"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3064,9 +3071,9 @@
   <!-- Index of variable = "257" -->
   <ScalarVariable
     name="baro.broad.gvals[98]"
-    valueReference="271"
+    valueReference="275"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3074,9 +3081,9 @@
   <!-- Index of variable = "258" -->
   <ScalarVariable
     name="baro.broad.gvals[99]"
-    valueReference="272"
+    valueReference="276"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3084,9 +3091,9 @@
   <!-- Index of variable = "259" -->
   <ScalarVariable
     name="baro.broad.gvals[100]"
-    valueReference="273"
+    valueReference="277"
     description="green's function values"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3094,7 +3101,7 @@
   <!-- Index of variable = "260" -->
   <ScalarVariable
     name="baro.broad.len"
-    valueReference="274"
+    valueReference="278"
     description="broadening length in seconds"
     variability="fixed"
     causality="calculatedParameter"
@@ -3104,7 +3111,7 @@
   <!-- Index of variable = "261" -->
   <ScalarVariable
     name="baro.broad.resolution"
-    valueReference="275"
+    valueReference="279"
     description="calculation steps per second"
     variability="fixed"
     causality="calculatedParameter"
@@ -3114,9 +3121,9 @@
   <!-- Index of variable = "262" -->
   <ScalarVariable
     name="baro.broad.sigma"
-    valueReference="276"
+    valueReference="280"
     description="sigma"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3124,9 +3131,9 @@
   <!-- Index of variable = "263" -->
   <ScalarVariable
     name="baro.broad_eta"
-    valueReference="278"
+    valueReference="282"
     description="broadening eta"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3134,7 +3141,7 @@
   <!-- Index of variable = "264" -->
   <ScalarVariable
     name="baro.broad_len"
-    valueReference="279"
+    valueReference="283"
     description="broadening length in seconds"
     variability="fixed"
     causality="calculatedParameter"
@@ -3144,7 +3151,7 @@
   <!-- Index of variable = "265" -->
   <ScalarVariable
     name="baro.broad_res"
-    valueReference="280"
+    valueReference="284"
     description="broadening calculation steps per second"
     variability="fixed"
     causality="calculatedParameter"
@@ -3154,9 +3161,9 @@
   <!-- Index of variable = "266" -->
   <ScalarVariable
     name="baro.broad_sigma"
-    valueReference="281"
+    valueReference="285"
     description="broadening sigma"
-    variability="fixed"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
@@ -3164,7 +3171,7 @@
   <!-- Index of variable = "267" -->
   <ScalarVariable
     name="baro.kb"
-    valueReference="282"
+    valueReference="286"
     description="sensitivity of baroreceptors to blood pressure increase"
     variability="tunable"
     causality="calculatedParameter"
@@ -3174,7 +3181,7 @@
   <!-- Index of variable = "268" -->
   <ScalarVariable
     name="baro.p0"
-    valueReference="283"
+    valueReference="287"
     description="minimum blood pressure needed to generate signal"
     variability="tunable"
     causality="calculatedParameter"
@@ -3184,7 +3191,7 @@
   <!-- Index of variable = "269" -->
   <ScalarVariable
     name="baro.sat.inflection_x"
-    valueReference="284"
+    valueReference="288"
     description="Point of inflection on the x-Axis"
     variability="tunable"
     causality="calculatedParameter"
@@ -3194,7 +3201,7 @@
   <!-- Index of variable = "270" -->
   <ScalarVariable
     name="baro.sat.max_val"
-    valueReference="285"
+    valueReference="289"
     description="Saturation value that will not be exceeded"
     variability="tunable"
     causality="calculatedParameter"
@@ -3204,7 +3211,7 @@
   <!-- Index of variable = "271" -->
   <ScalarVariable
     name="baro.sat.sat_speed"
-    valueReference="286"
+    valueReference="290"
     description="Saturation speed (multiplier)"
     variability="tunable"
     causality="calculatedParameter"
@@ -3214,7 +3221,7 @@
   <!-- Index of variable = "272" -->
   <ScalarVariable
     name="baro.sat_inflection"
-    valueReference="287"
+    valueReference="291"
     description="point of inflection for the saturation function, maximum for signal value will be at 2 * (sat_inflection - p0)"
     variability="tunable"
     causality="calculatedParameter"
@@ -3224,17 +3231,17 @@
   <!-- Index of variable = "273" -->
   <ScalarVariable
     name="baro_broad_eta"
-    valueReference="288"
+    valueReference="292"
     description="broadening eta for baroreceptors"
-    variability="fixed"
-    causality="calculatedParameter"
+    variability="tunable"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.01"/>
   </ScalarVariable>
   <!-- Index of variable = "274" -->
   <ScalarVariable
     name="baro_broad_len"
-    valueReference="289"
+    valueReference="293"
     description="broadening length of baroreceptor signal in seconds"
     variability="fixed"
     causality="calculatedParameter"
@@ -3244,7 +3251,7 @@
   <!-- Index of variable = "275" -->
   <ScalarVariable
     name="baro_broad_res"
-    valueReference="290"
+    valueReference="294"
     description="broadening calculation steps of baroreceptor signal per second"
     variability="fixed"
     causality="calculatedParameter"
@@ -3254,17 +3261,17 @@
   <!-- Index of variable = "276" -->
   <ScalarVariable
     name="baro_broad_sigma"
-    valueReference="291"
+    valueReference="295"
     description="broadening sigma for baroreceptors"
-    variability="fixed"
-    causality="calculatedParameter"
+    variability="tunable"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.001"/>
   </ScalarVariable>
   <!-- Index of variable = "277" -->
   <ScalarVariable
     name="baro_kb"
-    valueReference="292"
+    valueReference="296"
     description="sensitivity of baroreceptors to blood pressure increase"
     variability="tunable"
     causality="parameter"
@@ -3274,7 +3281,7 @@
   <!-- Index of variable = "278" -->
   <ScalarVariable
     name="baro_p0"
-    valueReference="293"
+    valueReference="297"
     description="minimum blood pressure needed to generate baroreceptor signal"
     variability="tunable"
     causality="parameter"
@@ -3284,7 +3291,7 @@
   <!-- Index of variable = "279" -->
   <ScalarVariable
     name="baro_sat_inflection"
-    valueReference="294"
+    valueReference="298"
     description="point of inflection for the baroreceptor saturation"
     variability="tunable"
     causality="parameter"
@@ -3294,7 +3301,7 @@
   <!-- Index of variable = "280" -->
   <ScalarVariable
     name="blood.initialPressure"
-    valueReference="295"
+    valueReference="299"
     description="Initial blood pressure"
     variability="tunable"
     causality="calculatedParameter"
@@ -3304,7 +3311,7 @@
   <!-- Index of variable = "281" -->
   <ScalarVariable
     name="heart.S_0"
-    valueReference="296"
+    valueReference="300"
     description="base value for contractility"
     variability="tunable"
     causality="calculatedParameter"
@@ -3314,7 +3321,7 @@
   <!-- Index of variable = "282" -->
   <ScalarVariable
     name="heart.T_av"
-    valueReference="297"
+    valueReference="301"
     description="time that can pass after the beginning of a systole until the av node initiates a contraction"
     variability="tunable"
     causality="calculatedParameter"
@@ -3324,7 +3331,7 @@
   <!-- Index of variable = "283" -->
   <ScalarVariable
     name="heart.T_avc0"
-    valueReference="298"
+    valueReference="302"
     description="base value for atrioventricular conduction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3334,7 +3341,7 @@
   <!-- Index of variable = "284" -->
   <ScalarVariable
     name="heart.T_hat"
-    valueReference="299"
+    valueReference="303"
     description="if RR-Interval is shorter than this time, contractility for the next beat decreases"
     variability="tunable"
     causality="calculatedParameter"
@@ -3344,7 +3351,7 @@
   <!-- Index of variable = "285" -->
   <ScalarVariable
     name="heart.T_refrac"
-    valueReference="300"
+    valueReference="304"
     description="refractory period that has to pass until a signal from the sinus node can take effect again"
     variability="tunable"
     causality="calculatedParameter"
@@ -3354,7 +3361,7 @@
   <!-- Index of variable = "286" -->
   <ScalarVariable
     name="heart.compliance"
-    valueReference="301"
+    valueReference="305"
     description="arterial compliance in ml/mmHg"
     variability="tunable"
     causality="calculatedParameter"
@@ -3364,7 +3371,7 @@
   <!-- Index of variable = "287" -->
   <ScalarVariable
     name="heart.contraction.T_av"
-    valueReference="302"
+    valueReference="306"
     description="av-node cycle duration"
     variability="tunable"
     causality="calculatedParameter"
@@ -3374,7 +3381,7 @@
   <!-- Index of variable = "288" -->
   <ScalarVariable
     name="heart.contraction.T_avc0"
-    valueReference="303"
+    valueReference="307"
     description="base value for atrioventricular conduction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3384,7 +3391,7 @@
   <!-- Index of variable = "289" -->
   <ScalarVariable
     name="heart.contraction.T_refrac"
-    valueReference="304"
+    valueReference="308"
     description="refractory period that has to pass until a signal from the sinus node can take effect again"
     variability="tunable"
     causality="calculatedParameter"
@@ -3394,7 +3401,7 @@
   <!-- Index of variable = "290" -->
   <ScalarVariable
     name="heart.contraction.initial_T"
-    valueReference="305"
+    valueReference="309"
     description="initial value for T"
     variability="tunable"
     causality="calculatedParameter"
@@ -3404,7 +3411,7 @@
   <!-- Index of variable = "291" -->
   <ScalarVariable
     name="heart.contraction.initial_T_avc"
-    valueReference="306"
+    valueReference="310"
     description="initial value for atrioventricular conduction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3414,7 +3421,7 @@
   <!-- Index of variable = "292" -->
   <ScalarVariable
     name="heart.contraction.initial_cont_last"
-    valueReference="307"
+    valueReference="311"
     description="initial value for last ventricular contraction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3424,7 +3431,7 @@
   <!-- Index of variable = "293" -->
   <ScalarVariable
     name="heart.contraction.k_avc_t"
-    valueReference="308"
+    valueReference="312"
     description="sensitivity of the atrioventricular conduction time to the time passed since the last ventricular conduction"
     variability="tunable"
     causality="calculatedParameter"
@@ -3434,7 +3441,7 @@
   <!-- Index of variable = "294" -->
   <ScalarVariable
     name="heart.contraction.tau_avc"
-    valueReference="309"
+    valueReference="313"
     description="reference time for atrioventricular conduction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3444,7 +3451,7 @@
   <!-- Index of variable = "295" -->
   <ScalarVariable
     name="heart.initial_S"
-    valueReference="310"
+    valueReference="314"
     description="initial value for contractility"
     variability="tunable"
     causality="calculatedParameter"
@@ -3454,7 +3461,7 @@
   <!-- Index of variable = "296" -->
   <ScalarVariable
     name="heart.initial_T"
-    valueReference="311"
+    valueReference="315"
     description="initial value for T"
     variability="tunable"
     causality="calculatedParameter"
@@ -3464,7 +3471,7 @@
   <!-- Index of variable = "297" -->
   <ScalarVariable
     name="heart.initial_T_avc"
-    valueReference="312"
+    valueReference="316"
     description="initial value for atrioventricular conduction delay"
     variability="tunable"
     causality="calculatedParameter"
@@ -3474,7 +3481,7 @@
   <!-- Index of variable = "298" -->
   <ScalarVariable
     name="heart.initial_t_last"
-    valueReference="313"
+    valueReference="317"
     description="initial value for last ventricular contraction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3484,7 +3491,7 @@
   <!-- Index of variable = "299" -->
   <ScalarVariable
     name="heart.k_S_mresp"
-    valueReference="314"
+    valueReference="318"
     description="sensitivity of contractility to mechanical pressure from respiration"
     variability="tunable"
     causality="calculatedParameter"
@@ -3494,7 +3501,7 @@
   <!-- Index of variable = "300" -->
   <ScalarVariable
     name="heart.k_S_vNe"
-    valueReference="315"
+    valueReference="319"
     description="sensitivity of contractility to Norepinephrine concentration in the ventricles"
     variability="tunable"
     causality="calculatedParameter"
@@ -3504,7 +3511,7 @@
   <!-- Index of variable = "301" -->
   <ScalarVariable
     name="heart.k_avc_t"
-    valueReference="316"
+    valueReference="320"
     description="sensitivity of the atrioventricular conduction time to the time passed since the last ventricular conduction"
     variability="tunable"
     causality="calculatedParameter"
@@ -3514,7 +3521,7 @@
   <!-- Index of variable = "302" -->
   <ScalarVariable
     name="heart.k_wind_wNe"
-    valueReference="317"
+    valueReference="321"
     description="sensitivity of windkessel relaxation to Norepinephrine in Windkessel arteries"
     variability="tunable"
     causality="calculatedParameter"
@@ -3524,7 +3531,7 @@
   <!-- Index of variable = "303" -->
   <ScalarVariable
     name="heart.p_wind0"
-    valueReference="318"
+    valueReference="322"
     description="minimum pressure that remains even if the heart totally stops beating"
     variability="tunable"
     causality="calculatedParameter"
@@ -3534,7 +3541,7 @@
   <!-- Index of variable = "304" -->
   <ScalarVariable
     name="heart.tau_avc"
-    valueReference="319"
+    valueReference="323"
     description="reference time for atrioventricular conduction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3544,7 +3551,7 @@
   <!-- Index of variable = "305" -->
   <ScalarVariable
     name="heart.tau_sys"
-    valueReference="320"
+    valueReference="324"
     description="duration of systole"
     variability="tunable"
     causality="calculatedParameter"
@@ -3554,7 +3561,7 @@
   <!-- Index of variable = "306" -->
   <ScalarVariable
     name="heart.tau_wind0"
-    valueReference="321"
+    valueReference="325"
     description="base value for windkessel relaxation"
     variability="tunable"
     causality="calculatedParameter"
@@ -3564,7 +3571,7 @@
   <!-- Index of variable = "307" -->
   <ScalarVariable
     name="heart_S_0"
-    valueReference="322"
+    valueReference="326"
     description="base value for contractility"
     variability="tunable"
     causality="parameter"
@@ -3574,7 +3581,7 @@
   <!-- Index of variable = "308" -->
   <ScalarVariable
     name="heart_T_av"
-    valueReference="323"
+    valueReference="327"
     description="time that can pass after the beginning of a systole until the av node initiates a contraction"
     variability="tunable"
     causality="parameter"
@@ -3584,7 +3591,7 @@
   <!-- Index of variable = "309" -->
   <ScalarVariable
     name="heart_T_avc0"
-    valueReference="324"
+    valueReference="328"
     description="base value for atrioventricular conduction time"
     variability="tunable"
     causality="parameter"
@@ -3594,7 +3601,7 @@
   <!-- Index of variable = "310" -->
   <ScalarVariable
     name="heart_T_hat"
-    valueReference="325"
+    valueReference="329"
     description="if RR-Interval is shorter than this time, contractility for the next beat decreases"
     variability="tunable"
     causality="parameter"
@@ -3604,7 +3611,7 @@
   <!-- Index of variable = "311" -->
   <ScalarVariable
     name="heart_T_refrac"
-    valueReference="326"
+    valueReference="330"
     description="refractory period that has to pass until a signal from the sinus node can take effect again"
     variability="tunable"
     causality="parameter"
@@ -3614,7 +3621,7 @@
   <!-- Index of variable = "312" -->
   <ScalarVariable
     name="heart_compliance"
-    valueReference="327"
+    valueReference="331"
     description="arterial compliance in ml/mmHg"
     variability="tunable"
     causality="parameter"
@@ -3624,7 +3631,7 @@
   <!-- Index of variable = "313" -->
   <ScalarVariable
     name="heart_initial_S"
-    valueReference="328"
+    valueReference="332"
     description="initial value for contractility"
     variability="tunable"
     causality="parameter"
@@ -3634,7 +3641,7 @@
   <!-- Index of variable = "314" -->
   <ScalarVariable
     name="heart_initial_T"
-    valueReference="329"
+    valueReference="333"
     description="initial value for T"
     variability="tunable"
     causality="parameter"
@@ -3644,7 +3651,7 @@
   <!-- Index of variable = "315" -->
   <ScalarVariable
     name="heart_initial_T_avc"
-    valueReference="330"
+    valueReference="334"
     description="initial value for atrioventricular conduction delay"
     variability="tunable"
     causality="parameter"
@@ -3654,7 +3661,7 @@
   <!-- Index of variable = "316" -->
   <ScalarVariable
     name="heart_initial_t_last"
-    valueReference="331"
+    valueReference="335"
     description="initial value for last ventricular contraction time"
     variability="tunable"
     causality="calculatedParameter"
@@ -3664,7 +3671,7 @@
   <!-- Index of variable = "317" -->
   <ScalarVariable
     name="heart_k_S_mresp"
-    valueReference="332"
+    valueReference="336"
     description="sensitivity of contractility to mechanical pressure from respiration"
     variability="tunable"
     causality="parameter"
@@ -3674,7 +3681,7 @@
   <!-- Index of variable = "318" -->
   <ScalarVariable
     name="heart_k_S_vNe"
-    valueReference="333"
+    valueReference="337"
     description="sensitivity of contractility to Norepinephrine concentration in the ventricles"
     variability="tunable"
     causality="parameter"
@@ -3684,7 +3691,7 @@
   <!-- Index of variable = "319" -->
   <ScalarVariable
     name="heart_k_avc_t"
-    valueReference="334"
+    valueReference="338"
     description="sensitivity of the atrioventricular conduction time to the time passed since the last ventricular conduction"
     variability="tunable"
     causality="parameter"
@@ -3694,7 +3701,7 @@
   <!-- Index of variable = "320" -->
   <ScalarVariable
     name="heart_k_wind_wNe"
-    valueReference="335"
+    valueReference="339"
     description="sensitivity of windkessel relaxation to Norepinephrine in Windkesel arteries"
     variability="tunable"
     causality="parameter"
@@ -3704,7 +3711,7 @@
   <!-- Index of variable = "321" -->
   <ScalarVariable
     name="heart_p_wind0"
-    valueReference="336"
+    valueReference="340"
     description="minimum blood pressure that remains even if the heart would completely cease to beat"
     variability="tunable"
     causality="parameter"
@@ -3714,7 +3721,7 @@
   <!-- Index of variable = "322" -->
   <ScalarVariable
     name="heart_r_noise_last"
-    valueReference="337"
+    valueReference="341"
     description="how much of heart period noise is kept between beats"
     variability="tunable"
     causality="parameter"
@@ -3724,7 +3731,7 @@
   <!-- Index of variable = "323" -->
   <ScalarVariable
     name="heart_sigma_T"
-    valueReference="338"
+    valueReference="342"
     description="sigma for gaussian noise for heart period fluctuations"
     variability="tunable"
     causality="parameter"
@@ -3734,7 +3741,7 @@
   <!-- Index of variable = "324" -->
   <ScalarVariable
     name="heart_tau_avc"
-    valueReference="339"
+    valueReference="343"
     description="reference value for atrioventricular conduction time"
     variability="tunable"
     causality="parameter"
@@ -3744,7 +3751,7 @@
   <!-- Index of variable = "325" -->
   <ScalarVariable
     name="heart_tau_sys"
-    valueReference="340"
+    valueReference="344"
     description="duration of systole"
     variability="tunable"
     causality="parameter"
@@ -3754,7 +3761,7 @@
   <!-- Index of variable = "326" -->
   <ScalarVariable
     name="heart_tau_wind0"
-    valueReference="341"
+    valueReference="345"
     description="base value for windkessel relaxation"
     variability="tunable"
     causality="parameter"
@@ -3764,7 +3771,7 @@
   <!-- Index of variable = "327" -->
   <ScalarVariable
     name="initial_p"
-    valueReference="342"
+    valueReference="346"
     description="initial blood pressure"
     variability="tunable"
     causality="parameter"
@@ -3774,7 +3781,7 @@
   <!-- Index of variable = "328" -->
   <ScalarVariable
     name="initial_sAc"
-    valueReference="343"
+    valueReference="347"
     description="initial postsynaptic concentration of Acetylcholine at the sinus node"
     variability="tunable"
     causality="parameter"
@@ -3784,7 +3791,7 @@
   <!-- Index of variable = "329" -->
   <ScalarVariable
     name="initial_sNe"
-    valueReference="344"
+    valueReference="348"
     description="initial postsynaptic concentration of Norepinephrine at the sinus node"
     variability="tunable"
     causality="parameter"
@@ -3794,7 +3801,7 @@
   <!-- Index of variable = "330" -->
   <ScalarVariable
     name="initial_vNe"
-    valueReference="345"
+    valueReference="349"
     description="initial vascular concentration of Norepinephrine at the ventricles"
     variability="tunable"
     causality="parameter"
@@ -3804,7 +3811,7 @@
   <!-- Index of variable = "331" -->
   <ScalarVariable
     name="initial_wNe"
-    valueReference="346"
+    valueReference="350"
     description="initial vascular concentration of Norepinephrine at the Windkesel arteries"
     variability="tunable"
     causality="parameter"
@@ -3814,7 +3821,7 @@
   <!-- Index of variable = "332" -->
   <ScalarVariable
     name="lung.T_r0"
-    valueReference="347"
+    valueReference="351"
     description="respiratory base period"
     variability="tunable"
     causality="calculatedParameter"
@@ -3823,28 +3830,29 @@
   </ScalarVariable>
   <!-- Index of variable = "333" -->
   <ScalarVariable
-    name="lung.T_r_fluct.generator.sigma"
-    valueReference="348"
+    name="lung.T_r_fluct.generator.mu"
+    valueReference="352"
+    description="Expectation (mean) value of the normal distribution"
     variability="tunable"
-    causality="calculatedParameter"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.0"/>
   </ScalarVariable>
   <!-- Index of variable = "334" -->
   <ScalarVariable
-    name="lung.T_r_fluct.r_last1"
-    valueReference="349"
-    description="ratio of last difference that is kept"
-    variability="tunable"
+    name="lung.T_r_fluct.generator.samplePeriod"
+    valueReference="353"
+    description="Period for sampling the raw random numbers"
+    variability="fixed"
     causality="calculatedParameter"
     >
-    <Real/>
+    <Real unit="s"/>
   </ScalarVariable>
   <!-- Index of variable = "335" -->
   <ScalarVariable
-    name="lung.T_r_fluct.r_last2"
-    valueReference="350"
-    description="ratio of second last difference that is kept"
+    name="lung.T_r_fluct.generator.sigma"
+    valueReference="354"
+    description="Standard deviation of the normal distribution"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -3852,28 +3860,29 @@
   </ScalarVariable>
   <!-- Index of variable = "336" -->
   <ScalarVariable
-    name="lung.T_r_fluct.samplePeriod"
-    valueReference="351"
-    variability="tunable"
-    causality="parameter"
+    name="lung.T_r_fluct.generator.startTime"
+    valueReference="355"
+    description="Start time for sampling the raw random numbers"
+    variability="fixed"
+    causality="calculatedParameter"
     >
-    <Real start="0.1001"/>
+    <Real unit="s"/>
   </ScalarVariable>
   <!-- Index of variable = "337" -->
   <ScalarVariable
-    name="lung.T_r_fluct.sigma"
-    valueReference="352"
-    description="sigma of gaussian"
+    name="lung.T_r_fluct.generator.y_off"
+    valueReference="356"
+    description="y = y_off if enableNoise=false (or time&lt;startTime, see below)"
     variability="tunable"
-    causality="calculatedParameter"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.0"/>
   </ScalarVariable>
   <!-- Index of variable = "338" -->
   <ScalarVariable
-    name="lung.r_noise_last1"
-    valueReference="353"
-    description="ratio of last noise value that is kept"
+    name="lung.T_r_fluct.r_last1"
+    valueReference="357"
+    description="ratio of last difference that is kept"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -3881,9 +3890,9 @@
   </ScalarVariable>
   <!-- Index of variable = "339" -->
   <ScalarVariable
-    name="lung.r_noise_last2"
-    valueReference="354"
-    description="ratio of second last noise value that is kept"
+    name="lung.T_r_fluct.r_last2"
+    valueReference="358"
+    description="ratio of second last difference that is kept"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -3891,19 +3900,18 @@
   </ScalarVariable>
   <!-- Index of variable = "340" -->
   <ScalarVariable
-    name="lung.r_start"
-    valueReference="355"
-    description="respiratory phase shift in seconds"
-    variability="tunable"
-    causality="calculatedParameter"
+    name="lung.T_r_fluct.samplePeriod"
+    valueReference="359"
+    variability="fixed"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.1001"/>
   </ScalarVariable>
   <!-- Index of variable = "341" -->
   <ScalarVariable
-    name="lung.sigma_T_r"
-    valueReference="356"
-    description="sigma for gaussian noise for respiratory phase fluctuations"
+    name="lung.T_r_fluct.sigma"
+    valueReference="360"
+    description="sigma of gaussian"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -3911,119 +3919,119 @@
   </ScalarVariable>
   <!-- Index of variable = "342" -->
   <ScalarVariable
+    name="lung.r_noise_last1"
+    valueReference="361"
+    description="ratio of last noise value that is kept"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "343" -->
+  <ScalarVariable
+    name="lung.r_noise_last2"
+    valueReference="362"
+    description="ratio of second last noise value that is kept"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "344" -->
+  <ScalarVariable
+    name="lung.r_start"
+    valueReference="363"
+    description="respiratory phase shift in seconds"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "345" -->
+  <ScalarVariable
+    name="lung.sigma_T_r"
+    valueReference="364"
+    description="sigma for gaussian noise for respiratory phase fluctuations"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "346" -->
+  <ScalarVariable
     name="lung_T_r0"
-    valueReference="357"
+    valueReference="365"
     description="respiratory period"
     variability="tunable"
     causality="parameter"
     >
     <Real start="4.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "343" -->
+  <!-- Index of variable = "347" -->
   <ScalarVariable
     name="lung_r_noise_last1"
-    valueReference="358"
+    valueReference="366"
     description="ratio of last noise value that is kept"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.5"/>
   </ScalarVariable>
-  <!-- Index of variable = "344" -->
+  <!-- Index of variable = "348" -->
   <ScalarVariable
     name="lung_r_noise_last2"
-    valueReference="359"
+    valueReference="367"
     description="ratio of second last noise value that is kept"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.25"/>
   </ScalarVariable>
-  <!-- Index of variable = "345" -->
+  <!-- Index of variable = "349" -->
   <ScalarVariable
     name="lung_r_start"
-    valueReference="360"
+    valueReference="368"
     description="respiratory phase shift in seconds"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.16"/>
   </ScalarVariable>
-  <!-- Index of variable = "346" -->
+  <!-- Index of variable = "350" -->
   <ScalarVariable
     name="lung_sigma_T_r"
-    valueReference="361"
+    valueReference="369"
     description="sigma for gaussian noise for respiratory phase fluctuations"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.2"/>
   </ScalarVariable>
-  <!-- Index of variable = "347" -->
+  <!-- Index of variable = "351" -->
   <ScalarVariable
     name="para.base_activity"
-    valueReference="362"
+    valueReference="370"
     description="base activity of the nervous system"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "348" -->
+  <!-- Index of variable = "352" -->
   <ScalarVariable
     name="para.k_baro_resp"
-    valueReference="363"
+    valueReference="371"
     description="sensitivity to correlated signal of baroreceptors and respiratory neurons"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "349" -->
-  <ScalarVariable
-    name="para.k_resp"
-    valueReference="364"
-    description="sensitivity to respiratory neurons"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "350" -->
-  <ScalarVariable
-    name="para_base_activity"
-    valueReference="365"
-    description="base activity of the parasympathetic nervous system"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="10.0"/>
-  </ScalarVariable>
-  <!-- Index of variable = "351" -->
-  <ScalarVariable
-    name="para_k_baro_resp"
-    valueReference="366"
-    description="sensitivity of parasympathetic system to correlated signal of baroreceptors and respiratory neurons"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.38"/>
-  </ScalarVariable>
-  <!-- Index of variable = "352" -->
-  <ScalarVariable
-    name="para_k_resp"
-    valueReference="367"
-    description="sensitivity of parasympathetic system to respiratory neurons"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="30.0"/>
-  </ScalarVariable>
   <!-- Index of variable = "353" -->
   <ScalarVariable
-    name="sAc.initialConcentration"
-    valueReference="368"
-    description="Initial neurotransmitter concentration"
+    name="para.k_resp"
+    valueReference="372"
+    description="sensitivity to respiratory neurons"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4031,89 +4039,89 @@
   </ScalarVariable>
   <!-- Index of variable = "354" -->
   <ScalarVariable
+    name="para_base_activity"
+    valueReference="373"
+    description="base activity of the parasympathetic nervous system"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="10.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "355" -->
+  <ScalarVariable
+    name="para_k_baro_resp"
+    valueReference="374"
+    description="sensitivity of parasympathetic system to correlated signal of baroreceptors and respiratory neurons"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="0.38"/>
+  </ScalarVariable>
+  <!-- Index of variable = "356" -->
+  <ScalarVariable
+    name="para_k_resp"
+    valueReference="375"
+    description="sensitivity of parasympathetic system to respiratory neurons"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="30.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "357" -->
+  <ScalarVariable
+    name="sAc.initialConcentration"
+    valueReference="376"
+    description="Initial neurotransmitter concentration"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "358" -->
+  <ScalarVariable
     name="sAcRelease.delay_ex"
-    valueReference="369"
+    valueReference="377"
     description="time until excitatory signal triggers substance release"
     variability="fixed"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "355" -->
+  <!-- Index of variable = "359" -->
   <ScalarVariable
     name="sAcRelease.delay_in"
-    valueReference="370"
+    valueReference="378"
     description="time until inhibitory signal is recognized"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.4"/>
   </ScalarVariable>
-  <!-- Index of variable = "356" -->
+  <!-- Index of variable = "360" -->
   <ScalarVariable
     name="sAcRelease.k_ex"
-    valueReference="371"
+    valueReference="379"
     description="scaling factor for excitatory influence"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "357" -->
+  <!-- Index of variable = "361" -->
   <ScalarVariable
     name="sAcRelease.k_in"
-    valueReference="372"
+    valueReference="380"
     description="scaling factor for inhibitory influence"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.006"/>
   </ScalarVariable>
-  <!-- Index of variable = "358" -->
-  <ScalarVariable
-    name="sAcRelease.tau"
-    valueReference="373"
-    description="time until concentration drops to zero without any nervous signal"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "359" -->
-  <ScalarVariable
-    name="sAc_delay_ex"
-    valueReference="374"
-    description="time until excitatory signal of parasympathetic system triggers release of sinoatrial Acetylcholine"
-    variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "360" -->
-  <ScalarVariable
-    name="sAc_k_ex"
-    valueReference="375"
-    description="scaling factor for excitatory influence of parasympathetic system on sinoatrial concentration of Acetylcholine"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.005"/>
-  </ScalarVariable>
-  <!-- Index of variable = "361" -->
-  <ScalarVariable
-    name="sAc_tau"
-    valueReference="376"
-    description="time until concentration of Acetylcholine at the sinus node drops to zero without any nervous signal"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.05"/>
-  </ScalarVariable>
   <!-- Index of variable = "362" -->
   <ScalarVariable
-    name="sNe.initialConcentration"
-    valueReference="377"
-    description="Initial neurotransmitter concentration"
+    name="sAcRelease.tau"
+    valueReference="381"
+    description="time until concentration drops to zero without any nervous signal"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4121,9 +4129,9 @@
   </ScalarVariable>
   <!-- Index of variable = "363" -->
   <ScalarVariable
-    name="sNeRelease.delay_ex"
-    valueReference="378"
-    description="time until excitatory signal triggers substance release"
+    name="sAc_delay_ex"
+    valueReference="382"
+    description="time until excitatory signal of parasympathetic system triggers release of sinoatrial Acetylcholine"
     variability="fixed"
     causality="calculatedParameter"
     >
@@ -4131,29 +4139,29 @@
   </ScalarVariable>
   <!-- Index of variable = "364" -->
   <ScalarVariable
-    name="sNeRelease.delay_in"
-    valueReference="379"
-    description="time until inhibitory signal is recognized"
-    variability="fixed"
-    causality="calculatedParameter"
+    name="sAc_k_ex"
+    valueReference="383"
+    description="scaling factor for excitatory influence of parasympathetic system on sinoatrial concentration of Acetylcholine"
+    variability="tunable"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.005"/>
   </ScalarVariable>
   <!-- Index of variable = "365" -->
   <ScalarVariable
-    name="sNeRelease.k_ex"
-    valueReference="380"
-    description="scaling factor for excitatory influence"
+    name="sAc_tau"
+    valueReference="384"
+    description="time until concentration of Acetylcholine at the sinus node drops to zero without any nervous signal"
     variability="tunable"
-    causality="calculatedParameter"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.05"/>
   </ScalarVariable>
   <!-- Index of variable = "366" -->
   <ScalarVariable
-    name="sNeRelease.k_in"
-    valueReference="381"
-    description="scaling factor for inhibitory influence"
+    name="sNe.initialConcentration"
+    valueReference="385"
+    description="Initial neurotransmitter concentration"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4161,107 +4169,109 @@
   </ScalarVariable>
   <!-- Index of variable = "367" -->
   <ScalarVariable
-    name="sNeRelease.tau"
-    valueReference="382"
-    description="time until concentration drops to zero without any nervous signal"
-    variability="tunable"
+    name="sNeRelease.delay_ex"
+    valueReference="386"
+    description="time until excitatory signal triggers substance release"
+    variability="fixed"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
   <!-- Index of variable = "368" -->
   <ScalarVariable
+    name="sNeRelease.delay_in"
+    valueReference="387"
+    description="time until inhibitory signal is recognized"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "369" -->
+  <ScalarVariable
+    name="sNeRelease.k_ex"
+    valueReference="388"
+    description="scaling factor for excitatory influence"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "370" -->
+  <ScalarVariable
+    name="sNeRelease.k_in"
+    valueReference="389"
+    description="scaling factor for inhibitory influence"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "371" -->
+  <ScalarVariable
+    name="sNeRelease.tau"
+    valueReference="390"
+    description="time until concentration drops to zero without any nervous signal"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "372" -->
+  <ScalarVariable
     name="sNe_delay_ex"
-    valueReference="383"
+    valueReference="391"
     description="time until excitatory signal from sympathetic system triggers release of sinoatrial Norepinephrine"
     variability="fixed"
     causality="parameter"
     >
     <Real start="2.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "369" -->
+  <!-- Index of variable = "373" -->
   <ScalarVariable
     name="sNe_delay_in"
-    valueReference="384"
+    valueReference="392"
     description="time until inhibitory signal from parasympathetic system is recognized at the sinus node"
     variability="fixed"
     causality="parameter"
     >
     <Real start="0.4"/>
   </ScalarVariable>
-  <!-- Index of variable = "370" -->
+  <!-- Index of variable = "374" -->
   <ScalarVariable
     name="sNe_k_ex"
-    valueReference="385"
+    valueReference="393"
     description="scaling factor for excitatory influence of sympathetic system on sinoatrial concentration of Norepinephrine"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.014"/>
   </ScalarVariable>
-  <!-- Index of variable = "371" -->
+  <!-- Index of variable = "375" -->
   <ScalarVariable
     name="sNe_k_in"
-    valueReference="386"
+    valueReference="394"
     description="scaling factor for inhibitory influence of parasympathetic system on sinoatrial concentration of Norepinephrine"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.006"/>
   </ScalarVariable>
-  <!-- Index of variable = "372" -->
+  <!-- Index of variable = "376" -->
   <ScalarVariable
     name="sNe_tau"
-    valueReference="387"
+    valueReference="395"
     description="time until concentration drops to zero without any nervous signal"
     variability="tunable"
     causality="parameter"
     >
     <Real start="2.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "373" -->
-  <ScalarVariable
-    name="sinus.T_0"
-    valueReference="388"
-    description="heart period for denervated heart"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "374" -->
-  <ScalarVariable
-    name="sinus.T_fluct.generator.sigma"
-    valueReference="389"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "375" -->
-  <ScalarVariable
-    name="sinus.T_fluct.r_last"
-    valueReference="390"
-    description="ratio of last difference that is kept"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "376" -->
-  <ScalarVariable
-    name="sinus.T_fluct.samplePeriod"
-    valueReference="391"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.1001"/>
-  </ScalarVariable>
   <!-- Index of variable = "377" -->
   <ScalarVariable
-    name="sinus.T_fluct.sigma"
-    valueReference="392"
-    description="sigma of gaussian"
+    name="sinus.T_0"
+    valueReference="396"
+    description="heart period for denervated heart"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4269,29 +4279,29 @@
   </ScalarVariable>
   <!-- Index of variable = "378" -->
   <ScalarVariable
-    name="sinus.k_sAc"
-    valueReference="393"
-    description="sensitivity of sinus node to concentration of Acetylcholine"
+    name="sinus.T_fluct.generator.mu"
+    valueReference="397"
+    description="Expectation (mean) value of the normal distribution"
     variability="tunable"
-    causality="calculatedParameter"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.0"/>
   </ScalarVariable>
   <!-- Index of variable = "379" -->
   <ScalarVariable
-    name="sinus.k_sNe"
-    valueReference="394"
-    description="sensitivity of sinus node to concentration of Norepinephrine"
-    variability="tunable"
+    name="sinus.T_fluct.generator.samplePeriod"
+    valueReference="398"
+    description="Period for sampling the raw random numbers"
+    variability="fixed"
     causality="calculatedParameter"
     >
-    <Real/>
+    <Real unit="s"/>
   </ScalarVariable>
   <!-- Index of variable = "380" -->
   <ScalarVariable
-    name="sinus.r_noise_last"
-    valueReference="396"
-    description="how much of medullary noise is kept between signals"
+    name="sinus.T_fluct.generator.sigma"
+    valueReference="399"
+    description="Standard deviation of the normal distribution"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4299,69 +4309,68 @@
   </ScalarVariable>
   <!-- Index of variable = "381" -->
   <ScalarVariable
-    name="sinus.sigma_T_0"
-    valueReference="397"
-    description="sigma for gaussian noise for fluctuations in medulla activity"
+    name="sinus.T_fluct.generator.startTime"
+    valueReference="400"
+    description="Start time for sampling the raw random numbers"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Real unit="s"/>
+  </ScalarVariable>
+  <!-- Index of variable = "382" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.y_off"
+    valueReference="401"
+    description="y = y_off if enableNoise=false (or time&lt;startTime, see below)"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="0.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "383" -->
+  <ScalarVariable
+    name="sinus.T_fluct.r_last"
+    valueReference="402"
+    description="ratio of last difference that is kept"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "382" -->
-  <ScalarVariable
-    name="sinus_T_0"
-    valueReference="398"
-    description="heart period for denervated heart"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.9"/>
-  </ScalarVariable>
-  <!-- Index of variable = "383" -->
-  <ScalarVariable
-    name="sinus_k_sAc"
-    valueReference="399"
-    description="sensitivity of sinus node to concentration of Acetylcholine"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.2"/>
-  </ScalarVariable>
   <!-- Index of variable = "384" -->
   <ScalarVariable
-    name="sinus_k_sNe"
-    valueReference="400"
-    description="sensitivity of sinus node to concentration of Norepinephrine"
-    variability="tunable"
+    name="sinus.T_fluct.samplePeriod"
+    valueReference="403"
+    variability="fixed"
     causality="parameter"
     >
-    <Real start="0.6"/>
+    <Real start="0.1001"/>
   </ScalarVariable>
   <!-- Index of variable = "385" -->
   <ScalarVariable
-    name="sinus_r_noise_last"
-    valueReference="401"
-    description="how much of medullary noise is kept between signals"
+    name="sinus.T_fluct.sigma"
+    valueReference="404"
+    description="sigma of gaussian"
     variability="tunable"
-    causality="parameter"
+    causality="calculatedParameter"
     >
-    <Real start="0.9"/>
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "386" -->
   <ScalarVariable
-    name="sinus_sigma_T_0"
-    valueReference="402"
-    description="sigma for gaussian noise for fluctuations in medulla activity"
+    name="sinus.k_sAc"
+    valueReference="405"
+    description="sensitivity of sinus node to concentration of Acetylcholine"
     variability="tunable"
-    causality="parameter"
+    causality="calculatedParameter"
     >
-    <Real start="0.02"/>
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "387" -->
   <ScalarVariable
-    name="sym.base_activity"
-    valueReference="403"
-    description="base activity of the nervous system"
+    name="sinus.k_sNe"
+    valueReference="406"
+    description="sensitivity of sinus node to concentration of Norepinephrine"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4369,9 +4378,9 @@
   </ScalarVariable>
   <!-- Index of variable = "388" -->
   <ScalarVariable
-    name="sym.k_baro_resp"
-    valueReference="404"
-    description="sensitivity to correlated signal of baroreceptors and respiratory neurons"
+    name="sinus.r_noise_last"
+    valueReference="408"
+    description="how much of medullary noise is kept between signals"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4379,9 +4388,9 @@
   </ScalarVariable>
   <!-- Index of variable = "389" -->
   <ScalarVariable
-    name="sym.k_resp"
-    valueReference="405"
-    description="sensitivity to respiratory neurons"
+    name="sinus.sigma_T_0"
+    valueReference="409"
+    description="sigma for gaussian noise for fluctuations in medulla activity"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4389,69 +4398,69 @@
   </ScalarVariable>
   <!-- Index of variable = "390" -->
   <ScalarVariable
-    name="sym_base_activity"
-    valueReference="406"
-    description="base activity of the sympathetic nervous system"
+    name="sinus_T_0"
+    valueReference="410"
+    description="heart period for denervated heart"
     variability="tunable"
     causality="parameter"
     >
-    <Real start="50.0"/>
+    <Real start="0.9"/>
   </ScalarVariable>
   <!-- Index of variable = "391" -->
   <ScalarVariable
-    name="sym_k_baro_resp"
-    valueReference="407"
-    description="sensitivity of sympathetic system to correlated signal of baroreceptors and respiratory neurons"
+    name="sinus_k_sAc"
+    valueReference="411"
+    description="sensitivity of sinus node to concentration of Acetylcholine"
     variability="tunable"
     causality="parameter"
     >
-    <Real start="0.38"/>
+    <Real start="0.2"/>
   </ScalarVariable>
   <!-- Index of variable = "392" -->
   <ScalarVariable
-    name="sym_k_resp"
-    valueReference="408"
-    description="sensitivity of sympathetic system to respiratory neurons"
+    name="sinus_k_sNe"
+    valueReference="412"
+    description="sensitivity of sinus node to concentration of Norepinephrine"
     variability="tunable"
     causality="parameter"
     >
-    <Real start="30.0"/>
+    <Real start="0.6"/>
   </ScalarVariable>
   <!-- Index of variable = "393" -->
   <ScalarVariable
-    name="vNe.initialConcentration"
-    valueReference="409"
-    description="Initial hormone concentration"
+    name="sinus_r_noise_last"
+    valueReference="413"
+    description="how much of medullary noise is kept between signals"
     variability="tunable"
-    causality="calculatedParameter"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.9"/>
   </ScalarVariable>
   <!-- Index of variable = "394" -->
   <ScalarVariable
-    name="vNeRelease.delay_ex"
-    valueReference="410"
-    description="time until excitatory signal triggers substance release"
-    variability="fixed"
-    causality="calculatedParameter"
+    name="sinus_sigma_T_0"
+    valueReference="414"
+    description="sigma for gaussian noise for fluctuations in medulla activity"
+    variability="tunable"
+    causality="parameter"
     >
-    <Real/>
+    <Real start="0.02"/>
   </ScalarVariable>
   <!-- Index of variable = "395" -->
   <ScalarVariable
-    name="vNeRelease.delay_in"
-    valueReference="411"
-    description="time until inhibitory signal is recognized"
-    variability="fixed"
+    name="sym.base_activity"
+    valueReference="415"
+    description="base activity of the nervous system"
+    variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
   <!-- Index of variable = "396" -->
   <ScalarVariable
-    name="vNeRelease.k_ex"
-    valueReference="412"
-    description="scaling factor for excitatory influence"
+    name="sym.k_baro_resp"
+    valueReference="416"
+    description="sensitivity to correlated signal of baroreceptors and respiratory neurons"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4459,9 +4468,9 @@
   </ScalarVariable>
   <!-- Index of variable = "397" -->
   <ScalarVariable
-    name="vNeRelease.k_in"
-    valueReference="413"
-    description="scaling factor for inhibitory influence"
+    name="sym.k_resp"
+    valueReference="417"
+    description="sensitivity to respiratory neurons"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4469,69 +4478,69 @@
   </ScalarVariable>
   <!-- Index of variable = "398" -->
   <ScalarVariable
-    name="vNeRelease.tau"
-    valueReference="414"
-    description="time until concentration drops to zero without any nervous signal"
+    name="sym_base_activity"
+    valueReference="418"
+    description="base activity of the sympathetic nervous system"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="50.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "399" -->
+  <ScalarVariable
+    name="sym_k_baro_resp"
+    valueReference="419"
+    description="sensitivity of sympathetic system to correlated signal of baroreceptors and respiratory neurons"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="0.38"/>
+  </ScalarVariable>
+  <!-- Index of variable = "400" -->
+  <ScalarVariable
+    name="sym_k_resp"
+    valueReference="420"
+    description="sensitivity of sympathetic system to respiratory neurons"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="30.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "401" -->
+  <ScalarVariable
+    name="vNe.initialConcentration"
+    valueReference="421"
+    description="Initial hormone concentration"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "399" -->
-  <ScalarVariable
-    name="vNe_delay_ex"
-    valueReference="415"
-    description="time until excitatory signal from sympathetic system triggers release of ventricular Norepinephrine"
-    variability="fixed"
-    causality="parameter"
-    >
-    <Real start="2.0"/>
-  </ScalarVariable>
-  <!-- Index of variable = "400" -->
-  <ScalarVariable
-    name="vNe_delay_in"
-    valueReference="416"
-    description="time until inhibitory signal from parasympathetic system is recognized at the ventricles"
-    variability="fixed"
-    causality="parameter"
-    >
-    <Real start="0.4"/>
-  </ScalarVariable>
-  <!-- Index of variable = "401" -->
-  <ScalarVariable
-    name="vNe_k_ex"
-    valueReference="417"
-    description="scaling factor for excitatory influence of sympathetic system on ventricular concentration of Norepinephrine"
-    variability="tunable"
-    causality="parameter"
-    >
-    <Real start="0.014"/>
-  </ScalarVariable>
   <!-- Index of variable = "402" -->
   <ScalarVariable
-    name="vNe_k_in"
-    valueReference="418"
-    description="scaling factor for inhibitory influence of parasympathetic system on ventricular concentration of Norepinephrine"
-    variability="tunable"
-    causality="parameter"
+    name="vNeRelease.delay_ex"
+    valueReference="422"
+    description="time until excitatory signal triggers substance release"
+    variability="fixed"
+    causality="calculatedParameter"
     >
-    <Real start="0.006"/>
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "403" -->
   <ScalarVariable
-    name="vNe_tau"
-    valueReference="419"
-    description="time until concentration of Norepinephrine at the sinus node drops to zero without any nervous signal"
-    variability="tunable"
-    causality="parameter"
+    name="vNeRelease.delay_in"
+    valueReference="423"
+    description="time until inhibitory signal is recognized"
+    variability="fixed"
+    causality="calculatedParameter"
     >
-    <Real start="4.0"/>
+    <Real/>
   </ScalarVariable>
   <!-- Index of variable = "404" -->
   <ScalarVariable
-    name="wNe.initialConcentration"
-    valueReference="420"
-    description="Initial hormone concentration"
+    name="vNeRelease.k_ex"
+    valueReference="424"
+    description="scaling factor for excitatory influence"
     variability="tunable"
     causality="calculatedParameter"
     >
@@ -4539,105 +4548,185 @@
   </ScalarVariable>
   <!-- Index of variable = "405" -->
   <ScalarVariable
-    name="wNeRelease.delay_ex"
-    valueReference="421"
-    description="time until excitatory signal triggers substance release"
-    variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "406" -->
-  <ScalarVariable
-    name="wNeRelease.delay_in"
-    valueReference="422"
-    description="time until inhibitory signal is recognized"
-    variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "407" -->
-  <ScalarVariable
-    name="wNeRelease.k_ex"
-    valueReference="423"
-    description="scaling factor for excitatory influence"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Real/>
-  </ScalarVariable>
-  <!-- Index of variable = "408" -->
-  <ScalarVariable
-    name="wNeRelease.k_in"
-    valueReference="424"
+    name="vNeRelease.k_in"
+    valueReference="425"
     description="scaling factor for inhibitory influence"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "409" -->
+  <!-- Index of variable = "406" -->
   <ScalarVariable
-    name="wNeRelease.tau"
-    valueReference="425"
+    name="vNeRelease.tau"
+    valueReference="426"
     description="time until concentration drops to zero without any nervous signal"
     variability="tunable"
     causality="calculatedParameter"
     >
     <Real/>
   </ScalarVariable>
+  <!-- Index of variable = "407" -->
+  <ScalarVariable
+    name="vNe_delay_ex"
+    valueReference="427"
+    description="time until excitatory signal from sympathetic system triggers release of ventricular Norepinephrine"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Real start="2.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "408" -->
+  <ScalarVariable
+    name="vNe_delay_in"
+    valueReference="428"
+    description="time until inhibitory signal from parasympathetic system is recognized at the ventricles"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Real start="0.4"/>
+  </ScalarVariable>
+  <!-- Index of variable = "409" -->
+  <ScalarVariable
+    name="vNe_k_ex"
+    valueReference="429"
+    description="scaling factor for excitatory influence of sympathetic system on ventricular concentration of Norepinephrine"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="0.014"/>
+  </ScalarVariable>
   <!-- Index of variable = "410" -->
   <ScalarVariable
+    name="vNe_k_in"
+    valueReference="430"
+    description="scaling factor for inhibitory influence of parasympathetic system on ventricular concentration of Norepinephrine"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="0.006"/>
+  </ScalarVariable>
+  <!-- Index of variable = "411" -->
+  <ScalarVariable
+    name="vNe_tau"
+    valueReference="431"
+    description="time until concentration of Norepinephrine at the sinus node drops to zero without any nervous signal"
+    variability="tunable"
+    causality="parameter"
+    >
+    <Real start="4.0"/>
+  </ScalarVariable>
+  <!-- Index of variable = "412" -->
+  <ScalarVariable
+    name="wNe.initialConcentration"
+    valueReference="432"
+    description="Initial hormone concentration"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "413" -->
+  <ScalarVariable
+    name="wNeRelease.delay_ex"
+    valueReference="433"
+    description="time until excitatory signal triggers substance release"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "414" -->
+  <ScalarVariable
+    name="wNeRelease.delay_in"
+    valueReference="434"
+    description="time until inhibitory signal is recognized"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "415" -->
+  <ScalarVariable
+    name="wNeRelease.k_ex"
+    valueReference="435"
+    description="scaling factor for excitatory influence"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "416" -->
+  <ScalarVariable
+    name="wNeRelease.k_in"
+    valueReference="436"
+    description="scaling factor for inhibitory influence"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "417" -->
+  <ScalarVariable
+    name="wNeRelease.tau"
+    valueReference="437"
+    description="time until concentration drops to zero without any nervous signal"
+    variability="tunable"
+    causality="calculatedParameter"
+    >
+    <Real/>
+  </ScalarVariable>
+  <!-- Index of variable = "418" -->
+  <ScalarVariable
     name="wNe_delay_ex"
-    valueReference="426"
+    valueReference="438"
     description="time until excitatory signal from sympathetic system triggers release of Norepinephrine at the Windkessel arteries"
     variability="fixed"
     causality="parameter"
     >
     <Real start="3.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "411" -->
+  <!-- Index of variable = "419" -->
   <ScalarVariable
     name="wNe_delay_in"
-    valueReference="427"
+    valueReference="439"
     description="time until inhibitory signal from parasympathetic system is recognized at the Windkessel arteries"
     variability="fixed"
     causality="parameter"
     >
     <Real start="0.4"/>
   </ScalarVariable>
-  <!-- Index of variable = "412" -->
+  <!-- Index of variable = "420" -->
   <ScalarVariable
     name="wNe_k_ex"
-    valueReference="428"
+    valueReference="440"
     description="scaling factor for excitatory influence of sympathetic system on concentration of Norepinephrine in the Windkessel arteries"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.014"/>
   </ScalarVariable>
-  <!-- Index of variable = "413" -->
+  <!-- Index of variable = "421" -->
   <ScalarVariable
     name="wNe_k_in"
-    valueReference="429"
+    valueReference="441"
     description="scaling factor for inhibitory influence of parasympathetic system on concentration of Norepinephrine in the Windkessel arteries"
     variability="tunable"
     causality="parameter"
     >
     <Real start="0.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "414" -->
+  <!-- Index of variable = "422" -->
   <ScalarVariable
     name="wNe_tau"
-    valueReference="430"
+    valueReference="442"
     description="time until concentration of Norepinephrine at the windkessel Arteries drops to zero without any nervous signal"
     variability="tunable"
     causality="parameter"
     >
     <Real start="4.0"/>
   </ScalarVariable>
-  <!-- Index of variable = "415" -->
+  <!-- Index of variable = "423" -->
   <ScalarVariable
     name="der(heart.vNe.concentration)"
     valueReference="20"
@@ -4645,7 +4734,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "416" -->
+  <!-- Index of variable = "424" -->
   <ScalarVariable
     name="der(heart.wNe.concentration)"
     valueReference="21"
@@ -4653,7 +4742,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "417" -->
+  <!-- Index of variable = "425" -->
   <ScalarVariable
     name="der(sAcRelease.con.concentration)"
     valueReference="17"
@@ -4661,7 +4750,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "418" -->
+  <!-- Index of variable = "426" -->
   <ScalarVariable
     name="der(sNeRelease.con.concentration)"
     valueReference="18"
@@ -4669,7 +4758,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "419" -->
+  <!-- Index of variable = "427" -->
   <ScalarVariable
     name="der(sinus.sAc.concentration)"
     valueReference="17"
@@ -4677,7 +4766,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "420" -->
+  <!-- Index of variable = "428" -->
   <ScalarVariable
     name="der(sinus.sNe.concentration)"
     valueReference="18"
@@ -4685,7 +4774,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "421" -->
+  <!-- Index of variable = "429" -->
   <ScalarVariable
     name="der(vNeRelease.con.concentration)"
     valueReference="20"
@@ -4693,7 +4782,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "422" -->
+  <!-- Index of variable = "430" -->
   <ScalarVariable
     name="der(wNeRelease.con.concentration)"
     valueReference="21"
@@ -4701,7 +4790,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "423" -->
+  <!-- Index of variable = "431" -->
   <ScalarVariable
     name="baro.artery.pressure"
     valueReference="131"
@@ -4709,7 +4798,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "424" -->
+  <!-- Index of variable = "432" -->
   <ScalarVariable
     name="baro.broad.x"
     valueReference="29"
@@ -4717,7 +4806,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "425" -->
+  <!-- Index of variable = "433" -->
   <ScalarVariable
     name="baro.sat.satx"
     valueReference="29"
@@ -4725,7 +4814,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "426" -->
+  <!-- Index of variable = "434" -->
   <ScalarVariable
     name="baro.signal.activation"
     valueReference="129"
@@ -4733,7 +4822,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "427" -->
+  <!-- Index of variable = "435" -->
   <ScalarVariable
     name="heart.artery.pressure"
     valueReference="131"
@@ -4741,23 +4830,23 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "428" -->
+  <!-- Index of variable = "436" -->
   <ScalarVariable
     name="heart.artery.rate"
-    valueReference="447"
+    valueReference="459"
     description="rate of blood pressure dp/dt"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "429" -->
+  <!-- Index of variable = "437" -->
   <ScalarVariable
     name="heart.mresp.phase"
-    valueReference="448"
+    valueReference="460"
     description="Respiratory phase (0-0.5 =&gt; expiration, 0.5-1 =&gt; inspiration)"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "430" -->
+  <!-- Index of variable = "438" -->
   <ScalarVariable
     name="heart.vNe.concentration"
     valueReference="9"
@@ -4765,7 +4854,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "431" -->
+  <!-- Index of variable = "439" -->
   <ScalarVariable
     name="heart.wNe.concentration"
     valueReference="10"
@@ -4773,7 +4862,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "432" -->
+  <!-- Index of variable = "440" -->
   <ScalarVariable
     name="para.baro.activation"
     valueReference="129"
@@ -4781,7 +4870,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "433" -->
+  <!-- Index of variable = "441" -->
   <ScalarVariable
     name="para.resp.activation"
     valueReference="140"
@@ -4789,7 +4878,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "434" -->
+  <!-- Index of variable = "442" -->
   <ScalarVariable
     name="para.signal.activation"
     valueReference="148"
@@ -4797,7 +4886,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "435" -->
+  <!-- Index of variable = "443" -->
   <ScalarVariable
     name="sAcRelease.con.concentration"
     valueReference="6"
@@ -4805,15 +4894,15 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "436" -->
+  <!-- Index of variable = "444" -->
   <ScalarVariable
     name="sAcRelease.con.rate"
-    valueReference="455"
+    valueReference="467"
     description="rate of concentration change"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "437" -->
+  <!-- Index of variable = "445" -->
   <ScalarVariable
     name="sAcRelease.excitation.activation"
     valueReference="148"
@@ -4821,7 +4910,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "438" -->
+  <!-- Index of variable = "446" -->
   <ScalarVariable
     name="sNeRelease.con.concentration"
     valueReference="7"
@@ -4829,15 +4918,15 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "439" -->
+  <!-- Index of variable = "447" -->
   <ScalarVariable
     name="sNeRelease.con.rate"
-    valueReference="458"
+    valueReference="470"
     description="rate of concentration change"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "440" -->
+  <!-- Index of variable = "448" -->
   <ScalarVariable
     name="sNeRelease.excitation.activation"
     valueReference="154"
@@ -4845,7 +4934,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "441" -->
+  <!-- Index of variable = "449" -->
   <ScalarVariable
     name="sNeRelease.inhibition.activation"
     valueReference="148"
@@ -4853,7 +4942,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "442" -->
+  <!-- Index of variable = "450" -->
   <ScalarVariable
     name="sinus.sAc.concentration"
     valueReference="6"
@@ -4861,7 +4950,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "443" -->
+  <!-- Index of variable = "451" -->
   <ScalarVariable
     name="sinus.sNe.concentration"
     valueReference="7"
@@ -4869,7 +4958,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "444" -->
+  <!-- Index of variable = "452" -->
   <ScalarVariable
     name="sym.baro.activation"
     valueReference="129"
@@ -4877,7 +4966,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "445" -->
+  <!-- Index of variable = "453" -->
   <ScalarVariable
     name="sym.resp.activation"
     valueReference="140"
@@ -4885,7 +4974,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "446" -->
+  <!-- Index of variable = "454" -->
   <ScalarVariable
     name="vNeRelease.con.concentration"
     valueReference="9"
@@ -4893,15 +4982,15 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "447" -->
+  <!-- Index of variable = "455" -->
   <ScalarVariable
     name="vNeRelease.con.rate"
-    valueReference="466"
+    valueReference="478"
     description="rate of concentration change"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "448" -->
+  <!-- Index of variable = "456" -->
   <ScalarVariable
     name="vNeRelease.excitation.activation"
     valueReference="154"
@@ -4909,7 +4998,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "449" -->
+  <!-- Index of variable = "457" -->
   <ScalarVariable
     name="vNeRelease.inhibition.activation"
     valueReference="148"
@@ -4917,7 +5006,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "450" -->
+  <!-- Index of variable = "458" -->
   <ScalarVariable
     name="vNeRelease.inhibition_signal"
     valueReference="148"
@@ -4925,7 +5014,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "451" -->
+  <!-- Index of variable = "459" -->
   <ScalarVariable
     name="wNeRelease.con.concentration"
     valueReference="10"
@@ -4933,15 +5022,15 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "452" -->
+  <!-- Index of variable = "460" -->
   <ScalarVariable
     name="wNeRelease.con.rate"
-    valueReference="471"
+    valueReference="483"
     description="rate of concentration change"
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "453" -->
+  <!-- Index of variable = "461" -->
   <ScalarVariable
     name="wNeRelease.excitation.activation"
     valueReference="154"
@@ -4949,7 +5038,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "454" -->
+  <!-- Index of variable = "462" -->
   <ScalarVariable
     name="wNeRelease.inhibition.activation"
     valueReference="148"
@@ -4957,7 +5046,7 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "455" -->
+  <!-- Index of variable = "463" -->
   <ScalarVariable
     name="wNeRelease.inhibition_signal"
     valueReference="148"
@@ -4965,109 +5054,159 @@
     >
     <Real/>
   </ScalarVariable>
-  <!-- Index of variable = "456" -->
+  <!-- Index of variable = "464" -->
+  <ScalarVariable
+    name="globalSeed.fixedSeed"
+    valueReference="9"
+    description="Fixed global seed for random number generators (if useAutomaticSeed = false)"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Integer start="67867967"/>
+  </ScalarVariable>
+  <!-- Index of variable = "465" -->
+  <ScalarVariable
+    name="globalSeed.id_impure"
+    valueReference="10"
+    description="ID for impure random number generators Modelica.Math.Random.Utilities.impureXXX"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Integer/>
+  </ScalarVariable>
+  <!-- Index of variable = "466" -->
+  <ScalarVariable
+    name="globalSeed.seed"
+    valueReference="11"
+    description="Actually used global seed"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Integer/>
+  </ScalarVariable>
+  <!-- Index of variable = "467" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.generator.fixedLocalSeed"
+    valueReference="13"
+    description="Local seed (any Integer number)"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Integer start="1"/>
+  </ScalarVariable>
+  <!-- Index of variable = "468" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.generator.localSeed"
+    valueReference="14"
+    description="The actual localSeed"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Integer/>
+  </ScalarVariable>
+  <!-- Index of variable = "469" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.fixedLocalSeed"
+    valueReference="16"
+    description="Local seed (any Integer number)"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Integer start="1"/>
+  </ScalarVariable>
+  <!-- Index of variable = "470" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.localSeed"
+    valueReference="17"
+    description="The actual localSeed"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Integer/>
+  </ScalarVariable>
+  <!-- Index of variable = "471" -->
   <ScalarVariable
     name="heart.contraction.av_contraction"
-    valueReference="7"
+    valueReference="9"
     description="true when the av-node triggers a contraction"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "457" -->
+  <!-- Index of variable = "472" -->
   <ScalarVariable
     name="heart.contraction.contraction"
-    valueReference="8"
+    valueReference="10"
     description="true when a contraction is triggered"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "458" -->
+  <!-- Index of variable = "473" -->
   <ScalarVariable
     name="heart.contraction.signal_received"
-    valueReference="9"
+    valueReference="11"
     description="true, if a sinus signal has already been received since the last contraction"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "459" -->
+  <!-- Index of variable = "474" -->
   <ScalarVariable
     name="heart.contraction.signal_received_cont"
-    valueReference="10"
+    valueReference="12"
     description="expresses the same situation as signal_received, using only continuous variables (OpenModelica does not support discrete equation systems)"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "460" -->
+  <!-- Index of variable = "475" -->
   <ScalarVariable
     name="heart.contraction.sinus_contraction"
-    valueReference="11"
+    valueReference="13"
     description="true when the sinus node triggers a contraction"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "461" -->
+  <!-- Index of variable = "476" -->
   <ScalarVariable
     name="heart.systole"
-    valueReference="12"
+    valueReference="14"
     description="if true, the system is currently in a systole"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "462" -->
+  <!-- Index of variable = "477" -->
   <ScalarVariable
     name="lung.T_r_fluct.trigger"
-    valueReference="13"
+    valueReference="15"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "463" -->
+  <!-- Index of variable = "478" -->
   <ScalarVariable
     name="sinus.T_fluct.trigger"
-    valueReference="14"
+    valueReference="16"
     variability="discrete"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "464" -->
+  <!-- Index of variable = "479" -->
   <ScalarVariable
     name="baro.broadened"
-    valueReference="15"
+    valueReference="17"
     description="if true, boradening is applied to (saturated if saturated=true) baroreceptor signal"
     variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "465" -->
+  <!-- Index of variable = "480" -->
   <ScalarVariable
     name="baro.saturated"
-    valueReference="16"
-    description="if true, saturation function is applied to raw baroreceptor signal"
-    variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Boolean/>
-  </ScalarVariable>
-  <!-- Index of variable = "466" -->
-  <ScalarVariable
-    name="baro_broadened"
-    valueReference="17"
-    description="if true, boradening is applied to (saturated if baro_saturated=true) baroreceptor signal"
-    variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Boolean/>
-  </ScalarVariable>
-  <!-- Index of variable = "467" -->
-  <ScalarVariable
-    name="baro_saturated"
     valueReference="18"
     description="if true, saturation function is applied to raw baroreceptor signal"
     variability="fixed"
@@ -5075,97 +5214,197 @@
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "468" -->
+  <!-- Index of variable = "481" -->
   <ScalarVariable
-    name="lung.T_r_fluct.enableNoise"
+    name="baro_broadened"
     valueReference="19"
-    description="if false, no noise is generated and the output is 0"
-    variability="tunable"
+    description="if true, boradening is applied to (saturated if baro_saturated=true) baroreceptor signal"
+    variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "469" -->
+  <!-- Index of variable = "482" -->
   <ScalarVariable
-    name="lung.use_noise"
+    name="baro_saturated"
     valueReference="20"
-    description="use noise term?"
-    variability="tunable"
+    description="if true, saturation function is applied to raw baroreceptor signal"
+    variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "470" -->
+  <!-- Index of variable = "483" -->
   <ScalarVariable
-    name="sAcRelease.with_inhibition"
+    name="globalSeed.enableNoise"
     valueReference="21"
-    description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
+    description="= true, if noise blocks generate noise as output; = false, if they generate a constant output"
     variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "471" -->
+  <!-- Index of variable = "484" -->
   <ScalarVariable
-    name="sNeRelease.with_inhibition"
+    name="globalSeed.useAutomaticSeed"
     valueReference="22"
-    description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
+    description="= true, choose a seed by system time and process id; = false, use fixedSeed"
     variability="fixed"
-    causality="calculatedParameter"
-    >
-    <Boolean/>
-  </ScalarVariable>
-  <!-- Index of variable = "472" -->
-  <ScalarVariable
-    name="sinus.T_fluct.enableNoise"
-    valueReference="23"
-    description="if false, no noise is generated and the output is 0"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Boolean/>
-  </ScalarVariable>
-  <!-- Index of variable = "473" -->
-  <ScalarVariable
-    name="sinus.use_noise"
-    valueReference="24"
-    description="use noise term?"
-    variability="tunable"
-    causality="calculatedParameter"
-    >
-    <Boolean/>
-  </ScalarVariable>
-  <!-- Index of variable = "474" -->
-  <ScalarVariable
-    name="use_noise"
-    valueReference="25"
-    description="if true, noise is added to heart and respiratory period"
-    variability="tunable"
     causality="parameter"
     >
     <Boolean start="false"/>
   </ScalarVariable>
-  <!-- Index of variable = "475" -->
+  <!-- Index of variable = "485" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.enableNoise"
+    valueReference="23"
+    description="if false, no noise is generated and the output is 0"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "486" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.generator.enableNoise"
+    valueReference="24"
+    description="=true: y = noise, otherwise y = y_off"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "487" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.generator.useAutomaticLocalSeed"
+    valueReference="26"
+    description="= true: use automatic local seed, otherwise use fixedLocalSeed"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Boolean start="true"/>
+  </ScalarVariable>
+  <!-- Index of variable = "488" -->
+  <ScalarVariable
+    name="lung.T_r_fluct.generator.useGlobalSeed"
+    valueReference="27"
+    description="= true: use global seed, otherwise ignore it"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Boolean start="true"/>
+  </ScalarVariable>
+  <!-- Index of variable = "489" -->
+  <ScalarVariable
+    name="lung.use_noise"
+    valueReference="28"
+    description="use noise term?"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "490" -->
+  <ScalarVariable
+    name="sAcRelease.with_inhibition"
+    valueReference="29"
+    description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "491" -->
+  <ScalarVariable
+    name="sNeRelease.with_inhibition"
+    valueReference="30"
+    description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "492" -->
+  <ScalarVariable
+    name="sinus.T_fluct.enableNoise"
+    valueReference="31"
+    description="if false, no noise is generated and the output is 0"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "493" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.enableNoise"
+    valueReference="32"
+    description="=true: y = noise, otherwise y = y_off"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "494" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.useAutomaticLocalSeed"
+    valueReference="34"
+    description="= true: use automatic local seed, otherwise use fixedLocalSeed"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Boolean start="true"/>
+  </ScalarVariable>
+  <!-- Index of variable = "495" -->
+  <ScalarVariable
+    name="sinus.T_fluct.generator.useGlobalSeed"
+    valueReference="35"
+    description="= true: use global seed, otherwise ignore it"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Boolean start="true"/>
+  </ScalarVariable>
+  <!-- Index of variable = "496" -->
+  <ScalarVariable
+    name="sinus.use_noise"
+    valueReference="36"
+    description="use noise term?"
+    variability="fixed"
+    causality="calculatedParameter"
+    >
+    <Boolean/>
+  </ScalarVariable>
+  <!-- Index of variable = "497" -->
+  <ScalarVariable
+    name="use_noise"
+    valueReference="37"
+    description="if true, noise is added to heart and respiratory period"
+    variability="fixed"
+    causality="parameter"
+    >
+    <Boolean start="true"/>
+  </ScalarVariable>
+  <!-- Index of variable = "498" -->
   <ScalarVariable
     name="vNeRelease.with_inhibition"
-    valueReference="26"
+    valueReference="38"
     description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
     variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "476" -->
+  <!-- Index of variable = "499" -->
   <ScalarVariable
     name="wNeRelease.with_inhibition"
-    valueReference="27"
+    valueReference="39"
     description="if true, this model has excitatory *and* inhibitory influence, otherwise it just has excitatory influence"
     variability="fixed"
     causality="calculatedParameter"
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "477" -->
+  <!-- Index of variable = "500" -->
   <ScalarVariable
     name="heart.contraction.signal"
     valueReference="3"
@@ -5174,7 +5413,7 @@
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "478" -->
+  <!-- Index of variable = "501" -->
   <ScalarVariable
     name="heart.sinus"
     valueReference="3"
@@ -5183,7 +5422,7 @@
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "479" -->
+  <!-- Index of variable = "502" -->
   <ScalarVariable
     name="sinus.signal"
     valueReference="3"
@@ -5192,7 +5431,7 @@
     >
     <Boolean/>
   </ScalarVariable>
-  <!-- Index of variable = "480" -->
+  <!-- Index of variable = "503" -->
   <ScalarVariable
     name="heart.contraction.outfile"
     valueReference="0"
@@ -5342,20 +5581,18 @@
       <Unknown index="260" dependencies="" dependenciesKind="" />
       <Unknown index="261" dependencies="" dependenciesKind="" />
       <Unknown index="262" dependencies="" dependenciesKind="" />
-      <Unknown index="263" dependencies="" dependenciesKind="" />
+      <Unknown index="263" dependencies="273" dependenciesKind="dependent" />
       <Unknown index="264" dependencies="" dependenciesKind="" />
       <Unknown index="265" dependencies="" dependenciesKind="" />
-      <Unknown index="266" dependencies="" dependenciesKind="" />
+      <Unknown index="266" dependencies="276" dependenciesKind="dependent" />
       <Unknown index="267" dependencies="277" dependenciesKind="dependent" />
       <Unknown index="268" dependencies="278" dependenciesKind="dependent" />
       <Unknown index="269" dependencies="" dependenciesKind="" />
       <Unknown index="270" dependencies="" dependenciesKind="" />
       <Unknown index="271" dependencies="" dependenciesKind="" />
       <Unknown index="272" dependencies="279" dependenciesKind="dependent" />
-      <Unknown index="273" dependencies="" dependenciesKind="" />
       <Unknown index="274" dependencies="" dependenciesKind="" />
       <Unknown index="275" dependencies="" dependenciesKind="" />
-      <Unknown index="276" dependencies="" dependenciesKind="" />
       <Unknown index="280" dependencies="327" dependenciesKind="dependent" />
       <Unknown index="281" dependencies="307" dependenciesKind="dependent" />
       <Unknown index="282" dependencies="308" dependenciesKind="dependent" />
@@ -5384,64 +5621,75 @@
       <Unknown index="305" dependencies="325" dependenciesKind="dependent" />
       <Unknown index="306" dependencies="326" dependenciesKind="dependent" />
       <Unknown index="316" dependencies="314" dependenciesKind="dependent" />
-      <Unknown index="332" dependencies="342" dependenciesKind="dependent" />
-      <Unknown index="333" dependencies="" dependenciesKind="" />
-      <Unknown index="334" dependencies="" dependenciesKind="" />
+      <Unknown index="332" dependencies="346" dependenciesKind="dependent" />
+      <Unknown index="334" dependencies="340" dependenciesKind="dependent" />
       <Unknown index="335" dependencies="" dependenciesKind="" />
-      <Unknown index="337" dependencies="" dependenciesKind="" />
-      <Unknown index="338" dependencies="343" dependenciesKind="dependent" />
-      <Unknown index="339" dependencies="344" dependenciesKind="dependent" />
-      <Unknown index="340" dependencies="345" dependenciesKind="dependent" />
-      <Unknown index="341" dependencies="346" dependenciesKind="dependent" />
-      <Unknown index="347" dependencies="350" dependenciesKind="dependent" />
-      <Unknown index="348" dependencies="351" dependenciesKind="dependent" />
-      <Unknown index="349" dependencies="352" dependenciesKind="dependent" />
-      <Unknown index="353" dependencies="328" dependenciesKind="dependent" />
-      <Unknown index="354" dependencies="" dependenciesKind="" />
-      <Unknown index="356" dependencies="360" dependenciesKind="dependent" />
-      <Unknown index="358" dependencies="361" dependenciesKind="dependent" />
-      <Unknown index="359" dependencies="369" dependenciesKind="dependent" />
-      <Unknown index="362" dependencies="329" dependenciesKind="dependent" />
-      <Unknown index="363" dependencies="368" dependenciesKind="dependent" />
-      <Unknown index="364" dependencies="369" dependenciesKind="dependent" />
-      <Unknown index="365" dependencies="370" dependenciesKind="dependent" />
-      <Unknown index="366" dependencies="371" dependenciesKind="dependent" />
+      <Unknown index="336" dependencies="" dependenciesKind="" />
+      <Unknown index="338" dependencies="" dependenciesKind="" />
+      <Unknown index="339" dependencies="" dependenciesKind="" />
+      <Unknown index="341" dependencies="" dependenciesKind="" />
+      <Unknown index="342" dependencies="347" dependenciesKind="dependent" />
+      <Unknown index="343" dependencies="348" dependenciesKind="dependent" />
+      <Unknown index="344" dependencies="349" dependenciesKind="dependent" />
+      <Unknown index="345" dependencies="350" dependenciesKind="dependent" />
+      <Unknown index="351" dependencies="354" dependenciesKind="dependent" />
+      <Unknown index="352" dependencies="355" dependenciesKind="dependent" />
+      <Unknown index="353" dependencies="356" dependenciesKind="dependent" />
+      <Unknown index="357" dependencies="328" dependenciesKind="dependent" />
+      <Unknown index="358" dependencies="" dependenciesKind="" />
+      <Unknown index="360" dependencies="364" dependenciesKind="dependent" />
+      <Unknown index="362" dependencies="365" dependenciesKind="dependent" />
+      <Unknown index="363" dependencies="373" dependenciesKind="dependent" />
+      <Unknown index="366" dependencies="329" dependenciesKind="dependent" />
       <Unknown index="367" dependencies="372" dependenciesKind="dependent" />
-      <Unknown index="373" dependencies="382" dependenciesKind="dependent" />
-      <Unknown index="374" dependencies="" dependenciesKind="" />
-      <Unknown index="375" dependencies="" dependenciesKind="" />
-      <Unknown index="377" dependencies="" dependenciesKind="" />
-      <Unknown index="378" dependencies="383" dependenciesKind="dependent" />
+      <Unknown index="368" dependencies="373" dependenciesKind="dependent" />
+      <Unknown index="369" dependencies="374" dependenciesKind="dependent" />
+      <Unknown index="370" dependencies="375" dependenciesKind="dependent" />
+      <Unknown index="371" dependencies="376" dependenciesKind="dependent" />
+      <Unknown index="377" dependencies="390" dependenciesKind="dependent" />
       <Unknown index="379" dependencies="384" dependenciesKind="dependent" />
-      <Unknown index="380" dependencies="385" dependenciesKind="dependent" />
-      <Unknown index="381" dependencies="386" dependenciesKind="dependent" />
-      <Unknown index="387" dependencies="390" dependenciesKind="dependent" />
-      <Unknown index="388" dependencies="391" dependenciesKind="dependent" />
-      <Unknown index="389" dependencies="392" dependenciesKind="dependent" />
-      <Unknown index="393" dependencies="330" dependenciesKind="dependent" />
-      <Unknown index="394" dependencies="399" dependenciesKind="dependent" />
-      <Unknown index="395" dependencies="400" dependenciesKind="dependent" />
-      <Unknown index="396" dependencies="401" dependenciesKind="dependent" />
-      <Unknown index="397" dependencies="402" dependenciesKind="dependent" />
-      <Unknown index="398" dependencies="403" dependenciesKind="dependent" />
-      <Unknown index="404" dependencies="331" dependenciesKind="dependent" />
+      <Unknown index="380" dependencies="" dependenciesKind="" />
+      <Unknown index="381" dependencies="" dependenciesKind="" />
+      <Unknown index="383" dependencies="" dependenciesKind="" />
+      <Unknown index="385" dependencies="" dependenciesKind="" />
+      <Unknown index="386" dependencies="391" dependenciesKind="dependent" />
+      <Unknown index="387" dependencies="392" dependenciesKind="dependent" />
+      <Unknown index="388" dependencies="393" dependenciesKind="dependent" />
+      <Unknown index="389" dependencies="394" dependenciesKind="dependent" />
+      <Unknown index="395" dependencies="398" dependenciesKind="dependent" />
+      <Unknown index="396" dependencies="399" dependenciesKind="dependent" />
+      <Unknown index="397" dependencies="400" dependenciesKind="dependent" />
+      <Unknown index="401" dependencies="330" dependenciesKind="dependent" />
+      <Unknown index="402" dependencies="407" dependenciesKind="dependent" />
+      <Unknown index="403" dependencies="408" dependenciesKind="dependent" />
+      <Unknown index="404" dependencies="409" dependenciesKind="dependent" />
       <Unknown index="405" dependencies="410" dependenciesKind="dependent" />
       <Unknown index="406" dependencies="411" dependenciesKind="dependent" />
-      <Unknown index="407" dependencies="412" dependenciesKind="dependent" />
-      <Unknown index="408" dependencies="413" dependenciesKind="dependent" />
-      <Unknown index="409" dependencies="414" dependenciesKind="dependent" />
-      <Unknown index="464" dependencies="" dependenciesKind="" />
-      <Unknown index="465" dependencies="" dependenciesKind="" />
-      <Unknown index="466" dependencies="" dependenciesKind="" />
-      <Unknown index="467" dependencies="" dependenciesKind="" />
-      <Unknown index="468" dependencies="" dependenciesKind="" />
-      <Unknown index="469" dependencies="474" dependenciesKind="dependent" />
-      <Unknown index="470" dependencies="" dependenciesKind="" />
-      <Unknown index="471" dependencies="" dependenciesKind="" />
-      <Unknown index="472" dependencies="" dependenciesKind="" />
-      <Unknown index="473" dependencies="474" dependenciesKind="dependent" />
-      <Unknown index="475" dependencies="" dependenciesKind="" />
-      <Unknown index="476" dependencies="" dependenciesKind="" />
+      <Unknown index="412" dependencies="331" dependenciesKind="dependent" />
+      <Unknown index="413" dependencies="418" dependenciesKind="dependent" />
+      <Unknown index="414" dependencies="419" dependenciesKind="dependent" />
+      <Unknown index="415" dependencies="420" dependenciesKind="dependent" />
+      <Unknown index="416" dependencies="421" dependenciesKind="dependent" />
+      <Unknown index="417" dependencies="422" dependenciesKind="dependent" />
+      <Unknown index="465" dependencies="464 484" dependenciesKind="dependent dependent" />
+      <Unknown index="466" dependencies="464 484" dependenciesKind="dependent dependent" />
+      <Unknown index="468" dependencies="464 467 484 487" dependenciesKind="dependent dependent dependent dependent" />
+      <Unknown index="470" dependencies="464 469 484 494" dependenciesKind="dependent dependent dependent dependent" />
+      <Unknown index="479" dependencies="" dependenciesKind="" />
+      <Unknown index="480" dependencies="" dependenciesKind="" />
+      <Unknown index="481" dependencies="" dependenciesKind="" />
+      <Unknown index="482" dependencies="" dependenciesKind="" />
+      <Unknown index="483" dependencies="497" dependenciesKind="dependent" />
+      <Unknown index="485" dependencies="" dependenciesKind="" />
+      <Unknown index="486" dependencies="" dependenciesKind="" />
+      <Unknown index="489" dependencies="497" dependenciesKind="dependent" />
+      <Unknown index="490" dependencies="" dependenciesKind="" />
+      <Unknown index="491" dependencies="" dependenciesKind="" />
+      <Unknown index="492" dependencies="" dependenciesKind="" />
+      <Unknown index="493" dependencies="" dependenciesKind="" />
+      <Unknown index="496" dependencies="497" dependenciesKind="dependent" />
+      <Unknown index="498" dependencies="" dependenciesKind="" />
+      <Unknown index="499" dependencies="" dependenciesKind="" />
     </InitialUnknowns>
   </ModelStructure>
 </fmiModelDescription>
