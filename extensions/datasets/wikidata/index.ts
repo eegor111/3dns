@@ -2,7 +2,7 @@ import { Database } from 'lucide-react'
 import type { ExtensionManifest } from '@core/types'
 import { useTopicRegistry } from '@core/store'
 import { WikidataCard } from './WikidataCard'
-import { loadWikidataTree, resolveWikidataKey, useWikidataStore } from './wikidataStore'
+import { resolveWikidataKey, useWikidataStore } from './wikidataStore'
 
 /** Visible when the selected FIPAT key or 3D entity has a Wikidata mapping (or data isn't loaded yet). */
 export function hasWikidataData(entityId: string | null): boolean {
@@ -21,14 +21,6 @@ export const WikidataExtension: ExtensionManifest = {
   description: 'Wikidata items, short CC0 descriptions, and cross-referenced anatomy IDs (FMA, UBERON, TA2, TA98) anchored to FIPAT keys.',
   icon: Database,
   defaultActive: true,
-  explorerTrees: [
-    {
-      id: 'wikidata',
-      label: 'Wikidata',
-      order: 25,
-      load: loadWikidataTree
-    }
-  ],
   inspectorContributions: [
     {
       id: 'wikidata.ids',

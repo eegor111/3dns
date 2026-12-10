@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch, build
 
-## Monument
+## Tribute
 
 Anatomists and biomedical informaticians at the University of Washington spent nearly three decades turning classical textbook anatomy into a formal, machine-readable ontology of the human body. Rather than leaving structures in an untyped list, the FMA distinguishes *kinds* (`is a`), *parts* (`regional`, `constitutional`, `systemic`), *branches* and *tributaries*, *nerve and blood supply*, *lymphatic drainage*, *muscle attachments*, and *neural pathways* across more than one hundred thousand anatomical classes.
 

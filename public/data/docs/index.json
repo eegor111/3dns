@@ -5,7 +5,7 @@
     {
       "bundle": "enigma",
       "title": "ENIGMA brain connections",
-      "monument": {
+      "tribute": {
         "Story": "About two hundred people lay in scanners for hours so the white-matter cables of their brains could be traced and its quiet background activity recorded. Thousands of scientists in ENIGMA then made such maps comparable worldwide, and packaged an averaged one anyone can use.",
         "Built from": "Diffusion and resting-state MRI of 207 unrelated healthy adults from the Human Connectome Project, averaged into one map of the brain's wiring",
         "People": "The Human Connectome Project (WU-Minn consortium); the ENIGMA consortium, over 2,000 scientists in 45 countries; the ENIGMA Toolbox team (Larivière and colleagues)",
@@ -25,7 +25,7 @@
     {
       "bundle": "fipat",
       "title": "FIPAT anatomical terminology (TA2 & TNA)",
-      "monument": {
+      "tribute": {
         "Story": "Anatomists from more than sixty countries have spent over a century agreeing on a single shared vocabulary for every named part of the human body, from major organs down to sub-millimetre brain nuclei. Through the Federative International Programme for Anatomical Terminology (FIPAT), those official Latin and English hierarchies are published openly so medicine, teaching, and research can point to the same structure by one unambiguous name and identifier.",
         "Built from": "*Terminologia Anatomica*, 2nd edition (TA2 v2.07, whole human body) and *Terminologia Neuroanatomica* (TNA, IFAA partonomy tables for CNS, PNS, sensory organs, and cerebrospinal vessels)",
         "People": "The International Federation of Associations of Anatomists (IFAA) and its Federative International Programme for Anatomical Terminology (FIPAT); TA2Viewer built with the Open Anatomy Project (Brigham and Women's Hospital)",
@@ -45,7 +45,7 @@
     {
       "bundle": "fma",
       "title": "Foundational Model of Anatomy (FMA)",
-      "monument": {
+      "tribute": {
         "Story": "Anatomists and biomedical informaticians at the University of Washington spent nearly three decades turning classical textbook anatomy into a formal, machine-readable ontology of the human body. Rather than leaving structures in an untyped list, the FMA distinguishes *kinds* (`is a`), *parts* (`regional`, `constitutional`, `systemic`), *branches* and *tributaries*, *nerve and blood supply*, *lymphatic drainage*, *muscle attachments*, and *neural pathways* across more than one hundred thousand anatomical classes.",
         "Built from": "The Foundational Model of Anatomy Ontology (`fma.owl` and `puns/pun_fma.owl`, v5.1.0), originally developed from *Terminologia Anatomica* (TA98), Gray's Anatomy, and peer-reviewed anatomical literature",
         "People": "Cornelius Rosse, Jose L. V. Mejino Jr., Augusto V. Agoncillo, Landon T. Detwiler, James F. Brinkley, Linda Shapiro, and the Structural Informatics Group (University of Washington)",
@@ -65,7 +65,7 @@
     {
       "bundle": "openstax",
       "title": "OpenStax Anatomy and Physiology 2e",
-      "monument": {
+      "tribute": {
         "Story": "A complete, peer-reviewed university anatomy and physiology textbook written by faculty and published free for students worldwide by Rice University's OpenStax initiative. Linking its prose directly to canonical anatomical keys lets learners jump straight from any 3D structure or FIPAT entry to the exact textbook paragraph explaining how it works.",
         "Built from": "*Anatomy and Physiology 2e* CNXML source repository (`openstax/osbooks-anatomy-physiology`)",
         "People": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix, and OpenStax (Rice University)",
@@ -85,7 +85,7 @@
     {
       "bundle": "uberon",
       "title": "Uber-anatomy ontology (UBERON)",
-      "monument": {
+      "tribute": {
         "Story": "Comparative anatomists and bioinformaticians built UBERON so anatomical facts across humans, model organisms, cell atlases, and biomedical databases can point to the same body parts without translating species-specific names by hand. Its curated human view brings together plain-English anatomical definitions, `BFO:` / `RO:` structural relationships, and cross-references linking human terminology (FMA) to brain atlases (Allen Human Brain Atlas, NeuroNames), MeSH, and clinical vocabularies.",
         "Built from": "UBERON `human-view.obo` and `uberon.sssom.tsv` (`v2026-11-05`), maintained by the Monarch Initiative and the OBO Foundry community",
         "People": "Christopher J. Mungall, Melissa A. Haendel, Damien Goutte-Gattat, David Osumi-Sutherland, Nico Matentzoglu, and UBERON contributors",
@@ -105,7 +105,7 @@
     {
       "bundle": "wikidata",
       "title": "Wikidata anatomical identifiers",
-      "monument": {
+      "tribute": {
         "Story": "Wikidata is the open, public-domain knowledge graph maintained by thousands of volunteer editors and biomedical curators worldwide. It serves as 3DNS's neutral bridge between official FIPAT terminology and external biomedical ontologies like UBERON, FMA, and TA98.",
         "Built from": "Wikidata SPARQL Query Service (`query.wikidata.org`) and English Wikipedia pageprops API",
         "People": "Wikimedia Foundation, Wikidata editors, and Gene Wiki / anatomy ontology contributors",
@@ -125,7 +125,7 @@
     {
       "bundle": "wikipedia",
       "title": "English Wikipedia anatomy summaries",
-      "monument": {
+      "tribute": {
         "Story": "English Wikipedia is the largest collaboratively written reference work in history, maintained by volunteer editors, clinicians, and educators under an open share-alike licence. Anchoring its articles to canonical FIPAT identifiers gives learners quick, plain-language anatomical orientation alongside exact revision links back to the source article.",
         "Built from": "English Wikipedia Action API (`en.wikipedia.org/w/api.php`, TextExtracts & Revisions)",
         "People": "English Wikipedia volunteer editors and WikiProject Anatomy contributors",
@@ -145,7 +145,7 @@
     {
       "bundle": "yeo",
       "title": "Yeo 2011 brain networks",
-      "monument": {
+      "tribute": {
         "Story": "A thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity revealed seven large networks that divide up the cortex. Later work split the same map into 400 parcels from 1,489 people, so it can be laid over other atlases like ours.",
         "Built from": "Resting-state brain scans of 1,000 young, healthy adults (Brain Genomics Superstruct Project); refined into 400 parcels with data from 1,489 participants",
         "People": "13 researchers on the 2011 paper (Yeo, Krienen, Sepulcre, Sabuncu, Lashkari, Hollinshead, Roffman, Smoller, Zöllei, Polimeni, Fischl, Liu, Buckner)",
@@ -165,7 +165,7 @@
     {
       "bundle": "zanatomy",
       "title": "Z-Anatomy 3D human anatomy model",
-      "monument": {
+      "tribute": {
         "Story": "An open-source 3D atlas of the entire human body built in Blender by volunteers and anatomists on top of the BodyParts3D project, freely shared so anyone can study and build on real three-dimensional anatomy without paywalls. Its meshes give 3DNS a physical body that every terminology, textbook, and brain-network dataset can light up.",
         "Built from": "Z-Anatomy Blender scene (`Startup.blend`), derived from BodyParts3D (DBCLS, Japan) and extended by the Z-Anatomy community",
         "People": "Gauthier Kervyn and the Z-Anatomy open-source contributors; BodyParts3D team at the Database Center for Life Science (DBCLS)",

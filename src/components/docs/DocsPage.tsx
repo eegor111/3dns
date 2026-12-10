@@ -3,10 +3,10 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { useLayoutStore } from '../../store/layoutStore'
 import { PageCard, PageShell, type PageNav } from '../page/PageShell'
-import { useDocsStore, type DocsBundle, type MethodsPage, type Monument } from './docsStore'
+import { useDocsStore, type DocsBundle, type MethodsPage, type Tribute } from './docsStore'
 
 /**
- * Docs as a full-window page: Credits (every dataset's monument), then one entry per data bundle.
+ * Docs as a full-window page: Credits (every dataset's tribute), then one entry per data bundle.
  * Opening a bundle slides the navigation over to that bundle's pages, with its name as the heading
  * and a back arrow.
  *
@@ -139,8 +139,8 @@ function InlineLinks({ text }: { text: string }) {
   return <>{parts}</>
 }
 
-export function MonumentFields({ monument }: { monument: Monument }) {
-  const { Story, ...fields } = monument
+export function TributeFields({ tribute }: { tribute: Tribute }) {
+  const { Story, ...fields } = tribute
   return (
     <>
       {Story && <p>{Story}</p>}
@@ -154,13 +154,13 @@ export function MonumentFields({ monument }: { monument: Monument }) {
 }
 
 function Credits({ bundles }: { bundles: DocsBundle[] }) {
-  const written = bundles.filter(b => b.monument)
-  const missing = bundles.filter(b => !b.monument)
+  const written = bundles.filter(b => b.tribute)
+  const missing = bundles.filter(b => !b.tribute)
   return (
     <>
-      {written.map(b => <PageCard key={b.bundle} title={b.title}><MonumentFields monument={b.monument!} /></PageCard>)}
+      {written.map(b => <PageCard key={b.bundle} title={b.title}><TributeFields tribute={b.tribute!} /></PageCard>)}
       {missing.length > 0 && (
-        <PageCard title="Monuments not written yet">
+        <PageCard title="Tributes not written yet">
           <p className="page-muted">{missing.map(b => b.title).join(' · ')}</p>
         </PageCard>
       )}
@@ -170,7 +170,7 @@ function Credits({ bundles }: { bundles: DocsBundle[] }) {
 
 function Overview({ bundle }: { bundle: DocsBundle }) {
   const checks: [string, boolean | number][] = [
-    ['DATASET.md (passport, monument, licences)', bundle.has.dataset],
+    ['DATASET.md (passport, tribute, licences)', bundle.has.dataset],
     ['METHODS.md (what we did, and why)', bundle.has.methods_doc ?? false],
     ['Sources fetched at a pinned version', bundle.has.fetch_script],
     ['Scripts that rebuild the data', bundle.has.scripts],
@@ -179,8 +179,8 @@ function Overview({ bundle }: { bundle: DocsBundle }) {
   ]
   return (
     <>
-      <PageCard title="Monument">
-        {bundle.monument ? <MonumentFields monument={bundle.monument} /> : <p className="page-muted">Not written yet.</p>}
+      <PageCard title="Tribute">
+        {bundle.tribute ? <TributeFields tribute={bundle.tribute} /> : <p className="page-muted">Not written yet.</p>}
       </PageCard>
       <PageCard title="What's documented">
         <dl className="page-fields">
@@ -229,7 +229,7 @@ const LEGACY_LENS: Record<string, Lens> = {
 /**
  * Split a bundle doc into its three lenses by `## ` headings. A `## Technical` / `## Scientific` /
  * `## UI/UX` section goes to that lens as is; any other heading (older files) goes where
- * LEGACY_LENS says (Technical if unknown), kept as a `### ` subheading. The Monument is skipped
+ * LEGACY_LENS says (Technical if unknown), kept as a `### ` subheading. The Tribute is skipped
  * (Overview shows it), and so is everything before the first `## ` (title, STEP_ORDER).
  */
 function splitByLens(text: string | null | undefined): Record<Lens, string> {
@@ -239,7 +239,7 @@ function splitByLens(text: string | null | undefined): Record<Lens, string> {
     const title = (end === -1 ? section : section.slice(0, end)).trim()
     const content = end === -1 ? '' : section.slice(end + 1).trim()
     const key = title.toLowerCase()
-    if (key === 'monument') continue
+    if (key === 'tribute') continue
     const lens = LENS_BY_HEADING[key]
     if (lens) parts[lens].push(content)
     else parts[LEGACY_LENS[key] ?? 'technical'].push(`### ${title}\n\n${content}`)

@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch, build
 
-## Monument
+## Tribute
 
 Anatomists from more than sixty countries have spent over a century agreeing on a single shared
 vocabulary for every named part of the human body, from major organs down to sub-millimetre brain

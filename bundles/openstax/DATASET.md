@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch_openstax, link_openstax, link_openstax_ai
 
-## Monument
+## Tribute
 
 A complete, peer-reviewed university anatomy and physiology textbook written by faculty and published
 free for students worldwide by Rice University's OpenStax initiative. Linking its prose directly to

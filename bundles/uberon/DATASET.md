@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch, build
 
-## Monument
+## Tribute
 
 Comparative anatomists and bioinformaticians built UBERON so anatomical facts across humans, model organisms, cell atlases, and biomedical databases can point to the same body parts without translating species-specific names by hand. Its curated human view brings together plain-English anatomical definitions, `BFO:` / `RO:` structural relationships, and cross-references linking human terminology (FMA) to brain atlases (Allen Human Brain Atlas, NeuroNames), MeSH, and clinical vocabularies.
 

@@ -40,6 +40,6 @@ dataset bundles and per-source extensions).
 ## Consequences
 
 - Easier: zero legal gatekeeping for institutions adopting the shell or workflow; dataset authors see
-  their exact licence and Monument credit honoured intact; incompatible dataset licences never mix.
+  their exact licence and Tribute credit honoured intact; incompatible dataset licences never mix.
 - Guardrail: root `LICENSE` explicitly states that MIT covers the software, while `bundles/` and
   `public/{data,models}/` carry per-dataset licences in `bundles/<name>/DATASET.md`.

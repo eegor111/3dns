@@ -2,7 +2,7 @@
 
 STEP_ORDER: build, link_terms
 
-## Monument
+## Tribute
 
 English Wikipedia is the largest collaboratively written reference work in history, maintained by
 volunteer editors, clinicians, and educators under an open share-alike licence. Anchoring its articles

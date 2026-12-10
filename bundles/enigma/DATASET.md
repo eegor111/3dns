@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch, build
 
-## Monument
+## Tribute
 
 About two hundred people lay in scanners for hours so the white-matter cables of their brains could be traced
 and its quiet background activity recorded. Thousands of scientists in ENIGMA then made such maps

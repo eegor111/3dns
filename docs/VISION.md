@@ -18,7 +18,7 @@ Above everything else in this file. Written by the maintainer, 2026-11-11.
 1. **Free and open, forever.** No paywalls, no ads, no accounts required to learn.
 2. **Runs on cheap hardware.** The people this is for mostly have old, budget laptops, not good ones.
 3. **Honest about certainty.** Every claim points to a public source and shows how strong the evidence is. Uncertainty is shown, never hidden.
-4. **Show what exists.** Linking to many different resources (datasets, textbooks, atlases, ontologies, wikis, models, papers) — and crediting the people behind them with **Monuments** — is a core feature, not a side effect. Many learners never find out these public treasures exist; part of the mission is making them visible and reachable from one place.
+4. **Show what exists.** Linking to many different resources (datasets, textbooks, atlases, ontologies, wikis, models, papers) — and crediting the people behind them with **Tributes** — is a core feature, not a side effect. Many learners never find out these public treasures exist; part of the mission is making them visible and reachable from one place.
 
 **For AI assistants and contributors:** when in doubt, choose the option that a self-taught learner on a slow connection and an old, cheap laptop would thank you for.
 

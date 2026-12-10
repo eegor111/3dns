@@ -6,31 +6,18 @@ import { EnigmaScene } from './EnigmaScene'
 import { enigmaSettings } from './enigmaSettings'
 import {
   useEnigmaStore,
-  findEnigmaNode,
-  loadEnigmaTree,
-  getEnigmaTreeItems,
-  useEnigmaTreeRevision
+  findEnigmaNode
 } from './enigmaStore'
 
 /**
  * ENIGMA extension: structural connections between 82 brain regions (ENIGMA Toolbox).
- * One source; bundle in bundles/enigma/. Explorer tree, live panel, 3D overlay, Inspector card, and settings.
+ * One source; bundle in bundles/enigma/. Live panel, 3D overlay, Inspector card, and settings.
  */
 export const EnigmaExtension: ExtensionManifest = {
   id: 'enigma',
   name: 'ENIGMA',
   description: 'Structural connections between 82 brain regions (ENIGMA Toolbox normative connectome).',
   icon: Waypoints,
-  explorerTrees: [
-    {
-      id: 'enigma-regions',
-      label: 'ENIGMA',
-      order: 25,
-      load: loadEnigmaTree,
-      getItems: getEnigmaTreeItems,
-      useRevision: useEnigmaTreeRevision
-    }
-  ],
   sidebarPanels: [
     {
       id: 'enigma',

@@ -39,7 +39,7 @@ two files (rows) × three `## ` sections (lenses). The Docs page shows one tab p
 | **METHODS.md** (what we did) | pipeline overview, outputs, rebuild, gaps in code docs (+ generated script reference and numbers) | one card per decision on content (+ generated judgment calls) | one card per feature added, changed or dropped |
 
 DATASET.md: first line after the title `STEP_ORDER: fetch, build` (the scripts in run order; the
-methods generator and the runner read it). Then `## Monument` (below), then `## Technical`,
+methods generator and the runner read it). Then `## Tribute` (below), then `## Technical`,
 `## Scientific`, `## UI/UX`, with `### ` subsections inside.
 
 ### 3b. METHODS.md
@@ -55,7 +55,7 @@ named the same in DATASET.md (found) and METHODS.md (handled). A card with no re
 Sections below are the format before 2026-12-05. The Docs page still reads them, sorting each
 heading into a lens (see `LEGACY_LENS` in `DocsPage.tsx`). Move them to the grid when touching a bundle.
 
-1. **Monument** — a short story (at most 3 sentences), then fixed fields as a list, not a table:
+1. **Tribute** — a short story (at most 3 sentences), then fixed fields as a list, not a table:
    `- **Built from:** …`, `- **People:** …`, `- **Years:** …`, `- **Scale:** …`, `- **Links:** …`.
    Every fact linked. Shown in Overview and Credits (the lens tabs leave it out). Same in both formats.
 2. **What the source contains** — by category, a few lines.
@@ -138,7 +138,7 @@ Tab-separated, one 1-hop claim per row, native IDs. New readers parse **by heade
 ## 8. Generated methods & in-app Docs (how we got this data)
 
 The scripts document themselves; `pipeline/methods.py` turns that into `public/data/<name>/methods.json`
-plus `public/data/docs/index.json` (including structured Monument fields), read lazily by `DocsPage` (`src/components/docs/`).
+plus `public/data/docs/index.json` (including structured Tribute fields), read lazily by `DocsPage` (`src/components/docs/`).
 
 - One entry per processing step, in order: plain-language text from the docstrings, inputs and
   outputs from `STEP`, numbers from `reports/`.
@@ -150,20 +150,20 @@ plus `public/data/docs/index.json` (including structured Monument fields), read 
   the links use the checked-out commit, so uncommitted changes make line numbers drift.
 - Also reads every row of `inputs/*.tsv` that has a `reason` column as a judgment call, and ships
   METHODS.md as text next to DATASET.md.
-- **Shown in the app today (2026-12-05):** `DocsPage` renders `Credits` (all Monuments) and, per bundle,
+- **Shown in the app today (2026-12-05):** `DocsPage` renders `Credits` (all Tributes) and, per bundle,
   **Overview** plus the 2 × 3 grid of §3: *Dataset* and *Methods*, each with *Technical / Scientific / UI/UX*.
   An empty cell says which file and section to write. This replaces the Overview / Science / Technical
   plan of 2026-11-29.
 - **Still planned:**
   - Generated output file schemas and sample rows under Methods · Technical.
-  - Import each dataset's Monument overview object from `public/data/docs/index.json` into Inspector cards, Docs, and Settings so lesser-known datasets explain themselves in plain words everywhere.
+  - Import each dataset's Tribute overview object from `public/data/docs/index.json` into Inspector cards, Docs, and Settings so lesser-known datasets explain themselves in plain words everywhere.
   - Counterpart for capabilities: `extensions/capabilities/<name>/DOCS.md`, surfaced under a new **Capabilities** group in `DocsPage`.
 
 ## 9. Check (to automate later)
 
 A checker would report, per bundle, **missing** (required) and **not provided** (optional):
 
-- required: `DATASET.md` with all sections, monument fields, `scripts/` with docstrings and `STEP`,
+- required: `DATASET.md` with all sections, tribute fields, `scripts/` with docstrings and `STEP`,
   `reports/`, licences stated, outputs present;
 - required: a browse view (tree or alphabetical list) when there is an app part; a generated `methods.json`;
 - optional: inputs, sources, maps, app extension, tree (else a list), reader.

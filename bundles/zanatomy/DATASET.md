@@ -8,7 +8,7 @@ The Docs page shows each `## ` section below as one tab: Technical, Scientific, 
 Counts that a script can produce belong in reports/, not here.
 -->
 
-## Monument
+## Tribute
 
 An open-source 3D atlas of the entire human body built in Blender by volunteers and anatomists on top
 of the BodyParts3D project, freely shared so anyone can study and build on real three-dimensional

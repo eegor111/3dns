@@ -2,7 +2,7 @@
 
 STEP_ORDER: fetch, build
 
-## Monument
+## Tribute
 
 A thousand people rested in an MRI scanner, and the slow co-fluctuations of their brain activity
 revealed seven large networks that divide up the cortex. Later work split the same map into 400

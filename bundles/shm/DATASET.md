@@ -1,6 +1,6 @@
 # Seidel-Herzel baroreflex model
 
-## Monument
+## Tribute
 
 A PhD thesis turned the reflex that keeps blood pressure steady into equations: pressure
 sensors in the neck, the brainstem, fight-or-flight and vagus nerves, their chemical messengers at the

@@ -44,7 +44,7 @@ Every bundle script is also runnable directly from the repo root: `.venv\Scripts
 
 | Path | From bundle / tool |
 | :--- | :--- |
-| `public/data/docs/index.json` | `pipeline/methods.py --all` (bundle index + structured Monument overviews) |
+| `public/data/docs/index.json` | `pipeline/methods.py --all` (bundle index + structured Tribute overviews) |
 | `public/data/<bundle>/methods.json` | `pipeline/methods.py` (per-bundle `DATASET.md` + step docs + decisions + report numbers) |
 | `public/data/fipat/{ta2_tree,tna_tree,aliases}.json` | `bundles/fipat/` |
 | `public/data/anatomy/*.json`, `public/models/anatomy/*.glb` | `bundles/zanatomy/` (+ `ZANATOMY_QUIRKS.md` for Blender/mesh rules) |
@@ -61,7 +61,7 @@ Update this section as each lands:
 
 1. **Docs generator upgrade (`pipeline/methods.py`):**
    - Auto-inspect generated output files to emit field names, row counts, and a sample row for the **Technical** tab in `DocsPage` (never hand-written).
-   - Parse `extensions/capabilities/<name>/DOCS.md` alongside `bundles/<name>/DATASET.md` so `public/data/docs/index.json` feeds both **Datasets** and **Capabilities** (`Overview · Science · Technical` reader tabs), and expose each dataset's Monument fields as a shared overview object for cards, Docs, and Settings.
+   - Parse `extensions/capabilities/<name>/DOCS.md` alongside `bundles/<name>/DATASET.md` so `public/data/docs/index.json` feeds both **Datasets** and **Capabilities** (`Overview · Science · Technical` reader tabs), and expose each dataset's Tribute fields as a shared overview object for cards, Docs, and Settings.
 2. **Core crosswalk compiler & ontology coverage (`pipeline/`, belongs to no bundle; ADR 0020):**
    - Compiles per-bundle passports (`TNA:`, `TA2:`, `FMA:`, `UBERON:`, `wikidata:`, `TA98`) into one Core crosswalk (`public/data/crosswalk/` + master `*.sssom.tsv`), chaining `exact` matches only (including 1-to-1 `.l`/`.r` sided keys ↔ FMA left/right IDs) and keeping `close`/`broader`/`narrower` separate.
    - Emits a coverage report measuring which ontologies reach each FIPAT key and which FIPAT tree edges are confirmed as `part of` vs `located in` vs untyped.

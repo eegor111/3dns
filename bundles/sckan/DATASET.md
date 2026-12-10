@@ -8,7 +8,7 @@ The Docs page shows each `## ` section below as one tab: Technical, Scientific, 
 Counts that a script can produce belong in reports/, not here.
 -->
 
-## Monument
+## Tribute
 
 Anatomists and neuroscientists in NIH's SPARC programme read decades of tracing studies, textbooks and
 their own experiments, and wrote down, one group of nerve cells at a time, where each group starts,

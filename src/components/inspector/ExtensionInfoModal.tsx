@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useLayoutStore } from '../../store/layoutStore'
 import { useDocsStore } from '../docs/docsStore'
-import { MonumentFields } from '../docs/DocsPage'
+import { TributeFields } from '../docs/DocsPage'
 import type { ExtensionManifest } from '../../types/engine'
 
 /**
  * Quick "what am I looking at?" for an Inspector card's extension, without leaving the app.
- * Shows the extension's one-line description, then its dataset monument from the docs index
+ * Shows the extension's one-line description, then its dataset tribute from the docs index
  * (bundle name = extension id) when one is written, plus a link to the full docs.
  * Closes on X, Esc, or a click outside.
  */
@@ -72,7 +72,7 @@ export function ExtensionInfoModal({ extension, onClose }: { extension: Extensio
         <div style={{ padding: '16px', overflowY: 'auto', fontSize: '13px', lineHeight: 1.5 }}>
           {extension.description && <p style={{ marginTop: 0 }}>{extension.description}</p>}
           {status === 'loading' && <p className="page-muted">Loading…</p>}
-          {bundle?.monument && <MonumentFields monument={bundle.monument} />}
+          {bundle?.tribute && <TributeFields tribute={bundle.tribute} />}
           {bundle && (
             <button
               type="button"

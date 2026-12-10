@@ -4,7 +4,6 @@ import { useTopicRegistry } from '@core/store'
 import { WikipediaCard } from './WikipediaCard'
 import {
   findGroupArticle,
-  loadWikipediaTree,
   resolveWikipediaKey,
   useWikipediaStore
 } from './wikipediaStore'
@@ -26,14 +25,6 @@ export const WikipediaExtension: ExtensionManifest = {
   description: 'English Wikipedia article links and plain-text summaries matched to canonical FIPAT keys and Wikidata items (CC BY-SA 4.0).',
   icon: BookOpen,
   defaultActive: true,
-  explorerTrees: [
-    {
-      id: 'wikipedia',
-      label: 'Wikipedia',
-      order: 20,
-      load: loadWikipediaTree
-    }
-  ],
   inspectorContributions: [
     {
       id: 'wikipedia.summary',

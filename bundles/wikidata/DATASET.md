@@ -2,7 +2,7 @@
 
 STEP_ORDER: map_structures, map_fma
 
-## Monument
+## Tribute
 
 Wikidata is the open, public-domain knowledge graph maintained by thousands of volunteer editors and
 biomedical curators worldwide. It serves as 3DNS's neutral bridge between official FIPAT terminology

@@ -46,7 +46,7 @@ Built and running (reference hardware: HP EliteBook 840 G8, Intel Core i5, integ
   summaries and Wikidata identifiers.
 - **Cross-source identity:** a crosswalk that joins identifiers across all sources using exact matches only.
 - **Statements index:** a core index of sourced, one-step statements from every dataset that publishes them.
-- **Provenance pages:** for each dataset, a *Monument* page crediting its authors and a generated
+- **Provenance pages:** for each dataset, a *Tribute* page crediting its authors and a generated
   *Methods* page linking every processing step to the code that performed it.
 
 Designed, not yet built:

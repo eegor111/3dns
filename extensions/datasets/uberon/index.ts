@@ -4,11 +4,7 @@ import { UberonCard } from './UberonCard'
 import { uberonSettings } from './uberonSettings'
 import { clearUberonHighlight, hasUberonMatchForEntity } from './uberonStore'
 import {
-  buildUberonArrangementRoots,
-  loadDevelopmentExplorerTree,
-  loadPartsExplorerTree,
-  resolveUberonEntity,
-  useUberonTreeRevision,
+  resolveUberonEntity
 } from './uberonTrees'
 
 /**
@@ -22,26 +18,6 @@ export const manifest: ExtensionManifest = {
   description:
     'Cross-species human-view anatomical ontology (parts, developmental lineage, innervation, vascular supply, and cross-atlas IDs).',
   icon: Network,
-  explorerTrees: [
-    {
-      id: 'uberon-parts',
-      label: 'UBERON — Anatomical Parts',
-      arrangementLabel: 'Anatomical Parts (part of)',
-      order: 10,
-      load: loadPartsExplorerTree,
-      getItems: () => buildUberonArrangementRoots('parts'),
-      useRevision: useUberonTreeRevision,
-    },
-    {
-      id: 'uberon-development',
-      label: 'UBERON — Developmental Lineage',
-      arrangementLabel: 'Developmental Lineage (develops from)',
-      order: 11,
-      load: loadDevelopmentExplorerTree,
-      getItems: () => buildUberonArrangementRoots('development'),
-      useRevision: useUberonTreeRevision,
-    },
-  ],
   statements: [{ url: `${import.meta.env.BASE_URL}data/uberon/statements.tsv` }],
   resolveEntity: resolveUberonEntity,
   inspectorContributions: [
