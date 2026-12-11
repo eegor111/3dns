@@ -13,6 +13,7 @@ import { GlobalLoader } from './GlobalLoader'
 import { RenderPipeline } from './look/RenderPipeline'
 import { CameraScene } from './camera/CameraScene'
 import { NavControls } from './camera/NavControls'
+import { cutFrameBounds } from './cutawayAnchor'
 import { PerfProbe } from './perfProbe'
 import { PerfMeter } from './perfMeter'
 import { profileRender } from './perfHelpers'
@@ -50,6 +51,22 @@ function isMouseWheel(e: WheelEvent, inTouchpadGesture: boolean, mode: ScrollInp
   return [Math.abs(e.deltaY), Math.abs(e.deltaY) / dpr, Math.abs(e.deltaY) * dpr].some(
     dy => dy >= 50 && (nearMultiple(dy, 50) || nearMultiple(dy, 120))
   )
+}
+
+const pivotVec = new THREE.Vector3()
+const selectionVec = new THREE.Vector3()
+
+/**
+ * Whether zoom aims at the cursor right now: the setting, except while the pivot still sits on the selection
+ * (framed and not panned away). Then zoom goes straight in and the selection stays centred.
+ * Orbit and plain zoom keep the pivot in place; panning moves it and ends the lock. 1 mm, as CameraScene's pivot line.
+ */
+function aimsAtCursor(controls: CameraControls): boolean {
+  if (!useCameraStore.getState().dollyToCursor) return false
+  const { selectedNodeId, targetBounds } = useStore.getState()
+  const selection = cutFrameBounds(selectedNodeId, targetBounds)
+  if (!selection) return true
+  return controls.getTarget(pivotVec).distanceToSquared(selectionVec.fromArray(selection.center)) > 1e-6
 }
 
 /**
@@ -177,6 +194,8 @@ export function Viewport3D() {
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current)
       const cam = useCameraStore.getState()
       const rect = el.getBoundingClientRect()
+      // Capture phase: runs before camera-controls' own wheel listener reads this
+      controls.dollyToCursor = aimsAtCursor(controls)
 
       // 1. Touchpad pinch-to-zoom (arrives as wheel + ctrlKey): ALWAYS dolly, never FOV zoom
       if (e.ctrlKey) {
@@ -191,7 +210,7 @@ export function Viewport3D() {
           e.clientY,
           e.deltaY * zoomDir,
           0.06 * cam.touchpadPinchSpeed,
-          cam.dollyToCursor,
+          controls.dollyToCursor,
           cam.fov
         )
         useRenderStore.getState().setActiveNavAction('zoom')
@@ -248,6 +267,8 @@ export function Viewport3D() {
         onContextMenu={(e) => e.preventDefault()}
         onPointerDownCapture={(e) => {
           if (!controlsRef.current) return
+          // Touchscreen pinch reads this too
+          controlsRef.current.dollyToCursor = aimsAtCursor(controlsRef.current)
           const swapped = useCameraStore.getState().mouseDragPreset === 'pan-orbit'
           const primaryAction = swapped ? ACTION_TRUCK : ACTION_ROTATE
           const altAction = swapped ? ACTION_ROTATE : ACTION_TRUCK

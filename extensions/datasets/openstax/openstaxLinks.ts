@@ -7,6 +7,7 @@
  */
 import {
   findNodeAndPath,
+  getEntityAvailability,
   getEntityIdsByStructure,
   getIdsWithPrefix,
   hierarchyData,
@@ -37,6 +38,20 @@ export function resolvePrimaryEntityForKey(structureKey?: string | null): string
   if (!structureKey) return null
   const ids = getEntityIdsByStructure(structureKey)
   return ids[0] ?? null
+}
+
+/**
+ * Link colour for a structure key, same rule as the Wikipedia card: light red when one of its meshes
+ * is drawn, dim light red when its meshes aren't loaded, accent (yellow) when it has no mesh.
+ */
+export function structureLinkColor(structureKey: string): string {
+  const ids = getEntityIdsByStructure(structureKey)
+  if (ids.length === 0) return 'var(--text-interactive)'
+  const drawn = ids.some(id => {
+    const a = getEntityAvailability(id)
+    return a === null || a === 'drawn'
+  })
+  return drawn ? 'var(--text-entity-link)' : 'var(--text-entity-link-off)'
 }
 
 /** Resolve the unsided canonical structure key for a 3D entity ID, FIPAT key, or native ontology ID. */

@@ -1,8 +1,7 @@
-import { Box, Move, Layers, Bug, Terminal } from 'lucide-react'
+import { Box, Layers, Bug, Terminal } from 'lucide-react'
 import type { ExtensionSettingsSection } from '@core/types'
 import { bind, read } from '@core/store'
 import { useRenderStore } from './renderStore'
-import { useCameraStore } from './camera/cameraStore'
 import { auditMeshes } from './meshAudit'
 
 const runAudit = () => {
@@ -23,12 +22,6 @@ export const threejsSettings: ExtensionSettingsSection = {
   icon: Box,
   priority: -10,
   settings: [
-    {
-      kind: 'group', id: 'motion', title: 'Camera motion', icon: Move, children: [
-        { kind: 'toggle', id: 'dollyToCursor', label: 'Zoom towards cursor', description: 'Scroll zoom aims at the mouse pointer', bind: bind(useCameraStore, 'dollyToCursor') },
-        { kind: 'slider', id: 'smoothTime', label: 'Glide damping', min: 0.05, max: 0.6, step: 0.05, unit: 's', ends: ['Snappy', 'Cinematic'], bind: bind(useCameraStore, 'smoothTime') }
-      ]
-    },
     {
       kind: 'group', id: 'rendering', title: 'Rendering quality', icon: Layers, children: [
         {

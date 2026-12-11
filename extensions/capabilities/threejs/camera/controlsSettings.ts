@@ -4,51 +4,21 @@ import { bind } from '@core/store'
 import { useCameraStore, type CameraState } from './cameraStore'
 import { KeyboardHint, MouseHint, TouchpadHint } from './ControlHints'
 
-type ControlKey =
-  | 'dollyToCursor'
-  | 'smoothTime'
-  | 'allowTilt'
-  | 'mouseDragPreset'
-  | 'invertOrbit'
-  | 'invertPan'
-  | 'invertZoom'
-  | 'mouseOrbitSpeed'
-  | 'mousePanSpeed'
-  | 'mouseZoomSpeed'
-  | 'touchpadScrollSpeed'
-  | 'touchpadPinchSpeed'
-  | 'scrollInput'
-  | 'keyboardEnabled'
-  | 'keyboardLayout'
-  | 'keyboardOrbitSpeed'
-  | 'keyboardPanSpeed'
-  | 'keyboardZoomSpeed'
-
-const CONTROL_DEFAULTS: Pick<CameraState, ControlKey> = {
-  dollyToCursor: true,
-  smoothTime: 0.25,
-  allowTilt: true,
-  mouseDragPreset: 'orbit-pan',
-  invertOrbit: false,
-  invertPan: false,
-  invertZoom: false,
-  mouseOrbitSpeed: 1.0,
-  mousePanSpeed: 1.0,
-  mouseZoomSpeed: 1.0,
-  touchpadScrollSpeed: 1.0,
-  touchpadPinchSpeed: 1.0,
-  scrollInput: 'auto',
-  keyboardEnabled: true,
-  keyboardLayout: 'wasd-pan',
-  keyboardOrbitSpeed: 1.0,
-  keyboardPanSpeed: 1.0,
-  keyboardZoomSpeed: 1.0
-}
+/** The settings below that "Reset controls" restores */
+const CONTROL_KEYS = [
+  'dollyToCursor', 'smoothTime', 'allowTilt',
+  'mouseDragPreset', 'invertOrbit', 'invertPan', 'invertZoom',
+  'mouseOrbitSpeed', 'mousePanSpeed', 'mouseZoomSpeed',
+  'touchpadScrollSpeed', 'touchpadPinchSpeed', 'scrollInput',
+  'keyboardEnabled', 'keyboardLayout', 'keyboardOrbitSpeed', 'keyboardPanSpeed', 'keyboardZoomSpeed'
+] as const satisfies readonly (keyof CameraState)[]
 
 const keyboardOn = bind(useCameraStore, 'keyboardEnabled')
 
+/** Back to the store's starting values (the same ones a fresh install gets), so there is one list of defaults */
 export const resetControls = () => {
-  useCameraStore.setState(CONTROL_DEFAULTS)
+  const initial = useCameraStore.getInitialState()
+  useCameraStore.setState(Object.fromEntries(CONTROL_KEYS.map(key => [key, initial[key]])) as Partial<CameraState>)
 }
 
 /**
@@ -78,7 +48,7 @@ export const controlsSettings: SettingSpec[] = [
       },
       {
         kind: 'toggle', id: 'dollyToCursor', label: 'Zoom towards cursor',
-        description: 'Scroll and pinch zoom aim at the pointer',
+        description: 'Scroll and pinch zoom aim at the pointer; straight in after selecting, until you pan',
         bind: bind(useCameraStore, 'dollyToCursor')
       },
       {

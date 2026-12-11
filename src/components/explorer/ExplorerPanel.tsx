@@ -25,6 +25,7 @@ import '../controls/controls.css'
 
 const HiddenSetContext = createContext<Set<string>>(new Set())
 const EmptyIds: string[] = []
+const EmptySet: ReadonlySet<string> = new Set()
 const EmptyItems: ExtensionTreeItem[] = []
 const useNoopRevision = () => 0
 
@@ -172,21 +173,31 @@ function findItemChain(
   return walk(roots, [])
 }
 
+/**
+ * Flatten the open part of the tree into rows. `peek` holds item ids that must stay visible even
+ * inside closed folders (the selection path): a closed folder then shows only its peeked child.
+ */
 const flattenTree = (
   roots: ExtensionTreeItem[],
   expanded: Set<string>,
-  getChildren: (item: ExtensionTreeItem) => ExtensionTreeItem[] | undefined
+  getChildren: (item: ExtensionTreeItem) => ExtensionTreeItem[] | undefined,
+  peek: ReadonlySet<string> = EmptySet
 ): FlatRow[] => {
   const rows: FlatRow[] = []
   const walk = (item: ExtensionTreeItem, level: number, path: string[], parent: number) => {
     const index = rows.length
     const children = getChildren(item)
-    const isOpenFolder = Boolean(children && children.length > 0 && expanded.has(item.id))
+    const shown = !children || children.length === 0
+      ? EmptyItems
+      : expanded.has(item.id)
+        ? children
+        : peek.size > 0 && peek.has(item.id) ? children.filter(c => peek.has(c.id)) : EmptyItems
+    const isOpenFolder = shown.length > 0
     const row: FlatRow = { item, level, path, index, end: index + 1, parent, isOpenFolder }
     rows.push(row)
-    if (isOpenFolder && children) {
+    if (isOpenFolder) {
       const childPath = [...path, item.id]
-      for (const child of children) walk(child, level + 1, childPath, index)
+      for (const child of shown) walk(child, level + 1, childPath, index)
       row.end = rows.length
     }
   }
@@ -413,6 +424,8 @@ const UnifiedTreeRow = React.memo(({
 
   const getRowColor = () => {
     if (isSelected) return 'var(--accent-selection)'
+    // Same colour as mesh links in the Inspector: "this name has a 3D mesh, lit right now"
+    if (isHovered && hasVisibilityTargets) return 'var(--text-entity-link)'
     if (isHidden) return 'var(--text-secondary)'
     if (isUnloaded) return 'var(--text-secondary)'
     if (item.color) return item.color
@@ -443,7 +456,7 @@ const UnifiedTreeRow = React.memo(({
   const eyeIcon = isHidden ? (
     <ViewOffIcon size={14} color="var(--text-secondary)" />
   ) : (
-    <ViewIcon size={14} color={isSelected ? 'var(--accent-selection)' : (isUnloaded ? 'var(--text-secondary)' : 'var(--text-primary)')} />
+    <ViewIcon size={14} color={isSelected || isSelectedAncestor ? 'var(--accent-selection)' : (isUnloaded ? 'var(--text-secondary)' : 'var(--text-primary)')} />
   )
 
   const isOpenFolder = hasChildren && isExpanded
@@ -649,8 +662,22 @@ const GuideSegment = React.memo(({
   )
 })
 
+type PeekRow = { item: ExtensionTreeItem; level: number }
+type PeekStackData = { side: 'top' | 'bottom'; rows: PeekRow[] }
+interface Peek {
+  /** Folder rows on the path that are open on screen while the item itself is inside a closed one */
+  trailIds: string[]
+  /** Path pinned to the top/bottom edge when the item's row is scrolled out of view */
+  stack: PeekStackData | null
+  /** Floating rows under an on-screen closed folder: the path inside it */
+  float: { top: number; rows: PeekRow[] } | null
+}
+const NoPeek: Peek = { trailIds: EmptyIds, stack: null, float: null }
+
 /**
- * Display-only row used by the external hover peek stack (e.g. hovering in 3D).
+ * Display-only row used by the peek stacks (hovered item from 3D/Inspector, or the selection).
+ * The last row (the hovered item) uses the entity-link colour. Selection colours win, same as tree
+ * rows: selected item cyan, folders on the selection path keep cyan icons.
  */
 const HoverStackRow = ({
   treeId,
@@ -668,7 +695,20 @@ const HoverStackRow = ({
   const isExpanded = useExplorerStore(state => asSet(state.expandedByTree[treeId] ?? EmptyIds).has(item.id))
   const hasChildren = Boolean(item.hasChildren || (item.children && item.children.length > 0))
   const isLeaf = item.kind === 'leaf'
-  const entryState = getEntryState(item, resolveItemEntityIds(item))
+  const entityIds = useMemo(() => resolveItemEntityIds(item), [item])
+  const entryState = getEntryState(item, entityIds)
+  const primaryEntityId = entityIds[0] ?? null
+  const isSelected = useStore(state =>
+    primaryEntityId !== null &&
+    (state.selectedNodeId === primaryEntityId ||
+      entityIds.includes(state.selectedNodeId ?? '') ||
+      (state.linkEntities && areLinked(state.selectedNodeId, primaryEntityId)))
+  )
+  const isSelectedAncestor = useStore(state =>
+    primaryEntityId !== null && state.selectedNodePath.includes(primaryEntityId)
+  )
+  const iconColor = isSelected || isSelectedAncestor ? 'var(--accent-selection)' : null
+  const textColor = isSelected ? 'var(--accent-selection)' : isAnchor ? 'var(--text-entity-link)' : 'var(--text-primary)'
 
   const rowRef = useRef<HTMLDivElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
@@ -683,8 +723,8 @@ const HoverStackRow = ({
   }, [isAnchor, level, stackKey])
 
   const icon = hasChildren ? (
-    <RegionIcon size={14} isExpanded={isExpanded} color={isExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)'} />
-  ) : entryIcon(item, entryState, null, false)
+    <RegionIcon size={14} isExpanded={isExpanded} color={iconColor ?? (isExpanded ? 'var(--tree-icon-open)' : 'var(--tree-icon)')} />
+  ) : entryIcon(item, entryState, iconColor, false)
 
   return (
     <>
@@ -699,7 +739,7 @@ const HoverStackRow = ({
           backgroundColor: 'var(--bg-secondary)',
           backgroundImage: isAnchor ? 'linear-gradient(var(--bg-hover), var(--bg-hover))' : 'none',
           boxShadow: '0 1px 2px var(--ui-shadow)',
-          color: 'var(--text-primary)',
+          color: textColor,
           fontSize: '13px',
           userSelect: 'none'
         }}
@@ -712,7 +752,7 @@ const HoverStackRow = ({
         </span>
       </div>
       {laserPos && (
-        <LaserFlyout pos={laserPos} color="var(--text-primary)" background="var(--bg-secondary)" icon={icon} name={item.label} isItalic={isLeaf} />
+        <LaserFlyout pos={laserPos} color={textColor} background="var(--bg-secondary)" icon={icon} name={item.label} isItalic={isLeaf} />
       )}
     </>
   )
@@ -761,9 +801,16 @@ const ExplorerTreeView: React.FC<{
       loadedChildren[`${tree.id}:${item.id}`] ?? item.children
   }, [loadedChildren, tree.id])
 
+  // Selection path: shown even when a folder on it is closed
+  const selectionPeek = useMemo(() => {
+    if (!selectedNodeId) return EmptySet
+    const chain = findItemChain(rootItems, selectedNodeId, getChildren)
+    return chain && chain.length > 1 ? new Set(chain.map(i => i.id)) : EmptySet
+  }, [selectedNodeId, rootItems, getChildren])
+
   const rows = useMemo(
-    () => flattenTree(rootItems, asSet(expandedIds), getChildren),
-    [rootItems, expandedIds, getChildren]
+    () => flattenTree(rootItems, asSet(expandedIds), getChildren, selectionPeek),
+    [rootItems, expandedIds, getChildren, selectionPeek]
   )
   const rowIndex = useMemo(() => new Map(rows.map(r => [r.item.id, r.index])), [rows])
 
@@ -936,15 +983,13 @@ const ExplorerTreeView: React.FC<{
   }
 
   // External hover peek (pure derivation from scroll/viewport state — zero setState in effects)
-  const hoverPeek = useMemo(() => {
-    if (!hoveredNodeId || isPointerInside || viewportHeight <= 0) {
-      return { trailIds: EmptyIds, stack: null as { side: 'top' | 'bottom'; rows: { item: ExtensionTreeItem; level: number }[] } | null }
-    }
+  // Where the hovered item's path should show when its row isn't plainly visible
+  const peekFor = useCallback((targetId: string): Peek => {
+    const none = NoPeek
+    if (viewportHeight <= 0) return none
 
-    const chain = findItemChain(rootItems, hoveredNodeId, getChildren)
-    if (!chain || chain.length === 0) {
-      return { trailIds: EmptyIds, stack: null }
-    }
+    const chain = findItemChain(rootItems, targetId, getChildren)
+    if (!chain || chain.length === 0) return none
 
     let anchorIndex = -1
     for (let i = chain.length - 1; i >= 0; i--) {
@@ -953,12 +998,12 @@ const ExplorerTreeView: React.FC<{
         break
       }
     }
-    if (anchorIndex < 0) {
-      return { trailIds: EmptyIds, stack: null }
-    }
+    if (anchorIndex < 0) return none
 
     const shownChain = chain.slice(0, anchorIndex + 1)
-    const isInsideClosedFolder = anchorIndex < chain.length - 1
+    // Path below the deepest visible row (inside a closed folder), down to the hovered item
+    const hiddenRows: PeekRow[] = chain.slice(anchorIndex + 1).map((item, i) => ({ item, level: anchorIndex + 1 + i }))
+    const isInsideClosedFolder = hiddenRows.length > 0
     const trailIds = isInsideClosedFolder ? shownChain.map(n => n.id) : EmptyIds
 
     const pinned = stuckFolders(rows, top)
@@ -976,15 +1021,26 @@ const ExplorerTreeView: React.FC<{
 
     const side = hiddenSide(shownChain[anchorIndex].id)
     if (!side) {
-      return { trailIds, stack: null }
+      const float = isInsideClosedFolder
+        ? { top: rowTop((rowIndex.get(shownChain[anchorIndex].id) ?? 0) + 1), rows: hiddenRows }
+        : null
+      return { trailIds, stack: null, float }
     }
 
-    const stackRows = shownChain
-      .map((item, level) => ({ item, level }))
-      .filter(({ item }, i) => side === 'top' || i === shownChain.length - 1 || hiddenSide(item.id) !== null)
+    const stackRows = [
+      ...shownChain
+        .map((item, level) => ({ item, level }))
+        .filter(({ item }, i) => side === 'top' || i === shownChain.length - 1 || hiddenSide(item.id) !== null),
+      ...hiddenRows
+    ]
 
-    return { trailIds, stack: { side, rows: stackRows } }
-  }, [hoveredNodeId, isPointerInside, viewportHeight, rootItems, getChildren, rows, rowIndex, top])
+    return { trailIds, stack: { side, rows: stackRows }, float: null }
+  }, [viewportHeight, rootItems, getChildren, rows, rowIndex, top])
+
+  const hoverPeek = useMemo(
+    () => (hoveredNodeId && !isPointerInside ? peekFor(hoveredNodeId) : NoPeek),
+    [hoveredNodeId, isPointerInside, peekFor]
+  )
 
   useEffect(() => {
     const prev = useExplorerStore.getState().hoverTrailIds
@@ -995,6 +1051,7 @@ const ExplorerTreeView: React.FC<{
   }, [hoverPeek.trailIds])
 
   const hoverStack = hoverPeek.stack
+  const hoverFloat = hoverPeek.float
 
   if (isLoading) {
     return (
@@ -1063,39 +1120,68 @@ const ExplorerTreeView: React.FC<{
                 top={rowTop(r.index)}
               />
             ))}
+
+            {hoverFloat && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: `${hoverFloat.top}px`,
+                  left: 0,
+                  right: 0,
+                  zIndex: 10,
+                  pointerEvents: 'none',
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}
+              >
+                {hoverFloat.rows.map(({ item, level }, i) => (
+                  <HoverStackRow
+                    key={item.id}
+                    treeId={tree.id}
+                    item={item}
+                    level={level}
+                    isAnchor={i === hoverFloat.rows.length - 1}
+                    stackKey={`float:${hoverFloat.top}:${hoverFloat.rows.map(r => r.item.id).join('|')}`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </HiddenSetContext.Provider>
       </div>
 
-      {hoverStack && (
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            [hoverStack.side]: 0,
-            zIndex: 20,
-            pointerEvents: 'none',
-            display: 'flex',
-            flexDirection: hoverStack.side === 'top' ? 'column' : 'column-reverse',
-            [hoverStack.side === 'top' ? 'borderBottom' : 'borderTop']: '1px solid var(--tree-guide-hover)'
-          }}
-        >
-          {hoverStack.rows.map(({ item, level }, i) => (
-            <HoverStackRow
-              key={item.id}
-              treeId={tree.id}
-              item={item}
-              level={level}
-              isAnchor={i === hoverStack.rows.length - 1}
-              stackKey={`${hoverStack.side}:${hoverStack.rows.map(r => r.item.id).join('|')}`}
-            />
-          ))}
-        </div>
-      )}
+      {hoverStack && <PeekStack treeId={tree.id} stack={hoverStack} />}
     </>
   )
 }
+
+/** Path pinned to the top or bottom edge of the tree viewport (display only) */
+const PeekStack = ({ treeId, stack }: { treeId: string; stack: PeekStackData }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      [stack.side]: 0,
+      zIndex: 20,
+      pointerEvents: 'none',
+      display: 'flex',
+      flexDirection: stack.side === 'top' ? 'column' : 'column-reverse',
+      [stack.side === 'top' ? 'borderBottom' : 'borderTop']: '1px solid var(--tree-guide-hover)'
+    }}
+  >
+    {stack.rows.map(({ item, level }, i) => (
+      <HoverStackRow
+        key={item.id}
+        treeId={treeId}
+        item={item}
+        level={level}
+        isAnchor={i === stack.rows.length - 1}
+        stackKey={`${stack.side}:${stack.rows.map(r => r.item.id).join('|')}`}
+      />
+    ))}
+  </div>
+)
 
 interface GroupedTreeEntry {
   tree: ExtensionTree

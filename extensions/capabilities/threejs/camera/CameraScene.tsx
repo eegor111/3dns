@@ -21,7 +21,6 @@ export const CameraScene: React.FC = () => {
     showCutawayHelper,
     allowTilt,
     fov,
-    dollyToCursor,
     smoothTime,
     autoRotate,
     autoRotateSpeed,
@@ -36,7 +35,6 @@ export const CameraScene: React.FC = () => {
     showCutawayHelper: state.showCutawayHelper,
     allowTilt: state.allowTilt,
     fov: state.fov,
-    dollyToCursor: state.dollyToCursor,
     smoothTime: state.smoothTime,
     autoRotate: state.autoRotate,
     autoRotateSpeed: state.autoRotateSpeed,
@@ -116,16 +114,15 @@ export const CameraScene: React.FC = () => {
     ;(pivotToAnchorLine.material as THREE.Material).dispose()
   }, [cutawayWireframe, pivotToAnchorLine])
 
-  // Sync CameraControls dynamic properties
+  // Sync CameraControls dynamic properties (dollyToCursor is decided per gesture in Viewport3D)
   useEffect(() => {
     if (controls) {
-      ;(controls as any).dollyToCursor = dollyToCursor
       ;(controls as any).smoothTime = smoothTime
       ;(controls as any).draggingSmoothTime = Math.min(smoothTime * 0.5, 0.2)
       ;(controls as any).minPolarAngle = allowTilt ? 0.05 : Math.PI / 2
       ;(controls as any).maxPolarAngle = allowTilt ? Math.PI - 0.05 : Math.PI / 2
     }
-  }, [controls, dollyToCursor, smoothTime, allowTilt])
+  }, [controls, smoothTime, allowTilt])
 
   // Handle snapping to standard anatomical angles (Anterior, Posterior, Lateral, Superior)
   useEffect(() => {

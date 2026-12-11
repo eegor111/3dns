@@ -25,7 +25,7 @@ function hoverKey(key: string | null): void {
 }
 
 /**
- * Link colour for a structure: bright red when one of its meshes is drawn, dim red when it has
+ * Link colour for a structure: light red when one of its meshes is drawn, dim light red when it has
  * meshes that aren't loaded (detail chunk, system switched off), accent when it has no mesh.
  * Ids no source knows count as drawn (same rule as the Explorer).
  */

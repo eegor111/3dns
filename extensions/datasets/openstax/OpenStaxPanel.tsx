@@ -7,13 +7,14 @@ import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, ListTree, Search, X 
 import { FlagButton } from '@core/ui'
 import { Note } from '@core/ui'
 import { useLayoutStore } from '@core/store'
-import { useStore } from '@core/store'
+import { useStore, useEntityRegistry } from '@core/store'
 import {
   buildPathMentionsMap,
   getStructureKeyForEntity,
   hoverStructureByKey,
   resolvePrimaryEntityForKey,
-  selectStructureByKey
+  selectStructureByKey,
+  structureLinkColor
 } from './openstaxLinks'
 import { buildTocLookup, searchOpenStaxCatalog } from './openstaxSearch'
 import { OpenStaxSearchResults } from './OpenStaxSearchResults'
@@ -93,6 +94,9 @@ const ReaderLinkContext = createContext<ReaderLinkContextValue>({ pathMentions: 
 
 const LinkedText: React.FC<{ text: string; path: string }> = ({ text, path }) => {
   const { pathMentions, selectedStructureKey, onSearchSubstance } = useContext(ReaderLinkContext)
+  // Re-render when meshes load/unload so link colours stay true
+  useEntityRegistry(s => s.revision)
+  useEntityRegistry(s => s.inactiveRevision)
   const mentions = pathMentions?.get(path)
   if (!mentions || mentions.length === 0) return <>{text}</>
 
@@ -140,7 +144,7 @@ const LinkedText: React.FC<{ text: string; path: string }> = ({ text, path }) =>
             }
           }}
           style={{
-            color: 'var(--text-interactive)',
+            color: structureLinkColor(key),
             cursor: 'pointer',
             textDecoration: 'underline',
             textDecorationStyle: isSelected ? 'solid' : 'dotted',
